@@ -70,7 +70,7 @@ $login = $helper->forSql($_GET['login']); // очищаем данные
 $res = $connection->query("SELECT * FROM b_user WHERE LOGIN='$login'");
 ```
 
-1. Метод [`Application::getConnection`](../api-reference/main/application/get-connection.md) возвращает объект `MysqliConnection` для выполнения запросов к базе данных.
+1. Метод [`Application::getConnection`](../api-reference/main/application/get-connection.md) возвращает объект соединения для выполнения запросов к базе данных. Для MySQL метод возвращает объект `MysqliConnection`, для PostgreSQL — `PgsqlConnection`.
 
 2. Функция `getSqlHelper()` получает хелпер для экранирования запросов.
 

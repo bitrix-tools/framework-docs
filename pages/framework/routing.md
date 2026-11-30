@@ -436,7 +436,7 @@ $routes
             $routes->post('/blog/post/', [PostController::class, 'create'])->name('blog.post.create');
             $routes->get('/blog/post/{code}', [PostController::class, 'view'])->name('blog.post.view');
             $routes->put('/blog/post/{code}', [PostController::class, 'update'])->name('blog.post.update');
-            $routes->patch('/blog/post/{code}', [PostController::class, 'update'])->name('blog.post.update');
+            $routes->patch('/blog/post/{code}', [PostController::class, 'update'])->name('blog.post.patch');
             $routes->delete('/blog/post/{code}', [PostController::class, 'delete'])->name('blog.post.delete');
         });
     });
@@ -456,7 +456,7 @@ $routes
                 $routes->post('/blog/post/', [PostController::class, 'create'])->name('create');
                 $routes->get('/blog/post/{code}', [PostController::class, 'view'])->name('view');
                 $routes->put('/blog/post/{code}', [PostController::class, 'update'])->name('update');
-                $routes->patch('/blog/post/{code}', [PostController::class, 'update'])->name('update');
+                $routes->patch('/blog/post/{code}', [PostController::class, 'update'])->name('patch');
                 $routes->delete('/blog/post/{code}', [PostController::class, 'delete'])->name('delete');
             })
         ;

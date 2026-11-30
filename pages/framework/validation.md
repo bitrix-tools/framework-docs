@@ -672,14 +672,17 @@ final class MinValueValidator implements ValidatorInterface
 
 Атрибуты свойств реализуют интерфейс `\Bitrix\Main\Validation\Rule\PropertyValidationAttributeInterface`. Они используют метод `validateProperty(mixed $propertyValue): ValidationResult` для проверки значений свойств.
 
-Пример атрибута для проверки значения свойства:
+Объявляйте атрибут с целями `Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER`. Тогда атрибут можно поставить и на свойство объекта, и на параметр действия контроллера. Если указать только `TARGET_PROPERTY`, атрибут на параметре действия вызовет ошибку PHP `Error` при проверке.
+
+**Пример.** Атрибут проверяет, что значение не равно `1`:
 
 ```php
+use Attribute;
 use Bitrix\Main\Validation\Rule\PropertyValidationAttributeInterface;
 use Bitrix\Main\Validation\ValidationError;
 use Bitrix\Main\Validation\ValidationResult;
 
-#[Attribute(Attribute::TARGET_PROPERTY)]
+#[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER)]
 class NotOne implements PropertyValidationAttributeInterface
 {
     public function validateProperty(mixed $propertyValue): ValidationResult
@@ -694,11 +697,11 @@ class NotOne implements PropertyValidationAttributeInterface
 }
 ```
 
-Этот атрибут проверяет, что значение свойства не равно `1`. Если условие нарушено, метод возвращает ошибку.
+Если значение равно `1`, метод `validateProperty` возвращает ошибку.
 
 Если для проверки нужно несколько валидаторов, используйте абстрактный класс `\Bitrix\Main\Validation\Rule\AbstractPropertyValidationAttribute`. Реализуйте метод `getValidators(): array`, чтобы вернуть список валидаторов.
 
-Пример атрибута `Range`, который проверяет, что значение находится в заданном диапазоне:
+**Пример.** Атрибут `Range` проверяет, что значение находится в заданном диапазоне:
 
 ```php
 use Attribute;
@@ -707,7 +710,7 @@ use Bitrix\Main\Validation\Rule\AbstractPropertyValidationAttribute;
 use Bitrix\Main\Validation\Validator\MaxValidator;
 use Bitrix\Main\Validation\Validator\MinValidator;
 
-#[Attribute(Attribute::TARGET_PROPERTY)]
+#[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER)]
 final class Range extends AbstractPropertyValidationAttribute
 {
     public function __construct(
@@ -731,7 +734,7 @@ final class Range extends AbstractPropertyValidationAttribute
 
 Атрибуты класса реализуют интерфейс `\Bitrix\Main\Validation\Rule\ClassValidationAttributeInterface`. Они используют метод `validateObject(object $object): ValidationResult` для проверки объектов.
 
-Пример атрибута `MaximumProperties` для проверки количества свойств:
+**Пример.** Атрибут `MaximumProperties` проверяет количество свойств:
 
 ```php
 use Bitrix\Main\Validation\ValidationResult;

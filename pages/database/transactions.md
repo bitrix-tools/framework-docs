@@ -19,30 +19,44 @@ description: 'Транзакции. Работа с базой данных в B
 
 {% endnote %}
 
-Используйте объект [`Bitrix\Main\DB\Connection`](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-DB-Connection.html). Внутри транзакции можно выполнять SQL-запросы или работать с ORM:
+Используйте объект [`Bitrix\Main\DB\Connection`](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-DB-Connection.html). Внутри транзакции можно выполнять SQL-запросы или работать с ORM.
+
+Вызывайте `startTransaction()` перед блоком `try`, а `commitTransaction()` — после него. Так при ошибке `START TRANSACTION` блок `catch` не пытается откатить транзакцию, которая не началась. При ошибке `COMMIT` блок `catch` не откатывает транзакцию повторно.
+
+Методы `add()`, `update()` и `delete()` ORM-класса не выбрасывают исключение при ошибке, а возвращают объект результата. Проверяйте результат методом `isSuccess()` и выбрасывайте исключение, чтобы блок `catch` откатил транзакцию.
+
+**Пример.** Код меняет данные SQL-запросом и через ORM. Если одна из операций завершится ошибкой, код откатит обе:
 
 ```php
-$db = \Bitrix\Main\Application::getConnection();
+use Bitrix\Main\Application;
+use Bitrix\Main\SiteTable;
+use Bitrix\Main\SystemException;
+
+$db = Application::getConnection();
+
+$db->startTransaction();
 
 try
 {
-    $db->startTransaction();
-
     // Пример SQL-запроса
     $db->queryExecute(
-        "UPDATE my_table SET active = '".\$db->getSqlHelper()->forSql('N')."' WHERE age > ".(int)0
+        "UPDATE my_table SET active = '" . $db->getSqlHelper()->forSql('N') . "' WHERE age > " . (int)0
     );
 
     // Пример изменения через ORM
-    \Bitrix\Main\SiteTable::update('s1', ['ACTIVE' => 'N']);
-
-    $db->commitTransaction();
+    $result = SiteTable::update('s1', ['ACTIVE' => 'N']);
+    if (!$result->isSuccess())
+    {
+        throw new SystemException(implode('; ', $result->getErrorMessages()));
+    }
 }
-catch (Throwable $e)
+catch (\Throwable $e)
 {
     $db->rollbackTransaction();
     throw $e;
 }
+
+$db->commitTransaction();
 ```
 
 -  `startTransaction()` — начинает новую транзакцию. Все последующие операции будут частью этой транзакции до ее завершения.
@@ -65,11 +79,11 @@ catch (Throwable $e)
 
 -  `commitTransaction()` во вложенной транзакции ничего не сохраняет в БД — сохранение происходит при коммите внешней транзакции,
 
--  `rollbackTransaction()` делает частичный откат до точки сохранения и выбрасывает исключение `TransactionException`.
+-  `rollbackTransaction()` делает частичный откат до точки сохранения. В MySQL метод после отката выбрасывает исключение `TransactionException`, в PostgreSQL — нет.
 
-Что может произойти дальше:
+Что может произойти дальше в MySQL:
 
--  если исключение не поймано — скрипт упадет, MySQL откатит все изменения,
+-  если исключение не поймано — скрипт упадет, база данных откатит все изменения,
 
 -  если вы поймали исключение и решили продолжить — изменения из внешней транзакции могут быть сохранены,
 
@@ -89,64 +103,67 @@ catch (Throwable $e)
 
 2. решите, как следует обработать ошибку — залогировать, повторить операцию или выполнить другие действия.
 
+После отката обработайте исключение и передайте его выше. В MySQL по исключению `TransactionException` внешний код узнает, что вложенная транзакция откатилась. Если перехватить исключение и не выбросить его повторно, внешний код не узнает об ошибке.
+
+**Пример.** Код основной транзакции вызывает две функции со вложенными транзакциями. Если одна из функций завершится ошибкой, код откатит все изменения, залогирует ошибку и передаст исключение выше:
+
 ```php
 use Bitrix\Main\Application;
 use Bitrix\Main\DB\Connection;
-use Bitrix\Main\DB\SqlExpression;
-use Bitrix\Main\DB\TransactionException;
 
 // Функция обновления счетов
 function updateAccounts(int $userId, Connection $db)
 {
+    $db->startTransaction();
+
     try
     {
-        $db->startTransaction();
         // Ваш код изменения данных
-        $db->commitTransaction();
     }
-    catch (Throwable $e)
+    catch (\Throwable $e)
     {
         $db->rollbackTransaction();
         throw $e;
     }
+
+    $db->commitTransaction();
 }
 
 // Функция обновления заказов
 function updateOrders(int $userId, Connection $db)
 {
+    $db->startTransaction();
+
     try
     {
-        $db->startTransaction();
         // Ваш SQL-запрос
-        $db->commitTransaction();
     }
-    catch (Throwable $e)
+    catch (\Throwable $e)
     {
         $db->rollbackTransaction();
         throw $e;
     }
+
+    $db->commitTransaction();
 }
 
 // Основная транзакция
 $db = Application::getConnection();
 
+$db->startTransaction();
+
 try
 {
-    $db->startTransaction();
-
     updateOrders($userId, $db);    // Вложенная транзакция
     updateAccounts($userId, $db);  // Вложенная транзакция
+}
+catch (\Throwable $e)
+{
+    $db->rollbackTransaction();  // Откатить все изменения
 
-    $db->commitTransaction();
-}
-catch (TransactionException $e)
-{
-    // Если ошибка во вложенной транзакции
-    $db->rollbackTransaction();  // Откатываем все
-}
-catch (Throwable $e)
-{
-    $db->rollbackTransaction();
+    // Залогировать ошибку
     throw $e;
 }
+
+$db->commitTransaction();
 ```

@@ -48,6 +48,8 @@ $serviceInstance = \Bitrix\Main\DI\ServiceLocator::getInstance()->get(\VendorNam
    ]
    ```
 
+   Если ключ сервиса — интерфейс или абстрактный класс, передавайте параметры через замыкание-конструктор. Для такого ключа Service Locator создает объект класса `className` через Autowire и не использует `constructorParams`. Параметры из `constructorParams` он передает в конструктор, только если ключ — строковый код.
+
 3. **Указать замыкание-конструктор.** Он создаст и вернет объект сервиса.
 
    ```php
@@ -88,8 +90,9 @@ $serviceInstance = \Bitrix\Main\DI\ServiceLocator::getInstance()->get(\VendorNam
                    'className' => \VendorName\Services\SomeService::class,
                ],
                \VendorName\SomeModule\Contracts\SecondInterface::class => [
-                   'className' => \VendorName\Services\SecondService::class,
-                   'constructorParams' => ['foo', 'bar'],
+                   'constructor' => static function () {
+                       return new \VendorName\Services\SecondService('foo', 'bar');
+                   },
                ],
            ],
            'readonly' => true,
@@ -123,8 +126,8 @@ $serviceInstance = \Bitrix\Main\DI\ServiceLocator::getInstance()->get(\VendorNam
                        return new \VendorName\SomeModule\Services\SecondService('foo', 'bar');
                    },
                ],
-               \VendorName\SomeModule\Contracts\SecondInterface::class => [
-                   'className' => \VendorName\SomeModule\Services\SecondService::class,
+               'someModule.thirdServiceName' => [
+                   'className' => \VendorName\SomeModule\Services\ThirdService::class,
                    'constructorParams' => static function () {
                        return ['foo', 'bar'];
                    },
