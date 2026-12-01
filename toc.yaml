@@ -132,7 +132,7 @@ items:
         href: /pages/database/query-execution.md
       - name: Формирование запросов
         href: /pages/database/sql-helper-and-expression.md
-      - name: Построитель запросов
+      - name: Запросы к таблицам без ORM-класса
         href: /pages/database/query-builder.md
       - name: Отладка запросов
         href: /pages/database/sql-tracker.md
@@ -257,7 +257,7 @@ items:
         href: /pages/security/access-control.md
       - name: XSS
         href: /pages/security/xss.md
-      - name: CSRF и SSRF
+      - name: CSRF, SSRF и загрузка файлов
         href: /pages/security/csrf-ssrf.md
       - name: SQL-инъекции
         href: /pages/security/sql-injection.md

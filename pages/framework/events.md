@@ -303,7 +303,7 @@ final class BeforeTicketCloseEventHandler
 
 ### Подключить системное событие в init.php
 
-Добавьте регистрацию в файл `/local/php_interface/init.php`. Ядро подключает его до события `OnPageStart`. Подробнее о назначении файла и порядке подключения — в разделе [Файл init.php](request-lifecycle.md#файл-initphp).
+Добавьте регистрацию в файл `/local/php_interface/init.php`. Ядро подключает его до события `OnPageStart`. Подробнее о назначении файла и порядке подключения — в разделе [Файл init.php](request-lifecycle.md#init-php).
 
 В примере обработчик добавляет HTTP-заголовок `X-Project` к ответу при начале обработки запроса. Событие `OnPageStart` не передает аргументы обработчику:
 

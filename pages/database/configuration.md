@@ -239,9 +239,9 @@ public static function getConnectionName()
 
 -  `serializer` — сериализатор, опция `Redis::OPT_SERIALIZER`. Значение задается константой класса `Redis`. По умолчанию `SERIALIZER_PHP` или `SERIALIZER_IGBINARY`, если доступен.
 
--  `compression` — тип компрессии, опция `Redis::OPT_COMPRESSION`. Значение задается константой класса `Redis`, например, `COMPRESSION_LZ4`, `COMPRESSION_ZSTD`.
+-  `compression` — тип компрессии, опция `Redis::OPT_COMPRESSION`. Значение задается константой класса `Redis`, например, `COMPRESSION_LZ4`, `COMPRESSION_ZSTD`. По умолчанию `COMPRESSION_LZ4`, если расширение `redis` собрано с поддержкой LZ4. Иначе компрессия не включается.
 
--  `compression_level` — уровень компрессии, опция `Redis::OPT_COMPRESSION_LEVEL`. Целое число, для разных типов компрессии определены свои константы.
+-  `compression_level` — уровень компрессии, опция `Redis::OPT_COMPRESSION_LEVEL`. Целое число, по умолчанию `0` — алгоритм работает в стандартном режиме.
 
 -  `failover` — политика failover для кластера, опция `RedisCluster::OPT_SLAVE_FAILOVER`. Применяется, если указано несколько серверов. Значение задается константой класса `RedisCluster`.
 
@@ -256,7 +256,6 @@ public static function getConnectionName()
     'readTimeout' => 1.0,
     'serializer' => \Redis::SERIALIZER_IGBINARY,
     'compression' => \Redis::COMPRESSION_LZ4,
-    'compression_level' => \Redis::COMPRESSION_ZSTD_MAX,
 ],
 ```
 
@@ -298,14 +297,14 @@ HandlerSocket — это плагин для MySQL, который работа�
 ],
 ```
 
-Добавьте отдельное соединение для HandlerSocket с указанием хоста и порта:
+Добавьте отдельное соединение для HandlerSocket с указанием хоста и порта. Порт передайте строкой: при числе класс `HsphpReadConnection` выбрасывает `ConfigurationException`.
 
 ```php
 'handlersocket' => [
     'className' => \Bitrix\Main\Data\HsphpReadConnection::class,
     'host' => 'localhost',  // Хост сервера HandlerSocket
-    'port' => 9998,        // Порт для чтения, обычно 9998
+    'port' => '9998',       // Порт для чтения, строкой
 ],
 ```
 
-О том, как HandlerSocket ускоряет работу с БД, читайте в статье [HandlerSocket](./handlersocket.md).
+Какие выборки идут через HandlerSocket, какая библиотека нужна на стороне PHP и как проверить работу, читайте в статье [HandlerSocket](./handlersocket.md).

@@ -135,7 +135,7 @@ description: 'Группы пользователей. Основы Bitrix CMS: 
 
 {% note tip "" %}
 
-Подробнее читайте в статье [Права доступа](./../security/access-control).
+Подробнее читайте в статье [Права доступа](../security/access-control.md).
 
 {% endnote %}
 
@@ -188,6 +188,8 @@ description: 'Группы пользователей. Основы Bitrix CMS: 
 -  классы `\Bitrix\Main\GroupTable` и `\Bitrix\Main\UserGroupTable` — для выборки данных,
 
 -  метод `CUser::getPolicy` и класс `Bitrix\Main\Authentication\Policy\RulesCollection` — для работы с настройками безопасности группы.
+
+Привязать пользователя к группам при создании и изменении можно ключом `GROUP_ID` методов `CUser::Add()` и `CUser::Update()`, подробнее — в статье [Пользователи](./users.md#api).
 
 ### Создать группу
 

@@ -156,9 +156,9 @@ final class Iblock extends Controller
 
 -  AJAX-настройка пространства имен в `/local/modules/my.content/.settings.php`.
 
-Сначала зарегистрируйте созданный `Web\Iblock` как HTTP-обработчик. AJAX-контроллер будет добавлен в разделе [ниже](./controllers.md#создать-класс-ajax-контроллера).
+Сначала зарегистрируйте созданный `Web\Iblock` как HTTP-обработчик. AJAX-контроллер будет добавлен в разделе [Создать класс AJAX-контроллера](#ajax-controller-class).
 
-### Настроить HTTP-маршрут
+### Настроить HTTP-маршрут {#http-route}
 
 Создайте файл `/local/routes/web.php` и зарегистрируйте маршруты для HTTP-примеров статьи:
 
@@ -234,7 +234,7 @@ $ curl --request GET \
 
 Не регистрируйте один контроллер одновременно для HTTP-маршрутов и AJAX-вызовов. У этих точек входа разные способы вызова. Возможность вызвать одно и то же действие двумя способами создает путаницу и затрудняет отладку. Отдельные контроллеры позволяют независимо настраивать действия и не смешивать HTTP- и AJAX-сценарии. Поэтому для AJAX-действий создайте отдельный `Ajax\Iblock`.
 
-### Создать класс AJAX-контроллера
+### Создать класс AJAX-контроллера {#ajax-controller-class}
 
 {% note warning "" %}
 
@@ -284,7 +284,7 @@ AJAX-действия без собственной настройки филь�
 
 {% endnote %}
 
-### Настроить AJAX-вызовы
+### Настроить AJAX-вызовы {#ajax-calls}
 
 AJAX-диспетчер находит контроллер по пространству имен из секции `controllers` и идентификатору действия. Добавьте или обновите секцию `controllers` в файле `/local/modules/my.content/.settings.php`. Сохраните остальные настройки файла:
 
@@ -416,6 +416,8 @@ BX.ajax.runAction('my:content.Iblock.list', {
 -  если тип значения не совпадает с типом аргумента, система вернет ошибку `Invalid value to match with parameter`.
 
 ### Получить текущего пользователя
+
+Другие операции с пользователями — создание, авторизация, смена пароля — описаны в статье [Пользователи](../cms-basics/users.md).
 
 Чтобы получить текущего пользователя, добавьте аргумент [`Bitrix\Main\Engine\CurrentUser`](../api-reference/main/engine/current-user/index.md) в сигнатуру метода-действия контроллера:
 
@@ -688,7 +690,7 @@ BX.ajax.runAction('my:content.Iblock.create', {
 
 -  `Bitrix\Main\Engine\Response\Zip\Archive`.
 
-Добавьте методы из примеров раздела в `/local/modules/my.content/lib/Infrastructure/Controller/Web/Iblock.php`. Маршруты для проверки уже [добавлены](./controllers.md#настроить-http-маршрут) в `/local/routes/web.php`.
+Добавьте методы из примеров раздела в `/local/modules/my.content/lib/Infrastructure/Controller/Web/Iblock.php`. Маршруты для проверки уже [добавлены](#http-route) в `/local/routes/web.php`.
 
 ### Вернуть JSON
 
@@ -818,7 +820,7 @@ final class Iblock extends Controller
 
 {% endnote %}
 
-Добавьте методы из примеров раздела в файл `/local/modules/my.content/lib/Infrastructure/Controller/Web/Iblock.php`. Исключение — `componentAction()` из подраздела [Отрисовать компонент для AJAX](./controllers.md#отрисовать-компонент-для-ajax). Его нужно добавить в `Ajax/Iblock.php`.
+Добавьте методы из примеров раздела в файл `/local/modules/my.content/lib/Infrastructure/Controller/Web/Iblock.php`. Исключение — `componentAction()` из подраздела [Отрисовать компонент для AJAX](#render-component-ajax). Его нужно добавить в `Ajax/Iblock.php`.
 
 Методы `renderView()` и `renderComponent()` возвращают HTML-ответ на основе `HttpResponse` и предназначены для HTTP-маршрутов. Не вызывайте действия с такими ответами через `BX.ajax.runAction()`: он ожидает JSON. Чтобы вернуть результат компонента через AJAX, используйте `renderComponentAjax()` — он формирует JSON-ответ с HTML и подключаемыми ресурсами.
 
@@ -902,7 +904,7 @@ http://localhost/content/render/component/1/
 
 Контроллер вернет HTML-страницу с результатом работы компонента `my.content:iblock.view`.
 
-### Отрисовать компонент для AJAX
+### Отрисовать компонент для AJAX {#render-component-ajax}
 
 Метод `renderComponentAjax()` формирует ответ для обработки в браузере.
 

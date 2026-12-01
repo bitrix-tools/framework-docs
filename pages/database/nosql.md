@@ -9,6 +9,8 @@ description: 'NoSQL. Работа с базой данных в Bitrix: лучш
 
 -  Memcached — только для кеширования данных.
 
+Для быстрого чтения записей MySQL по первичному ключу в обход SQL ORM поддерживает протокол HandlerSocket. Подробнее читайте в статье [HandlerSocket](./handlersocket.md).
+
 ## Настройка Redis
 
 1. Установите расширение Redis для PHP.

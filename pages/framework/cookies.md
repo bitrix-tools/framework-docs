@@ -182,7 +182,7 @@ $cookie->getSameSite();
 
 ## Работа с cookie через AJAX
 
-Рассмотрим установку cookie через AJAX на учебном контроллере `Iblock` из статьи [Контроллеры](./controllers.md#создать-класс-ajax-контроллера). В примере он находится в файле `/local/modules/my.content/lib/Infrastructure/Controller/Ajax/Iblock.php`. Если есть собственный AJAX-контроллер, добавьте действие в него. Если контроллера нет, сначала создайте его и [настройте AJAX-вызовы](./controllers.md#настроить-ajax-вызовы).
+Рассмотрим установку cookie через AJAX на учебном контроллере `Iblock` из статьи [Контроллеры](./controllers.md#ajax-controller-class). В примере он находится в файле `/local/modules/my.content/lib/Infrastructure/Controller/Ajax/Iblock.php`. Если есть собственный AJAX-контроллер, добавьте действие в него. Если контроллера нет, сначала создайте его и [настройте AJAX-вызовы](./controllers.md#ajax-calls).
 
 В примере домен не задается явно: `Web\Cookie` использует подходящий домен из настроек сайтов или отправляет cookie без атрибута `Domain`.
 
