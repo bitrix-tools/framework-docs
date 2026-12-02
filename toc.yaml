@@ -267,7 +267,7 @@ items:
         href: /pages/security/jwt.md
       - name: Санитайзер
         href: /pages/security/sanitizer.md
-      - name: Firewall
+      - name: Проактивный фильтр (WAF)
         href: /pages/security/firewall.md
       - name: Защита от фреймов
         href: /pages/security/frame-protection.md

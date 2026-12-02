@@ -261,7 +261,7 @@ final class BeforeTicketCloseEventHandler
 }
 ```
 
-## Регистрация обработчиков
+## Регистрация обработчиков {#register-handlers}
 
 Чтобы обработчики `BeforeTicketCloseEventHandler` и `TicketClosedEventHandler` начали работать, их нужно зарегистрировать. Используйте для этого объект [`Bitrix\Main\EventManager`](../api-reference/main/event-manager/index.md) и его метод `registerEventHandler`:
 
@@ -370,7 +370,7 @@ EventManager::getInstance()->addEventHandler(
 
 События ORM относятся к конкретному классу и операции с его данными. Они не заменяют события классического API, например `OnBeforeIBlockElementAdd`. Примеры регистрации и обработки результатов ORM приведены в разделе [События](../orm/entity-operations.md#events).
 
-## Старые события и режим совместимости
+## Старые события и режим совместимости {#compatible-events}
 
 В продукте есть события в старом формате, например `OnBeforeUserAdd`. У них нет объекта [`Bitrix\Main\Event`](../api-reference/main/event/index.md), и в обработчик передается произвольный набор аргументов.
 

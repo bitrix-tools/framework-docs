@@ -47,4 +47,4 @@ echo $kernelSession instanceof KernelSessionProxy ? 'default' : 'separated';
 ## Смотрите также
 
 - [Application::getSession](get-session.md)
-- [Горячая и холодная сессия](../../../performance/hot-and-cold-session.md)
+- [Сессия в разделенном режиме](../../../performance/hot-and-cold-session.md)
