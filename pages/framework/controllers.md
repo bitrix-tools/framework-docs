@@ -696,7 +696,7 @@ BX.ajax.runAction('my:content.Iblock.create', {
 
 Этот тип используется по умолчанию. Явно создавайте `Json`, если нужен ответ без полей `status` и `errors`.
 
-### Вернуть файлы
+### Вернуть файлы {#return-files}
 
 Чтобы вернуть файлы, используйте классы `Response\File` и `Response\BFile`. `Response\File` возвращает файл с диска, а `Response\BFile` — файл из таблицы файлов.
 
