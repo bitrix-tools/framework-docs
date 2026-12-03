@@ -116,7 +116,7 @@ $db->queryExecute($sql, $binds);
 
 {% note warning "" %}
 
-Параметр `$binds` не обеспечивает защиту от SQL-инъекций. Для значений, которые добавляете в SQL, используйте типизированные плейсхолдеры `SqlExpression` или экранирование через [`SqlHelper::forSql()`](../api-reference/main/db/sql-helper/for-sql.md). Подробнее — в статье [Формирование запросов](sql-helper-and-expression.md).
+Параметр `$binds` не обеспечивает защиту от SQL-инъекций. Для значений, которые добавляете в SQL, используйте типизированные плейсхолдеры `SqlExpression` или экранирование через [`SqlHelper::forSql()`](../api-reference/main/db/sql-helper/for-sql.md). Подробнее — в статье [Формирование SQL-запросов: SqlHelper и SqlExpression](sql-helper-and-expression.md).
 
 {% endnote %}
 
@@ -462,7 +462,7 @@ foreach ($resultIterator as $row)
 ## Связанные материалы
 
 -  [Конфигурация](configuration.md)
--  [Формирование запросов](sql-helper-and-expression.md)
+-  [Формирование SQL-запросов: SqlHelper и SqlExpression](sql-helper-and-expression.md)
 -  [Запросы к таблицам без ORM-класса](query-builder.md)
 -  [Транзакции](transactions.md)
 -  [Отладка запросов](sql-tracker.md)

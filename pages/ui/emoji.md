@@ -3,116 +3,265 @@ title: Работа с эмодзи
 description: 'Работа с эмодзи. UI Bitrix Framework: класс Bitrix\Main\Text\Emoji, сохранение эмодзи в базу данных с кодировкой utf8, обработка в ORM и без нее, восстановление при выборке и CTextParser.'
 ---
 
-В MySQL кодировка `utf8_general_ci` поддерживает максимум три байта на символ. Эмодзи занимают четыре байта.
+В MySQL кодировка `utf8` (`utf8mb3`) хранит не больше трех байтов на символ. Эмодзи в UTF-8 занимают четыре байта, поэтому колонка в кодировке `utf8` их не принимает. При записи эмодзи в такую колонку возможен один из результатов:
 
-При сохранении четырехбайтного символа в базу данных:
+-  запрос завершается ошибкой `Incorrect string value`,
 
--  запись прерывается на символе эмодзи,
+-  текст обрезается на первом эмодзи,
 
--  весь последующий текст теряется,
+-  эмодзи заменяется знаком `?`.
 
--  система возвращает ошибку записи.
+Колонка в кодировке `utf8mb4` хранит эмодзи без преобразования. Если колонка таблицы использует кодировку `utf8`, преобразуйте текст классом [`\Bitrix\Main\Text\Emoji`](../api-reference/main/text/emoji/index.md). Класс заменяет эмодзи текстовыми кодами перед сохранением и восстанавливает символы при чтении. Кодировку таблицы менять не нужно.
 
-Конвертация базы данных в `utf8mb4_general_ci` изменяет структуру таблиц и индексов. Ее не выполняют на работающих проектах.
+Класс входит в модуль `main`. Подключать модуль отдельно не нужно.
 
-Для решения задачи используйте класс [`\Bitrix\Main\Text\Emoji`](../api-reference/main/text/emoji/index.md). Он преобразует эмодзи в безопасный формат перед сохранением и восстанавливает исходные символы при чтении. Это позволяет полноценно работать с эмодзи без изменения кодировки базы данных.
+## Как работает преобразование {#how-it-works}
 
-## Как работает преобразование
+Класс [`\Bitrix\Main\Text\Emoji`](../api-reference/main/text/emoji/index.md) заменяет каждый четырехбайтный символ кодом вида `:код:` из восьми шестнадцатеричных цифр. Вместе с двоеточиями один символ занимает в колонке 10 символов. Так класс преобразует символ 😊:
 
-Класс [`\Bitrix\Main\Text\Emoji`](../api-reference/main/text/emoji/index.md) заменяет четырехбайтные символы на текстовое представление в формате `:код:`. Каждый байт кодируется двумя шестнадцатеричными символами, поэтому `код` содержит ровно восемь символов.
+-  при сохранении 😊 превращается в `:f09f988a:`,
 
--  при сохранении: 😊 -> `:0001f60a:`,
+-  при чтении `:f09f988a:` превращается в 😊.
 
--  при чтении: `:0001f60a:` -> 😊.
+Класс обрабатывает все четырехбайтные символы UTF-8 — эмодзи, редкие иероглифы и другие символы за пределами основной плоскости Unicode. Символы короче четырех байтов, в том числе кириллицу, класс не меняет.
 
-Класс обрабатывает все четырехбайтные символы: эмодзи, иероглифы и специальные символы. Если последовательность вида `:код:` не соответствует эмодзи, она остается без изменений. Текст без четырехбайтных символов не изменяется.
+Если в исходном тексте уже был код вида `:f09f988a:`, при чтении на его месте появится символ. Метод `decode` распознает коды в любом регистре, например `:F09F988A:`, и заменяет только коды четырехбайтных символов. Остальные последовательности вида `:код:` оставляет без изменений.
 
-## Настроить обработку эмодзи в ORM
+## Методы класса {#methods}
 
-ORM позволяет работать с таблицами базы данных через классы-модели. Для автоматической обработки эмодзи укажите функции обратного вызова в описании полей модели.
+Все вызовы статические, объект `Emoji` создавать не нужно. Типы аргументов и результатов приведены в таблице.
 
-Используйте два параметра поля. Каждый принимает функцию, которая возвращает список модификаторов значения:
+| Метод | Аргумент | Результат |
+| --- | --- | --- |
+| [`Emoji::encode($text)`](../api-reference/main/text/emoji/encode.md) | `string` — исходный текст | `string` — текст, в котором четырехбайтные символы заменены кодами `:код:` |
+| [`Emoji::decode($text)`](../api-reference/main/text/emoji/decode.md) | `string` — текст с кодами `:код:` | `string` или `null`. Строка — текст, в котором коды заменены исходными символами. `null` — если текст содержит некорректную последовательность байтов UTF-8 |
+| [`Emoji::getSaveModificator()`](../api-reference/main/text/emoji/get-save-modificator.md) | Нет | `array` — `[[Emoji::class, 'encode']]`, значение для параметра `save_data_modification` поля ORM |
+| [`Emoji::getFetchModificator()`](../api-reference/main/text/emoji/get-fetch-modificator.md) | Нет | `array` — `[[Emoji::class, 'decode']]`, значение для параметра `fetch_data_modification` поля ORM |
 
--  `save_data_modification` — передайте `[Emoji::class, 'getSaveModificator']`. Метод `getSaveModificator()` возвращает модификатор [`Emoji::encode`](../api-reference/main/text/emoji/encode.md), и ORM вызывает его перед записью данных в базу.
+Если передать `null`, методы `encode` и `decode` возвращают пустую строку `''`. В PHP 8.1 и новее при этом появляется предупреждение уровня `Deprecated`. Как сохранить `NULL` в поле ORM, показано в разделе [Сохранить NULL в поле с эмодзи](#nullable).
 
--  `fetch_data_modification` — передайте `[Emoji::class, 'getFetchModificator']`. Метод `getFetchModificator()` возвращает модификатор [`Emoji::decode`](../api-reference/main/text/emoji/decode.md), и ORM вызывает его при чтении данных из базы.
+## Настроить обработку эмодзи в ORM {#orm}
 
-**Пример.** В описании поля `TITLE` заданы модификаторы класса [`Emoji`](../api-reference/main/text/emoji/index.md), поэтому ORM кодирует значение при записи и декодирует при чтении.
+Модификаторы поля ORM преобразуют значение при каждой записи и чтении. Подробнее о модификаторах — в статье [Операции с сущностями и события](../orm/entity-operations.md#value-modifiers). Добавьте текстовому полю в методе `getMap()` два модификатора:
+
+-  `addSaveDataModifier([Emoji::class, 'encode'])` — ORM заменяет эмодзи кодами перед записью в базу данных,
+
+-  `addFetchDataModifier([Emoji::class, 'decode'])` — ORM восстанавливает эмодзи после выборки.
+
+**Пример.** Поле `COMMENT` ORM-класса `CommentTable` хранит текст с эмодзи в колонке с кодировкой `utf8`:
 
 ```php
-use Bitrix\Main\Localization\Loc;
+namespace MyModule;
+
+use Bitrix\Main\ORM\Data\DataManager;
+use Bitrix\Main\ORM\Fields\IntegerField;
+use Bitrix\Main\ORM\Fields\TextField;
 use Bitrix\Main\Text\Emoji;
 
-return [
-    'TITLE' => [
-        'data_type' => 'string',
-        'validation' => [static::class, 'validateTitle'],
-        'title' => Loc::getMessage('CHAT_ENTITY_TITLE_FIELD'),
-        'save_data_modification' => [Emoji::class, 'getSaveModificator'],
-        'fetch_data_modification' => [Emoji::class, 'getFetchModificator'],
-    ],
-];
+class CommentTable extends DataManager
+{
+    public static function getTableName(): string
+    {
+        return 'my_module_comment';
+    }
+
+    public static function getMap(): array
+    {
+        return [
+            (new IntegerField('ID'))
+                ->configurePrimary()
+                ->configureAutocomplete(),
+            (new TextField('COMMENT'))
+                ->addSaveDataModifier([Emoji::class, 'encode'])
+                ->addFetchDataModifier([Emoji::class, 'decode']),
+        ];
+    }
+}
 ```
 
-Параметры `save_data_modification` и `fetch_data_modification` настраиваются один раз в описании полей. После этого не вызывайте методы `\Bitrix\Main\Text\Emoji::encode` и `\Bitrix\Main\Text\Emoji::decode` вручную — преобразование выполняется автоматически.
+**Пример.** Код добавляет запись и читает ее через ORM-класс `CommentTable`:
 
-## Сохранить эмодзи без ORM
+```php
+use MyModule\CommentTable;
 
-При прямой работе с базой данных преобразуйте текст перед сохранением.
+$result = CommentTable::add([
+    'COMMENT' => 'Задача выполнена 😊',
+]);
+
+$row = CommentTable::getById($result->getId())->fetch();
+
+echo $row['COMMENT'];
+// Задача выполнена 😊
+```
+
+В колонке `COMMENT` запись хранится как `Задача выполнена :f09f988a:`. Методы `fetch()`, `fetchAll()` и `fetchObject()` возвращают значение с восстановленными эмодзи. Вызывать `Emoji::encode` и `Emoji::decode` для этого поля вручную не нужно, ORM вызывает их при каждой записи и выборке.
+
+Фильтр `getList()` значение не кодирует. Передавайте в фильтр по такому полю `Emoji::encode($text)`. Если передать текст с эмодзи без кодирования при соединении в кодировке `utf8mb4`, запрос завершится исключением `Bitrix\Main\DB\SqlQueryException`.
+
+**Пример.** Код находит запись по тексту с эмодзи:
+
+```php
+use Bitrix\Main\Text\Emoji;
+use MyModule\CommentTable;
+
+$rows = CommentTable::getList([
+    'filter' => ['=COMMENT' => Emoji::encode('Задача выполнена 😊')],
+])->fetchAll();
+```
+
+Длину колонки рассчитывайте с учетом кодов. Каждый эмодзи занимает в колонке 10 символов. Валидаторы поля, например [`LengthValidator`](../api-reference/main/orm/fields/validators/length-validator/index.md), проверяют исходный текст до модификатора сохранения.
+
+Текст из 15 символов, в том числе двух эмодзи, пройдет проверку `new LengthValidator(null, 20)`, но после кодирования займет 33 символа. Колонка `VARCHAR(20)` такую запись не вместит. Без строгого режима `sql_mode` MySQL обрежет текст. В строгом режиме, например `STRICT_TRANS_TABLES`, метод `add()` выбросит исключение `Bitrix\Main\DB\SqlQueryException`.
+
+SQL-запрос в обход ORM-класса возвращает значение с кодами. Как восстановить эмодзи в таком результате, показано в разделе [Восстановить эмодзи при выборке](#decode).
+
+### Описать поле массивом параметров {#array-params}
+
+Если конструктор поля получает вторым аргументом массив настроек, модификаторы задают ключами `save_data_modification` и `fetch_data_modification`. Каждый ключ принимает функцию, которая возвращает массив модификаторов. Методы `Emoji::getSaveModificator()` и `Emoji::getFetchModificator()` возвращают такие массивы.
+
+**Пример.** Поле `TITLE` описано массивом параметров и обрабатывает эмодзи так же, как поле `COMMENT` из предыдущего примера:
+
+```php
+use Bitrix\Main\ORM\Fields\StringField;
+use Bitrix\Main\Text\Emoji;
+
+// Элемент массива, который возвращает getMap()
+new StringField('TITLE', [
+    'save_data_modification' => [Emoji::class, 'getSaveModificator'],
+    'fetch_data_modification' => [Emoji::class, 'getFetchModificator'],
+]),
+```
+
+{% note warning "" %}
+
+Массив параметров конструктора поля устарел, но продолжает работать. В новом коде используйте методы `addSaveDataModifier()` и `addFetchDataModifier()`.
+
+{% endnote %}
+
+### Сохранить NULL в поле с эмодзи {#nullable}
+
+Модификаторы `Emoji::encode` и `Emoji::decode` превращают `null` в пустую строку. Значение `null` поля с модификаторами из примеров выше запишется в базу данных как `''`. Значение `NULL` из базы данных вернется как `''`.
+
+Если поле допускает `NULL` и пустая строка отличается от отсутствия значения, передайте модификаторы-обертки, которые пропускают `null`.
+
+**Пример.** Поле `STATUS_NOTE` сохраняет и возвращает `null` без изменений, а эмодзи в строке кодирует:
+
+```php
+use Bitrix\Main\ORM\Fields\StringField;
+use Bitrix\Main\Text\Emoji;
+
+// Элемент массива, который возвращает getMap()
+(new StringField('STATUS_NOTE'))
+    ->configureNullable()
+    ->addSaveDataModifier(static fn($value) => $value === null ? null : Emoji::encode($value))
+    ->addFetchDataModifier(static fn($value) => $value === null ? null : Emoji::decode($value)),
+```
+
+## Сохранить эмодзи без ORM {#encode}
+
+Если код записывает данные SQL-запросом или методами соединения [`Connection`](../api-reference/main/db/connection/index.md), преобразуйте текст методом [`Emoji::encode`](../api-reference/main/text/emoji/encode.md) перед записью.
+
+Метод соединения [`isUtf8mb4($table, $column)`](../api-reference/main/db/connection/is-utf8mb4.md) проверяет ключ `utf8mb4` в параметрах соединения в `.settings.php`, для основного соединения — `connections` > `value` > `default`. Метод возвращает `true` при одном из значений ключа:
+
+-  `['global' => true]` — кодировка включена для всего соединения,
+
+-  `['tables' => ['имя_таблицы' => true]]` — для всей таблицы,
+
+-  `['tables' => ['имя_таблицы' => ['КОЛОНКА' => true]]]` — для одной колонки.
+
+Метод сравнивает значения строго, строка `'Y'` настройку не включает. Фактическую кодировку таблицы метод не проверяет. Если метод возвращает `false`, закодируйте текст.
+
+**Пример.** Код добавляет комментарий в таблицу `my_module_comment` и кодирует эмодзи, если для колонки `COMMENT` не включена кодировка `utf8mb4`:
 
 ```php
 use Bitrix\Main\Application;
 use Bitrix\Main\Text\Emoji;
 
-$request = Application::getInstance()->getContext()->getRequest();
+$connection = Application::getConnection();
+$tableName = 'my_module_comment';
+$text = 'Задача выполнена 😊';
 
-$text = (string)$request->getPost('comment');
-$encodedText = Emoji::encode($text);
+if (!$connection->isUtf8mb4($tableName, 'COMMENT'))
+{
+    $text = Emoji::encode($text);
+}
 
-// Сохраните $encodedText в базу данных
+$id = $connection->add($tableName, ['COMMENT' => $text]);
 ```
 
-Метод `encode` заменяет каждый четырехбайтный символ на шестнадцатеричное представление в формате `:код:`. Результат безопасен для записи в кодировку `utf8_general_ci`.
+Метод [`add()`](../api-reference/main/db/connection/add.md) соединения добавляет запись и возвращает ее идентификатор. Подробнее о методах соединения — в статье [Выполнение запросов](../database/query-execution.md).
 
-## Восстановить эмодзи при выборке
+## Восстановить эмодзи при выборке {#decode}
 
-После получения текста из базы данных преобразуйте его обратно в читаемый вид.
+Текст, прочитанный из базы данных без ORM-модификаторов, содержит коды `:код:`. Перед выводом восстановите эмодзи методом [`Emoji::decode`](../api-reference/main/text/emoji/decode.md).
+
+**Пример.** Код читает комментарий из таблицы `my_module_comment` и восстанавливает эмодзи:
 
 ```php
-// При подготовке данных для вывода в шаблон
+use Bitrix\Main\Application;
 use Bitrix\Main\Text\Emoji;
 
-/** @var array $result */
-$dbText = (string)($result['COMMENT'] ?? '');
-$decodedText = Emoji::decode($dbText);
-// Используйте $decodedText в шаблоне
+$id = 1; // идентификатор комментария
+$connection = Application::getConnection();
+$helper = $connection->getSqlHelper();
+
+$row = $connection->query(
+    'SELECT COMMENT FROM ' . $helper->quote('my_module_comment') . ' WHERE ID = ' . (int)$id
+)->fetch();
+
+$comment = Emoji::decode((string)($row['COMMENT'] ?? ''));
+
+echo $comment;
+// Задача выполнена 😊
 ```
 
-Метод `decode` ищет последовательности вида `:код:`, проверяет их валидность по паттерну эмодзи и заменяет на исходный символ. Невалидные последовательности остаются без изменений.
+## Вывести текст через CTextParser {#text-parser}
 
-## Использовать CTextParser
+Класс `CTextParser` преобразует строку с BB-кодами и смайлами в HTML для страницы сайта. Метод `convertText()` по умолчанию восстанавливает эмодзи из кодов `:код:`. Отдельный вызов `Emoji::decode` не нужен.
 
-`CTextParser` — встроенный класс Bitrix Framework для безопасного вывода и обработки текста в шаблонах. Если в проекте настроен `CTextParser` с обработкой эмодзи, дополнительный вызов `decode` не требуется. Проверьте конфигурацию парсера в вашем проекте.
+За восстановление эмодзи отвечает ключ `EMOJI` в массиве `allow` объекта парсера:
 
-**Пример.** Компонент преобразует текст из базы данных методом `convertText()` перед выводом в шаблон.
+-  `'Y'` — значение по умолчанию, парсер восстанавливает эмодзи,
+
+-  `'N'` — парсер оставляет коды `:код:` в тексте.
+
+Если присвоить свойству `allow` новый массив без ключа `EMOJI`, парсер тоже восстанавливает эмодзи.
+
+**Пример.** Код преобразует текст с кодом эмодзи методом `convertText()` перед выводом в шаблон:
 
 ```php
-// В компоненте при подготовке данных для шаблона
 $parser = new \CTextParser();
 
-$textFromDatabase = (string)$textFromDatabase;
-$result = $parser->convertText($textFromDatabase);
-// $result содержит текст с корректно отображаемыми эмодзи
+$html = $parser->convertText('Задача выполнена :f09f988a:');
+// Задача выполнена 😊
 ```
 
-## Проверить работу решения
+**Пример.** Парсер с ключом `EMOJI`, равным `'N'`, оставляет коды без изменений:
 
-Выполните проверку в четыре шага.
+```php
+$parser = new \CTextParser();
+$parser->allow['EMOJI'] = 'N';
 
-1. Сохраните текст с эмодзи через настроенный метод: с `encode` или ORM.
+$html = $parser->convertText('Задача выполнена :f09f988a:');
+// Задача выполнена :f09f988a:
+```
 
-2. Откройте запись в базе данных и убедитесь, что эмодзи представлены как `:код:`.
+## Проверить работу решения {#check}
 
-3. Выведите текст на страницу сайта.
+1. Сохраните текст с эмодзи через ORM-класс с модификаторами или после вызова `Emoji::encode`.
 
-4. Проверьте, что эмодзи отображаются корректно и текст после них не обрезан.
+2. Прочитайте запись SQL-запросом в обход ORM и убедитесь, что вместо эмодзи в колонке хранятся коды вида `:f09f988a:`.
+
+3. Выведите текст на страницу сайта через ORM-класс, `Emoji::decode` или `CTextParser`.
+
+4. Проверьте, что эмодзи отображаются и текст после них не обрезан.
+
+## Связанные материалы
+
+-  [Класс Emoji](../api-reference/main/text/emoji/index.md)
+-  [Концепция ORM](../orm/orm-concepts.md)
+-  [Операции с сущностями и события](../orm/entity-operations.md)
+-  [Выборка данных ORM](../orm/querying-data.md)
+-  [Выполнение запросов](../database/query-execution.md)
+-  [Кодировка](../advanced/encoding.md)
+-  [Метод Connection::isUtf8mb4](../api-reference/main/db/connection/is-utf8mb4.md)

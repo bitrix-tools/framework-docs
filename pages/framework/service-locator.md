@@ -27,7 +27,7 @@ if ($serviceLocator->has('someService'))
 $serviceInstance = \Bitrix\Main\DI\ServiceLocator::getInstance()->get(\VendorName\SomeModule\Services\SomeService::class);
 ```
 
-## Конфигурация сервиса
+## Конфигурация сервиса {#service-config}
 
 Конфигурация определяет способ создания объекта. Возможны три варианта:
 

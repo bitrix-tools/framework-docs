@@ -363,7 +363,7 @@ return [
 
 {% endnote %}
 
-## Настройка в .settings.php
+## Настройка в .settings.php {#loggers-settings}
 
 В файле `/bitrix/.settings.php` логгеры настраивают в секции `loggers`. Синтаксис похож на настройку `ServiceLocator`, но вместо реестра объектов в секции конфигурируют фабрику логгеров.
 
@@ -514,7 +514,7 @@ return [
 
    -  параметры замыкания — `\Bitrix\Main\Web\Http\DebugInterface $debug`, `\Psr\Http\Message\RequestInterface $request`. Фабрику вызывает обработчик запроса и передает `[$this, $this->request]`.
 
--  Класс `\Bitrix\Main\Service\GeoIp\Manager`:
+-  Класс [`\Bitrix\Main\Service\GeoIp\Manager`](./geolocation.md#api):
 
    -  идентификатор логгера — `main.GeoIpManager`,
 

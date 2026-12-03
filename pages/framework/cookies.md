@@ -236,7 +236,7 @@ setCityCookie('Granada')
     .catch((error) => console.error(error));
 ```
 
-## Шифрованные cookie
+## Шифрованные cookie {#crypto-cookie}
 
 Шифрованные cookie `\Bitrix\Main\Web\CryptoCookie` позволяют передавать данные пользователю без раскрытия их содержимого и без изменения.
 
@@ -244,6 +244,6 @@ setCityCookie('Granada')
 
 {% note tip "" %}
 
-Подробнее о шифрованных cookie читайте в статье [Защищенные cookie](./../security/secure-cookies).
+Подробнее о шифрованных cookie читайте в статье [Защищенные cookie](../security/secure-cookies.md).
 
 {% endnote %}

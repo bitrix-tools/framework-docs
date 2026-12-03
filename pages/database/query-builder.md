@@ -167,7 +167,7 @@ $documents = $dataClass::query()
 - `?s` — строка,
 - `?i` — целое число.
 
-Полный список плейсхолдеров и экранирование через `SqlHelper` описаны в статье [Формирование запросов](./sql-helper-and-expression.md).
+Полный список плейсхолдеров и экранирование через `SqlHelper` описаны в статье [Формирование SQL-запросов: SqlHelper и SqlExpression](./sql-helper-and-expression.md).
 
 **Пример.** Код выбирает документы со статусом из переменной `$status`, например `draft`, и передает в `query()` объект `SqlExpression` вместо строки:
 
@@ -224,7 +224,7 @@ $count = $connection->getAffectedRowsCount();
 ## Связанные материалы
 
 -  [Выполнение запросов](./query-execution.md)
--  [Формирование запросов](./sql-helper-and-expression.md)
+-  [Формирование SQL-запросов: SqlHelper и SqlExpression](./sql-helper-and-expression.md)
 -  [Концепция ORM](../orm/orm-concepts.md)
 -  [Построитель запросов](../orm/query-builder.md)
 -  [Операции с сущностями и события](../orm/entity-operations.md)

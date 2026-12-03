@@ -23,7 +23,7 @@ Hot-данные — служебные данные ядра, например 
 
 - Если сайт работает на нескольких серверах, задайте на всех один и тот же `crypto_key`. Cookie, зашифрованную другим ключом, сервер не расшифрует, и хит получит пустые hot-данные — без данных авторизации пользователя.
 
-- Объем hot-данных ограничен размером cookie. Если данные не помещаются в одну cookie, ядро делит их на несколько cookie длиной до 4096 байт. Браузер отправляет все эти cookie с каждым запросом к сайту, поэтому данные своего модуля храните в cold-данных.
+- Объем hot-данных ограничен размером cookie. Большие данные ядро делит на несколько cookie, и браузер отправляет их все с каждым запросом к сайту. Поэтому данные своего модуля храните в cold-данных.
 
 - Срок жизни cookie задает ключ `lifetime`. Если ключ не задан, cookie живет до закрытия браузера.
 
@@ -31,9 +31,9 @@ Hot-данные — служебные данные ядра, например 
 
 Cold-данные — все остальные данные сессии, в том числе данные модулей и компонентов. Их возвращает метод [`Application::getSession()`](../api-reference/main/application/get-session.md).
 
-- Хранилище cold-данных задает обработчик `general` — это файлы, Redis, Memcache или база данных.
+- Хранилище cold-данных задает ключ `handlers[general]` — файлы, Redis, Memcache или база данных.
 
-- Cold-сессия стартует при первом обращении к данным — вызове метода `get()`, `set()`, `has()` или `remove()`. Так же ее стартует работа с сессией как с массивом — чтение, запись, `isset()` и `unset()` элемента, в том числе элемента `$_SESSION`. С этого момента хранилище блокирует сессию до конца хита. В хите без обращения к cold-данным хранилище сессию не блокирует.
+- Cold-сессия стартует при первом обращении к данным — вызове метода `get()`, `set()`, `has()` или `remove()`. Сессию стартует и работа с ней как с массивом — чтение, запись, `isset()` и `unset()` элемента, в том числе элемента `$_SESSION`. С этого момента хранилище блокирует сессию до конца хита. В хите без обращения к cold-данным хранилище сессию не блокирует.
 
 - До старта сессии `$_SESSION` содержит объект-обертку, а не массив. Проверка `is_array($_SESSION)` в этот момент вернет `false`. Читайте и записывайте данные через `Application::getSession()`, а не через `$_SESSION`.
 
@@ -41,7 +41,7 @@ Cold-данные — все остальные данные сессии, в т
 
 ## Как включить разделенный режим {#enable}
 
-Режим включают в секции `session` файла `/bitrix/.settings.php`, ключ шифрования задают в секции `crypto` того же файла.
+Настройки режима находятся в секции `session` файла `/bitrix/.settings.php`, ключ шифрования — в секции `crypto` того же файла.
 
 1. Проверьте, что в секции `crypto` задан ключ `crypto_key`. Без него ядро выбросит исключение при записи cookie с hot-данными. Как добавить ключ, описано в статье [Защищенные cookie](../security/secure-cookies.md).
 
@@ -94,26 +94,28 @@ $ php bitrix.php main:settings:crypto-set --format=json
 $ php bitrix.php main:settings:session-set --mode=separated --kernel=encrypted_cookies --general=file --format=json
 ```
 
-Опция `--format=json` выводит результат в JSON. В табличном формате, который выбран по умолчанию, команды записывают секцию, но выводят `Failed to execute command`. Результат проверяет команда `php bitrix.php main:settings:session-get --format=json`.
+Опция `--format=json` выводит результат в JSON. В табличном формате, который выбран по умолчанию, команды записывают секцию, но выводят `Failed to execute command`. Текущую секцию `session` выводит команда `php bitrix.php main:settings:session-get --format=json`.
 
-Обе команды заменяют секцию целиком. Команда `main:settings:session-set` записывает только ключи `mode` и `handlers`, поэтому ключ `lifetime` добавьте в секцию вручную. Без него cookie с hot-данными живет до закрытия браузера. Опции для хранилищ `redis` и `memcache` выводит команда `php bitrix.php help main:settings:session-set`. Флаг `readonly`, с которым команды записывают секцию, описан в разделе [Как просмотреть список команд](../framework/console-commands.md#list-commands) статьи «Консольные команды».
+Обе команды заменяют секцию целиком. Команда `main:settings:session-set` записывает только ключи `mode` и `handlers`, поэтому ключ `lifetime` добавьте в секцию вручную.
+
+Опции для хранилищ `redis` и `memcache` выводит команда `php bitrix.php help main:settings:session-set`. Команды записывают секцию с флагом `readonly`, который защищает ее от изменений через API. Подробности — в разделе [Как просмотреть список команд](../framework/console-commands.md#list-commands) статьи «Консольные команды».
 
 ### Ключи секции session {#settings-keys}
 
-На разделенный режим влияют четыре ключа.
+Таблица описывает настройки разделенного режима в секции `session`.
 
 | Ключ | Описание |
 |---|---|
 | mode<br>`string` | Режим сессии. `separated` — разделенный режим, `default` — одна общая сессия. По умолчанию `default` |
 | lifetime<br>`int` | Время жизни cookie с hot-данными в секундах. Действует только в режиме `separated`. По умолчанию `0` — cookie живет до закрытия браузера |
 | handlers[kernel]<br>`string` | Хранилище hot-данных. Обязателен в режиме `separated`. Допустимо только значение `encrypted_cookies` |
-| handlers[general]<br>`array` | Хранилище cold-данных. Тип хранилища задает ключ `type`. Если `general` не задан, данные хранятся в файлах |
+| handlers[general]<br>`array`, `string` | Хранилище cold-данных. Тип хранилища задает ключ `type`. Строка задает только тип хранилища, например `'file'`. Если `general` не задан, данные хранятся в файлах |
 
 Ключ `type` в `handlers[general]` задает хранилище cold-данных.
 
 | Значение | Хранилище cold-данных |
 |---|---|
-| `file` | Файлы в папке из ключа `savePath` обработчика. Если ключ не задан — в папке из настройки `session.save_path` PHP |
+| `file` | Файлы в папке из ключа `savePath` в `handlers[general]`. Если ключ не задан — в папке из настройки `session.save_path` PHP |
 | `redis` | Сервер Redis. Нужно расширение PHP `redis` |
 | `memcache` | Сервер Memcache. Нужно расширение PHP `memcache` |
 | `database` | Таблица базы данных сайта |
@@ -127,6 +129,8 @@ $ php bitrix.php main:settings:session-set --mode=separated --kernel=encrypted_c
 - в режиме `separated` нет ключа `handlers[kernel]` — текст `There is no handler for kernel session`,
 - в режиме `separated` ключ `handlers[kernel]` содержит значение, отличное от `encrypted_cookies`, — текст `Invalid settings. Kernel session works only with "encrypted_cookies"`,
 - `type` в `handlers[general]` содержит неизвестное значение — текст `Unknown session handler {<значение type>}`, например `Unknown session handler {redis2}`.
+
+Значение `mode` ядро сравнивает с `default` и `separated` с учетом регистра. Если в значении опечатка, например `separate` или `Separated`, ядро не создает сессию, и хит завершается ошибкой `TypeError`.
 
 Чтобы временно выключить разделенный режим без правки `.settings.php`, задайте константу `BX_FORCE_DISABLE_SEPARATED_SESSION_MODE` со значением `true` до подключения ядра. Ядро работает в режиме `default` с тем же хранилищем `general`. Константа снимает только ошибки ключа `handlers[kernel]`. Ошибку `Unknown session handler` константа не снимает — исправьте значение `type` в `handlers[general]`.
 

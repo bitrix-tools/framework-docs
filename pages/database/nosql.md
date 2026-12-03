@@ -1,19 +1,23 @@
 ---
 title: NoSQL
-description: 'NoSQL. Работа с базой данных в Bitrix: лучшие практики, инструкция и примеры запросов.'
+description: 'NoSQL в Bitrix Framework: подключение Redis и Memcached в .settings.php, кластер Redis для сессий, работа с соединением через Application::getConnection().'
 ---
 
-В рамках NoSQL-подхода Bitrix Framework поддерживает работу с key-value хранилищами:
+Bitrix Framework работает с key-value хранилищами Redis и Memcached:
 
--  Redis — для кеширования, управления сессиями и обработки очередей задач,
+-  Redis — для кеширования и хранения сессий,
 
--  Memcached — только для кеширования данных.
+-  Memcached — для кеширования данных.
 
-Для быстрого чтения записей MySQL по первичному ключу в обход SQL ORM поддерживает протокол HandlerSocket. Подробнее читайте в статье [HandlerSocket](./handlersocket.md).
+Хранилище кеша задают в секции `cache` файла `/bitrix/.settings.php`, как в статье [Кеширование](../performance/caching.md#cache-config). Хранилище сессий задают в секции `session`, как в статье [Сессии](../framework/sessions.md#storage-config). Чтобы работать с хранилищем из своего кода, опишите именованное соединение в секции `connections` и получите его методом `Application::getConnection()`.
 
-## Настройка Redis
+Для хранения сессий в Memcache используют обработчик `memcache`. Он работает с расширением `memcache`, а не `memcached`.
 
-1. Установите расширение Redis для PHP.
+Для быстрого чтения записей MySQL по первичному ключу без SQL-запросов ORM поддерживает протокол HandlerSocket. Подробнее читайте в статье [HandlerSocket](./handlersocket.md).
+
+## Подключить Redis
+
+1. Установите расширение Redis для PHP. Без расширения ядро выбрасывает исключение `\Bitrix\Main\NotSupportedException` с текстом `redis extension is not loaded.` при получении соединения.
 
 2. Откройте файл `/bitrix/.settings.php`.
 
@@ -24,36 +28,42 @@ description: 'NoSQL. Работа с базой данных в Bitrix: лучш
     'value' => [
         'default' => [
             'className' => \Bitrix\Main\DB\MysqliConnection::class,
-            // настройки существующего подключения в БД
+            // ... настройки существующего подключения в БД
         ],
         'custom.redis' => [
             'className' => \Bitrix\Main\Data\RedisConnection::class,
             'port' => 6379,
             'host' => '127.0.0.1',
             'serializer' => \Redis::SERIALIZER_IGBINARY,
+            'persistent' => false,
         ],
         'custom2.redis' => [
             'className' => \Bitrix\Main\Data\RedisConnection::class,
             'port' => 6379,
             'host' => '127.0.0.4',
             'serializer' => \Redis::SERIALIZER_IGBINARY,
+            'persistent' => false,
         ],
     ],
     'readonly' => true,
 ]
 ```
 
-Разные подключения Redis — `custom.redis` и `custom2.redis` — можно использовать для разных целей или распределения нагрузки.
+Константа `\Redis::SERIALIZER_IGBINARY` определена, только если расширение `redis` собрано с поддержкой igbinary. Иначе не задавайте ключ `serializer`, и ядро выберет сериализатор PHP.
 
-### Особенности Redis cluster
+Для соединения с одним сервером задавайте ключ `persistent`. Без него PHP выводит предупреждение `Undefined array key "persistent"` при подключении.
 
-Redis поддерживает два подхода к организации кластера.
+Пароль сервера задает ключ `password`. При подключении к кластеру ядро пароль не передает.
 
--  **Мультимастерная конфигурация — Multi-Master**. Несколько серверов Redis работают как равноправные мастер-узлы и могут принимать запись. Каждый мастер-узел может иметь собственные реплики — слейвы.
+Каждое соединение получают по его имени методом [`Application::getConnection()`](../api-reference/main/application/get-connection.md), например `Application::getConnection('custom2.redis')`. Если соединения с таким именем нет в секции `connections`, метод возвращает `null`. Все ключи соединения описаны в статье [Конфигурация](configuration.md#key-value).
 
--  **Традиционная конфигурация — Master-Slave**. Все операции записи направляются на единственный мастер-узел. Слейвы будут копировать с него данные и обслуживать запросы на чтение.
+### Режимы кластера Redis
 
-### Как настроить Redis cluster в режиме Multi-Master
+Режим подключения зависит от числа серверов в ключе `servers`. Если серверов больше одного, ядро создает подключение `\RedisCluster`. Если сервер один, ядро создает обычное подключение `\Redis` к этому серверу.
+
+Ключи `host` и `port` верхнего уровня ядро учитывает, только если ключ `servers` пуст или не задан и заданы оба ключа. Если в итоге список серверов пуст, первый вызов `get()`, `set()` или `getResource()` выбрасывает исключение `\Bitrix\Main\NotSupportedException` с текстом `Empty server list to redis connection.`
+
+### Как настроить Redis Cluster в режиме Multi-Master
 
 Настройте хранение сессий в секции `session` файла `/bitrix/.settings.php`. Подробнее о выборе обработчика читайте в статье [Сессии](../framework/sessions.md). Для именованного соединения в секции `connections` используйте настройки из статьи [Конфигурация](configuration.md#key-value).
 
@@ -97,27 +107,34 @@ return [
 ];
 ```
 
--  `serializer`  — определяет формат хранения данных,
+Ключ `mode` со значением `default` включает обычный режим сессии. Ключ `type` обработчика `general` выбирает хранилище, для Redis — `redis`. Другие значения обоих ключей описаны в статье [Сессии](../framework/sessions.md#storage-config).
 
--  `persistent` — управляет типом соединения,
+Ключи обработчика в примере:
 
--  `failover` — определяет поведение при сбое,
+-  `serializer` — сериализатор расширения `redis`, константа `\Redis::SERIALIZER_*`. По умолчанию igbinary, если расширение собрано с его поддержкой, иначе сериализатор PHP. Константа `\Redis::SERIALIZER_IGBINARY` из примера определена, только если расширение собрано с поддержкой igbinary,
 
--  `timeout` — задает время ожидания соединения в секундах,
+-  `persistent` — `bool`, использовать постоянное соединение. В секции `session` для одного сервера по умолчанию `false`, для кластера — `true`,
 
--  `readTimeout` — задает время ожидания ответа после соединения в секундах.
+-  `failover` — режим чтения с реплик. Действует, только если в `servers` больше одного сервера. Значения:
+   -  `\RedisCluster::FAILOVER_NONE` — запросы выполняются только на основных узлах, значение по умолчанию,
+   -  `\RedisCluster::FAILOVER_ERROR` — чтение с реплики, если основной узел отказал,
+   -  `\RedisCluster::FAILOVER_DISTRIBUTE` — чтение распределяется между основными узлами и репликами,
+   -  `\RedisCluster::FAILOVER_DISTRIBUTE_SLAVES` — чтение распределяется случайным образом между репликами,
 
-Секция `session` задает обработчик хранения сессий, а секция `connections` — именованные соединения для вызова [`Application::getConnection()`](../api-reference/main/application/get-connection.md). В текущем ядре параметр таймаута чтения в обеих секциях называется `readTimeout`. Обработчик сессий не использует ключ `read_timeout`.
+-  `timeout` — число, время ожидания подключения в секундах. Для одного сервера по умолчанию `0`,
 
-### Как настроить Redis cluster в режиме Master-Slave
+-  `readTimeout` — число, время ожидания ответа сервера после подключения в секундах. Для одного сервера по умолчанию `0`.
+
+Таймаут чтения в секциях `session` и `connections` задает ключ `readTimeout`. Ключ `read_timeout` обработчик сессий не читает.
+
+### Как настроить Redis в режиме Master-Slave
 
 Задайте обработчик хранения сессий в секции `session` файла `/bitrix/.settings.php`, как в статье [Сессии](../framework/sessions.md).
 
-1. Укажите основной сервер, который будет обрабатывать записи.
-
-2. Redis обнаружит и задействует подключенные слейвы без дополнительных настроек.
+Укажите в ключе `servers` основной сервер, который обрабатывает запись. Если сервер в списке один, ядро создает обычное подключение `\Redis` к этому серверу:
 
 ```php
+// bitrix/.settings.php
 return [
     'session' => [
         'value' => [
@@ -127,7 +144,7 @@ return [
                     'type' => 'redis',
                     'servers' => [
                         [
-                            'port' => '30015',
+                            'port' => 6379,
                             'host' => '127.0.0.1'
                         ],
                     ],
@@ -140,30 +157,40 @@ return [
 
 ### Как получить и использовать соединение с Redis
 
-Bitrix Framework предоставляет два способа взаимодействия с Redis:
+С Redis работают двумя способами:
+
+-  через методы `get()` и `set()` объекта `RedisConnection`,
+
+-  через нативный объект `\Redis` или `\RedisCluster` из метода `getResource()`.
+
+**Пример.** Соединение `custom.redis` записывает и читает ключ, затем выполняет команду `setnx` через нативный объект:
 
 ```php
 /**
  * @var \Bitrix\Main\Data\RedisConnection $connection
  */
 $connection = \Bitrix\Main\Application::getConnection('custom.redis');
-$connection->set('foo', 'bar');
-$connection->get('foo');
+$connection->set('foo', 'bar'); // true
+$value = $connection->get('foo'); // 'bar'
 
 /**
  * Можно получить объект подключения напрямую
  *
- * @var \Redis
+ * @var \Redis|\RedisCluster
  */
 $resource = $connection->getResource();
-$resource->setnx('foo', 'bar');
+$resource->setnx('foo', 'bar'); // false, ключ уже существует
 ```
 
-Для большинства задач подходит `RedisConnection`-- этот способ безопаснее и интегрирован с фреймворком. Прямой доступ к методам Redis через `getResource()` нужен только для специфичных операций, недоступных через стандартный API.
+Класс `RedisConnection` предоставляет методы `get()` и `set()` и подключается к серверу при первом вызове. Метод `set()` возвращает `true` после записи. Метод `get()` возвращает сохраненное значение, для отсутствующего ключа — `false`. Массивы сохраняются и читаются без ручной сериализации.
 
-## Настройка Memcached
+Для остальных команд Redis, например `setnx()`, получите нативный объект методом `getResource()`. Каждый вызов метода создает новое подключение к серверу, поэтому получите объект один раз и сохраните его в переменной.
 
-1. Установите расширение Memcached для PHP.
+Если сервер Redis недоступен, первый вызов `get()` или `set()` выбрасывает исключение `\RedisException`.
+
+## Подключить Memcached
+
+1. Установите расширение Memcached для PHP. Без расширения ядро выбрасывает исключение `\Bitrix\Main\NotSupportedException` с текстом `memcached extension is not loaded.` при получении соединения.
 
 2. Откройте файл `/bitrix/.settings.php`.
 
@@ -191,9 +218,13 @@ $resource->setnx('foo', 'bar');
 ]
 ```
 
-### Особенности Memcached cluster
+### Как распределить нагрузку между серверами Memcached
 
-Чтобы распределить нагрузку между несколькими серверами Memcached, укажите их в параметре `servers`. Чем больше `weight` сервера, тем больше запросов он будет получать. Для равномерного распределения задайте одинаковые значения для всех серверов:
+Перечислите серверы Memcached в параметре `servers`. Ключ `weight` задает вес сервера. По умолчанию вес равен `1`, поэтому без ключа `weight` серверы получают одинаковый вес.
+
+Если рядом с `servers` заданы `host` и `port`, ядро добавляет этот сервер в начало списка.
+
+**Пример.** Соединение `custom.memcached` подключает два сервера с одинаковым весом:
 
 ```php
 'connections' => [
@@ -224,15 +255,23 @@ $resource->setnx('foo', 'bar');
 
 ### Как получить и использовать соединение с Memcached
 
-Bitrix Framework предлагает два подхода для работы с Memcached:
+Соединение получают по его имени методом [`Application::getConnection()`](../api-reference/main/application/get-connection.md). Если соединения с таким именем нет в секции `connections`, метод возвращает `null`. Все ключи соединения описаны в статье [Конфигурация](configuration.md#key-value).
+
+С Memcached работают двумя способами:
+
+-  через методы `get()` и `set()` объекта `MemcachedConnection`,
+
+-  через нативный объект `\Memcached` из метода `getResource()`.
+
+**Пример.** Соединение `custom.memcached` записывает и читает ключ, затем получает статистику серверов через нативный объект:
 
 ```php
 /**
  * @var \Bitrix\Main\Data\MemcachedConnection $connection
  */
 $connection = \Bitrix\Main\Application::getConnection('custom.memcached');
-$connection->set('foo', 'bar');
-$connection->get('foo');
+$connection->set('foo', 'bar'); // true
+$value = $connection->get('foo'); // 'bar'
 
 /**
  * Можно получить объект подключения напрямую
@@ -240,7 +279,9 @@ $connection->get('foo');
  * @var \Memcached
  */
 $resource = $connection->getResource();
-$resource->flush();
+$stats = $resource->getStats(); // массив статистики по серверам
 ```
 
-Для обычного кеширования используйте `MemcachedConnection`. Прямой доступ через `getResource()` позволяет использовать нативные методы Memcached и выполнять специфичные операции — такие как `flush()`.
+Класс `MemcachedConnection` предоставляет методы `get()` и `set()` и подключается к серверу при первом вызове. Метод `set()` возвращает `true` после записи. Метод `get()` возвращает сохраненное значение, для отсутствующего ключа — `false`. Массивы сохраняются и читаются без ручной сериализации.
+
+Для остальных методов расширения получите объект `\Memcached` методом `getResource()`. Каждый вызов метода создает новый объект подключения, поэтому получите объект один раз и сохраните его в переменной.

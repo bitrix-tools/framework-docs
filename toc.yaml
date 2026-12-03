@@ -130,7 +130,7 @@ items:
         href: /pages/database/configuration.md
       - name: Выполнение запросов
         href: /pages/database/query-execution.md
-      - name: Формирование запросов
+      - name: 'Формирование SQL-запросов: SqlHelper и SqlExpression'
         href: /pages/database/sql-helper-and-expression.md
       - name: Запросы к таблицам без ORM-класса
         href: /pages/database/query-builder.md

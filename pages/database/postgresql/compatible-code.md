@@ -67,7 +67,7 @@ $connection = \Bitrix\Main\Application::getConnection();
 $result = $connection->query('SELECT "ID" FROM test');
 ```
 
-Если идентификатор нужно квотировать, используйте метод [`SqlHelper::quote()`](../../api-reference/main/db/sql-helper/quote.md). Подробнее о нем — в статье [Формирование запросов](../sql-helper-and-expression.md).
+Если идентификатор нужно квотировать, используйте метод [`SqlHelper::quote()`](../../api-reference/main/db/sql-helper/quote.md). Подробнее о нем — в статье [Формирование SQL-запросов: SqlHelper и SqlExpression](../sql-helper-and-expression.md).
 
 В MySQL регистр не изменится. В PostgreSQL идентификатор сначала будет приведен к нижнему регистру. После этого он будет обрамлен двойными кавычками. Сформируйте запрос с помощью хелпера:
 
@@ -176,7 +176,7 @@ select '\\Bitrix'
 
 В MySQL запрос вернет `"\Bitrix"`, а в PostgreSQL — `"\\Bitrix"`.
 
-Чтобы избежать различий, экранируйте значение методом [`SqlHelper::forSql()`](../../api-reference/main/db/sql-helper/for-sql.md) из статьи [Формирование запросов](../sql-helper-and-expression.md):
+Чтобы избежать различий, экранируйте значение методом [`SqlHelper::forSql()`](../../api-reference/main/db/sql-helper/for-sql.md) из статьи [Формирование SQL-запросов: SqlHelper и SqlExpression](../sql-helper-and-expression.md):
 
 ```php
 $connection = \Bitrix\Main\Application::getConnection();
