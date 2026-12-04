@@ -355,7 +355,7 @@ BX.ajax.runAction('my:content.Iblock.ping')
 
 ## Реквесты
 
-Аргументы методов с суффиксом `Action` формируются из запроса по имени и типу.
+Аргументы методов с суффиксом `Action` формируются из запроса по имени и типу. Методы объекта запроса описаны в статье [Request и Response](request-response.md#request).
 
 Добавьте методы из примеров кода в файл `/local/modules/my.content/lib/Infrastructure/Controller/Ajax/Iblock.php`.
 
@@ -457,7 +457,7 @@ BX.ajax.runAction('my:content.Iblock.currentUser')
 
 Если пользователь не вошел на сайт, стандартный фильтр `Authentication` остановит запрос до вызова действия. Проверка внутри метода понадобится, если вы отключите этот фильтр.
 
-### Получить JSON-тело запроса
+### Получить JSON-тело запроса {#json-payload}
 
 Чтобы получить данные из тела запроса с `Content-Type: application/json`, добавьте аргумент `Bitrix\Main\Engine\JsonPayload`.
 
@@ -664,31 +664,7 @@ BX.ajax.runAction('my:content.Iblock.create', {
 
 ## Респонсы
 
-Контроллер поддерживает разные типы ответов:
-
--  `Bitrix\Main\Engine\Response\AjaxJson`,
-
--  [`Bitrix\Main\HttpResponse`](../api-reference/main/http-response/index.md),
-
--  `Bitrix\Main\Engine\Response\File`,
-
--  `Bitrix\Main\Engine\Response\BFile`,
-
--  `Bitrix\Main\Engine\Response\ResizedImage`,
-
--  `Bitrix\Main\Engine\Response\Component`,
-
--  `Bitrix\Main\Engine\Response\HtmlContent`,
-
--  `Bitrix\Main\Engine\Response\Json`,
-
--  `Bitrix\Main\Engine\Response\OpenDesktopApp`,
-
--  `Bitrix\Main\Engine\Response\OpenMobileApp`,
-
--  `Bitrix\Main\Engine\Response\Redirect`,
-
--  `Bitrix\Main\Engine\Response\Zip\Archive`.
+Действие контроллера возвращает объект [`Bitrix\Main\HttpResponse`](../api-reference/main/http-response/index.md) или один из готовых классов ответа: `Json`, `AjaxJson`, `Component`, `File`, `BFile`, `ResizedImage`, `Redirect`, `Zip\Archive`. Назначение каждого класса, параметры конструктора и формат ответа описаны в статье [Request и Response](request-response.md#response-formats). Кроме них, в пространстве имен `Bitrix\Main\Engine\Response` есть классы `HtmlContent`, `OpenDesktopApp` и `OpenMobileApp`.
 
 Добавьте методы из примеров раздела в `/local/modules/my.content/lib/Infrastructure/Controller/Web/Iblock.php`. Маршруты для проверки уже [добавлены](#http-route) в `/local/routes/web.php`.
 

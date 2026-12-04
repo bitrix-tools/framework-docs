@@ -41,7 +41,7 @@ else
 
 Метод `Loader::setRequireThrowException(false)` отключает это поведение: `requireModule()` возвращает `false` при неудачном подключении. Проверка имени модуля продолжает выбрасывать исключение.
 
-## Разместить классы в lib/
+## Разместить классы в lib/ {#lib-folder}
 
 Метод [`Loader::includeModule()`](../api-reference/main/loader/include-module.md) определяет корневое пространство имен по идентификатору модуля:
 
