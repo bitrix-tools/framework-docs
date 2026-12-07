@@ -75,6 +75,43 @@ BX.Runtime.loadExtension('ui.dialogs.checkbox-list').then(() => {
 
 -  `options` — массив вариантов, то есть флажков в окне.
 
+```ts
+type CheckboxListOption = {
+    id: string;
+    title?: string;
+    value?: boolean;
+    defaultValue?: boolean;
+    categoryKey?: string;
+    locked?: boolean;
+};
+
+type CheckboxListCategory = {
+    key: string;
+    title?: string;
+    sectionKey?: string;
+};
+
+type CheckboxListSection = {
+    key: string;
+    title?: string;
+    value?: boolean;
+};
+
+type CheckboxListOptions = {
+    categories?: CheckboxListCategory[];
+    options: CheckboxListOption[];
+    sections?: CheckboxListSection[];
+    params?: Record<string, unknown>;
+    lang?: Record<string, string>;
+    events?: Record<string, Function>;
+    compactField?: { value: boolean; defaultValue: boolean };
+    customFooterElements?: Array<Record<string, unknown>>;
+    columnCount?: number;
+    popupOptions?: Record<string, unknown>;
+    context?: Record<string, unknown>;
+};
+```
+
 Обработчики событий передайте в параметре `events`. Конструктор создаст окно и без него, но без обработчика `onApply` выбор пользователя никуда не попадет.
 
 Если `categories` или `options` не массив, конструктор выбрасывает исключение `Error`. Параметр `params.useSectioning: false` отключает эту проверку вместе с категориями — см. раздел [Показать варианты без категорий](#bez-kategorij).
@@ -101,8 +138,12 @@ const dialog = new CheckboxList({
     ],
     events: {
         onApply: (event) => {
-            console.log(event.getData().fields);
             // ['NUMBER', 'DATE', 'STATUS'], если пользователь ничего не менял
+            BX.ajax.runAction('my:module.columns.save', {
+                data: {
+                    columns: event.getData().fields,
+                },
+            });
         },
     },
 });

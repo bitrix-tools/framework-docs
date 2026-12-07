@@ -15,7 +15,15 @@ description: 'Индикаторы прогресса ui.progressbar и ui.progr
 
 Серверного API у расширений нет: отрисовать индикатор на стороне PHP нельзя.
 
-## Выбрать индикатор
+Содержание:
+
+- [Выбрать индикатор](#choose-indicator)
+- [Подключить расширение](#connect)
+- [Создать линейный индикатор](#progressbar)
+- [Создать круговой индикатор](#progressround)
+- [Завершить и удалить индикатор](#finish)
+
+## Выбрать индикатор {#choose-indicator}
 
 Оба класса работают по одной схеме. Задайте текущее значение `value` и предельное `maxValue`, разместите индикатор на странице и после каждого шага операции передавайте новое значение в метод `update()`. Различаются форма и набор параметров оформления.
 
@@ -39,7 +47,7 @@ description: 'Индикаторы прогресса ui.progressbar и ui.progr
 
 Событий классы не отправляют: узнать о смене значения снаружи нельзя. Единственный обработчик — `clickAfterCallback` у подписи после полосы, и у кольца его нет.
 
-## Подключить расширение
+## Подключить расширение {#connect}
 
 Если вы выводите индикатор из PHP, загрузите нужное [расширение](../framework/extensions.md).
 
@@ -84,7 +92,7 @@ import { ProgressRound, ProgressRoundColor, ProgressRoundStatus } from 'ui.progr
 
 {% endnote %}
 
-## Создать линейный индикатор
+## Создать линейный индикатор {#progressbar}
 
 Чтобы вывести полосу, выполните основные действия:
 
@@ -118,6 +126,24 @@ bar.update(12);
 ### Передать параметры полосе
 
 Передайте в конструктор `ProgressBar` объект с параметрами. Значения задают заполнение, оформление, подписи и поведение полосы.
+
+```ts
+type ProgressBarOptions = {
+    value?: number;
+    maxValue?: number;
+    color?: string;
+    size?: string | number;
+    fill?: boolean;
+    column?: boolean;
+    colorBar?: string;
+    colorTrack?: string;
+    statusType?: string;
+    textBefore?: string;
+    textAfter?: string;
+    clickAfterCallback?: Function;
+    infiniteLoading?: boolean;
+};
+```
 
 Заполнение:
 
@@ -342,7 +368,7 @@ bar.renderTo(document.getElementById('progress-container'));
 bar.update(bar.getValue() + 1);
 ```
 
-## Создать круговой индикатор
+## Создать круговой индикатор {#progressround}
 
 Порядок работы с кольцом такой же, как с полосой: создайте объект, разместите его на странице и передавайте новое значение в метод `update()`.
 
@@ -367,6 +393,23 @@ round.update(9);
 ### Передать параметры кольцу
 
 Передайте в конструктор `ProgressRound` объект с параметрами.
+
+```ts
+type ProgressRoundOptions = {
+    value?: number;
+    maxValue?: number;
+    width?: number;
+    lineSize?: number;
+    color?: string;
+    colorBar?: string;
+    colorTrack?: string;
+    useAirDesign?: boolean;
+    statusType?: string;
+    textBefore?: string;
+    textAfter?: string;
+    rotation?: boolean;
+};
+```
 
 Заполнение:
 
@@ -564,7 +607,7 @@ round.update(7);
 | `renderTo(node)` | Размещает индикатор в переданном узле |
 | `destroy()` | Удаляет индикатор со страницы и очищает объект |
 
-## Завершить и удалить индикатор
+## Завершить и удалить индикатор {#finish}
 
 Метод `finish()` доводит индикатор до предельного значения: он вызывает `update()` с `maxValue`. Метод `isFinish()` возвращает `true` сразу после того, как значение достигло предела.
 
