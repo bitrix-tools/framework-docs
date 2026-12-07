@@ -1,0 +1,19 @@
+title: FileEntry
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить расширение
+    href: get-extension.md
+  - name: Прочитать содержимое
+    href: get-contents.md
+  - name: Записать содержимое
+    href: put-contents.md
+  - name: Получить размер
+    href: get-size.md
+  - name: Проверить право на запись
+    href: is-writable.md
+  - name: Проверить право на чтение
+    href: is-readable.md
+  - name: Вывести содержимое
+    href: read-file.md

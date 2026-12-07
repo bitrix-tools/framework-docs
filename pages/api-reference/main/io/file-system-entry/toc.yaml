@@ -1,0 +1,39 @@
+title: FileSystemEntry
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить, служебный ли путь
+    href: is-system.md
+  - name: Получить имя
+    href: get-name.md
+  - name: Получить имя каталога
+    href: get-directory-name.md
+  - name: Получить путь
+    href: get-path.md
+  - name: Получить объект каталога
+    href: get-directory.md
+  - name: Получить время создания
+    href: get-creation-time.md
+  - name: Получить время последнего доступа
+    href: get-last-access-time.md
+  - name: Получить время изменения
+    href: get-modification-time.md
+  - name: Проверить существование
+    href: is-exists.md
+  - name: Проверить, каталог ли это
+    href: is-directory.md
+  - name: Проверить, файл ли это
+    href: is-file.md
+  - name: Проверить, ссылка ли это
+    href: is-link.md
+  - name: Сделать доступным для записи
+    href: mark-writable.md
+  - name: Получить права доступа
+    href: get-permissions.md
+  - name: Удалить
+    href: delete.md
+  - name: Получить физический путь
+    href: get-physical-path.md
+  - name: Переименовать
+    href: rename.md

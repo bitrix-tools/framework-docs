@@ -1,0 +1,11 @@
+title: DirectoryEntry
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать каталог
+    href: create.md
+  - name: Получить содержимое
+    href: get-children.md
+  - name: Создать подкаталог
+    href: create-subdirectory.md

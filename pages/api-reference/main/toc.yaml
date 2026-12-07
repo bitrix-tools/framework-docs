@@ -202,6 +202,21 @@ items:
           mode: link
   - name: IO
     items:
+      - name: FileSystemEntry
+        href: io/file-system-entry/index.md
+        include:
+          path: io/file-system-entry/toc.yaml
+          mode: link
+      - name: FileEntry
+        href: io/file-entry/index.md
+        include:
+          path: io/file-entry/toc.yaml
+          mode: link
+      - name: DirectoryEntry
+        href: io/directory-entry/index.md
+        include:
+          path: io/directory-entry/toc.yaml
+          mode: link
       - name: File
         href: io/file/index.md
         include:
