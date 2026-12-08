@@ -1,0 +1,27 @@
+title: Page
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать страницу списка
+    href: construct.md
+  - name: Получить идентификатор списка
+    href: get-id.md
+  - name: Получить записи страницы
+    href: get-items.md
+  - name: Получить общее число записей
+    href: get-total-count.md
+  - name: Получить записи под ключом-идентификатором
+    href: to-array.md
+  - name: Получить данные для JSON
+    href: json-serialize.md
+  - name: Получить итератор записей
+    href: get-iterator.md
+  - name: Проверить, есть ли запись
+    href: offset-exists.md
+  - name: Получить запись по ключу
+    href: offset-get.md
+  - name: Задать запись по ключу
+    href: offset-set.md
+  - name: Удалить запись по ключу
+    href: offset-unset.md

@@ -1,0 +1,7 @@
+title: DeleteByFilterTrait
+href: index.md
+items:
+  - name: Обзор трейта
+    href: index.md
+  - name: Удалить записи по фильтру
+    href: delete-by-filter.md

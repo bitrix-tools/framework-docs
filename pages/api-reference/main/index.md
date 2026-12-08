@@ -7,9 +7,11 @@ description: Классы главного модуля Bitrix Framework, сгр
 
 | Класс | Пространство имен | Назначение |
 | --- | --- | --- |
-| [Application](application/index.md) | `Bitrix\Main` | Дает доступ к контексту запроса, базе данных, кешу, сессиям и фоновым задачам |
+| [Application](application/index.md) | `Bitrix\Main` | Дает доступ к контексту запроса, базе данных, кешу, в том числе тегированному, сессиям и фоновым задачам |
 | [Error](error/index.md) | `Bitrix\Main` | Хранит сообщение, код и дополнительные данные ошибки |
 | [ErrorCollection](error-collection/index.md) | `Bitrix\Main` | Хранит список ошибок и ищет ошибку по коду |
+| [Errorable](errorable/index.md) | `Bitrix\Main` | Описывает объект, который отдает накопленные ошибки списком и по коду |
+| [ErrorableImplementation](errorable-implementation/index.md) | `Bitrix\Main` | Добавляет в класс готовые методы чтения ошибок из коллекции |
 | [EventManager](event-manager/index.md) | `Bitrix\Main` | Добавляет и регистрирует обработчики событий и отправляет события |
 | [ModuleManager](module-manager/index.md) | `Bitrix\Main` | Проверяет, установлен ли модуль, возвращает версии, регистрирует модули и удаляет их регистрацию |
 | [Result](result/index.md) | `Bitrix\Main` | Хранит признак успеха, ошибки и данные результата операции |
@@ -19,9 +21,13 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Context](context/index.md) | `Bitrix\Main` | Хранит запрос, ответ, сервер, сайт, язык и региональные настройки текущего запроса |
 | [Event](event/index.md) | `Bitrix\Main` | Создает событие модуля, отправляет его обработчикам и собирает результаты |
 | [Loader](loader/index.md) | `Bitrix\Main` | Подключает модули и регистрирует пространства имен и классы для автозагрузки |
+| [Request](request/index.md) | `Bitrix\Main` | Задает общие методы запроса: запрошенная страница, административный раздел, AJAX-запрос, фильтры параметров |
+| [HttpRequest](http-request/index.md) | `Bitrix\Main` | Читает параметры GET и POST, cookie, файлы, заголовки, тело JSON и метод HTTP-запроса |
+| [SiteTable](site-table/index.md) | `Bitrix\Main` | Читает сайты через ORM, находит сайт по домену и возвращает сайт и язык по умолчанию |
 | [Configuration](config/configuration/index.md) | `Bitrix\Main\Config` | Читает и меняет секции конфигурационных PHP-файлов |
 | [Option](config/option/index.md) | `Bitrix\Main\Config` | Читает и меняет параметры модулей в базе данных |
 | [Cache](data/cache/index.md) | `Bitrix\Main\Data` | Кеширует данные и HTML-вывод в файлах, Redis или Memcache |
+| [TaggedCache](data/tagged-cache/index.md) | `Bitrix\Main\Data` | Помечает кеш тегами и сбрасывает кеш по тегу |
 | [SessionLocalStorage](data/local-storage/session-local-storage/index.md) | `Bitrix\Main\Data\LocalStorage` | Хранит данные текущей сессии под отдельным именем и работает как массив |
 | [Connection](db/connection/index.md) | `Bitrix\Main\DB` | Выполняет SQL-запросы, управляет транзакциями и структурой таблиц |
 | [MysqliConnection](db/mysqli-connection/index.md) | `Bitrix\Main\DB` | Реализует соединение с MySQL через расширение `mysqli` |
@@ -36,25 +42,50 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [ServiceLocator](di/service-locator/index.md) | `Bitrix\Main\DI` | Регистрирует сервисы и создает их объекты с подстановкой зависимостей |
 | [Base](engine/action-filter/base/index.md) | `Bitrix\Main\Engine\ActionFilter` | Задает общие методы фильтров, которые выполняются до и после действия контроллера |
 | [Csrf](engine/action-filter/csrf/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет CSRF-токен перед AJAX-действием контроллера |
+| [HttpMethod](engine/action-filter/http-method/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет HTTP-метод запроса перед действием контроллера |
+| [ExactParameter](engine/auto-wire/exact-parameter/index.md) | `Bitrix\Main\Engine\AutoWire` | Создает объект для аргумента действия контроллера с заданным классом и именем |
 | [Controllerable](engine/contract/controllerable/index.md) | `Bitrix\Main\Engine\Contract` | Описывает класс с AJAX-действиями и настройками фильтров |
 | [CurrentUser](engine/current-user/index.md) | `Bitrix\Main\Engine` | Возвращает данные, группы и права текущего пользователя |
 | [Action](engine/action/index.md) | `Bitrix\Main\Engine` | Подбирает аргументы и выполняет метод `run` действия контроллера, служит базовым классом действий |
 | [Controller](engine/controller/index.md) | `Bitrix\Main\Engine` | Выполняет действие AJAX-контроллера с фильтрами, событиями и подбором аргументов, служит базовым классом контроллеров |
+| [AjaxJson](engine/response/ajax-json/index.md) | `Bitrix\Main\Engine\Response` | Формирует ответ JSON с ключами `status`, `data` и `errors` |
+| [Converter](engine/response/converter/index.md) | `Bitrix\Main\Engine\Response` | Переводит строки, ключи и значения массивов между snake_case, camelCase и регистрами |
+| [Page](engine/response/data-type/page/index.md) | `Bitrix\Main\Engine\Response\DataType` | Передает из действия контроллера записи одной страницы списка и общее число записей |
+| [Json](engine/response/json/index.md) | `Bitrix\Main\Engine\Response` | Отправляет ответ JSON из действия контроллера или AJAX-скрипта |
+| [UrlManager](engine/url-manager/index.md) | `Bitrix\Main\Engine` | Строит адреса действий контроллеров и компонентов |
 | [Action](grid/action/action/index.md) | `Bitrix\Main\Grid\Action` | Описывает действие самого грида и обработку запроса к нему |
 | [Action](grid/panel/action/action/index.md) | `Bitrix\Main\Grid\Panel\Action` | Описывает действие панели грида для выбранных строк |
+| [Snippet](grid/panel/snippet/index.md) | `Bitrix\Main\Grid\Panel` | Строит описания стандартных кнопок и действий панели грида |
 | [Action](grid/row/action/action/index.md) | `Bitrix\Main\Grid\Row\Action` | Описывает действие из контекстного меню строки грида |
 | [Options](grid/options/index.md) | `Bitrix\Main\Grid` | Читает и сохраняет пользовательские настройки грида — колонки, сортировку и размер страницы |
+| [FileSystemEntry](io/file-system-entry/index.md) | `Bitrix\Main\IO` | Задает общие методы файла и каталога: путь, имя, время изменения, права, удаление и переименование |
+| [FileEntry](io/file-entry/index.md) | `Bitrix\Main\IO` | Задает методы файла: расширение, чтение, запись, размер и права |
+| [DirectoryEntry](io/directory-entry/index.md) | `Bitrix\Main\IO` | Задает методы каталога: создание, содержимое и подкаталоги |
+| [Directory](io/directory/index.md) | `Bitrix\Main\IO` | Создает, удаляет и перебирает каталог на диске |
 | [File](io/file/index.md) | `Bitrix\Main\IO` | Читает, записывает и удаляет файл, открывает его для потоковой работы |
 | [Path](io/path/index.md) | `Bitrix\Main\IO` | Нормализует и объединяет пути, проверяет имена файлов и переводит пути в URI |
 | [Loc](localization/loc/index.md) | `Bitrix\Main\Localization` | Загружает фразы языковых файлов и возвращает фразы по коду |
 | [LocalizableMessageInterface](localization/localizable-message-interface/index.md) | `Bitrix\Main\Localization` | Описывает сообщение, которое возвращает текст на заданном языке |
+| [LanguageTable](localization/language-table/index.md) | `Bitrix\Main\Localization` | Читает языки интерфейса через ORM |
 | [DataManager](orm/data/data-manager/index.md) | `Bitrix\Main\ORM\Data` | Описывает таблицу и поля ORM, выбирает, добавляет, изменяет и удаляет записи, служит базовым классом таблиц |
+| [Result](orm/data/result/index.md) | `Bitrix\Main\ORM\Data` | Хранит результат операции ORM и объект записи, предупреждает о непрочитанных ошибках |
+| [AddResult](orm/data/add-result/index.md) | `Bitrix\Main\ORM\Data` | Хранит результат добавления записи ORM и ее первичный ключ |
+| [UpdateResult](orm/data/update-result/index.md) | `Bitrix\Main\ORM\Data` | Хранит результат изменения записи ORM, ее первичный ключ и число измененных строк |
+| [DeleteByFilterTrait](orm/data/internal/delete-by-filter-trait/index.md) | `Bitrix\Main\ORM\Data\Internal` | Удаляет строки ORM-класса по фильтру одним запросом |
 | [Entity](orm/entity/index.md) | `Bitrix\Main\ORM` | Описывает сущность ORM — таблицу, поля, первичный ключ, классы объекта и коллекции |
 | [Event](orm/event/index.md) | `Bitrix\Main\ORM` | Передает обработчикам событие ORM и собирает ошибки и изменения полей |
+| [EventResult](orm/event-result/index.md) | `Bitrix\Main\ORM` | Передает из обработчика события ORM ошибки и изменения полей |
+| [ArrayField](orm/fields/array-field/index.md) | `Bitrix\Main\ORM\Fields` | Описывает поле ORM, которое хранит массив в формате JSON или PHP |
 | [DatetimeField](orm/fields/datetime-field/index.md) | `Bitrix\Main\ORM\Fields` | Описывает поле с датой и временем и настраивает часовой пояс |
+| [EnumField](orm/fields/enum-field/index.md) | `Bitrix\Main\ORM\Fields` | Описывает поле ORM со значением из заданного списка |
+| [FieldError](orm/fields/field-error/index.md) | `Bitrix\Main\ORM\Fields` | Описывает ошибку проверки значения поля ORM |
+| [ScalarField](orm/fields/scalar-field/index.md) | `Bitrix\Main\ORM\Fields` | Задает общие настройки скалярного поля ORM: первичный ключ, автоинкремент, обязательность, имя колонки |
 | [ExpressionField](orm/fields/expression-field/index.md) | `Bitrix\Main\ORM\Fields` | Описывает поле, значение которого вычисляет SQL-выражение над другими полями |
 | [Reference](orm/fields/relations/reference/index.md) | `Bitrix\Main\ORM\Fields\Relations` | Описывает связь с записью другой ORM-сущности |
+| [OneToMany](orm/fields/relations/one-to-many/index.md) | `Bitrix\Main\ORM\Fields\Relations` | Описывает связь ORM «один ко многим» |
 | [LengthValidator](orm/fields/validators/length-validator/index.md) | `Bitrix\Main\ORM\Fields\Validators` | Проверяет длину значения поля |
+| [Collection](orm/objectify/collection/index.md) | `Bitrix\Main\ORM\Objectify` | Хранит набор объектов ORM, загружает и сохраняет их вместе |
+| [EntityObject](orm/objectify/entity-object/index.md) | `Bitrix\Main\ORM\Objectify` | Представляет запись ORM объектом: читает и меняет поля, сохраняет и удаляет запись |
 | [ConditionTree](orm/query/filter/condition-tree/index.md) | `Bitrix\Main\ORM\Query\Filter` | Хранит условия фильтра ORM, объединяет их через AND или OR и строит SQL |
 | [Query](orm/query/query/index.md) | `Bitrix\Main\ORM\Query` | Строит и выполняет запрос к сущности ORM — выборку, фильтр, группировку, сортировку и объединение |
 | [Join](orm/query/join/index.md) | `Bitrix\Main\ORM\Query` | Строит условие связи и хранит типы SQL-соединения |
@@ -64,6 +95,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Route](routing/route/index.md) | `Bitrix\Main\Routing` | Хранит шаблон URL, обработчик и настройки маршрута, возвращает значения параметров из пути запроса |
 | [Options](routing/options/index.md) | `Bitrix\Main\Routing` | Хранит HTTP-методы, префикс, имя и настройки параметров маршрута |
 | [Random](security/random/index.md) | `Bitrix\Main\Security` | Генерирует случайные числа, строки и байты |
+| [Signer](security/sign/signer/index.md) | `Bitrix\Main\Security\Sign` | Подписывает строки ключом и проверяет подпись |
 | [SessionInterface](session/session-interface/index.md) | `Bitrix\Main\Session` | Описывает сессию пользователя — запуск, сохранение, идентификатор, значения по ключу |
 | [Emoji](text/emoji/index.md) | `Bitrix\Main\Text` | Заменяет эмодзи текстовыми кодами для хранения и восстанавливает их |
 | [Encoding](text/encoding/index.md) | `Bitrix\Main\Text` | Переводит строки и массивы из одной кодировки в другую |
@@ -71,6 +103,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Collection](type/collection/index.md) | `Bitrix\Main\Type` | Сортирует массивы по колонкам и работает со значениями по вложенному ключу |
 | [Date](type/date/index.md) | `Bitrix\Main\Type` | Хранит дату без времени, разбирает и форматирует ее по региональным настройкам |
 | [DateTime](type/date-time/index.md) | `Bitrix\Main\Type` | Хранит дату со временем и часовым поясом, переводит время сервера во время пользователя |
+| [Dictionary](type/dictionary/index.md) | `Bitrix\Main\Type` | Хранит значения по ключам и дает работать с ними как с массивом |
 | [Extension](ui/extension/index.md) | `Bitrix\Main\UI` | Подключает JS-расширения и возвращает их конфигурацию и зависимости |
 | [PageNavigation](ui/page-navigation/index.md) | `Bitrix\Main\UI` | Читает номер и размер страницы из адреса, рассчитывает смещение и лимит выборки |
 | [Options](ui/filter/options/index.md) | `Bitrix\Main\UI\Filter` | Читает значения фильтра `main.ui.filter`, хранит пресеты и сохраняет настройки фильтра |

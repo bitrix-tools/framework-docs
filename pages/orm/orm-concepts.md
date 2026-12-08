@@ -278,7 +278,7 @@ use Bitrix\Main\ORM\Fields\IntegerField;
 
    `booleanizeValue($value)` — преобразует любое значение в строгое логическое.
 
--  `EnumField` — поле для хранения значения из предопределенного списка.
+-  [`EnumField`](../api-reference/main/orm/fields/enum-field/index.md) — поле для хранения значения из предопределенного списка.
 
    **Пример.** Поле принимает одно из трех значений.
 
@@ -486,6 +486,8 @@ use Bitrix\Main\ORM\Fields\StringField;
     ->configureColumnName('ISBNCODE')
 ;
 ```
+
+Не сочетайте `configureColumnName()` с `configureUnique()`, если таблицу создает метод `createDbTable()`. Уникальный индекс ссылается на колонку по имени поля, поэтому на создании индекса `createDbTable()` выбрасывает исключение `Bitrix\Main\DB\SqlQueryException`. Подробнее — на странице [ScalarField::configureColumnName](../api-reference/main/orm/fields/scalar-field/configure-column-name.md).
 
 Иногда в одной колонке таблицы могут храниться разные значения. В этом случае можно создать несколько полей сущности с одинаковым именем колонки.
 

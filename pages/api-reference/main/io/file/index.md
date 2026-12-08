@@ -15,7 +15,7 @@ description: Класс Bitrix\Main\IO\File читает, записывает �
 
 ## Когда использовать
 
-Класс `File` работает с одним файлом на диске сервера. Конструктор класса принимает полный путь к файлу, например `Application::getDocumentRoot() . '/upload/demo-units.txt'`. Для однократной операции используйте статические методы [getFileContents](get-file-contents.md), [putFileContents](put-file-contents.md), [isFileExists](is-file-exists.md) и [deleteFile](delete-file.md). Они создают объект сами.
+Класс `File` работает с одним файлом на диске сервера. Конструктор класса принимает полный путь к файлу, например `Application::getDocumentRoot() . '/upload/demo-units.txt'`. Для однократной операции используйте статические методы [getFileContents](get-file-contents.md), [putFileContents](put-file-contents.md), [isFileExists](is-file-exists.md) и [deleteFile](delete-file.md). Они создают объект сами. Если объект уже создан, используйте его методы [getSize](get-size.md), `getContents`, `putContents` и `delete`. Их поведение описано в разделе «Реализация методов базового класса».
 
 Класс приводит путь к единому виду методом `Path::normalize` и переводит его в кодировку файловой системы.
 
@@ -27,6 +27,10 @@ description: Класс Bitrix\Main\IO\File читает, записывает �
 | [getFileContents](get-file-contents.md) | Возвращает содержимое файла по пути | |
 | [putFileContents](put-file-contents.md) | Записывает данные в файл по пути | 15.0.15 |
 | [deleteFile](delete-file.md) | Удаляет файл по пути | |
+| [getSize](get-size.md) | Возвращает размер файла объекта в байтах | |
+| `getContents` | Возвращает содержимое файла объекта | |
+| `putContents` | Записывает данные в файл объекта | |
+| `delete` | Удаляет файл объекта | |
 | [open](open.md) | Открывает файл и возвращает указатель | |
 | [seek](seek.md) | Перемещает указатель открытого файла | 15.0.15 |
 | [close](close.md) | Закрывает открытый файл | 15.0.15 |
@@ -47,7 +51,7 @@ description: Класс Bitrix\Main\IO\File читает, записывает �
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\IO\FileEntry`, а `FileEntry` наследует `Bitrix\Main\IO\FileSystemEntry`. Класс реализует интерфейс `Bitrix\Main\IO\IFileStream`.
+Класс наследует [Bitrix\Main\IO\FileEntry](../file-entry/index.md), а `FileEntry` наследует [Bitrix\Main\IO\FileSystemEntry](../file-system-entry/index.md). Класс реализует интерфейс `Bitrix\Main\IO\IFileStream`.
 
 ### Реализация методов базового класса
 
@@ -57,7 +61,7 @@ description: Класс Bitrix\Main\IO\File читает, записывает �
 | `isExists` | Возвращает `true`, если по пути есть файл или рабочая символическая ссылка, в том числе на каталог. Запоминает результат, пока код не запишет, не удалит или не переименует файл через объект |
 | `getContents` | Возвращает содержимое файла строкой. Если файла нет, выбрасывает `Bitrix\Main\IO\FileNotFoundException` |
 | `putContents($data, $flags = File::REWRITE)` | Создает каталог файла, если его нет. Снимает защиту от записи с существующего файла. Записывает данные и возвращает число записанных байтов или `false`. С флагом `File::APPEND` дописывает данные в конец |
-| `getSize` | Возвращает размер файла в байтах. Если файла нет, выбрасывает `FileNotFoundException` |
+| [getSize](get-size.md) | Возвращает размер файла в байтах. Если файла нет, выбрасывает `FileNotFoundException`. Не сбрасывает кеш `stat` в PHP, поэтому после записи в том же запросе может вернуть старый размер |
 | `isWritable`, `isReadable` | Проверяют права на запись и чтение. Если файла нет, выбрасывают `FileNotFoundException` |
 | `readFile` | Выводит содержимое файла и возвращает число байтов. Если файла нет, выбрасывает `FileNotFoundException` |
 | `markWritable` | Устанавливает файлу права из константы `BX_FILE_PERMISSIONS`. Если файла нет, выбрасывает `FileNotFoundException` |

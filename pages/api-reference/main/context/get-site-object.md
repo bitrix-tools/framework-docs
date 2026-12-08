@@ -9,7 +9,7 @@ description: Метод Context::getSiteObject возвращает объект
 
 {% endnote %}
 
-Метод `Context::getSiteObject` возвращает объект ORM текущего сайта. Через объект код читает поля сайта, например каталог и название, без отдельного запроса к `SiteTable`.
+Метод `Context::getSiteObject` возвращает объект ORM текущего сайта. Через объект код читает поля сайта, например каталог и название, без отдельного запроса к [SiteTable](../site-table/index.md).
 
 Сигнатура метода в классе `Bitrix\Main\Context`:
 

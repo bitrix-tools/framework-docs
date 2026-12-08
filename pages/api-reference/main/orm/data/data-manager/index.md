@@ -40,6 +40,8 @@ class UnitTable extends DataManager
 }
 ```
 
+Класс не создает таблицу в базе данных. Чтобы создать таблицу по описанию полей, вызовите `UnitTable::getEntity()->createDbTable()`. Подробнее — в статье [Entity::createDbTable](../../entity/create-db-table.md).
+
 Все методы класса статические. Методы работают с таблицей наследника.
 
 - Методы [getList](get-list.md), [getRow](get-row.md), [getById](get-by-id.md) и [getCount](get-count.md) выбирают записи. Метод [query](query.md) возвращает построитель запроса.

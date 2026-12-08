@@ -19,7 +19,11 @@ final public static function createCollection()
 
 ## Возвращаемое значение
 
-Метод возвращает пустую коллекцию класса из [getCollectionClass](get-collection-class.md).
+Метод возвращает пустую коллекцию класса из [getCollectionClass](get-collection-class.md). Методы коллекции описаны на странице класса [Collection](../../objectify/collection/index.md).
+
+## Особенности
+
+Если в коллекции два и больше новых объекта, после [Collection::save](../../objectify/collection/save.md) объекты не получают первичный ключ и остаются новыми. Повторный `save` добавит записи еще раз. Чтобы работать с записями дальше, выберите их заново.
 
 ## Примеры
 

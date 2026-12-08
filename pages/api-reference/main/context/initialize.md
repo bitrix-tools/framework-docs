@@ -23,7 +23,7 @@ public function initialize(Request $request, Response $response, Server $server,
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| request\* | `Bitrix\Main\Request` | Задает запрос |
+| request\* | [Bitrix\Main\Request](../request/index.md) | Задает запрос |
 | response\* | `Bitrix\Main\Response` | Задает ответ |
 | server\* | `Bitrix\Main\Server` | Задает данные сервера |
 | params | `array` | Задает параметры. Ключ `env` — массив переменных окружения для [getEnvironment](get-environment.md). По умолчанию — пустой массив |
@@ -69,3 +69,4 @@ echo $context->getRequest()->getRequestUri() . ' ' . $context->getEnvironment()-
 
 - [Context::getRequest](get-request.md)
 - [Context::getEnvironment](get-environment.md)
+- [HttpRequest](../http-request/index.md)

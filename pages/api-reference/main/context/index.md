@@ -61,4 +61,5 @@ description: Класс Bitrix\Main\Context хранит запрос, отве�
 
 - [Приложение и контекст](../../../framework/app-and-context.md)
 - [Запрос и ответ](../../../framework/request-response.md)
+- [HttpRequest](../http-request/index.md)
 - [HttpResponse](../http-response/index.md)

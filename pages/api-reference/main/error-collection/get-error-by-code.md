@@ -51,6 +51,8 @@ $error = $errors->getErrorByCode('UNIT_CODE_EMPTY');
 echo $error === null ? 'No error' : $error->getMessage();
 ```
 
+Код выведет `Unit code is required`.
+
 ## Смотрите также
 
 - [Error::getCode](../error/get-code.md)

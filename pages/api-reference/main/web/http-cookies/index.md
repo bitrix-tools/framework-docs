@@ -28,7 +28,7 @@ description: Класс Bitrix\Main\Web\HttpCookies хранит cookie как �
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\Type\Dictionary`.
+Класс наследует [Bitrix\Main\Type\Dictionary](../../type/dictionary/index.md).
 
 ### Реализация методов базового класса
 
@@ -40,7 +40,7 @@ description: Класс Bitrix\Main\Web\HttpCookies хранит cookie как �
 
 ### Унаследованные методы
 
-Методы `get`, `set`, `getValues`, `setValues`, `clear`, `isEmpty`, `count`, `jsonSerialize` и обход в `foreach` работают как в классе `Bitrix\Main\Type\Dictionary`. Методы `get` и `getValues` возвращают объекты `Http\Cookie`. Метод `set` с ключом проверяет тип через `offsetSet`. Методы `set` с массивом и `setValues` заменяют содержимое без проверки типа.
+Методы `get`, `set`, `getValues`, `setValues`, `clear`, `isEmpty`, `count`, `jsonSerialize` и обход в `foreach` работают как в классе [Bitrix\Main\Type\Dictionary](../../type/dictionary/index.md). Методы `get` и `getValues` возвращают объекты `Http\Cookie`. Метод `set` с ключом проверяет тип через `offsetSet`. Методы `set` с массивом и `setValues` заменяют содержимое без проверки типа.
 
 ## Смотрите также
 

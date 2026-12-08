@@ -1,0 +1,25 @@
+title: Signer
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект подписи
+    href: construct.md
+  - name: Задать ключ подписи
+    href: set-key.md
+  - name: Получить разделитель
+    href: get-separator.md
+  - name: Задать разделитель
+    href: set-separator.md
+  - name: Получить подпись строки
+    href: get-signature.md
+  - name: Подписать строку
+    href: sign.md
+  - name: Проверить подпись и получить строку
+    href: unsign.md
+  - name: Проверить подпись
+    href: validate.md
+  - name: Соединить значения
+    href: pack.md
+  - name: Разбить строку по разделителю
+    href: unpack.md

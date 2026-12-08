@@ -25,6 +25,8 @@ description: Класс Bitrix\Main\Data\Cache сохраняет в кеш да
 
 Метод [cleanDir](clean-dir.md) удаляет кеш целого каталога, например после изменения данных.
 
+Чтобы сбрасывать кеш по тегу, а не по каталогу, используйте класс [TaggedCache](../tagged-cache/index.md). Объект возвращает [Application::getTaggedCache](../../application/get-tagged-cache.md).
+
 Аналог в классическом API — класс `CPHPCache`.
 
 Подробнее — в статье [Кеширование](../../../../performance/caching.md).
@@ -67,3 +69,4 @@ description: Класс Bitrix\Main\Data\Cache сохраняет в кеш да
 
 - [Кеширование](../../../../performance/caching.md)
 - [SessionLocalStorage](../local-storage/session-local-storage/index.md)
+- [TaggedCache](../tagged-cache/index.md)

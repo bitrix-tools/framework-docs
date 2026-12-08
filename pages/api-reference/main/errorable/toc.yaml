@@ -1,0 +1,9 @@
+title: Errorable
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить ошибки объекта
+    href: get-errors.md
+  - name: Найти ошибку по коду
+    href: get-error-by-code.md

@@ -17,7 +17,7 @@ description: Класс Bitrix\Main\ORM\Event передает обработч�
 
 Класс `DataManager` создает объект `Event` при операциях `add`, `update` и `delete` и передает его обработчикам событий ORM. Обработчик читает из объекта параметры события, например `fields` и `object`, и ORM-сущность методом [getEntity](get-entity.md).
 
-После отправки события `DataManager` собирает ошибки обработчиков методом [getErrors](get-errors.md) и применяет изменения полей методом [mergeObjectFields](merge-object-fields.md). Обработчик передает изменения и ошибки в объекте `Bitrix\Main\ORM\EventResult`.
+После отправки события `DataManager` собирает ошибки обработчиков методом [getErrors](get-errors.md) и применяет изменения полей методом [mergeObjectFields](merge-object-fields.md). Обработчик передает изменения и ошибки в объекте [Bitrix\Main\ORM\EventResult](../event-result/index.md).
 
 Старое имя класса `Bitrix\Main\Entity\Event` работает как псевдоним этого класса.
 
@@ -49,5 +49,6 @@ description: Класс Bitrix\Main\ORM\Event передает обработч�
 
 ## Смотрите также
 
+- [ORM\EventResult](../event-result/index.md)
 - [EventResult](../../event-result/index.md)
 - [Операции с данными ORM](../../../../orm/entity-operations.md)

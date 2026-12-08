@@ -66,7 +66,7 @@ finally
 }
 ```
 
-Для MySQL код выведет `PRIMARY`.
+Для MySQL код выведет `string(7) "PRIMARY"`.
 
 ## Смотрите также
 

@@ -1,0 +1,67 @@
+title: HttpRequest
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить параметр GET
+    href: get-query.md
+  - name: Получить все параметры GET
+    href: get-query-list.md
+  - name: Получить параметр POST
+    href: get-post.md
+  - name: Получить все параметры POST
+    href: get-post-list.md
+  - name: Получить загруженный файл
+    href: get-file.md
+  - name: Получить все загруженные файлы
+    href: get-file-list.md
+  - name: Получить данные JSON
+    href: get-json-list.md
+  - name: Проверить, что тело запроса в формате JSON
+    href: is-json.md
+  - name: Разобрать тело запроса в формате JSON
+    href: decode-json.md
+  - name: Разобрать тело запроса в формате JSON с исключением при ошибке
+    href: decode-json-strict.md
+  - name: Получить тело запроса
+    href: get-input.md
+  - name: Добавить параметры из строки запроса
+    href: modify-by-query-string.md
+  - name: Получить служебные параметры адреса
+    href: get-system-parameters.md
+  - name: Получить значение cookie сайта
+    href: get-cookie.md
+  - name: Получить все cookie сайта
+    href: get-cookie-list.md
+  - name: Получить cookie по полному имени
+    href: get-cookie-raw.md
+  - name: Получить все cookie запроса
+    href: get-cookie-raw-list.md
+  - name: Получить выбор пользователя о постоянных cookie
+    href: get-cookies-mode.md
+  - name: Получить заголовок запроса
+    href: get-header.md
+  - name: Получить заголовки запроса
+    href: get-headers.md
+  - name: Получить заголовок User-Agent
+    href: get-user-agent.md
+  - name: Получить языки из заголовка Accept-Language
+    href: get-accepted-languages.md
+  - name: Получить HTTP-метод запроса
+    href: get-request-method.md
+  - name: Проверить, что запрос отправлен методом POST
+    href: is-post.md
+  - name: Проверить, что запрос пришел по HTTPS
+    href: is-https.md
+  - name: Получить имя хоста
+    href: get-http-host.md
+  - name: Получить порт сервера
+    href: get-server-port.md
+  - name: Получить IP-адрес клиента
+    href: get-remote-address.md
+  - name: Получить запрошенный адрес
+    href: get-request-uri.md
+  - name: Получить адрес с декодированным путем
+    href: get-decoded-uri.md
+  - name: Получить файл скрипта
+    href: get-script-file.md

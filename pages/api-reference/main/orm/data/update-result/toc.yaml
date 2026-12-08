@@ -1,0 +1,15 @@
+title: UpdateResult
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Сохранить число измененных строк
+    href: set-affected-rows-count.md
+  - name: Получить число измененных строк
+    href: get-affected-rows-count.md
+  - name: Задать первичный ключ
+    href: set-primary.md
+  - name: Получить первичный ключ
+    href: get-primary.md
+  - name: Получить идентификатор измененной записи
+    href: get-id.md

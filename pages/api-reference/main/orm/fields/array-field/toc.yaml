@@ -1,0 +1,33 @@
+title: ArrayField
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Задать хранение в JSON
+    href: configure-serialization-json.md
+  - name: Задать хранение в формате PHP
+    href: configure-serialization-php.md
+  - name: Задать свою функцию кодирования
+    href: configure-serialize-callback.md
+  - name: Задать свою функцию декодирования
+    href: configure-unserialize-callback.md
+  - name: Получить тип формата хранения
+    href: get-serialization-type.md
+  - name: Закодировать значение
+    href: encode.md
+  - name: Декодировать значение
+    href: decode.md
+  - name: Закодировать значение в JSON
+    href: encode-json.md
+  - name: Декодировать строку JSON
+    href: decode-json.md
+  - name: Закодировать значение функцией serialize
+    href: encode-php.md
+  - name: Декодировать строку функцией unserialize
+    href: decode-php.md
+  - name: Привести значение для объекта ORM
+    href: cast.md
+  - name: Преобразовать значение из базы данных
+    href: convert-value-from-db.md
+  - name: Преобразовать значение для базы данных
+    href: convert-value-to-db.md

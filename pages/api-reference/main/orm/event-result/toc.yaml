@@ -1,0 +1,21 @@
+title: EventResult
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Задать список ошибок
+    href: set-errors.md
+  - name: Добавить ошибку
+    href: add-error.md
+  - name: Получить ошибки
+    href: get-errors.md
+  - name: Задать новые значения полей
+    href: modify-fields.md
+  - name: Получить новые значения полей
+    href: get-modified.md
+  - name: Задать поля, которые нужно убрать из операции
+    href: unset-fields.md
+  - name: Добавить поле, которое нужно убрать из операции
+    href: unset-field.md
+  - name: Получить поля, которые нужно убрать из операции
+    href: get-unset.md

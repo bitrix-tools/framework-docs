@@ -45,6 +45,10 @@ public static function set($moduleId, $name, $value = "", $siteId = "")
 
 ## Особенности
 
+Общее значение и значения для сайтов метод хранит в разных таблицах. Общее значение не перекрывает значение, сохраненное для конкретного сайта. Метод [Option::get](get.md) сначала ищет значение для сайта и берет общее, только если значения для сайта нет. Чтобы общее значение действовало на всех сайтах, удалите значения сайтов методом [Option::delete](delete.md) с ключами `name` и `site_id` для каждого сайта. Вызов только с ключом `name` удалит и общее значение.
+
+Метод не проверяет и не обрезает длину значения. Предел задает тип колонки значения — `MEDIUMTEXT` в MySQL и `text` в PostgreSQL.
+
 Метод сбрасывает кеш параметров модуля после записи, затем загружает `option_triggers.php` модуля через `Loader::getLocal`. Этот файл он подключает не более одного раза для модуля в пределах выполнения скрипта.
 
 Затем метод отправляет события модуля `main` в таком порядке.
@@ -95,6 +99,30 @@ public static function set($moduleId, $name, $value = "", $siteId = "")
   ```
 
 {% endlist %}
+
+**Пример.** Код сохраняет значение для сайта `s1`, затем общее значение и читает оба. Общее значение не заменило значение сайта. В блоке `finally` код удаляет параметр для всех сайтов:
+
+```php
+<?php
+use Bitrix\Main\Config\Option;
+
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
+
+try
+{
+    Option::set('example.optiondocs', 'display_mode', 'full', 's1');
+    Option::set('example.optiondocs', 'display_mode', 'compact', '');
+
+    echo Option::get('example.optiondocs', 'display_mode', '', 's1') . ' '
+        . Option::get('example.optiondocs', 'display_mode', '', '');
+}
+finally
+{
+    Option::delete('example.optiondocs', ['name' => 'display_mode']);
+}
+```
+
+Код выведет `full compact`.
 
 ## Смотрите также
 

@@ -31,7 +31,7 @@ description: Класс Bitrix\Main\ORM\Fields\DatetimeField описывает 
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\ORM\Fields\DateField`, тот — `Bitrix\Main\ORM\Fields\ScalarField`.
+Класс наследует `Bitrix\Main\ORM\Fields\DateField`, тот — [Bitrix\Main\ORM\Fields\ScalarField](../scalar-field/index.md).
 
 ### Реализация методов базового класса
 
@@ -48,7 +48,7 @@ description: Класс Bitrix\Main\ORM\Fields\DatetimeField описывает 
 
 Метод `configureFormat` работает как в классе `DateField`. Значение поля проверяет валидатор `DateValidator`, его поле получает от `DateField`.
 
-Методы `configureRequired`, `configureNullable`, `configureDefaultValue` и другие работают как в классе `ScalarField`.
+Методы [configureRequired](../scalar-field/configure-required.md), [configureNullable](../scalar-field/configure-nullable.md), [configureDefaultValue](../scalar-field/configure-default-value.md) и другие работают как в классе `ScalarField`.
 
 ## Смотрите также
 

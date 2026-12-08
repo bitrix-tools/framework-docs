@@ -25,6 +25,14 @@ description: Класс Bitrix\Main\Type\DateTime хранит дату со в�
 
 ## Методы класса
 
+{% note info "" %}
+
+Остальные методы описаны на страницах родительского класса [Date](../date/index.md). Это методы [add](../date/add.md), [format](../date/format.md), [toString](../date/to-string.md), [getTimestamp](../date/get-timestamp.md), [getDiff](../date/get-diff.md), [setDate](../date/set-date.md), [createFromTimestamp](../date/create-from-timestamp.md). Особенности их работы у `DateTime` — в разделе «Наследование».
+
+{% endnote %}
+
+В таблице — методы, которых нет в классе `Date`.
+
 | Метод | Описание | С версии |
 | --- | --- | --- |
 | [setTime](set-time.md) | Устанавливает время | |
@@ -39,6 +47,32 @@ description: Класс Bitrix\Main\Type\DateTime хранит дату со в�
 | [isUserTimeEnabled](is-user-time-enabled.md) | Проверяет, переводит ли `toString` время во время пользователя | |
 | [disableUserTime](disable-user-time.md) | Отключает перевод во время пользователя в `toString` | |
 | [enableUserTime](enable-user-time.md) | Включает перевод во время пользователя в `toString` | |
+
+## Как сравнить даты
+
+Чтобы узнать, какая дата раньше, сравните метки времени из метода [getTimestamp](../date/get-timestamp.md). Чтобы получить разницу в днях и часах, используйте метод [getDiff](../date/get-diff.md). Он возвращает объект `\DateInterval`. Свойство `days` содержит полное число дней, свойство `invert` равно `1`, если переданная дата раньше даты объекта.
+
+**Пример.** Код проверяет порядок двух дат и выводит разницу между ними:
+
+```php
+<?php
+use Bitrix\Main\Type\DateTime;
+
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
+
+$start = new DateTime('2026-01-15 10:00:00', 'Y-m-d H:i:s');
+$end = new DateTime('2026-01-18 12:30:00', 'Y-m-d H:i:s');
+
+if ($start->getTimestamp() < $end->getTimestamp())
+{
+    echo 'Начало раньше конца. ';
+}
+
+$diff = $start->getDiff($end);
+echo 'Дней: ' . $diff->days . ', часов: ' . $diff->h . ', invert: ' . $diff->invert;
+```
+
+Код выведет `Начало раньше конца. Дней: 3, часов: 2, invert: 0`.
 
 ## Наследование
 

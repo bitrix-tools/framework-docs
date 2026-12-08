@@ -27,7 +27,7 @@ description: Класс Bitrix\Main\ErrorCollection хранит объекты 
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\Type\Dictionary`.
+Класс наследует [Bitrix\Main\Type\Dictionary](../type/dictionary/index.md).
 
 ### Реализация методов базового класса
 
@@ -38,7 +38,7 @@ description: Класс Bitrix\Main\ErrorCollection хранит объекты 
 
 ### Унаследованные методы
 
-Методы `get`, `set`, `getValues`, `setValues`, `clear`, `toArray`, `isEmpty`, `count`, `jsonSerialize` и обход в `foreach` работают как в классе `Bitrix\Main\Type\Dictionary`. Метод `set` с ключом проверяет тип через `offsetSet`. Методы `set` с массивом и `setValues` заменяют содержимое без проверки типа.
+Методы `get`, `set`, `getValues`, `setValues`, `clear`, `toArray`, `isEmpty`, `count`, `jsonSerialize` и обход в `foreach` работают как в классе [Bitrix\Main\Type\Dictionary](../type/dictionary/index.md). Метод `set` с ключом проверяет тип через `offsetSet`. Методы `set` с массивом и `setValues` заменяют содержимое без проверки типа.
 
 ## Смотрите также
 

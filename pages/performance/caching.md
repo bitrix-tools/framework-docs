@@ -651,7 +651,7 @@ $cache = Bitrix\Main\Data\Cache::createInstance(['actual_data' => false]);
 
 ### Основной класс
 
-Класс `Bitrix\Main\Data\TaggedCache` работает с тегами.
+Класс [Bitrix\Main\Data\TaggedCache](../api-reference/main/data/tagged-cache/index.md) работает с тегами.
 
 ### Пример тегированного кеша
 

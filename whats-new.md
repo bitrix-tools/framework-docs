@@ -20,6 +20,10 @@ title: Что нового
 
 ### 2026
 
+#### 8 декабря
+
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 30 классов модуля main: TaggedCache, HttpRequest, Request, SiteTable, Signer, Errorable, ErrorableImplementation, LanguageTable, Dictionary, Snippet, IO\Directory, UrlManager, HttpMethod, ExactParameter, Response\Json, AjaxJson, Converter, DataType\Page, ORM\Data\Result, AddResult, UpdateResult, DeleteByFilterTrait, ORM\EventResult, ScalarField, FieldError, EnumField, ArrayField, OneToMany, EntityObject, Collection. Сгруппировали меню справочника по пространствам имен.
+
 #### 4 декабря
 
 - Обновили статью [Нумератор](./pages/advanced/numerator.md#create) — описали получение полей настроек методом `getSettingsFields()`, загрузку нумератора по символьному коду методом `loadByCode()`, поиск по типу, изменение следующего номера, удаление нумератора методом `delete()`. Переработали разделы о создании нумератора, выдаче номера, контексте, хеше и собственном генераторе.

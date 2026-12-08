@@ -24,7 +24,12 @@ description: Класс Bitrix\Main\EventManager добавляет обрабо
 
 Постоянную регистрацию класс хранит в базе данных, пока ее не удалит [unRegisterEventHandler](un-register-event-handler.md).
 
-Методы без суффикса `Compatible` передают обработчику объект события `Bitrix\Main\Event`. Методы с суффиксом `Compatible` передают значения параметров события отдельными аргументами, как требуют события классического ядра, например `OnBeforeUserAdd`.
+Формат аргументов обработчика зависит от того, как отправлено событие:
+
+- событие отправлено через [Event::send](../event/send.md), например `OnAfterRegisterModule`. Обработчик, подключенный методом без суффикса `Compatible`, получает объект `Bitrix\Main\Event`. Обработчик, подключенный методом с суффиксом `Compatible`, получает значения параметров события отдельными аргументами;
+- событие классического ядра, например `OnBeforeUserAdd` или `OnAfterUserAdd`. Ядро вызывает обработчики функцией `ExecuteModuleEventEx` и передает параметры отдельными аргументами, каким бы методом ни был подключен обработчик. Объект `Event` такой обработчик не получит.
+
+Отличить события можно по коду модуля, который их отправляет: D7-событие создается через `new Event(...)` и отправляется методом `send`, событие классического ядра перебирается циклом `foreach (GetModuleEvents(...) as $event)` с вызовом `ExecuteModuleEventEx`.
 
 Аналог в классическом API — функции `AddEventHandler`, `RemoveEventHandler`, `RegisterModuleDependences`, `UnRegisterModuleDependences` и `GetModuleEvents`.
 

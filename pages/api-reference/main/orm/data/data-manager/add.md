@@ -27,13 +27,13 @@ public static function add(array $data)
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\ORM\Data\AddResult`.
+Метод возвращает объект [Bitrix\Main\ORM\Data\AddResult](../add-result/index.md).
 
 Методы результата:
 
 - `isSuccess` — возвращает `true`, если запись добавлена,
-- `getId` — возвращает идентификатор новой записи, `getPrimary` — первичный ключ массивом,
-- `getErrors` — возвращает ошибки проверки, например `FieldError` с кодом `BX_EMPTY_REQUIRED` для пустого обязательного поля.
+- [getId](../add-result/get-id.md) — возвращает идентификатор новой записи, `getPrimary` — первичный ключ массивом,
+- `getErrors` — возвращает ошибки проверки, например [FieldError](../../fields/field-error/index.md) с кодом `BX_EMPTY_REQUIRED` для пустого обязательного поля.
 
 ## Исключения
 

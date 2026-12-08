@@ -9,7 +9,7 @@ description: Метод EventManager::addEventHandler добавляет обр�
 
 {% endnote %}
 
-Метод `EventManager::addEventHandler` добавляет обработчик события до конца текущего запроса. Обработчик получает объект события `Bitrix\Main\Event`. Метод не сохраняет обработчик в базе данных, поэтому вызывайте его в каждом запросе, например в `init.php`.
+Метод `EventManager::addEventHandler` добавляет обработчик события до конца текущего запроса. Обработчик получает объект события `Bitrix\Main\Event`, если событие отправлено через [Event::send](../event/send.md). События классического ядра, например `OnAfterUserAdd`, ядро передает через `ExecuteModuleEventEx` отдельными аргументами, и обработчик получит их так же, как при подключении через [addEventHandlerCompatible](add-event-handler-compatible.md). Метод не сохраняет обработчик в базе данных, поэтому вызывайте его в каждом запросе, например в `init.php`.
 
 Функция `AddEventHandler` классического API вызывает не этот метод, а [addEventHandlerCompatible](add-event-handler-compatible.md).
 
@@ -26,7 +26,7 @@ public function addEventHandler($fromModuleId, $eventType, $callback, $includeFi
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | fromModuleId\* | `string` | Задает код модуля, который отправляет событие, например `main` |
-| eventType\* | `string` | Задает имя события, например `OnAfterUserAdd`. Регистр не важен |
+| eventType\* | `string` | Задает имя события, например `OnAfterRegisterModule`. Регистр не важен |
 | callback\* | `callable` | Задает обработчик — функцию, замыкание или массив `[класс, метод]` |
 | includeFile | `string`, `false` | Задает полный путь к файлу, который метод `send` подключит перед вызовом обработчика, если файл существует. По умолчанию — `false` |
 | sort | `int` | Задает порядок вызова. Метод `send` вызывает обработчик с меньшим значением раньше. По умолчанию — `100` |

@@ -1,0 +1,13 @@
+title: AddResult
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор добавленной записи
+    href: get-id.md
+  - name: Задать идентификатор записи
+    href: set-id.md
+  - name: Получить первичный ключ
+    href: get-primary.md
+  - name: Задать первичный ключ
+    href: set-primary.md

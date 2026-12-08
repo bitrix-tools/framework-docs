@@ -77,7 +77,7 @@ $connection = Application::getConnection();
 | [getConnectionPool](get-connection-pool.md) | Возвращает пул соединений | 14.0.0 |
 | [getCache](get-cache.md) | Создает объект кеша | |
 | [getManagedCache](get-managed-cache.md) | Возвращает управляемый кеш | |
-| [getTaggedCache](get-tagged-cache.md) | Возвращает тегированный кеш | 14.0.18 |
+| [getTaggedCache](get-tagged-cache.md) | Возвращает тегированный кеш [TaggedCache](../data/tagged-cache/index.md) | 14.0.18 |
 
 ### Сессии
 

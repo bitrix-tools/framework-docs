@@ -1,0 +1,15 @@
+title: EnumField
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Задать допустимые значения
+    href: configure-values.md
+  - name: Получить допустимые значения
+    href: get-values.md
+  - name: Привести значение для объекта ORM
+    href: cast.md
+  - name: Преобразовать значение из базы данных
+    href: convert-value-from-db.md
+  - name: Преобразовать значение для базы данных
+    href: convert-value-to-db.md

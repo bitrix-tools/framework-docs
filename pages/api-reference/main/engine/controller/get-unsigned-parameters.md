@@ -60,4 +60,5 @@ echo $result['PAGE_SIZE'];
 
 ## Смотрите также
 
+- [Signer](../../security/sign/signer/index.md)
 - [Контроллеры](../../../../framework/controllers.md)

@@ -1,0 +1,25 @@
+title: Grid\Panel\Snippet
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить кнопку редактирования
+    href: get-edit-button.md
+  - name: Получить кнопку сохранения
+    href: get-save-edit-button.md
+  - name: Получить кнопку отмены редактирования
+    href: get-cancel-edit-button.md
+  - name: Получить кнопку удаления
+    href: get-remove-button.md
+  - name: Получить кнопку «Применить» с действиями
+    href: get-apply-button.md
+  - name: Получить кнопку отправки выбранных строк
+    href: get-send-selected-button.md
+  - name: Получить флажок «Для всех»
+    href: get-for-all-checkbox.md
+  - name: Получить пункт редактирования для списка
+    href: get-edit-action.md
+  - name: Получить пункт удаления для списка
+    href: get-remove-action.md
+  - name: Заменить действия кнопки
+    href: set-button-actions.md

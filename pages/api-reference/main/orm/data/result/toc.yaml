@@ -1,0 +1,9 @@
+title: Result
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить объект ORM записи
+    href: get-object.md
+  - name: Сохранить объект ORM в результат
+    href: set-object.md

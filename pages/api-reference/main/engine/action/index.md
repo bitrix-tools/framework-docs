@@ -54,7 +54,7 @@ description: Класс Bitrix\Main\Engine\Action — базовый класс 
 
 ## Наследование
 
-Класс реализует интерфейс `Bitrix\Main\Errorable`.
+Класс реализует интерфейс [Errorable](../../errorable/index.md).
 
 ### Реализации
 

@@ -26,7 +26,7 @@ abstract public function createTable($tableName, $fields, $primary = [], $autoin
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | tableName\* | `string` | Задает имя новой таблицы |
-| fields\* | `ScalarField[]` | Задает колонки в виде `ключ => объект поля`. Имя колонки метод берет из `getColumnName` объекта. Колонку, у которой `isNullable()` возвращает `false`, метод создает с `NOT NULL` |
+| fields\* | `ScalarField[]` | Задает колонки в виде `ключ => объект поля`. Имя колонки метод берет из [getColumnName](../../orm/fields/scalar-field/get-column-name.md) объекта. Колонку, у которой [isNullable](../../orm/fields/scalar-field/is-nullable.md) возвращает `false`, метод создает с `NOT NULL` |
 | primary | `string[]` | Задает ключи массива `fields`, из которых метод строит первичный ключ. Каждый ключ должен быть в `fields`, иначе PHP выбросит ошибку `\Error`. По умолчанию — пустой массив |
 | autoincrement | `string[]` | Задает ключи массива `fields` для автоинкрементных колонок. По умолчанию — пустой массив |
 

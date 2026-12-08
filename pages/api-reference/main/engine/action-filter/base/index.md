@@ -13,7 +13,7 @@ description: Абстрактный класс Bitrix\Main\Engine\ActionFilter\B
 
 ## Когда использовать
 
-Класс `Base` — родитель всех фильтров действий контроллера, например `Authentication`, `HttpMethod` и [Csrf](../csrf/index.md). Наследуйте от него свой фильтр, если стандартных фильтров не хватает. Класс реализует интерфейс `Bitrix\Main\Errorable`.
+Класс `Base` — родитель всех фильтров действий контроллера, например `Authentication`, [HttpMethod](../http-method/index.md) и [Csrf](../csrf/index.md). Наследуйте от него свой фильтр, если стандартных фильтров не хватает. Класс реализует интерфейс [Errorable](../../../errorable/index.md).
 
 Фильтр подключают к действию в методе `configureActions` контроллера или компонента в ключах `prefilters` и `postfilters`. Элемент этих списков — объект наследника `Base` или замыкание. Для другого значения контроллер выбрасывает `Bitrix\Main\Engine\Exception\ActionConfigurationException` при создании объекта контроллера.
 

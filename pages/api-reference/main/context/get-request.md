@@ -21,7 +21,7 @@ public function getRequest()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\HttpRequest` для HTTP-запроса или другой наследник `Bitrix\Main\Request`. До вызова [initialize](initialize.md) метод возвращает `null`.
+Метод возвращает объект [Bitrix\Main\HttpRequest](../http-request/index.md) для HTTP-запроса или другой наследник [Bitrix\Main\Request](../request/index.md). До вызова [initialize](initialize.md) метод возвращает `null`.
 
 ## Примеры
 
@@ -44,4 +44,6 @@ echo $code !== '' ? $code : 'No code';
 ## Смотрите также
 
 - [Context::getServer](get-server.md)
+- [HttpRequest](../http-request/index.md)
+- [Request](../request/index.md)
 - [Запрос и ответ](../../../framework/request-response.md)

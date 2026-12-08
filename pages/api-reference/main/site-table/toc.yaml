@@ -1,0 +1,15 @@
+title: SiteTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить корневой каталог сайта
+    href: get-document-root.md
+  - name: Найти сайт по домену и каталогу
+    href: get-by-domain.md
+  - name: Получить сайт по умолчанию
+    href: get-default-site.md
+  - name: Получить язык сайта по умолчанию
+    href: get-default-language-id.md
+  - name: Получить идентификатор сайта по умолчанию
+    href: get-default-site-id.md

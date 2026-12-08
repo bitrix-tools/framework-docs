@@ -19,7 +19,7 @@ final public function getRequest()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\HttpRequest` или другой `Bitrix\Main\Request`, который получил конструктор.
+Метод возвращает объект [Bitrix\Main\HttpRequest](../../http-request/index.md) или другой [Bitrix\Main\Request](../../request/index.md), который получил конструктор.
 
 ## Особенности
 

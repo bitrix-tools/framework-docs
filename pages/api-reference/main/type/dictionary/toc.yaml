@@ -1,0 +1,23 @@
+title: Dictionary
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать словарь
+    href: construct.md
+  - name: Получить значение по ключу
+    href: get.md
+  - name: Записать значение
+    href: set.md
+  - name: Получить массив значений
+    href: get-values.md
+  - name: Заменить все значения
+    href: set-values.md
+  - name: Очистить словарь
+    href: clear.md
+  - name: Преобразовать в массив
+    href: to-array.md
+  - name: Проверить, пуст ли словарь
+    href: is-empty.md
+  - name: Подготовить данные для JSON
+    href: json-serialize.md

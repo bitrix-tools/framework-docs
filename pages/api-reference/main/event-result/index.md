@@ -17,7 +17,7 @@ description: Класс Bitrix\Main\EventResult хранит тип резуль
 
 Если обработчик вернул не `EventResult`, а другое значение, класс `EventManager` создает объект сам. Тип результата при этом `UNDEFINED`, а возвращенное значение становится данными результата. Класс `EventManager` не добавляет в список результатов пустые значения `null`, `false`, `0`, пустую строку и пустой массив.
 
-Обработчики событий ORM возвращают наследника `Bitrix\Main\ORM\EventResult`.
+Обработчики событий ORM возвращают наследника [Bitrix\Main\ORM\EventResult](../orm/event-result/index.md).
 
 Подробнее о событиях — в статье [События](../../../framework/events.md).
 
@@ -51,7 +51,7 @@ description: Класс Bitrix\Main\EventResult хранит тип резуль
 
 | Класс | Собственные методы |
 | --- | --- |
-| `Bitrix\Main\ORM\EventResult` | `setErrors`, `addError`, `getErrors`, `modifyFields`, `getModified`, `unsetFields`, `unsetField`, `getUnset` |
+| [Bitrix\Main\ORM\EventResult](../orm/event-result/index.md) | `setErrors`, `addError`, `getErrors`, `modifyFields`, `getModified`, `unsetFields`, `unsetField`, `getUnset` |
 
 ## Смотрите также
 

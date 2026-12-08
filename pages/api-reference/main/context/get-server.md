@@ -40,3 +40,4 @@ echo Context::getCurrent()->getServer()->getDocumentRoot();
 
 - [Context::getRequest](get-request.md)
 - [Context::getEnvironment](get-environment.md)
+- [Request::getServer](../request/get-server.md)

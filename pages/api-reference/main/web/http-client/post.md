@@ -37,11 +37,12 @@ public function post($url, $postData = null, $multipart = false)
 
 - Если заголовок `Content-Type` не задан, метод отправляет `application/x-www-form-urlencoded`. Для JSON задайте заголовок методом [setHeader](set-header.md) и передайте строку.
 - В режиме `multipart` метод сам задает заголовок `Content-Type` с разделителем частей.
+- Чтобы передать токен, задайте заголовок `Authorization` методом [setHeader](set-header.md), например `$client->setHeader('Authorization', 'Bearer ' . $token)`. Метод [setAuthorization](set-authorization.md) задает только Basic-авторизацию.
 - Метод переходит по заголовку `Location` при любом коде ответа. После ответа 302 или 303 клиент повторяет запрос методом GET, после других ответов — методом POST с тем же телом. Если API отвечает на создание записи кодом 201 с `Location`, выключите редиректы методом [setRedirect](set-redirect.md).
 
 ## Примеры
 
-**Пример.** Код отправляет JSON и читает ответ:
+**Пример.** Код отправляет JSON, проверяет результат и читает ответ. Если запрос не удался, метод возвращает `false`. Тогда код выводит ошибки из [getError](get-error.md) и код ответа из [getStatus](get-status.md). Ответ с кодом ошибки HTTP, например 404, метод возвращает строкой, поэтому код отдельно проверяет статус перед разбором JSON:
 
 ```php
 <?php
@@ -54,11 +55,22 @@ $client = new HttpClient();
 $client->setHeader('Content-Type', 'application/json');
 $body = $client->post('https://postman-echo.com/post', Json::encode(['unit' => 'kg', 'count' => 3]));
 
-$data = Json::decode($body);
-echo $data['json']['unit'] . ' ' . $data['json']['count'];
+if ($body === false)
+{
+    echo 'Ошибка: ' . implode('; ', $client->getError()) . ', статус: ' . $client->getStatus();
+}
+elseif ($client->getStatus() !== 200)
+{
+    echo 'Статус: ' . $client->getStatus();
+}
+else
+{
+    $data = Json::decode($body);
+    echo $data['json']['unit'] . ' ' . $data['json']['count'];
+}
 ```
 
-Код выведет `kg 3`.
+Код выведет `kg 3`. Если хост не найден, код выведет сообщение об ошибке сети и `статус: 0`.
 
 **Пример.** Код отправляет форму с файлом:
 

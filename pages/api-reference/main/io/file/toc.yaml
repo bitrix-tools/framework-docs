@@ -11,6 +11,8 @@ items:
     href: put-file-contents.md
   - name: Удалить файл
     href: delete-file.md
+  - name: Получить размер файла
+    href: get-size.md
   - name: Открыть файл
     href: open.md
   - name: Переместить указатель файла

@@ -9,7 +9,7 @@ description: Метод ActionFilter\Base::getErrorByCode возвращает �
 
 {% endnote %}
 
-Метод `Base::getErrorByCode` возвращает первую ошибку фильтра с заданным кодом. Метод входит в интерфейс `Bitrix\Main\Errorable` и вызывает [ErrorCollection::getErrorByCode](../../../error-collection/get-error-by-code.md).
+Метод `Base::getErrorByCode` возвращает первую ошибку фильтра с заданным кодом. Метод входит в интерфейс [Errorable](../../../errorable/index.md) и вызывает [ErrorCollection::getErrorByCode](../../../error-collection/get-error-by-code.md).
 
 Сигнатура метода в классе `Bitrix\Main\Engine\ActionFilter\Base`:
 

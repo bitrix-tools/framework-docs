@@ -1,0 +1,15 @@
+title: AjaxJson
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать успешный ответ
+    href: create-success.md
+  - name: Создать ответ с ошибкой
+    href: create-error.md
+  - name: Создать ответ об отказе в доступе
+    href: create-denied.md
+  - name: Получить ошибки ответа
+    href: get-errors.md
+  - name: Найти ошибку ответа по коду
+    href: get-error-by-code.md

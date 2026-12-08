@@ -1,0 +1,61 @@
+title: Collection
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать коллекцию по готовым данным
+    href: wake-up.md
+  - name: Добавить объект в коллекцию
+    href: add.md
+  - name: Проверить, есть ли объект в коллекции
+    href: has.md
+  - name: Проверить, есть ли объект с ключом
+    href: has-by-primary.md
+  - name: Получить объект по ключу
+    href: get-by-primary.md
+  - name: Получить все объекты
+    href: get-all.md
+  - name: Убрать объект из коллекции
+    href: remove.md
+  - name: Убрать объект по ключу
+    href: remove-by-primary.md
+  - name: Добавить объекты другой коллекции
+    href: merge.md
+  - name: Получить число объектов
+    href: count.md
+  - name: Проверить, пуста ли коллекция
+    href: is-empty.md
+  - name: Найти объект по условию
+    href: find.md
+  - name: Отобрать объекты в новую коллекцию
+    href: filter.md
+  - name: Обработать каждый объект
+    href: walk.md
+  - name: Загрузить поля объектов
+    href: fill.md
+  - name: Сохранить коллекцию
+    href: save.md
+  - name: Получить значения полей объектов
+    href: collect-values.md
+  - name: Добавить объект через запись в массив
+    href: offset-set.md
+  - name: Проверить элемент по индексу
+    href: offset-exists.md
+  - name: Получить элемент по индексу
+    href: offset-get.md
+  - name: Удалить элемент по индексу
+    href: offset-unset.md
+  - name: Начать обход коллекции
+    href: rewind.md
+  - name: Получить текущий объект обхода
+    href: current.md
+  - name: Получить ключ текущего объекта
+    href: key.md
+  - name: Перейти к следующему объекту
+    href: next.md
+  - name: Проверить, не закончился ли обход
+    href: valid.md
+  - name: Убрать объект по ключу элемента
+    href: sys-remove.md
+  - name: Переписать элемент под первичным ключом
+    href: sys-on-object-primary-set.md

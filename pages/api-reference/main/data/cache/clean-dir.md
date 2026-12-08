@@ -59,4 +59,5 @@ var_dump(Cache::createInstance()->initCache(3600, 'units_list', '/units'));
 ## Смотрите также
 
 - [Cache::clean](clean.md)
+- [TaggedCache::clearByTag](../tagged-cache/clear-by-tag.md)
 - [Кеширование](../../../../performance/caching.md)

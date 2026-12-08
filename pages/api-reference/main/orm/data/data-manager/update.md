@@ -30,7 +30,7 @@ public static function update($primary, array $data)
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\ORM\Data\UpdateResult`. В нем `isSuccess` возвращает `true`, если поля прошли проверку, а `getAffectedRowsCount` — число измененных строк.
+Метод возвращает объект [UpdateResult](../update-result/index.md). В нем `isSuccess` возвращает `true`, если поля прошли проверку, а `getAffectedRowsCount` — число измененных строк.
 
 ## Исключения
 

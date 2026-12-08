@@ -42,3 +42,4 @@ echo $language ? $language->getLid() . ' ' . $language->getName() : 'No language
 
 - [Context::getLanguage](get-language.md)
 - [Context::setLanguage](set-language.md)
+- [LanguageTable](../localization/language-table/index.md)

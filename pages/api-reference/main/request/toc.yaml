@@ -1,0 +1,21 @@
+title: Request
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Применить фильтр к параметрам
+    href: add-filter.md
+  - name: Получить данные сервера
+    href: get-server.md
+  - name: Получить значение PHP_SELF
+    href: get-php-self.md
+  - name: Получить имя скрипта
+    href: get-script-name.md
+  - name: Получить запрошенную страницу
+    href: get-requested-page.md
+  - name: Получить каталог запрошенной страницы
+    href: get-requested-page-directory.md
+  - name: Проверить административный раздел
+    href: is-admin-section.md
+  - name: Проверить AJAX-запрос
+    href: is-ajax-request.md

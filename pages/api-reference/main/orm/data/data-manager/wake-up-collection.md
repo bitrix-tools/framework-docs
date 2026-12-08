@@ -29,7 +29,7 @@ final public static function wakeUpCollection($rows)
 
 ## Возвращаемое значение
 
-Метод возвращает коллекцию класса из [getCollectionClass](get-collection-class.md).
+Метод возвращает коллекцию класса из [getCollectionClass](get-collection-class.md). Методы коллекции описаны на странице класса [Collection](../../objectify/collection/index.md).
 
 ## Примеры
 

@@ -17,7 +17,7 @@ description: Класс Bitrix\Main\ORM\Fields\Relations\Reference описыв�
 
 Условие связи задают объектом `ConditionTree`, его строит метод [Join::on](../../../query/join/on.md). Префикс `this.` обозначает поле текущей сущности, `ref.` — поле связанной.
 
-Связь «ко многим» описывает класс `Bitrix\Main\ORM\Fields\Relations\OneToMany`. Старое имя класса `Bitrix\Main\Entity\ReferenceField` работает как псевдоним.
+Связь «ко многим» описывает класс [Bitrix\Main\ORM\Fields\Relations\OneToMany](../one-to-many/index.md). Старое имя класса `Bitrix\Main\Entity\ReferenceField` работает как псевдоним.
 
 Подробнее о связях — в статье [Связи между сущностями](../../../../../../orm/entity-relations.md).
 

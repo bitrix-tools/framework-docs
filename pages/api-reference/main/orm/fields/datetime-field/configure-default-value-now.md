@@ -9,7 +9,7 @@ description: Метод DatetimeField::configureDefaultValueNow задает з�
 
 {% endnote %}
 
-Метод `DatetimeField::configureDefaultValueNow` задает значением поля по умолчанию текущее время. Метод передает в `configureDefaultValue` функцию, которая создает новый объект `Bitrix\Main\Type\DateTime`. Поэтому поле получает текущее время, когда ORM запрашивает значение по умолчанию, а не когда код описывает поле.
+Метод `DatetimeField::configureDefaultValueNow` задает значением поля по умолчанию текущее время. Метод передает в [configureDefaultValue](../scalar-field/configure-default-value.md) функцию, которая создает новый объект `Bitrix\Main\Type\DateTime`. Поэтому поле получает текущее время, когда ORM запрашивает значение по умолчанию, а не когда код описывает поле.
 
 Сигнатура метода в классе `Bitrix\Main\ORM\Fields\DatetimeField`:
 

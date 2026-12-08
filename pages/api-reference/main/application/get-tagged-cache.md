@@ -21,7 +21,7 @@ public function getTaggedCache()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Data\TaggedCache`. Объект один на запрос.
+Метод возвращает объект [Bitrix\Main\Data\TaggedCache](../data/tagged-cache/index.md). Объект один на запрос.
 
 ## Особенности
 
@@ -60,4 +60,5 @@ echo var_export($application->getCache()->initCache(3600, 'units', $dir), true);
 ## Смотрите также
 
 - [Application::getManagedCache](get-managed-cache.md)
+- [TaggedCache](../data/tagged-cache/index.md)
 - [Кеширование](../../../performance/caching.md)

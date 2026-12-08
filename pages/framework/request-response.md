@@ -3,7 +3,7 @@ title: Request и Response
 description: 'Как получить параметры, файлы и cookie запроса через HttpRequest, сформировать ответ через HttpResponse и выбрать класс ответа: Json, AjaxJson, Component, Redirect, файл или архив.'
 ---
 
-Объект запроса `HttpRequest` дает доступ к GET- и POST-параметрам, загруженным файлам, cookie и данным о запрошенной странице. Объект ответа `HttpResponse` хранит статус, заголовки, cookie и содержимое, которые сайт отправит клиенту. Используйте эти объекты вместо `$_GET`, `$_POST`, `$_FILES`, `$_COOKIE`, `header()` и `setcookie()` в коде модулей, компонентов и контроллеров.
+Объект запроса [HttpRequest](../api-reference/main/http-request/index.md) дает доступ к GET- и POST-параметрам, загруженным файлам, cookie и данным о запрошенной странице. Объект ответа `HttpResponse` хранит статус, заголовки, cookie и содержимое, которые сайт отправит клиенту. Используйте эти объекты вместо `$_GET`, `$_POST`, `$_FILES`, `$_COOKIE`, `header()` и `setcookie()` в коде модулей, компонентов и контроллеров.
 
 Как вернуть ответ из действия контроллера, описано в статье [Контроллеры](controllers.md).
 
@@ -344,7 +344,7 @@ Application::getInstance()->end(0, $response);
 
 #### Json {#response-json}
 
-Класс [Json](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-Json.html) формирует JSON-ответ из данных. Конструктор принимает данные и вторым аргументом флаги `json_encode()`, по умолчанию `0`. При отправке ответ добавляет заголовок `Content-Type: application/json; charset=UTF-8`.
+Класс [Json](../api-reference/main/engine/response/json/index.md) формирует JSON-ответ из данных. Конструктор принимает данные и вторым аргументом флаги `json_encode()`, по умолчанию `0`. При отправке ответ добавляет заголовок `Content-Type: application/json; charset=UTF-8`.
 
 С флагами по умолчанию кириллица попадает в ответ в виде последовательностей `\uXXXX`. Чтобы передать ее как есть, укажите флаг `JSON_UNESCAPED_UNICODE`.
 
@@ -375,7 +375,7 @@ Application::getInstance()->end(0, $response);
 
 #### AjaxJson {#response-ajaxjson}
 
-Класс [AjaxJson](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-AjaxJson.html) формирует JSON-ответ с ключами `status`, `data` и `errors`. Конструктор принимает аргументы:
+Класс [AjaxJson](../api-reference/main/engine/response/ajax-json/index.md) формирует JSON-ответ с ключами `status`, `data` и `errors`. Конструктор принимает аргументы:
 
 -  `$data` — данные для ключа `data`, по умолчанию `null`,
 
@@ -653,7 +653,7 @@ Application::getInstance()->end(0, $response->redirectTo('/auth'));
 
 ### Преобразование данных {#converter}
 
-Класс [Converter](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-Converter.html) конвертирует строки и массивы. Набор преобразований задает битовая маска из констант класса.
+Класс [Converter](../api-reference/main/engine/response/converter/index.md) конвертирует строки и массивы. Набор преобразований задает битовая маска из констант класса.
 
 | **Константа**    | **Описание**                                                          |
 |------------------|-----------------------------------------------------------------------|

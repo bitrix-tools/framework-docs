@@ -33,4 +33,5 @@ description: Класс Bitrix\Main\Web\Json кодирует данные в JS
 
 ## Смотрите также
 
+- [Engine\Response\Json](../../engine/response/json/index.md) — ответ контроллера в формате JSON
 - [Контроллеры](../../../../framework/controllers.md)

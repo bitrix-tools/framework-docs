@@ -9,7 +9,7 @@ description: Метод Controller::getActionUri возвращает адрес
 
 {% endnote %}
 
-Метод `Controller::getActionUri` возвращает адрес, по которому клиент вызовет действие, например `/bitrix/services/main/ajax.php?action=main.controller.useroption.set`. Метод нужен для ссылок и форм, которые вызывают действие без `BX.ajax.runAction`.
+Метод `Controller::getActionUri` возвращает адрес, по которому клиент вызовет действие, например `/bitrix/services/main/ajax.php?action=main.controller.useroption.deleteOption`. Метод нужен для ссылок и форм, которые вызывают действие без `BX.ajax.runAction`.
 
 Сигнатура метода в классе `Bitrix\Main\Engine\Controller`:
 
@@ -47,12 +47,13 @@ use Bitrix\Main\Controller\UserOption;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-echo (new UserOption())->getActionUri('set', ['name' => 'x'])->getUri();
+echo (new UserOption())->getActionUri('deleteOption', ['category' => 'x', 'name' => 'y'])->getUri();
 ```
 
-Код выведет `/bitrix/services/main/ajax.php?action=main.controller.useroption.set&SITE_ID=s1&name=x`. Значение `SITE_ID` зависит от сайта.
+Код выведет `/bitrix/services/main/ajax.php?action=main.controller.useroption.deleteOption&SITE_ID=s1&category=x&name=y`. Значение `SITE_ID` зависит от сайта.
 
 ## Смотрите также
 
 - [Controller::getModuleId](get-module-id.md)
 - [Uri](../../web/uri/index.md)
+- [UrlManager](../url-manager/index.md)

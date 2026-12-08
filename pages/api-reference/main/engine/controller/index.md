@@ -133,3 +133,5 @@ class Unit extends Controller
 - [Action](../action/index.md)
 - [CurrentUser](../current-user/index.md)
 - [Controllerable](../contract/controllerable/index.md)
+- [AjaxJson](../response/ajax-json/index.md)
+- [Page](../response/data-type/page/index.md)

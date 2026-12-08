@@ -1,0 +1,19 @@
+title: TaggedCache
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект тегированного кеша
+    href: construct.md
+  - name: Начать список тегов каталога
+    href: start-tag-cache.md
+  - name: Добавить тег
+    href: register-tag.md
+  - name: Сохранить теги начатых каталогов
+    href: end-tag-cache.md
+  - name: Отменить список тегов каталога
+    href: abort-tag-cache.md
+  - name: Сбросить кеш по тегу
+    href: clear-by-tag.md
+  - name: Удалить все записи о тегах
+    href: delete-all-tags.md

@@ -1,0 +1,53 @@
+title: ScalarField
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Включить поле в первичный ключ
+    href: configure-primary.md
+  - name: Отметить поле автоинкрементом
+    href: configure-autocomplete.md
+  - name: Сделать поле обязательным
+    href: configure-required.md
+  - name: Разрешить значение NULL
+    href: configure-nullable.md
+  - name: Отметить поле уникальным
+    href: configure-unique.md
+  - name: Задать значение по умолчанию
+    href: configure-default-value.md
+  - name: Задать имя колонки
+    href: configure-column-name.md
+  - name: Сделать поле приватным
+    href: configure-private.md
+  - name: Отметить поле с двоичными данными
+    href: configure-binary.md
+  - name: Отметить поле для полнотекстового поиска
+    href: configure-fulltext.md
+  - name: Проверить, отмечено ли поле как первичный ключ
+    href: is-primary.md
+  - name: Проверить, отмечено ли поле автоинкрементом
+    href: is-autocomplete.md
+  - name: Проверить, отмечено ли поле как обязательное
+    href: is-required.md
+  - name: Проверить, отмечено ли поле как допускающее NULL
+    href: is-nullable.md
+  - name: Проверить, отмечено ли поле уникальным
+    href: is-unique.md
+  - name: Получить значение по умолчанию
+    href: get-default-value.md
+  - name: Получить имя колонки
+    href: get-column-name.md
+  - name: Проверить, отмечено ли поле приватным
+    href: is-private.md
+  - name: Проверить, отмечено ли поле как поле с двоичными данными
+    href: is-binary.md
+  - name: Проверить, отмечено ли поле для полнотекстового поиска
+    href: is-fulltext.md
+  - name: Задать имя колонки без цепочки
+    href: set-column-name.md
+  - name: Проверить, пустое ли значение
+    href: is-value-empty.md
+  - name: Получить тип значения геттера
+    href: get-getter-type-hint.md
+  - name: Получить тип значения сеттера
+    href: get-setter-type-hint.md

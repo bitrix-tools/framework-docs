@@ -62,5 +62,6 @@ description: Класс Bitrix\Main\IO\Path нормализует и объед
 
 ## Смотрите также
 
+- [Directory](../directory/index.md)
 - [File](../file/index.md)
 - [Loader](../../loader/index.md)

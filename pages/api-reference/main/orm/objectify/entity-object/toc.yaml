@@ -1,0 +1,65 @@
+title: EntityObject
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект существующей записи
+    href: wake-up.md
+  - name: Загрузить значения полей из базы данных
+    href: fill.md
+  - name: Сохранить объект
+    href: save.md
+  - name: Удалить объект
+    href: delete.md
+  - name: Получить значения полей массивом
+    href: collect-values.md
+  - name: Получить идентификатор
+    href: get-id.md
+  - name: Задать контекст авторизации
+    href: define-auth-context.md
+  - name: Получить значение поля
+    href: get.md
+  - name: Получить обязательное значение поля
+    href: require.md
+  - name: Получить прочитанное значение поля
+    href: remind-actual.md
+  - name: Задать значение поля
+    href: set.md
+  - name: Отменить изменение поля
+    href: reset.md
+  - name: Удалить значение поля из объекта
+    href: unset.md
+  - name: Проверить, есть ли у поля значение
+    href: has.md
+  - name: Проверить, загружено ли поле
+    href: is-filled.md
+  - name: Проверить, изменено ли поле
+    href: is-changed.md
+  - name: Добавить объект в связь
+    href: add-to.md
+  - name: Удалить объект из связи
+    href: remove-from.md
+  - name: Удалить все объекты из связи
+    href: remove-all.md
+  - name: Проверить поле как элемент массива
+    href: offset-exists.md
+  - name: Прочитать поле как элемент массива
+    href: offset-get.md
+  - name: Записать поле как элемент массива
+    href: offset-set.md
+  - name: Удалить поле как элемент массива
+    href: offset-unset.md
+  - name: Получить объект Entity
+    href: sys-get-entity.md
+  - name: Получить первичный ключ
+    href: sys-get-primary.md
+  - name: Получить первичный ключ строкой
+    href: sys-get-primary-as-string.md
+  - name: Преобразовать первичный ключ в строку
+    href: sys-serialize-primary.md
+  - name: Сохранить объекты из полей Reference
+    href: sys-save-current-references.md
+  - name: Зафиксировать значения после сохранения
+    href: sys-post-save.md
+  - name: Загрузить коллекцию связи
+    href: sys-fill-relation-collection.md

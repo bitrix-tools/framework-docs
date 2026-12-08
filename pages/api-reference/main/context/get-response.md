@@ -9,7 +9,7 @@ description: Метод Context::getResponse возвращает ответ т�
 
 {% endnote %}
 
-Метод `Context::getResponse` возвращает ответ текущего запроса. Код добавляет в ответ заголовки и cookie, а метод `Application::end` в конце запроса отправляет ответ клиенту.
+Метод `Context::getResponse` возвращает ответ текущего запроса. Код добавляет в ответ заголовки и cookie, а метод `Application::end` отправляет ответ клиенту. На обычной странице его вызывает эпилог: файл `epilog_after.php` запускает `CMain::FinalActions`, а тот — `Application::end`.
 
 Сигнатура метода в классе `Bitrix\Main\Context`:
 
@@ -41,7 +41,7 @@ $response->addHeader('X-Robots-Tag', 'noindex');
 echo $response->getHeaders()->get('X-Robots-Tag');
 ```
 
-Код выведет `noindex`. Ядро отправит заголовок клиенту вместе с ответом.
+Код выведет `noindex`. Сам по себе заголовок клиенту не уйдет: скрипт подключает только `prolog_before.php`, а ответ контекста отправляет эпилог. В скрипте без эпилога, например в обработчике AJAX-запроса, отправьте ответ явно — методом `$response->send()` или вызовом `Application::getInstance()->end(0, $response)`. Метод `end` после отправки завершает скрипт.
 
 ## Смотрите также
 

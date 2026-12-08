@@ -31,7 +31,7 @@ public static function updateMulti($primaries, $data, $ignoreEvents = false)
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\ORM\Data\UpdateResult`. Метод `getAffectedRowsCount` возвращает число измененных строк.
+Метод возвращает объект [UpdateResult](../update-result/index.md). Метод `getAffectedRowsCount` возвращает число измененных строк. Если метод изменил две и более записи, первичного ключа и объекта в результате нет: [getPrimary](../update-result/get-primary.md) вернет `null`, а [getId](../update-result/get-id.md) выбросит `TypeError`.
 
 ## Исключения
 

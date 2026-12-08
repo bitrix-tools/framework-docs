@@ -46,3 +46,4 @@ echo get_class($context) . ' ' . get_class($context->getRequest());
 
 - [Context](../context/index.md)
 - [Application::setContext](set-context.md)
+- [HttpRequest](../http-request/index.md)

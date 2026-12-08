@@ -50,7 +50,7 @@ description: 'Отношения между сущностями. ORM Bitrix Fra
 
 -  [`Reference`](../api-reference/main/orm/fields/relations/reference/index.md) — сторона «многие к одному», поле в сущности, которая хранит внешний ключ,
 
--  `OneToMany` — сторона «один ко многим», поле в связанной сущности.
+-  [`OneToMany`](../api-reference/main/orm/fields/relations/one-to-many/index.md) — сторона «один ко многим», поле в связанной сущности.
 
 Параметры конструктора `Reference`:
 

@@ -36,4 +36,5 @@ description: Класс Bitrix\Main\Error хранит сообщение, ко�
 ## Смотрите также
 
 - [ErrorCollection](../error-collection/index.md)
+- [FieldError](../orm/fields/field-error/index.md)
 - [Контроллеры](../../../framework/controllers.md)

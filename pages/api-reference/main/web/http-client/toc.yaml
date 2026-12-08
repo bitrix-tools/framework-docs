@@ -37,7 +37,7 @@ items:
     href: should-fetch-body.md
   - name: Задать время ожидания подключения
     href: set-timeout.md
-  - name: Задать время ожидания чтения ответа
+  - name: Задать время ожидания данных
     href: set-stream-timeout.md
   - name: Задать версию HTTP
     href: set-version.md

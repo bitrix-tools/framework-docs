@@ -9,7 +9,7 @@ description: Метод EventManager::registerEventHandler сохраняет о
 
 {% endnote %}
 
-Метод `EventManager::registerEventHandler` сохраняет обработчик события в базе данных. Регистрация действует, пока ее не удалит [unRegisterEventHandler](un-register-event-handler.md). Вызовите метод один раз в установщике модуля. Обработчик получает объект события `Bitrix\Main\Event`.
+Метод `EventManager::registerEventHandler` сохраняет обработчик события в базе данных. Регистрация действует, пока ее не удалит [unRegisterEventHandler](un-register-event-handler.md). Вызовите метод один раз в установщике модуля. Обработчик получает объект события `Bitrix\Main\Event`, если событие отправлено через [Event::send](../event/send.md). События классического ядра, например `OnAfterUserAdd`, ядро передает через `ExecuteModuleEventEx` отдельными аргументами, как при регистрации через [registerEventHandlerCompatible](register-event-handler-compatible.md).
 
 Сигнатура метода в классе `Bitrix\Main\EventManager`:
 
@@ -29,8 +29,8 @@ public function registerEventHandler($fromModuleId, $eventType, $toModuleId, $to
 | toClass | `string` | Задает имя класса обработчика. По умолчанию — пустая строка |
 | toMethod | `string` | Задает имя статического метода обработчика. По умолчанию — пустая строка |
 | sort | `int` | Задает порядок вызова. Метод `send` вызывает обработчик с меньшим значением раньше. По умолчанию — `100` |
-| toPath | `string` | Задает путь к файлу относительно каталога `/local/` или `/bitrix/`. Если `toModuleId` пустой или `main`, метод `send` ищет файл сначала в `/local/`, затем в `/bitrix/` и подключает его перед вызовом. По умолчанию — пустая строка |
-| toMethodArg | `array` | Задает аргументы, которые метод `send` передаст обработчику перед объектом события. По умолчанию — пустой массив |
+| toPath | `string` | Задает путь к файлу, который подключается перед вызовом обработчика, если `toModuleId` пустой или `main`. Для событий, отправленных через `Event::send`, файл ищется сначала в `/local/`, затем в `/bitrix/`. Для событий классического ядра функция `ExecuteModuleEventEx` всегда берет путь `/bitrix/` + `toPath`. По умолчанию — пустая строка |
+| toMethodArg | `array` | Задает аргументы, которые метод `send` передаст обработчику перед объектом события. Для событий классического ядра аргументы идут перед параметрами события. По умолчанию — пустой массив |
 
 Типы в таблице описывают назначение аргументов. Сигнатура PHP не объявляет их.
 

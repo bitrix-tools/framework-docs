@@ -238,7 +238,7 @@ BookTable::deleteByFilter([
 
 Возможности обработчика зависят от типа события:
 
--  в `OnBeforeAdd` и `OnBeforeUpdate` можно вернуть [`EventResult`](../api-reference/main/event-result/index.md), чтобы изменить поля, исключить поля из операции или прервать операцию ошибкой,
+-  в `OnBeforeAdd` и `OnBeforeUpdate` можно вернуть [`EventResult`](../api-reference/main/orm/event-result/index.md), чтобы изменить поля, исключить поля из операции или прервать операцию ошибкой,
 
 -  в `OnBeforeDelete` через `EventResult` можно вернуть ошибку и прервать удаление,
 

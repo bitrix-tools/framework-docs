@@ -24,7 +24,7 @@ public function initCache($ttl, $uniqueString, $initDir = false, $baseDir = 'cac
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | ttl\* | `int` | Задает время жизни кеша в секундах |
-| uniqueString\* | `string` | Задает ключ кеша. Добавьте в ключ все параметры, от которых зависят данные, например идентификатор сайта и фильтр |
+| uniqueString\* | `string` | Задает ключ кеша. Добавьте в ключ все параметры, от которых зависят данные, например идентификатор сайта из [Context::getSite](../../context/get-site.md) и фильтр |
 | initDir | `string` или `false` | Задает каталог кеша, например `/units`. Метод [cleanDir](clean-dir.md) удаляет кеш каталога целиком. По умолчанию — `false`, тогда метод использует каталог `default` |
 | baseDir | `string` | Задает корневой каталог кеша внутри `/bitrix/`. По умолчанию — `cache` |
 
@@ -45,6 +45,8 @@ public function initCache($ttl, $uniqueString, $initDir = false, $baseDir = 'cac
 ## Особенности
 
 Файловый механизм хранит кеш в файле `/bitrix/<baseDir>/<initDir>/<путь из getPath>`. Метод берет каталог `/bitrix/` из `Application::getPersonalRoot`.
+
+Ведущий и завершающий слеш в `initDir` допустимы. Метод не проверяет и не меняет строку каталога. Файловый механизм склеивает путь из частей, и лишний слеш дает двойной слеш в пути. Механизмы кеша в памяти, например Redis или Memcache, строят ключ каталога из строки `initDir` как есть. Для них `/units`, `units` и `/units/` — разные каталоги. Передавайте одну и ту же строку в `initCache`, `startDataCache`, `clean` и `cleanDir`.
 
 ## Примеры
 

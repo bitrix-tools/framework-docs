@@ -19,7 +19,7 @@ public function getAutoWiredParameters()
 
 ## Возвращаемое значение
 
-Метод возвращает массив объектов `Bitrix\Main\Engine\AutoWire\Parameter` или `ExactParameter`. Базовый класс возвращает пустой массив.
+Метод возвращает массив объектов `Bitrix\Main\Engine\AutoWire\Parameter` или [ExactParameter](../auto-wire/exact-parameter/index.md). Базовый класс возвращает пустой массив.
 
 Конструктор `Parameter` принимает класс и функцию, которая создает объект. Если функция принимает два аргумента, ядро передает во второй значение параметра запроса `<имя аргумента>Id`, например `unitId` для аргумента `$unit`.
 

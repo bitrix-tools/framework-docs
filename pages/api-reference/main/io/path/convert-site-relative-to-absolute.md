@@ -9,7 +9,7 @@ description: Метод Path::convertSiteRelativeToAbsolute соединяет �
 
 {% endnote %}
 
-Метод `Path::convertSiteRelativeToAbsolute` переводит путь от корня сайта в абсолютный путь. В отличие от [convertRelativeToAbsolute](convert-relative-to-absolute.md), метод берет корень из настроек указанного сайта методом `SiteTable::getDocumentRoot`. Метод нужен, если у сайтов разные корневые каталоги.
+Метод `Path::convertSiteRelativeToAbsolute` переводит путь от корня сайта в абсолютный путь. В отличие от [convertRelativeToAbsolute](convert-relative-to-absolute.md), метод берет корень из настроек указанного сайта методом [SiteTable::getDocumentRoot](../../site-table/get-document-root.md). Метод нужен, если у сайтов разные корневые каталоги.
 
 Сигнатура метода в классе `Bitrix\Main\IO\Path`:
 

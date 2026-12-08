@@ -27,9 +27,29 @@ description: "Контроллеры Bitrix Framework: создание дейс
 
 3. Установите модуль на странице *Marketplace > Установленные решения* в административном разделе.
 
-Команды статьи используют пространство имен из `/local/modules/my.content/.settings.php`. Для собственного модуля замените `my.content`, префикс `My\Content`, предметное имя `Iblock` и идентификаторы действий `my:content.Iblock.*`.
+Пространство имен AJAX-контроллеров задается в `/local/modules/my.content/.settings.php`. Команды `make` создают классы в стандартном пространстве имен модуля и эту настройку не читают. Для собственного модуля замените `my.content`, префикс `My\Content`, предметное имя `Iblock` и идентификаторы действий `my:content.Iblock.*`.
 
-Если пространство имен для генераторов не настроено, настройте его или создайте классы вручную по указанным путям. Добавьте нужные секции в существующий `.settings.php` и не заменяйте файл целиком.
+Секции `.settings.php` из примеров добавляйте в существующий файл и не заменяйте его целиком. Если классы создаете вручную, используйте пути из примеров.
+
+## Как устроены примеры
+
+В статье два контроллера и несколько вспомогательных классов. Код из примеров добавляйте в файл, который назван перед примером:
+
+-  HTTP-действия — `/local/modules/my.content/lib/Infrastructure/Controller/Web/Iblock.php`,
+
+-  AJAX-действия — `/local/modules/my.content/lib/Infrastructure/Controller/Ajax/Iblock.php`,
+
+-  DTO запроса — `/local/modules/my.content/lib/Infrastructure/Controller/Request/IblockCreateRequest.php`,
+
+-  сервис — `/local/modules/my.content/lib/Service/IblockService.php`,
+
+-  данные инфоблока — `/local/modules/my.content/lib/Value/IblockData.php`,
+
+-  HTTP-маршруты — `/local/routes/web.php`,
+
+-  настройки модуля — `/local/modules/my.content/.settings.php`.
+
+Фрагменты с комментарием `// ...` — это не отдельные файлы. Добавьте методы из такого фрагмента в класс, который создан в текущем разделе: `Web\Iblock` для HTTP-действий или `Ajax\Iblock` для AJAX-действий. Строки `use` из примеров перенесите в начало того же файла.
 
 ## Создать контроллер через консоль
 
@@ -61,9 +81,9 @@ $ php bitrix.php make:controller <controller-name> \
 
 -  `--actions=<action-names>` — имена действий через запятую. Для каждого имени команда создает метод с суффиксом `Action`.
 
--  `-C <context>` — контекст контроллера: подпространство имен и соответствующий подкаталог.
+-  `-C <context>` — контекст контроллера: подпространство имен, которое команда добавляет к стандартному пространству имен `Infrastructure\Controller`, и соответствующий подкаталог.
 
-   Без этого параметра команда создает контроллер в корневом пространстве имен модуля. Например, для контроллера `iblock` из модуля `my.content` команда создает файл `/local/modules/my.content/lib/Infrastructure/Controller/Iblock.php`.
+   Без этого параметра команда создает контроллер в корне пространства имен `Infrastructure\Controller`. Например, для контроллера `iblock` из модуля `my.content` команда создает файл `/local/modules/my.content/lib/Infrastructure/Controller/Iblock.php`.
 
 -  `--no-interaction` — отключает дополнительные запросы команды.
 
@@ -85,11 +105,9 @@ $ php bitrix.php make:controller iblock \
 
 -  Метод `init()` из сгенерированного шаблона можно удалить, если в нем нет своей логики.
 
--  Метод `configureActions()` не нужен, потому что действие настроено атрибутами.
+-  Метод `configureActions()` из сгенерированного шаблона удалите. Фильтры для всех действий контроллера задает метод `getDefaultPreFilters()`.
 
 -  Метод `getAutoWiredParameters()` оставьте пустым. Он понадобится для собственных классов в разделе [Автоваринг](./controllers.md#autowiring).
-
-Авторизация и ограничение HTTP-метода заданы атрибутами над `getAction()`. Не настраивайте это же действие одновременно через `configureActions()`, иначе контроллер вернет ошибку `Invalid configuration of actions`.
 
 ```php
 <?php
@@ -97,6 +115,7 @@ $ php bitrix.php make:controller iblock \
 namespace My\Content\Infrastructure\Controller\Web;
 
 use Bitrix\Iblock\IblockTable;
+use Bitrix\Main\Engine\ActionFilter\Authentication;
 use Bitrix\Main\Engine\ActionFilter\HttpMethod;
 use Bitrix\Main\Engine\Controller;
 use Bitrix\Main\Error;
@@ -104,13 +123,19 @@ use Bitrix\Main\Loader;
 
 final class Iblock extends Controller
 {
+    protected function getDefaultPreFilters(): array
+    {
+        return [
+            new Authentication(),
+            new HttpMethod([HttpMethod::METHOD_GET]),
+        ];
+    }
+
     public function getAutoWiredParameters(): array
     {
         return [];
     }
 
-    #[\Bitrix\Main\Engine\ActionFilter\Attribute\Rule\Authentication]
-    #[\Bitrix\Main\Engine\ActionFilter\Attribute\Rule\HttpMethod([HttpMethod::METHOD_GET])]
     public function getAction(int $id = 0): ?array
     {
         if (!Loader::includeModule('iblock'))
@@ -144,7 +169,11 @@ final class Iblock extends Controller
 }
 ```
 
-В примере действие `get` возвращает данные инфоблока. Оно доступно только авторизованным пользователям через GET-запрос. Если `$id` равен `0`, действие возвращает первый найденный инфоблок. Если `$id` больше `0`, действие возвращает инфоблок с этим идентификатором.
+В примере действие `get` возвращает данные инфоблока. Если `$id` равен `0`, действие возвращает первый найденный инфоблок. Если `$id` больше `0`, действие возвращает инфоблок с этим идентификатором.
+
+Метод `getDefaultPreFilters()` заменяет [набор фильтров по умолчанию](./pre-post-filters.md#default-filters) для всех действий `Web\Iblock`. Действия контроллера доступны только авторизованному пользователю и только через GET-запрос.
+
+В наборе нет фильтра `Csrf`. HTTP-маршрут запускает контроллер в той же области `SCOPE_AJAX`, что и AJAX-вызов. Если оставить набор по умолчанию, `Csrf` проверит токен в каждом запросе. При обычном переходе по адресу токена в запросе нет, поэтому контроллер вернет ошибку `Invalid csrf token`. Убирайте `Csrf` только у действий, которые не изменяют данные. Действия `Web\Iblock` только читают данные.
 
 ## Зарегистрировать контроллер
 
@@ -179,7 +208,7 @@ return static function (RoutingConfigurator $routes)
     $routes->get('/content/photo/', [Iblock::class, 'downloadPhoto']);
     $routes->get('/content/render/view/', [Iblock::class, 'renderView']);
     $routes->get('/content/render/component/{id}/', [Iblock::class, 'renderComponent']);
-    $routes->get('/content/render/extension/{id}/', [Iblock::class, 'renderExtension']);
+    $routes->get('/content/editor/{id}/', [Iblock::class, 'renderExtension']);
     $routes->get('/content/error/{id}/', [Iblock::class, 'error']);
     $routes->get('/content/autowire/{id}/', [Iblock::class, 'autowire']);
     $routes->get('/content/service/', [Iblock::class, 'service']);
@@ -286,7 +315,7 @@ AJAX-действия без собственной настройки филь�
 
 ### Настроить AJAX-вызовы {#ajax-calls}
 
-AJAX-диспетчер находит контроллер по пространству имен из секции `controllers` и идентификатору действия. Добавьте или обновите секцию `controllers` в файле `/local/modules/my.content/.settings.php`. Сохраните остальные настройки файла:
+AJAX-диспетчер находит контроллер по пространству имен из секции `controllers` и идентификатору действия. Секция `controllers` уже есть в файле `/local/modules/my.content/.settings.php` учебного модуля. Проверьте, что ключ `defaultNamespace` указывает на пространство имен `Ajax`, и при необходимости исправьте значение. В собственном модуле добавьте секцию и сохраните остальные настройки файла:
 
 ```php
 <?php
@@ -301,6 +330,12 @@ return [
     ],
 ];
 ```
+
+{% note info "" %}
+
+`defaultNamespace` читает только AJAX-диспетчер. Команда `make:controller` эту настройку не использует: чтобы создать еще один контроллер в пространстве имен `...\Controller\Ajax`, снова передайте `-C Ajax`.
+
+{% endnote %}
 
 Идентификатор AJAX-действия имеет вид `vendor:module.ControllerName.actionName`. В примере `my:content` соответствует модулю `my.content`, `Iblock` — классу контроллера, а `ping` — методу `pingAction()` без суффикса `Action`.
 
@@ -560,7 +595,7 @@ DTO реквеста описывает входные данные, приме�
 $ php bitrix.php make:request IblockCreate -m my.content --fields=name,type,description --no-interaction
 ```
 
-Команда использует AJAX-пространство имен из `.settings.php` и создаст файл `/local/modules/my.content/lib/Infrastructure/Controller/Ajax/Request/IblockCreateRequest.php`.
+Команда создаст файл `/local/modules/my.content/lib/Infrastructure/Controller/Request/IblockCreateRequest.php` с пространством имен `My\Content\Infrastructure\Controller\Request`. Команда не читает `defaultNamespace` из `.settings.php` и не помещает DTO в подкаталог `Ajax`.
 
 Сгенерированное содержимое уже подходит для передачи данных в действие. Чтобы добавить валидацию, дополните файл атрибутами `NotEmpty` и `Length`, как в примере ниже.
 
@@ -569,7 +604,7 @@ $ php bitrix.php make:request IblockCreate -m my.content --fields=name,type,desc
 ```php
 <?php
 
-namespace My\Content\Infrastructure\Controller\Ajax\Request;
+namespace My\Content\Infrastructure\Controller\Request;
 
 use Bitrix\Main\Validation\Rule\Length;
 use Bitrix\Main\Validation\Rule\NotEmpty;
@@ -598,10 +633,10 @@ final class IblockCreateRequest
 }
 ```
 
-Зарегистрируйте DTO в контроллере через `getAutoWiredParameters()`:
+Зарегистрируйте DTO в контроллере `Ajax\Iblock` через `getAutoWiredParameters()`:
 
 ```php
-use My\Content\Infrastructure\Controller\Ajax\Request\IblockCreateRequest;
+use My\Content\Infrastructure\Controller\Request\IblockCreateRequest;
 
 final class Iblock extends Controller
 {
@@ -664,7 +699,7 @@ BX.ajax.runAction('my:content.Iblock.create', {
 
 ## Респонсы
 
-Действие контроллера возвращает объект [`Bitrix\Main\HttpResponse`](../api-reference/main/http-response/index.md) или один из готовых классов ответа: `Json`, `AjaxJson`, `Component`, `File`, `BFile`, `ResizedImage`, `Redirect`, `Zip\Archive`. Назначение каждого класса, параметры конструктора и формат ответа описаны в статье [Request и Response](request-response.md#response-formats). Кроме них, в пространстве имен `Bitrix\Main\Engine\Response` есть классы `HtmlContent`, `OpenDesktopApp` и `OpenMobileApp`.
+Действие контроллера возвращает объект [`Bitrix\Main\HttpResponse`](../api-reference/main/http-response/index.md) или один из готовых классов ответа: `Json`, [`AjaxJson`](../api-reference/main/engine/response/ajax-json/index.md), `Component`, `File`, `BFile`, `ResizedImage`, `Redirect`, `Zip\Archive`. Назначение каждого класса, параметры конструктора и формат ответа описаны в статье [Request и Response](request-response.md#response-formats). Кроме них, в пространстве имен `Bitrix\Main\Engine\Response` есть классы `HtmlContent`, `OpenDesktopApp` и `OpenMobileApp`.
 
 Добавьте методы из примеров раздела в `/local/modules/my.content/lib/Infrastructure/Controller/Web/Iblock.php`. Маршруты для проверки уже [добавлены](#http-route) в `/local/routes/web.php`.
 
@@ -720,7 +755,6 @@ final class Iblock extends Controller
 {
     // ...
 
-    #[\Bitrix\Main\Engine\ActionFilter\Attribute\Rule\Authentication]
     public function downloadPhotoAction(CurrentUser $user): ?BFile
     {
         $user = UserTable::getList([
@@ -758,7 +792,6 @@ final class Iblock extends Controller
 {
     // ...
 
-    #[\Bitrix\Main\Engine\ActionFilter\Attribute\Rule\Authentication]
     public function resizePhotoAction(CurrentUser $user): ?ResizedImage
     {
         $user = UserTable::getList([
@@ -856,7 +889,11 @@ return $this->renderView('content/index', [
 
 -  `$template` — название шаблона компонента,
 
--  `$params` — ассоциативный массив параметров для передачи в компонент.
+-  `$params` — ассоциативный массив параметров для передачи в компонент,
+
+-  `$withSiteTemplate` — подключать ли общий шаблон сайта,
+
+-  `$siteTemplateId` — идентификатор шаблона сайта.
 
 ```php
 final class Iblock extends Controller
@@ -951,19 +988,46 @@ final class Iblock extends Controller
 }
 ```
 
-Откройте URL в браузере:
+Метод `renderExtension()` выводит на страницу пустой контейнер и подключает расширение. Когда страница загрузится, система вызовет функцию из настройки `controllerEntrypoint` расширения и передаст ей два аргумента:
 
-```text
-http://localhost/content/render/extension/1/
+-  `selector` — CSS-селектор контейнера,
+
+-  `params` — массив параметров из второго аргумента `renderExtension()`.
+
+Расширение `my.content.iblock.editor` есть в учебном модуле. При установке модуль копирует его в `/local/js/my/content/iblock/editor/`. Точка входа `MyContent.Iblock.Editor.render` находит контейнер по селектору и выводит в него `iblockId` из параметров контроллера. Код точки входа находится в файле `/local/js/my/content/iblock/editor/src/editor.js`:
+
+```javascript
+(function () {
+    window.MyContent = window.MyContent || {};
+    window.MyContent.Iblock = window.MyContent.Iblock || {};
+    window.MyContent.Iblock.Editor = window.MyContent.Iblock.Editor || {};
+
+    window.MyContent.Iblock.Editor.render = function (selector, params) {
+        const container = document.querySelector(selector);
+        if (!container)
+        {
+            return;
+        }
+
+        const iblockId = params && params.iblockId ? params.iblockId : '';
+        container.textContent = 'Iblock editor: ' + String(iblockId);
+    };
+})();
 ```
 
-Контроллер вернет страницу, на которой подключено JS-расширение `my.content.iblock.editor`. В конце страницы появится текст `Iblock editor: 1`.
+В браузер загружается собранный файл `dist/editor.bundle.js`. Маршрут `/content/editor/{id}/` для действия `renderExtension` уже добавлен в `/local/routes/web.php`. Откройте URL в браузере:
 
-Если открыть URL `http://localhost/content/render/extension/2/`, текст изменится на `Iblock editor: 2`. Так можно проверить, что значение из маршрута передано в метод контроллера и использовано в расширении.
+```text
+http://localhost/content/editor/1/
+```
 
-Если страница пустая, проверьте, что при установке модуля расширение скопировалось в `/local/js/my/content/iblock/editor/`, в браузер загрузилась актуальная версия файла `dist/editor.bundle.js` и в консоли нет JavaScript-ошибок. В учебном расширении скрипт сам создает контейнер, если страница от `renderExtension()` открылась без `body`.
+Контроллер вернет страницу, на которой подключено JS-расширение `my.content.iblock.editor`. В контейнере появится текст `Iblock editor: 1`.
 
-При сборке расширения запись файла скрипта в `config.php` формируется автоматически. Точку входа `controllerEntrypoint` укажите вручную:
+Если открыть URL `http://localhost/content/editor/2/`, текст изменится на `Iblock editor: 2`. Так можно проверить, что значение из маршрута передано в метод контроллера, а из него — в расширение.
+
+Если текст не появился, проверьте, что при установке модуля расширение скопировалось в `/local/js/my/content/iblock/editor/`, в браузер загрузилась актуальная версия файла `dist/editor.bundle.js` и в консоли нет JavaScript-ошибок.
+
+При сборке расширения запись файла скрипта в `config.php` формируется автоматически. Точку входа `controllerEntrypoint` укажите вручную в `/local/js/my/content/iblock/editor/config.php`:
 
 ```php
 <?php
@@ -977,8 +1041,6 @@ return [
     'controllerEntrypoint' => 'MyContent.Iblock.Editor.render',
 ];
 ```
-
-Расширение `my.content.iblock.editor` есть в учебном модуле.
 
 {% note info "" %}
 
@@ -1024,7 +1086,8 @@ final class Iblock extends Controller
     "errors": [
         {
             "message": "Iblock id is required",
-            "code": "IBLOCK_ID_REQUIRED"
+            "code": "IBLOCK_ID_REQUIRED",
+            "customData": null
         }
     ]
 }
@@ -1271,12 +1334,12 @@ http://localhost/content/service/
         │   ├── Web/
         │   │   └── Iblock.php
         │   │       # HTTP-действия и автоваринг IblockData
-        │   └── Ajax/
-        │       ├── Iblock.php
-        │       │   # AJAX-действия и автоваринг IblockCreateRequest
-        │       └── Request/
-        │           └── IblockCreateRequest.php
-        │               # DTO входных данных для createAction()
+        │   ├── Ajax/
+        │   │   └── Iblock.php
+        │   │       # AJAX-действия и автоваринг IblockCreateRequest
+        │   └── Request/
+        │       └── IblockCreateRequest.php
+        │           # DTO входных данных для createAction()
         ├── Service/
         │   └── IblockService.php
         │       # Получение данных инфоблока

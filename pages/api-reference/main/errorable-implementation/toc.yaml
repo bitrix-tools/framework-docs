@@ -1,0 +1,11 @@
+title: ErrorableImplementation
+href: index.md
+items:
+  - name: Обзор трейта
+    href: index.md
+  - name: Проверить, есть ли ошибки
+    href: has-errors.md
+  - name: Получить ошибки
+    href: get-errors.md
+  - name: Найти ошибку по коду
+    href: get-error-by-code.md

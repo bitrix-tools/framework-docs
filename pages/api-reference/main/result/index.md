@@ -32,7 +32,7 @@ description: Класс Bitrix\Main\Result хранит признак успе�
 | [getError](get-error.md) | Возвращает первую ошибку | |
 | [getErrors](get-errors.md) | Возвращает массив ошибок | |
 | [getErrorMessages](get-error-messages.md) | Возвращает массив текстов ошибок | |
-| [getErrorCollection](get-error-collection.md) | Возвращает коллекцию ошибок | 15.5.9 |
+| [getErrorCollection](get-error-collection.md) | Возвращает коллекцию ошибок. В коллекции можно найти ошибку по коду методом [ErrorCollection::getErrorByCode](../error-collection/get-error-by-code.md) | 15.5.9 |
 | [setData](set-data.md) | Сохраняет данные результата | |
 | [getData](get-data.md) | Возвращает данные результата | 14.0.6 |
 

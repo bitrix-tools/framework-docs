@@ -1,0 +1,19 @@
+title: UrlManager
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить объект
+    href: get-instance.md
+  - name: Построить адрес действия
+    href: create.md
+  - name: Построить адрес действия контроллера
+    href: create-by-controller.md
+  - name: Построить адрес действия контроллера компонента
+    href: create-by-component-controller.md
+  - name: Построить адрес действия компонента
+    href: create-by-bitrix-component.md
+  - name: Получить адрес точки входа
+    href: get-end-point.md
+  - name: Получить схему и хост сайта
+    href: get-host-url.md

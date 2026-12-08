@@ -1,0 +1,7 @@
+title: HttpMethod
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить, разрешен ли метод POST
+    href: contains-post-method.md

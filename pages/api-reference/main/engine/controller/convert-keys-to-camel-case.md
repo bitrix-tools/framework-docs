@@ -56,3 +56,4 @@ echo json_encode($data);
 ## Смотрите также
 
 - [Action::convertKeysToCamelCase](../action/convert-keys-to-camel-case.md)
+- [Converter::toJson](../response/converter/to-json.md)
