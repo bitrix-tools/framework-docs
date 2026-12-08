@@ -52,4 +52,4 @@ Configuration::wnc();
 ## Смотрите также
 
 - [Configuration::saveConfiguration](save-configuration.md)
-- [Перенос настроек в конфигурационный файл](../../../../framework/settings.md#создать-конфигурационный-файл)
+- [Перенос настроек в конфигурационный файл](../../../../framework/settings.md#wnc)
