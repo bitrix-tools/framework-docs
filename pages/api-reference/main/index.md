@@ -67,6 +67,15 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Loc](localization/loc/index.md) | `Bitrix\Main\Localization` | Загружает фразы языковых файлов и возвращает фразы по коду |
 | [LocalizableMessageInterface](localization/localizable-message-interface/index.md) | `Bitrix\Main\Localization` | Описывает сообщение, которое возвращает текст на заданном языке |
 | [LanguageTable](localization/language-table/index.md) | `Bitrix\Main\Localization` | Читает языки интерфейса через ORM |
+| [AbstractMessage](messenger/entity/abstract-message/index.md) | `Bitrix\Main\Messenger\Entity` | Отправляет сообщение в очередь, служит базовым классом сообщений |
+| [DelayParam](messenger/entity/processing-param/delay-param/index.md) | `Bitrix\Main\Messenger\Entity\ProcessingParam` | Откладывает обработку сообщения очереди на заданное время |
+| [ItemIdParam](messenger/entity/processing-param/item-id-param/index.md) | `Bitrix\Main\Messenger\Entity\ProcessingParam` | Помечает сообщение очереди идентификатором объекта |
+| [Numerator](numerator/numerator/index.md) | `Bitrix\Main\Numerator` | Создает, сохраняет и загружает нумератор, выдает номера по шаблону |
+| [Hashable](numerator/hashable/index.md) | `Bitrix\Main\Numerator` | Сообщает нумератору хеш счетчика, например идентификатор компании |
+| [NumberGenerator](numerator/generator/number-generator/index.md) | `Bitrix\Main\Numerator\Generator` | Подставляет значение слова в шаблон номера, служит базовым классом генераторов |
+| [SequentNumberGenerator](numerator/generator/sequent-number-generator/index.md) | `Bitrix\Main\Numerator\Generator` | Подставляет в номер число из счетчика нумератора |
+| [DynamicConfigurable](numerator/generator/contract/dynamic-configurable/index.md) | `Bitrix\Main\Numerator\Generator\Contract` | Принимает в генератор данные объекта, для которого выдают номер |
+| [NumeratorTable](numerator/model/numerator-table/index.md) | `Bitrix\Main\Numerator\Model` | Хранит нумераторы через ORM, читает их списком и по коду |
 | [DataManager](orm/data/data-manager/index.md) | `Bitrix\Main\ORM\Data` | Описывает таблицу и поля ORM, выбирает, добавляет, изменяет и удаляет записи, служит базовым классом таблиц |
 | [Result](orm/data/result/index.md) | `Bitrix\Main\ORM\Data` | Хранит результат операции ORM и объект записи, предупреждает о непрочитанных ошибках |
 | [AddResult](orm/data/add-result/index.md) | `Bitrix\Main\ORM\Data` | Хранит результат добавления записи ORM и ее первичный ключ |

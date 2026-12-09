@@ -79,7 +79,7 @@ Laravel и Yii запускают задачи через системный cro
 
 Очередь в Bitrix Framework состоит из трех частей:
 
--  сообщение — объект класса-наследника `\Bitrix\Main\Messenger\Entity\AbstractMessage` с методом `send()`, который отправляет сообщение в очередь с переданным именем,
+-  сообщение — объект класса-наследника [`\Bitrix\Main\Messenger\Entity\AbstractMessage`](../api-reference/main/messenger/entity/abstract-message/index.md) с методом `send()`, который отправляет сообщение в очередь с переданным именем,
 
 -  обработчик — класс-наследник `\Bitrix\Main\Messenger\Receiver\AbstractReceiver`,
 

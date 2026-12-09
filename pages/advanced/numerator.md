@@ -5,7 +5,7 @@ description: 'Нумератор Bitrix Framework: класс Bitrix\Main\Numera
 
 Нумератор генерирует номера по шаблону — например, номера документов, счетов или заказов. В шаблоне используются служебные слова `{NUMBER}`, `{YEAR}`, `{RANDOM}` и другие. Нумератор хранит настройки и счетчики в базе данных, поэтому номера продолжаются между запросами. Одновременные вызовы `getNext` для одного счетчика получают разные номера.
 
-Все методы нумератора — в классе `\Bitrix\Main\Numerator\Numerator` модуля `main`. Подключать модуль не нужно.
+Все методы нумератора — в классе [`\Bitrix\Main\Numerator\Numerator`](../api-reference/main/numerator/numerator/index.md) модуля `main`. Подключать модуль не нужно.
 
 Нумератор [создают и сохраняют](#create) один раз. При выдаче номера нумератор [загружают](#load) по идентификатору или [символьному коду](#load-by-code) и [получают номер](#issue-number) методом `getNext`.
 
@@ -64,7 +64,7 @@ $templateWords = Numerator::getTemplateWordsForType();
 || `DateNumberGenerator` |`{DAY}` — день месяца в момент генерации номера с ведущим нулем, например `01` или `23`
 `{MONTH}` — месяц в момент генерации номера с ведущим нулем, например `03` или `11`
 `{YEAR}` — год в момент генерации номера из четырех цифр ||
-|| `SequentNumberGenerator` | `{NUMBER}` — последовательный номер из счетчика нумератора ||
+|| [`SequentNumberGenerator`](../api-reference/main/numerator/generator/sequent-number-generator/index.md) | `{NUMBER}` — последовательный номер из счетчика нумератора ||
 || `PrefixNumberGenerator` | `{PREFIX}` — фиксированный текст, который задан в настройках ||
 |#
 
@@ -559,7 +559,7 @@ echo $numerator->getNext('A') . PHP_EOL;
 
 Хеш передают тремя способами:
 
--  вторым параметром метода `load` — объект, который реализует интерфейс `\Bitrix\Main\Numerator\Hashable`. Метод `getHash` объекта возвращает строку хеша,
+-  вторым параметром метода `load` — объект, который реализует интерфейс [`\Bitrix\Main\Numerator\Hashable`](../api-reference/main/numerator/hashable/index.md). Метод `getHash` объекта возвращает строку хеша,
 
    ```php
    use Bitrix\Main\Numerator\Numerator;
@@ -628,7 +628,7 @@ if (!$result->isSuccess())
 
 ### Зарегистрировать класс в событии
 
-Зарегистрируйте класс генератора в событии `onNumberGeneratorsClassesCollect` при [установке модуля](../get-started/create-module.md#install-index) методом [`EventManager::registerEventHandler()`](../api-reference/main/event-manager/register-event-handler.md). Обработчик — метод `onGeneratorClassesCollect`, он уже реализован в базовом классе `\Bitrix\Main\Numerator\Generator\NumberGenerator`.
+Зарегистрируйте класс генератора в событии `onNumberGeneratorsClassesCollect` при [установке модуля](../get-started/create-module.md#install-index) методом [`EventManager::registerEventHandler()`](../api-reference/main/event-manager/register-event-handler.md). Обработчик — метод `onGeneratorClassesCollect`, он уже реализован в базовом классе [`\Bitrix\Main\Numerator\Generator\NumberGenerator`](../api-reference/main/numerator/generator/number-generator/index.md).
 
 Передайте полное имя класса с пространством имен. Нумератор не подключит генератор, если класс не найден или не унаследован от `NumberGenerator`.
 
@@ -674,7 +674,7 @@ EventManager::getInstance()->registerEventHandler(
 
    -  `validateConfig` — получает всю конфигурацию нумератора и возвращает объект [`\Bitrix\Main\Result`](../api-reference/main/result/index.md). Ошибки из него вернет метод `setConfig` нумератора.
 
-4. Если генератору нужны данные объекта, для которого выдают номер, реализуйте интерфейс `\Bitrix\Main\Numerator\Generator\Contract\DynamicConfigurable` и его метод `setDynamicConfig`. Метод получает [контекст](#context), переданный в нумератор, и записывает нужные значения в свойства генератора.
+4. Если генератору нужны данные объекта, для которого выдают номер, реализуйте интерфейс [`\Bitrix\Main\Numerator\Generator\Contract\DynamicConfigurable`](../api-reference/main/numerator/generator/contract/dynamic-configurable/index.md) и его метод `setDynamicConfig`. Метод получает [контекст](#context), переданный в нумератор, и записывает нужные значения в свойства генератора.
 
 Базовый класс `NumberGenerator` содержит вспомогательные методы для генератора:
 

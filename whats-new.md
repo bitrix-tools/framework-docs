@@ -23,6 +23,7 @@ title: Что нового
 #### 9 декабря
 
 - Добавили статью [Разработка с ИИ-агентами](./pages/get-started/ai-agents.md) — описали набор правил Bitrix Best Practice для ИИ-агентов, его установку и связь тем правил со статьями документации.
+- Добавили в [справочник API](./pages/api-reference/main/index.md) девять классов модуля main. Messenger — AbstractMessage, ItemIdParam, DelayParam. Нумератор — Numerator, NumberGenerator, SequentNumberGenerator, NumeratorTable, Hashable, DynamicConfigurable.
 
 #### 8 декабря
 

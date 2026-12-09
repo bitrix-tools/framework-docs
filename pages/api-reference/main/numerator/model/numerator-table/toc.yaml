@@ -1,0 +1,13 @@
+title: NumeratorTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить нумераторы по типу
+    href: get-numerator-list.md
+  - name: Получить идентификатор нумератора по коду
+    href: get-id-by-code.md
+  - name: Получить конфигурацию нумератора
+    href: load-settings.md
+  - name: Сохранить запись нумератора
+    href: save-numerator.md

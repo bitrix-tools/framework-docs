@@ -1,0 +1,17 @@
+title: NumberGenerator
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Подставить значения в шаблон
+    href: parse-template.md
+  - name: Подставить значения для предпросмотра
+    href: parse-template-for-preview.md
+  - name: Получить служебные слова генератора
+    href: get-template-words-for-parse.md
+  - name: Получить подписи служебных слов
+    href: get-template-words-settings.md
+  - name: Получить тип нумератора для генератора
+    href: get-available-for-type.md
+  - name: Получить ключ настроек генератора
+    href: get-type.md

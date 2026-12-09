@@ -1,0 +1,11 @@
+title: AbstractMessage
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Отправить сообщение в очередь
+    href: send.md
+  - name: Создать сообщение из сохраненных данных
+    href: create-from-data.md
+  - name: Получить данные сообщения для JSON
+    href: json-serialize.md

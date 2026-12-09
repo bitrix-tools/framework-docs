@@ -1,0 +1,13 @@
+title: DelayParam
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать параметр с задержкой в секундах
+    href: construct.md
+  - name: Создать параметр с задержкой на интервал
+    href: delay-for.md
+  - name: Создать параметр с задержкой до даты
+    href: delay-until.md
+  - name: Записать время доступности сообщения
+    href: apply-to.md

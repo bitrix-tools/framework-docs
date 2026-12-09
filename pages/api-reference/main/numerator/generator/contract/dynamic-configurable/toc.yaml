@@ -1,0 +1,7 @@
+title: DynamicConfigurable
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Принять контекст
+    href: set-dynamic-config.md

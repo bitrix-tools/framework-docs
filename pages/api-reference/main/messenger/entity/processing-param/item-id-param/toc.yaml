@@ -1,0 +1,9 @@
+title: ItemIdParam
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать параметр с идентификатором объекта
+    href: construct.md
+  - name: Записать идентификатор в сообщение
+    href: apply-to.md

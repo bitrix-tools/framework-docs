@@ -1,0 +1,19 @@
+title: SequentNumberGenerator
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Записать настройки генератора
+    href: set-config.md
+  - name: Получить настройки генератора
+    href: get-config.md
+  - name: Получить поля формы настроек
+    href: get-settings-fields.md
+  - name: Проверить конфигурацию
+    href: validate-config.md
+  - name: Посмотреть следующее значение счетчика
+    href: get-next-number.md
+  - name: Задать следующее значение счетчика
+    href: set-next-number.md
+  - name: Выбрать счетчик по хешу
+    href: set-number-hash.md

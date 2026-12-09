@@ -1,0 +1,47 @@
+title: Numerator
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать пустой нумератор
+    href: create.md
+  - name: Передать конфигурацию нумератору
+    href: set-config.md
+  - name: Сохранить нумератор
+    href: save.md
+  - name: Загрузить нумератор по идентификатору
+    href: load.md
+  - name: Загрузить нумератор по коду
+    href: load-by-code.md
+  - name: Получить следующий номер
+    href: get-next.md
+  - name: Посмотреть следующий номер
+    href: preview-next-number.md
+  - name: Проверить, есть ли в шаблоне последовательный номер
+    href: has-sequential-number.md
+  - name: Посмотреть следующее значение счетчика
+    href: preview-next-sequential-number.md
+  - name: Задать следующее значение счетчика
+    href: set-next-sequential-number.md
+  - name: Выбрать счетчик по хешу
+    href: set-hash.md
+  - name: Передать контекст генераторам
+    href: set-dynamic-config.md
+  - name: Получить конфигурацию нумератора
+    href: get-config.md
+  - name: Получить идентификатор нумератора
+    href: get-id.md
+  - name: Изменить нумератор
+    href: update.md
+  - name: Удалить нумератор
+    href: delete.md
+  - name: Получить нумераторы по типу
+    href: get-list-by-type.md
+  - name: Получить один нумератор по типу
+    href: get-one-by-type.md
+  - name: Получить служебные слова для типа нумератора
+    href: get-template-words-for-type.md
+  - name: Получить описание полей настроек
+    href: get-settings-fields.md
+  - name: Получить ключ настроек нумератора
+    href: get-type.md

@@ -341,6 +341,65 @@ items:
         include:
           path: localization/language-table/toc.yaml
           mode: link
+  - name: Messenger
+    items:
+      - name: Entity
+        items:
+          - name: AbstractMessage
+            href: messenger/entity/abstract-message/index.md
+            include:
+              path: messenger/entity/abstract-message/toc.yaml
+              mode: link
+          - name: ProcessingParam
+            items:
+              - name: DelayParam
+                href: messenger/entity/processing-param/delay-param/index.md
+                include:
+                  path: messenger/entity/processing-param/delay-param/toc.yaml
+                  mode: link
+              - name: ItemIdParam
+                href: messenger/entity/processing-param/item-id-param/index.md
+                include:
+                  path: messenger/entity/processing-param/item-id-param/toc.yaml
+                  mode: link
+  - name: Numerator
+    items:
+      - name: Numerator
+        href: numerator/numerator/index.md
+        include:
+          path: numerator/numerator/toc.yaml
+          mode: link
+      - name: Hashable
+        href: numerator/hashable/index.md
+        include:
+          path: numerator/hashable/toc.yaml
+          mode: link
+      - name: Generator
+        items:
+          - name: NumberGenerator
+            href: numerator/generator/number-generator/index.md
+            include:
+              path: numerator/generator/number-generator/toc.yaml
+              mode: link
+          - name: SequentNumberGenerator
+            href: numerator/generator/sequent-number-generator/index.md
+            include:
+              path: numerator/generator/sequent-number-generator/toc.yaml
+              mode: link
+          - name: Contract
+            items:
+              - name: DynamicConfigurable
+                href: numerator/generator/contract/dynamic-configurable/index.md
+                include:
+                  path: numerator/generator/contract/dynamic-configurable/toc.yaml
+                  mode: link
+      - name: Model
+        items:
+          - name: NumeratorTable
+            href: numerator/model/numerator-table/index.md
+            include:
+              path: numerator/model/numerator-table/toc.yaml
+              mode: link
   - name: ORM
     items:
       - name: Data
