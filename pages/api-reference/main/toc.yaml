@@ -88,6 +88,83 @@ items:
     include:
       path: site-table/toc.yaml
       mode: link
+  - name: Access
+    items:
+      - name: AccessCode
+        href: access/access-code/index.md
+        include:
+          path: access/access-code/toc.yaml
+          mode: link
+      - name: AccessibleController
+        href: access/accessible-controller/index.md
+        include:
+          path: access/accessible-controller/toc.yaml
+          mode: link
+      - name: AccessibleItem
+        href: access/accessible-item/index.md
+        include:
+          path: access/accessible-item/toc.yaml
+          mode: link
+      - name: BaseAccessController
+        href: access/base-access-controller/index.md
+        include:
+          path: access/base-access-controller/toc.yaml
+          mode: link
+      - name: Permission
+        items:
+          - name: AccessPermissionTable
+            href: access/permission/access-permission-table/index.md
+            include:
+              path: access/permission/access-permission-table/toc.yaml
+              mode: link
+      - name: Role
+        items:
+          - name: AccessRoleRelationTable
+            href: access/role/access-role-relation-table/index.md
+            include:
+              path: access/role/access-role-relation-table/toc.yaml
+              mode: link
+          - name: AccessRoleTable
+            href: access/role/access-role-table/index.md
+            include:
+              path: access/role/access-role-table/toc.yaml
+              mode: link
+          - name: RoleDictionary
+            href: access/role/role-dictionary/index.md
+            include:
+              path: access/role/role-dictionary/toc.yaml
+              mode: link
+          - name: RoleUtil
+            href: access/role/role-util/index.md
+            include:
+              path: access/role/role-util/toc.yaml
+              mode: link
+      - name: Rule
+        items:
+          - name: AbstractRule
+            href: access/rule/abstract-rule/index.md
+            include:
+              path: access/rule/abstract-rule/toc.yaml
+              mode: link
+          - name: Factory
+            items:
+              - name: RuleControllerFactory
+                href: access/rule/factory/rule-controller-factory/index.md
+                include:
+                  path: access/rule/factory/rule-controller-factory/toc.yaml
+                  mode: link
+      - name: User
+        items:
+          - name: AccessibleUser
+            href: access/user/accessible-user/index.md
+            include:
+              path: access/user/accessible-user/toc.yaml
+              mode: link
+          - name: UserModel
+            href: access/user/user-model/index.md
+            include:
+              path: access/user/user-model/toc.yaml
+              mode: link
   - name: Config
     items:
       - name: Configuration
@@ -597,6 +674,18 @@ items:
           mode: link
   - name: Type
     items:
+      - name: Contract
+        items:
+          - name: Arrayable
+            href: type/contract/arrayable/index.md
+            include:
+              path: type/contract/arrayable/toc.yaml
+              mode: link
+          - name: Jsonable
+            href: type/contract/jsonable/index.md
+            include:
+              path: type/contract/jsonable/toc.yaml
+              mode: link
       - name: Collection
         href: type/collection/index.md
         include:
@@ -616,6 +705,21 @@ items:
         href: type/dictionary/index.md
         include:
           path: type/dictionary/toc.yaml
+          mode: link
+      - name: IRequestFilter
+        href: type/i-request-filter/index.md
+        include:
+          path: type/i-request-filter/toc.yaml
+          mode: link
+      - name: ParameterDictionary
+        href: type/parameter-dictionary/index.md
+        include:
+          path: type/parameter-dictionary/toc.yaml
+          mode: link
+      - name: RandomSequence
+        href: type/random-sequence/index.md
+        include:
+          path: type/random-sequence/toc.yaml
           mode: link
   - name: UI
     items:
@@ -645,6 +749,23 @@ items:
           mode: link
   - name: Web
     items:
+      - name: Cookie
+        href: web/cookie/index.md
+        include:
+          path: web/cookie/toc.yaml
+          mode: link
+      - name: DOM
+        items:
+          - name: Document
+            href: web/dom/document/index.md
+            include:
+              path: web/dom/document/toc.yaml
+              mode: link
+          - name: StyleInliner
+            href: web/dom/style-inliner/index.md
+            include:
+              path: web/dom/style-inliner/toc.yaml
+              mode: link
       - name: HttpClient
         href: web/http-client/index.md
         include:
@@ -667,13 +788,45 @@ items:
             include:
               path: web/http/etag/toc.yaml
               mode: link
+          - name: Request
+            href: web/http/request/index.md
+            include:
+              path: web/http/request/toc.yaml
+              mode: link
+      - name: IpAddress
+        href: web/ip-address/index.md
+        include:
+          path: web/ip-address/toc.yaml
+          mode: link
       - name: Json
         href: web/json/index.md
         include:
           path: web/json/toc.yaml
+          mode: link
+      - name: JWT
+        href: web/jwt/index.md
+        include:
+          path: web/jwt/toc.yaml
+          mode: link
+      - name: MimeType
+        href: web/mime-type/index.md
+        include:
+          path: web/mime-type/toc.yaml
           mode: link
       - name: Uri
         href: web/uri/index.md
         include:
           path: web/uri/toc.yaml
           mode: link
+      - name: UserAgent
+        items:
+          - name: Browser
+            href: web/user-agent/browser/index.md
+            include:
+              path: web/user-agent/browser/toc.yaml
+              mode: link
+          - name: DeviceType
+            href: web/user-agent/device-type/index.md
+            include:
+              path: web/user-agent/device-type/toc.yaml
+              mode: link

@@ -1,0 +1,47 @@
+title: Document
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Разобрать HTML в документ
+    href: load-html.md
+  - name: Собрать HTML документа или узла
+    href: save-html.md
+  - name: Получить движок поиска узлов
+    href: get-query-engine.md
+  - name: Задать движок поиска узлов
+    href: set-query-engine.md
+  - name: Получить парсер документа
+    href: get-parser.md
+  - name: Задать парсер документа
+    href: set-parser.md
+  - name: Перенести узел в документ
+    href: adopt-node.md
+  - name: Создать элемент
+    href: create-element.md
+  - name: Создать атрибут
+    href: create-attribute.md
+  - name: Создать комментарий
+    href: create-comment.md
+  - name: Создать текстовый узел
+    href: create-text-node.md
+  - name: Создать фрагмент документа
+    href: create-document-fragment.md
+  - name: Найти элемент по id
+    href: get-element-by-id.md
+  - name: Найти первый элемент по классу
+    href: get-element-by-class-name.md
+  - name: Найти элементы по атрибуту name
+    href: get-elements-by-name.md
+  - name: Найти элементы по значению атрибута
+    href: get-elements-by-attr.md
+  - name: Найти элементы по тегу
+    href: get-elements-by-tag-name.md
+  - name: Найти элементы по классу
+    href: get-elements-by-class-name.md
+  - name: Получить корневой элемент HTML
+    href: get-document-element.md
+  - name: Получить элемент HEAD
+    href: get-head.md
+  - name: Получить элемент BODY
+    href: get-body.md

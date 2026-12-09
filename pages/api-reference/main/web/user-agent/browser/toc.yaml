@@ -1,0 +1,25 @@
+title: Browser
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект браузера
+    href: construct.md
+  - name: Определить браузер по User-Agent
+    href: detect.md
+  - name: Получить название браузера
+    href: get-name.md
+  - name: Задать название браузера
+    href: set-name.md
+  - name: Получить платформу
+    href: get-platform.md
+  - name: Задать платформу
+    href: set-platform.md
+  - name: Получить тип устройства
+    href: get-device-type.md
+  - name: Задать тип устройства
+    href: set-device-type.md
+  - name: Получить строку User-Agent
+    href: get-user-agent.md
+  - name: Задать строку User-Agent
+    href: set-user-agent.md

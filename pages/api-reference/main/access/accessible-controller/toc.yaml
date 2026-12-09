@@ -1,0 +1,19 @@
+title: AccessibleController
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Проверить право по идентификаторам пользователя и объекта
+    href: can.md
+  - name: Создать контроллер доступа
+    href: construct.md
+  - name: Получить модель пользователя
+    href: get-user.md
+  - name: Получить фильтр доступных записей
+    href: get-entity-filter.md
+  - name: Проверить право по идентификатору объекта
+    href: check-by-item-id.md
+  - name: Проверить право для модели объекта
+    href: check.md
+  - name: Проверить несколько действий
+    href: batch-check.md

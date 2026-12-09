@@ -24,6 +24,7 @@ title: Что нового
 
 - Добавили статью [Разработка с ИИ-агентами](./pages/get-started/ai-agents.md) — описали набор правил Bitrix Best Practice для ИИ-агентов, его установку и связь тем правил со статьями документации.
 - Добавили в [справочник API](./pages/api-reference/main/index.md) девять классов модуля main. Messenger — AbstractMessage, ItemIdParam, DelayParam. Нумератор — Numerator, NumberGenerator, SequentNumberGenerator, NumeratorTable, Hashable, DynamicConfigurable.
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 27 классов модуля main. Система прав Access — AccessCode, AccessibleController, AccessibleItem, AccessibleUser, BaseAccessController, UserModel, AbstractRule, RuleControllerFactory, AccessPermissionTable, AccessRoleTable, AccessRoleRelationTable, RoleDictionary, RoleUtil. Type — Arrayable, Jsonable, IRequestFilter, ParameterDictionary, RandomSequence. Web — Cookie, IpAddress, JWT, MimeType, Http\Request, DOM\Document, StyleInliner, UserAgent\Browser, DeviceType.
 
 #### 8 декабря
 

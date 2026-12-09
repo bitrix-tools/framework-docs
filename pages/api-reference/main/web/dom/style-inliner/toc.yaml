@@ -1,0 +1,13 @@
+title: StyleInliner
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Перенести стили в документе
+    href: inline-document.md
+  - name: Перенести стили в строке HTML
+    href: inline-html.md
+  - name: Получить стили элемента
+    href: get-style.md
+  - name: Записать стили элемента
+    href: set-style.md

@@ -24,6 +24,19 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Request](request/index.md) | `Bitrix\Main` | Задает общие методы запроса: запрошенная страница, административный раздел, AJAX-запрос, фильтры параметров |
 | [HttpRequest](http-request/index.md) | `Bitrix\Main` | Читает параметры GET и POST, cookie, файлы, заголовки, тело JSON и метод HTTP-запроса |
 | [SiteTable](site-table/index.md) | `Bitrix\Main` | Читает сайты через ORM, находит сайт по домену и возвращает сайт и язык по умолчанию |
+| [AccessCode](access/access-code/index.md) | `Bitrix\Main\Access` | Разбирает код доступа вида `U1` или `DR15` на тип объекта, префикс и идентификатор, проверяет формат кода |
+| [AccessibleController](access/accessible-controller/index.md) | `Bitrix\Main\Access` | Описывает контроллер доступа. Проверяет право пользователя на действие с объектом, возвращает модель пользователя и фильтр доступных записей |
+| [AccessibleItem](access/accessible-item/index.md) | `Bitrix\Main\Access` | Описывает объект, доступ к которому проверяет контроллер доступа: создает объект по идентификатору и возвращает идентификатор |
+| [BaseAccessController](access/base-access-controller/index.md) | `Bitrix\Main\Access` | Проверяет право пользователя на действие с объектом через классы правил и строит фильтр доступных записей. Свой контроллер доступа пишут наследником |
+| [AccessPermissionTable](access/permission/access-permission-table/index.md) | `Bitrix\Main\Access\Permission` | Задает основу ORM-класса прав ролей. Не дает разрешить право при запрещенном родителе и запрещает дочерние права при запрете родителя |
+| [AccessRoleRelationTable](access/role/access-role-relation-table/index.md) | `Bitrix\Main\Access\Role` | Задает основу ORM-класса связей ролей. Связывает роль с кодом доступа пользователя, отдела или группы |
+| [AccessRoleTable](access/role/access-role-table/index.md) | `Bitrix\Main\Access\Role` | Задает основу ORM-класса ролей. Хранит идентификатор и название роли |
+| [RoleDictionary](access/role/role-dictionary/index.md) | `Bitrix\Main\Access\Role` | Задает основу словаря ролей модуля. Переводит код системной роли в название на языке интерфейса |
+| [RoleUtil](access/role/role-util/index.md) | `Bitrix\Main\Access\Role` | Управляет ролями подсистемы прав модуля. Создает и удаляет роли, назначает их кодам доступа и сохраняет права роли |
+| [AbstractRule](access/rule/abstract-rule/index.md) | `Bitrix\Main\Access\Rule` | Задает основу правила, которое решает, разрешено ли пользователю одно действие с объектом. Свое правило пишут наследником, по одному классу на действие |
+| [RuleControllerFactory](access/rule/factory/rule-controller-factory/index.md) | `Bitrix\Main\Access\Rule\Factory` | Находит класс правила доступа по строке действия и создает его объект. Служит фабрикой правил по умолчанию в `BaseAccessController` |
+| [AccessibleUser](access/user/accessible-user/index.md) | `Bitrix\Main\Access\User` | Описывает пользователя, право которого проверяет контроллер доступа: возвращает идентификатор, имя, роли, отделы, коды доступа, признак администратора и значения прав |
+| [UserModel](access/user/user-model/index.md) | `Bitrix\Main\Access\User` | Описывает пользователя для проверки прав: отделы, коды доступа, признак администратора, а роли и права задает наследник |
 | [Configuration](config/configuration/index.md) | `Bitrix\Main\Config` | Читает и меняет секции конфигурационных PHP-файлов |
 | [Option](config/option/index.md) | `Bitrix\Main\Config` | Читает и меняет параметры модулей в базе данных |
 | [Cache](data/cache/index.md) | `Bitrix\Main\Data` | Кеширует данные и HTML-вывод в файлах, Redis или Memcache |
@@ -109,20 +122,34 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Emoji](text/emoji/index.md) | `Bitrix\Main\Text` | Заменяет эмодзи текстовыми кодами для хранения и восстанавливает их |
 | [Encoding](text/encoding/index.md) | `Bitrix\Main\Text` | Переводит строки и массивы из одной кодировки в другую |
 | [HtmlFilter](text/html-filter/index.md) | `Bitrix\Main\Text` | Экранирует специальные символы HTML |
+| [Arrayable](type/contract/arrayable/index.md) | `Bitrix\Main\Type\Contract` | Описывает объект, который отдает свои данные массивом для ответа JSON |
+| [Jsonable](type/contract/jsonable/index.md) | `Bitrix\Main\Type\Contract` | Описывает объект, который сам кодирует свои данные в строку JSON |
 | [Collection](type/collection/index.md) | `Bitrix\Main\Type` | Сортирует массивы по колонкам и работает со значениями по вложенному ключу |
 | [Date](type/date/index.md) | `Bitrix\Main\Type` | Хранит дату без времени, разбирает и форматирует ее по региональным настройкам |
 | [DateTime](type/date-time/index.md) | `Bitrix\Main\Type` | Хранит дату со временем и часовым поясом, переводит время сервера во время пользователя |
 | [Dictionary](type/dictionary/index.md) | `Bitrix\Main\Type` | Хранит значения по ключам и дает работать с ними как с массивом |
+| [IRequestFilter](type/i-request-filter/index.md) | `Bitrix\Main\Type` | Описывает фильтр, который меняет входящие данные запроса или сервера |
+| [ParameterDictionary](type/parameter-dictionary/index.md) | `Bitrix\Main\Type` | Хранит параметры запроса, сервера и окружения только для чтения и возвращает их значения до фильтра |
+| [RandomSequence](type/random-sequence/index.md) | `Bitrix\Main\Type` | Выдает повторяемые псевдослучайные числа и строки по начальному значению |
 | [Extension](ui/extension/index.md) | `Bitrix\Main\UI` | Подключает JS-расширения и возвращает их конфигурацию и зависимости |
 | [PageNavigation](ui/page-navigation/index.md) | `Bitrix\Main\UI` | Читает номер и размер страницы из адреса, рассчитывает смещение и лимит выборки |
 | [Options](ui/filter/options/index.md) | `Bitrix\Main\UI\Filter` | Читает значения фильтра `main.ui.filter`, хранит пресеты и сохраняет настройки фильтра |
 | [Router](url-preview/router/index.md) | `Bitrix\Main\UrlPreview` | Регистрирует обработчики предпросмотра внутренних ссылок и находит обработчик по адресу |
+| [Cookie](web/cookie/index.md) | `Bitrix\Main\Web` | Описывает cookie ответа сайта: добавляет префикс к имени, берет домен из списка доменов сайтов, передает cookie на другие сайты |
+| [Document](web/dom/document/index.md) | `Bitrix\Main\Web\DOM` | Разбирает HTML в дерево узлов, ищет и меняет элементы, собирает HTML обратно |
+| [StyleInliner](web/dom/style-inliner/index.md) | `Bitrix\Main\Web\DOM` | Переносит правила CSS в атрибуты `style` элементов, например для HTML писем |
 | [HttpClient](web/http-client/index.md) | `Bitrix\Main\Web` | Отправляет HTTP-запросы к внешним сервисам, скачивает файлы, поддерживает PSR-18 и асинхронные запросы |
 | [HttpCookies](web/http-cookies/index.md) | `Bitrix\Main\Web` | Хранит cookie HTTP-клиента, разбирает заголовки `Set-Cookie` и собирает заголовок `Cookie` |
 | [HttpHeaders](web/http-headers/index.md) | `Bitrix\Main\Web` | Хранит HTTP-заголовки и статус, разбирает `Content-Type`, `Content-Disposition` и `Set-Cookie` |
 | [Etag](web/http/etag/index.md) | `Bitrix\Main\Web\Http` | Заключает тег сущности в кавычки для заголовка `ETag` и сравнивает его с заголовком `If-None-Match` |
+| [Request](web/http/request/index.md) | `Bitrix\Main\Web\Http` | Описывает исходящий HTTP-запрос PSR-7 для отправки через `HttpClient` |
+| [IpAddress](web/ip-address/index.md) | `Bitrix\Main\Web` | Хранит IP-адрес, проверяет, частный ли он и входит ли в подсеть IPv4 |
 | [Json](web/json/index.md) | `Bitrix\Main\Web` | Кодирует, разбирает и проверяет JSON |
+| [JWT](web/jwt/index.md) | `Bitrix\Main\Web` | Создает и проверяет токены JWT, подписывает данные алгоритмами HS\*, RS\* и ES256 |
+| [MimeType](web/mime-type/index.md) | `Bitrix\Main\Web` | Определяет MIME-тип по расширению, имени, содержимому файла или данным в base64, проверяет тип и приводит его к стандартному виду |
 | [Uri](web/uri/index.md) | `Bitrix\Main\Web` | Разбирает адрес на части, меняет параметры запроса, хост и путь и собирает адрес обратно |
+| [Browser](web/user-agent/browser/index.md) | `Bitrix\Main\Web\UserAgent` | Определяет браузер, платформу и тип устройства по строке User-Agent |
+| [DeviceType](web/user-agent/device-type/index.md) | `Bitrix\Main\Web\UserAgent` | Задает константы типов устройств и возвращает их названия |
 
 ## Смотрите также
 

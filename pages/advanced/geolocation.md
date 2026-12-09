@@ -198,7 +198,7 @@ class OfficeNetworkHandler extends Base
     {
         $ipAddress = new IpAddress($ip);
 
-        if (!$ipAddress->matchRange('203.0.113.0/24'))
+        if (!$ipAddress->isIPv4() || !$ipAddress->matchRange('203.0.113.0/24'))
         {
             return null;
         }

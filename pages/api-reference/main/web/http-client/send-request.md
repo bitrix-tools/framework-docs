@@ -23,7 +23,7 @@ public function sendRequest(RequestInterface $request): ResponseInterface
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| request\* | `Psr\Http\Message\RequestInterface` | Задает запрос, например объект `Bitrix\Main\Web\Http\Request` |
+| request\* | `Psr\Http\Message\RequestInterface` | Задает запрос, например объект [Bitrix\Main\Web\Http\Request](../http/request/index.md) |
 
 ## Возвращаемое значение
 

@@ -1,0 +1,25 @@
+title: MimeType
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить список MIME-типов
+    href: get-mime-type-list.md
+  - name: Получить расширение файла по MIME-типу
+    href: get-extension-by-mime-type.md
+  - name: Получить MIME-тип по расширению
+    href: get-by-file-extension.md
+  - name: Получить MIME-тип по имени файла
+    href: get-by-filename.md
+  - name: Определить MIME-тип файла на диске
+    href: get-by-file-path.md
+  - name: Определить MIME-тип по содержимому строки
+    href: get-by-content.md
+  - name: Проверить, что MIME-тип относится к изображениям
+    href: is-image.md
+  - name: Привести MIME-тип к стандартному виду
+    href: normalize.md
+  - name: Проверить формат MIME-типа
+    href: is-valid.md
+  - name: Определить MIME-тип данных в base64
+    href: get-from-base64.md

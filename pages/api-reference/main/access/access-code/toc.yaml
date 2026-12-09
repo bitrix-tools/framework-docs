@@ -1,0 +1,17 @@
+title: AccessCode
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить формат кода доступа
+    href: is-valid.md
+  - name: Разобрать код доступа
+    href: construct.md
+  - name: Получить сигнатуру кода доступа
+    href: get-signature.md
+  - name: Получить тип объекта кода доступа
+    href: get-entity-type.md
+  - name: Получить префикс кода доступа
+    href: get-entity-prefix.md
+  - name: Получить идентификатор из кода доступа
+    href: get-entity-id.md

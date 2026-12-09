@@ -1,0 +1,17 @@
+title: Request
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить цель запроса
+    href: get-request-target.md
+  - name: Задать цель запроса
+    href: with-request-target.md
+  - name: Получить метод HTTP
+    href: get-method.md
+  - name: Сменить метод HTTP
+    href: with-method.md
+  - name: Получить URI запроса
+    href: get-uri.md
+  - name: Сменить URI запроса
+    href: with-uri.md

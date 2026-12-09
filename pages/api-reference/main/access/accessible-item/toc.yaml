@@ -1,0 +1,9 @@
+title: AccessibleItem
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Создать объект по идентификатору
+    href: create-from-id.md
+  - name: Получить идентификатор объекта
+    href: get-id.md

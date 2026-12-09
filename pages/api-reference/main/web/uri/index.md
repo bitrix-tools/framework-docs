@@ -24,7 +24,7 @@ description: Класс Bitrix\Main\Web\Uri разбирает адрес на �
 - Методы `set*`, [addParams](add-params.md), [deleteParams](delete-params.md), [toAbsolute](to-absolute.md) и [resolveRelativeUri](resolve-relative-uri.md) меняют сам объект и возвращают его.
 - Методы `with*` из PSR-7 не меняют объект и возвращают измененную копию.
 
-Методы `addParams` и `clearParams` класса [PageNavigation](../../ui/page-navigation/index.md) принимают и возвращают объект `Uri`. PSR-7-запрос `Bitrix\Main\Web\Http\Request` хранит адрес как `UriInterface`. Методы `HttpClient`, например `get` и `post`, принимают адрес строкой, объект `Uri` PHP приведет к строке.
+Методы `addParams` и `clearParams` класса [PageNavigation](../../ui/page-navigation/index.md) принимают и возвращают объект `Uri`. PSR-7-запрос [Request](../http/request/index.md) хранит адрес как `UriInterface`. Методы `HttpClient`, например `get` и `post`, принимают адрес строкой, объект `Uri` PHP приведет к строке.
 
 {% note warning "" %}
 
@@ -75,4 +75,5 @@ description: Класс Bitrix\Main\Web\Uri разбирает адрес на �
 ## Смотрите также
 
 - [HTTP-клиент](../../../../advanced/http-client.md)
+- [IpAddress::createByUri](../ip-address/create-by-uri.md)
 - [PageNavigation](../../ui/page-navigation/index.md)

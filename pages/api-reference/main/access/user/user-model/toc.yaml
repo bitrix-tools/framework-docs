@@ -1,0 +1,25 @@
+title: UserModel
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать модель пользователя
+    href: create-from-id.md
+  - name: Получить роли пользователя
+    href: get-roles.md
+  - name: Получить значение права
+    href: get-permission.md
+  - name: Получить идентификатор пользователя
+    href: get-user-id.md
+  - name: Задать идентификатор пользователя
+    href: set-user-id.md
+  - name: Получить имя пользователя
+    href: get-name.md
+  - name: Получить отделы пользователя
+    href: get-user-departments.md
+  - name: Проверить, администратор ли пользователь
+    href: is-admin.md
+  - name: Получить коды доступа пользователя
+    href: get-access-codes.md
+  - name: Определить связь с другим пользователем
+    href: get-subordinate.md

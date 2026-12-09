@@ -34,8 +34,9 @@ public function setPrivateIp($value)
 ## Особенности
 
 - Если запрет включен, клиент определяет IP-адрес хоста функцией `gethostbyname` до подключения и подключается к этому адресу. Метод [getPeerAddress](get-peer-address.md) возвращает его.
-- Если адрес частный, запрос возвращает `false`, а [getError](get-error.md) возвращает ошибку с ключом `PRIVATE_IP`. Ту же ошибку клиент вернет для хоста, который не удалось найти в DNS, и для хоста только с IPv6-адресом.
+- Если адрес частный или служебный, запрос возвращает `false`, а [getError](get-error.md) возвращает ошибку с ключом `PRIVATE_IP`. Ту же ошибку клиент вернет для хоста, который не удалось найти в DNS, и для хоста только с IPv6-адресом.
 - Через прокси клиент подключается к прокси, а не к найденному адресу.
+- Адрес проверяет метод [IpAddress::isPrivate](../ip-address/is-private.md). Список запрещенных диапазонов приведен на его странице. С версии main 26.1200.0 в него входит и `100.64.0.0/10`.
 
 ## Примеры
 
@@ -59,3 +60,4 @@ echo var_export($result, true) . ' ' . implode(',', array_keys($client->getError
 ## Смотрите также
 
 - [HttpClient::getPeerAddress](get-peer-address.md)
+- [IpAddress::isPrivate](../ip-address/is-private.md)

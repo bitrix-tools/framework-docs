@@ -1,0 +1,7 @@
+title: RuleControllerFactory
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать правило по действию
+    href: create-from-action.md

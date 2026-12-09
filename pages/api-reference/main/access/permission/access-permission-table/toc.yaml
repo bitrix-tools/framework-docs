@@ -1,0 +1,11 @@
+title: AccessPermissionTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить поля права роли
+    href: check-fields.md
+  - name: Добавить несколько прав ролей
+    href: add-multi.md
+  - name: Изменить несколько прав ролей
+    href: update-multi.md
