@@ -74,6 +74,8 @@ items:
         href: /pages/get-started/create-module.md
       - name: Создание контроллера
         href: /pages/get-started/create-controller.md
+      - name: Разработка с ИИ-агентами
+        href: /pages/get-started/ai-agents.md
       - name: Что дальше
         href: /pages/get-started/next-steps.md
 

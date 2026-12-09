@@ -20,6 +20,10 @@ title: Что нового
 
 ### 2026
 
+#### 9 декабря
+
+- Добавили статью [Разработка с ИИ-агентами](./pages/get-started/ai-agents.md) — описали набор правил Bitrix Best Practice для ИИ-агентов, его установку и связь тем правил со статьями документации.
+
 #### 8 декабря
 
 - Добавили в [справочник API](./pages/api-reference/main/index.md) 30 классов модуля main: TaggedCache, HttpRequest, Request, SiteTable, Signer, Errorable, ErrorableImplementation, LanguageTable, Dictionary, Snippet, IO\Directory, UrlManager, HttpMethod, ExactParameter, Response\Json, AjaxJson, Converter, DataType\Page, ORM\Data\Result, AddResult, UpdateResult, DeleteByFilterTrait, ORM\EventResult, ScalarField, FieldError, EnumField, ArrayField, OneToMany, EntityObject, Collection. Сгруппировали меню справочника по пространствам имен.
