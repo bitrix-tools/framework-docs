@@ -63,7 +63,12 @@ $ php bitrix.php list
 -  `main:feature:enable`, `main:feature:disable`, `main:feature:reset` — включают, выключают и сбрасывают флаги функций,
 -  `main:sql` и `main:php-eval` — выполняют SQL-запрос или PHP-код в окружении сайта. Команды работают, только если константа `BX_LOCAL_CLI_ALLOW_UNSAFE_COMMANDS` определена со значением `true`, иначе выводят ошибку `SQL execution is disabled` или `PHP code execution is disabled`.
 
-Команды `main:settings:<секция>-set` заменяют секцию `.settings.php` целиком. По умолчанию они записывают секцию с флагом [`readonly`](./settings.md), который защищает ее от изменений через API. Чтобы записать секцию без флага, передайте опцию `--no-readonly`. Если секция уже защищена флагом, команда с `--no-readonly` завершается ошибкой `Settings section is readonly; use --readonly to replace it`. Метод [`Configuration::isReadonly()`](../api-reference/main/config/configuration/is-readonly.md) проверяет флаг секции в коде.
+Команды `main:settings:<секция>-set` по-разному обрабатывают секцию `.settings.php`:
+
+-  `cache-set`, `session-set` и `crypto-set` заменяют секцию целиком,
+-  `smtp-set`, `exception-handling-set` и `routing-set` меняют только переданные параметры, остальные параметры секции сохраняются.
+
+По умолчанию команды `-set` записывают секцию с флагом [`readonly`](./settings.md#readonly), который защищает ее от изменений через API. Чтобы записать секцию без флага, передайте опцию `--no-readonly`. Если секция уже защищена флагом, команда с `--no-readonly` завершается ошибкой `Settings section is readonly; use --readonly to replace it`. Метод [`Configuration::isReadonly()`](../api-reference/main/config/configuration/is-readonly.md) проверяет флаг секции в коде.
 
 Команды `main:*` принимают опцию `--format` со значением `table` или `json`. Формат `json` удобен для разбора вывода скриптом. Описание аргументов каждой команды выводит команда `help`, она описана в разделе [Как получить справку по команде](#kak-poluchit-spravku-po-komande).
 

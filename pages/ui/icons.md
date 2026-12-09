@@ -1,6 +1,6 @@
 ---
 title: Иконки
-description: 'Иконки ui.icon-set. UI Bitrix Framework: класс Icon, параметры и наборы иконок, цвет и поведение, Vue-компонент BIcon, вывод иконки через HTML и список иконок.'
+description: 'Иконки ui.icon-set. UI Bitrix Framework: класс Icon, параметры и наборы иконок, цвет и поведение, Vue-компонент BIcon, вывод иконки через HTML, PHP-перечисления IconSet и список иконок.'
 ---
 
 `ui.icon-set` — это библиотека иконок для интерфейсов Bitrix Framework.
@@ -14,6 +14,8 @@ description: 'Иконки ui.icon-set. UI Bitrix Framework: класс Icon, п
 -  HTML-элемент с CSS-классами — когда иконка не требует управления из JavaScript.
 
 Иконки разделены на наборы по назначению и стилю. Для отображения набора нужно подключить соответствующее CSS-расширение с классами и стилями, например `ui.icon-set.outline` для `Outline`.
+
+Для PHP-кода есть перечисления `Bitrix\Ui\Public\Enum\IconSet` с именами иконок. Подробнее — в разделе [Использовать иконки в PHP](#php-enums).
 
 ## Подключить JavaScript-расширение
 
@@ -283,7 +285,7 @@ export const ExampleComponent = {
 
 Если иконка не требует управления из JavaScript, можно вывести ее обычным DOM-элементом. Подключите CSS-расширение с нужным набором и добавьте классы `ui-icon-set` и `--<имя иконки>`.
 
-Значение из объекта с именами иконок совпадает с CSS-модификатором без начального `--`.
+Значение из объекта с именами иконок совпадает с CSS-модификатором без начального `--`. Модификатор не всегда повторяет имя иконки. Например, у `Outline.FIRE` это `o-fire`, а у `Outline.CHECK_L` — `check-l`. Берите модификатор из колонки «CSS-класс» таблицы набора в разделе [Список иконок](#icons-list).
 
 ```html
 <div class="ui-icon-set --check-l"></div>
@@ -300,7 +302,64 @@ export const ExampleComponent = {
 
 Базовый размер иконки — `24px`, базовый цвет — `var(--ui-color-base-90)`.
 
-## Список иконок
+## Использовать иконки в PHP {#php-enums}
+
+Имена иконок в PHP-коде берите из перечислений пространства имен `Bitrix\Ui\Public\Enum\IconSet`. Каждое перечисление соответствует JavaScript-набору с тем же именем. Имя значения совпадает с именем иконки в наборе, а свойство `value` содержит CSS-модификатор иконки без начального `--`.
+
+Перечисления есть для всех наборов из таблицы раздела [Выбрать набор иконок](#choose-icons-set), кроме `Disk` и `DiskCompact`. Если API принимает строку, иконку этих наборов передайте значением из колонки «CSS-класс» таблицы набора в разделе [Список иконок](#icons-list).
+
+Перечисление `Solid` содержит не все иконки JavaScript-набора `Solid`. В нем есть иконки таблицы `Solid` от первой строки до `Solid.CROWN_1` включительно. Для иконок ниже этой строки API со строковым параметром принимает значение из колонки «CSS-класс».
+
+Имена двух значений отличаются от JavaScript-набора регистром. В PHP это `Main::TELEPHONY_PHONEBOOK_2` и `CRM::FUNNEL_1`, в JavaScript — `Main.telephony_phonebook_2` и `CRM.funnel_1`.
+
+Перед обращением к перечислению подключите модуль `ui` методом `Loader::includeModule('ui')`. Перечисление содержит только имя иконки. Чтобы иконка отобразилась, подключите CSS-расширение ее набора.
+
+**Пример.** Иконка `Outline::CHECK_L` в HTML-разметке шаблона.
+
+```php
+<?php
+use Bitrix\Main\Loader;
+use Bitrix\Main\UI\Extension;
+use Bitrix\Ui\Public\Enum\IconSet\Outline;
+
+Loader::includeModule('ui');
+Extension::load('ui.icon-set.outline');
+?>
+<div class="ui-icon-set --<?= Outline::CHECK_L->value ?>"></div>
+```
+
+Что передать в API, определяет тип параметра с иконкой. Параметру типа `string` передайте `->value`, параметру с типом перечисления — само значение.
+
+Строку принимает параметр `$icon` у [действия в ячейке таблицы ui.data-grid](./data-grid/cells.md#cell-action). Параметр работает только с иконками набора `Outline`.
+
+**Пример.** Действие «В избранное» с иконкой звезды.
+
+```php
+use Bitrix\Main\Loader;
+use Bitrix\UI\DataGrid\CellAction;
+use Bitrix\Ui\Public\Enum\IconSet\Outline;
+
+Loader::includeModule('ui');
+
+$action = new CellAction('favorite', 'В избранное', false, Outline::FAVORITE->value);
+```
+
+Перечисление принимает параметр `$icon` у [значка `Badge` в названии строки таблицы](./data-grid/cells.md#title). Подходит только перечисление `Outline`. Если иконка задана, значок показывает ее вместо текста, а текст уходит в подсказку. Цвет иконки задает параметр `$tone`.
+
+**Пример.** Значок «Срочно» с иконкой огня в цвете предупреждения.
+
+```php
+use Bitrix\Main\Loader;
+use Bitrix\UI\DataGrid\Badge;
+use Bitrix\UI\DataGrid\BadgeTone;
+use Bitrix\Ui\Public\Enum\IconSet\Outline;
+
+Loader::includeModule('ui');
+
+$badge = new Badge('Срочно', icon: Outline::FIRE, tone: BadgeTone::Warning);
+```
+
+## Список иконок {#icons-list}
 
 {% cut "Actions" %}
 
@@ -1723,11 +1782,152 @@ export const ExampleComponent = {
 || Outline.COOKIES | o-cookies ||
 || Outline.PAGES | o-pages ||
 || Outline.VIBECODE_CATALOG | o-vibecode-catalog ||
+|| Outline.VIBE_BLACKHOLE | o-vibe-blackhole ||
 || Outline.COMMANDS | o-commands ||
 || Outline.FILE_WITH_CALENDAR | o-file-with-calendar ||
 || Outline.FILE_WITH_CROWN | o-file-with-crown ||
 || Outline.FILE_WITH_PERSON | o-file-with-person ||
 || Outline.NO_CLOUD_SYNC | o-no-cloud-sync ||
+|| Outline.A_LETTER_SORT_DOWN | o-a-letter-sort-down ||
+|| Outline.A_LETTER_SORT_UP | o-a-letter-sort-up ||
+|| Outline.ADD_TO_CHAT | o-add-to-chat ||
+|| Outline.AI_PROJECTS | o-ai-projects ||
+|| Outline.AI_PROJECTS_2 | o-ai-projects-2 ||
+|| Outline.AI_STARS_QUESTION_2 | o-ai-stars-question-2 ||
+|| Outline.AI_TWO_STARS | o-ai-two-stars ||
+|| Outline.ALIGN_IMAGE_CENTER | o-align-image-center ||
+|| Outline.ALIGN_IMAGE_LEFT | o-align-image-left ||
+|| Outline.ALIGN_IMAGE_RIGHT | o-align-image-right ||
+|| Outline.BACK | o-back ||
+|| Outline.BALL_ONE | o-ball-one ||
+|| Outline.BEER | o-beer ||
+|| Outline.BITRIX_GPT_ROUND | o-bitrix-gpt-round ||
+|| Outline.BLOCK_INSERTION | o-block-insertion ||
+|| Outline.BOOK_OPEN | o-book-open ||
+|| Outline.BOTTOM_TOP_COLLAPSE_L | o-bottom-top-collapse-l ||
+|| Outline.BOTTOM_TOP_COLLAPSE_M | o-bottom-top-collapse-m ||
+|| Outline.BOTTOM_TOP_COLLAPSE_S | o-bottom-top-collapse-s ||
+|| Outline.BOTTOM_TOP_COLLAPSE_XS | o-bottom-top-collapse-xs ||
+|| Outline.BRANCH_NETWORK | o-branch-network ||
+|| Outline.CAKE_CELEBRATING | o-cake-celebrating ||
+|| Outline.CHANGE_PLACES | o-change-places ||
+|| Outline.CLAW | o-claw ||
+|| Outline.CLOUD_SYNC_CROSS | o-cloud-sync-cross ||
+|| Outline.COLLECTION | o-collection ||
+|| Outline.COLUMNS_SIDEBAR_PENDING_LEFT | o-columns-sidebar-pending-left ||
+|| Outline.COMPANY_PLUS | o-company-plus ||
+|| Outline.COMPANY_SEND | o-company-send ||
+|| Outline.CONTACT_SEND | o-contact-send ||
+|| Outline.COPY_LINK | o-copy-link ||
+|| Outline.CORE | o-core ||
+|| Outline.CRM_OPTIONAL_ACCEPTED | o-crm-optional-accepted ||
+|| Outline.CRM_OPTIONAL_NOT_ACCEPTED | o-crm-optional-not-accepted ||
+|| Outline.CRM_REQUIRED_CONSENT | o-crm-required-consent ||
+|| Outline.CROWN_FORWARD | o-crown-forward ||
+|| Outline.CUP_WINNER | o-cup-winner ||
+|| Outline.DEEP_SEARCH_AI | o-deep-search-ai ||
+|| Outline.DESKTOP_MACOS | o-desktop-macos ||
+|| Outline.DESKTOP_WINDOWS | o-desktop-windows ||
+|| Outline.DISCOUNT | o-discount ||
+|| Outline.DO_NOT_USE_CAPTCHA | o-do-not-use-captcha ||
+|| Outline.EMPLOYEE | o-employee ||
+|| Outline.EXCEL | o-excel ||
+|| Outline.EXPORT | o-export ||
+|| Outline.FILL_OUT_AGAIN | o-fill-out-again ||
+|| Outline.FLOWER | o-flower ||
+|| Outline.FOLDERS | o-folders ||
+|| Outline.FUNCTION | o-function ||
+|| Outline.GALAXY | o-galaxy ||
+|| Outline.GALAXY_SERVER | o-galaxy-server ||
+|| Outline.GRAPHS_LINK | o-graphs-link ||
+|| Outline.HANDSHAKE_SEND | o-handshake-send ||
+|| Outline.HEADLINES | o-headlines ||
+|| Outline.HEADLINES_H1 | o-headlines-h1 ||
+|| Outline.HEADLINES_H2 | o-headlines-h2 ||
+|| Outline.HEADLINES_H3 | o-headlines-h3 ||
+|| Outline.HEADLINES_H4 | o-headlines-h4 ||
+|| Outline.HEADLINES_H5 | o-headlines-h5 ||
+|| Outline.HIDE_1 | o-hide-1 ||
+|| Outline.HIDE_2 | o-hide-2 ||
+|| Outline.IMAGE_SMALL | o-image-small ||
+|| Outline.IMPORT | o-import ||
+|| Outline.LEAD_SEND | o-lead-send ||
+|| Outline.LIBRARY_BASE | o-library-base ||
+|| Outline.LINK_UPDATE | o-link-update ||
+|| Outline.LIST_TASKS_ADD | o-list-tasks-add ||
+|| Outline.LOGIN_HISTORY | o-login-history ||
+|| Outline.MARTINI_GLASS | o-martini-glass ||
+|| Outline.MESSAGE_TO | o-message-to ||
+|| Outline.MESSENGER_SEND | o-messenger-send ||
+|| Outline.MICROPHONE_AI | o-microphone-ai ||
+|| Outline.MICROPHONE_SOUNDS_AI | o-microphone-sounds-ai ||
+|| Outline.MOBILE_FILL | o-mobile-fill ||
+|| Outline.MONEY_PRIZE | o-money-prize ||
+|| Outline.MY_DEALS_SEND | o-my-deals-send ||
+|| Outline.ONLINE_BANK | o-online-bank ||
+|| Outline.OPEN_SEQUENCE | o-open-sequence ||
+|| Outline.OUTLINE_ICON_BUSINESS_PROCESS_PROGRESS | o-outline-icon-business-process-progress ||
+|| Outline.PERSON_MENTION | o-person-mention ||
+|| Outline.PERSON_OFFICE | o-person-office ||
+|| Outline.PLAY_WAVES | o-play-waves ||
+|| Outline.PLUG_LEFT | o-plug-left ||
+|| Outline.PLUG_RIGHT | o-plug-right ||
+|| Outline.PREVIOUS | o-previous ||
+|| Outline.RADIANT | o-radiant ||
+|| Outline.RECENT_CARDS | o-recent-cards ||
+|| Outline.RECENT_CHATS | o-recent-chats ||
+|| Outline.RECORD_VIDEO_AI | o-record-video-ai ||
+|| Outline.REDIRECT | o-redirect ||
+|| Outline.REVEAL_1 | o-reveal-1 ||
+|| Outline.REVEAL_2 | o-reveal-2 ||
+|| Outline.SAVE_TEMPLATE | o-save-template ||
+|| Outline.SAVE_TEMPLATE_PLUS | o-save-template-plus ||
+|| Outline.SCREEN_NO_SHARE | o-screen-no-share ||
+|| Outline.SCREEN_SHARE | o-screen-share ||
+|| Outline.SEARCH_AND_RAG | o-search-and-rag ||
+|| Outline.SEND_VIA_BITRIX | o-send-via-bitrix ||
+|| Outline.SERVICE | o-service ||
+|| Outline.SIGNAL | o-signal ||
+|| Outline.SLASH | o-slash ||
+|| Outline.START_EDUCATION | o-start-education ||
+|| Outline.STRESS_NO | o-stress-no ||
+|| Outline.SUBSCRIPT | o-subscript ||
+|| Outline.SUBSCRIPTION | o-subscription ||
+|| Outline.SUPERSCRIPT | o-superscript ||
+|| Outline.SWITCH_DEVICE | o-switch-device ||
+|| Outline.TARIFF | o-tariff ||
+|| Outline.TEAMS | o-teams ||
+|| Outline.THREADS | o-threads ||
+|| Outline.THREE_SQUARES | o-three-squares ||
+|| Outline.TOP_BOTTOM_EXPAND_L | o-top-bottom-expand-l ||
+|| Outline.TOP_BOTTOM_EXPAND_M | o-top-bottom-expand-m ||
+|| Outline.TOP_BOTTOM_EXPAND_S | o-top-bottom-expand-s ||
+|| Outline.TOP_BOTTOM_EXPAND_XS | o-top-bottom-expand-xs ||
+|| Outline.TRASHCAN_TIMER | o-trashcan-timer ||
+|| Outline.VIBE_PLUS | o-vibe-plus ||
+|| Outline.VIBECODE | o-vibecode ||
+|| Outline.VIDEO_RECORD | o-video-record ||
+|| Outline.VIDEO_RECORD_3 | o-video-record-3 ||
+|| Outline.VIDEO_RECORD_4 | o-video-record-4 ||
+|| Outline.VIDEO_RECORD_5 | o-video-record-5 ||
+|| Outline.VOICE_TO_MESSAGE | o-voice-to-message ||
+|| Outline.BI_EDIT | o-bi-edit ||
+|| Outline.BUSINESS_PROCESS_AI | o-business-process-ai ||
+|| Outline.CAT | o-cat ||
+|| Outline.CODE_DOTS | o-code-dots ||
+|| Outline.COWORK_CODE | o-cowork-code ||
+|| Outline.CRM_ANALYTICS | o-crm-analytics ||
+|| Outline.IMAGE_AI | o-image-ai ||
+|| Outline.MANEKI_NEKO | o-maneki-neko ||
+|| Outline.MIC_SCRIPT | o-mic-script ||
+|| Outline.NODE_POOL | o-node-pool ||
+|| Outline.PERSONAL_DATA_CONSENT | o-personal-data-consent ||
+|| Outline.PIN_YOURSELF | o-pin-yourself ||
+|| Outline.SEGMENT_SALES | o-segment-sales ||
+|| Outline.SEGMENT_SALES_AI | o-segment-sales-ai ||
+|| Outline.TEXT_FORMATTING | o-text-formatting ||
+|| Outline.UNPIN_YOURSELF | o-unpin-yourself ||
+|| Outline.VOICE_TO_MESSAGE_AI | o-voice-to-message-ai ||
 |#
 
 {% endcut %}
@@ -1853,6 +2053,411 @@ export const ExampleComponent = {
 || Solid.WALLET | s-wallet ||
 || Solid.WINDOW_FLAG | s-window-flag ||
 || Solid.CROWN_1 | s-crown-1 ||
+|| Solid._2GIS | s-2gis ||
+|| Solid.A_LETTER | s-a-letter ||
+|| Solid.A_LETTER_SORT_DOWN | s-a-letter-sort-down ||
+|| Solid.A_LETTER_SORT_UP | s-a-letter-sort-up ||
+|| Solid.ACHIEVEMENT | s-achievement ||
+|| Solid.ACTION_REQUIRED | s-action-required ||
+|| Solid.ADD_CHAT | s-add-chat ||
+|| Solid.ADD_EVENT | s-add-event ||
+|| Solid.ADD_FUNNEL | s-add-funnel ||
+|| Solid.AI_INTERNET_SEARCH | s-ai-internet-search ||
+|| Solid.AI_PROCESS | s-ai-process ||
+|| Solid.AI_PROJECTS | s-ai-projects ||
+|| Solid.AI_REFLECTION | s-ai-reflection ||
+|| Solid.AI_ROBOT | s-ai-robot ||
+|| Solid.AI_STARS_QUESTION | s-ai-stars-question ||
+|| Solid.AI_TWO_STARS | s-ai-two-stars ||
+|| Solid.ALARM | s-alarm ||
+|| Solid.ALIGN_CENTER | s-align-center ||
+|| Solid.ALIGN_IMAGE_CENTER | s-align-image-center ||
+|| Solid.ALIGN_IMAGE_LEFT | s-align-image-left ||
+|| Solid.ALIGN_IMAGE_RIGHT | s-align-image-right ||
+|| Solid.ALIGN_JUSTIFY | s-align-justify ||
+|| Solid.ALIGN_LEFT | s-align-left ||
+|| Solid.ALIGN_RIGHT | s-align-right ||
+|| Solid.ARROW_DOWN | s-arrow-down ||
+|| Solid.ARROW_TO_THE_LEFT | s-arrow-to-the-left ||
+|| Solid.ARROW_TO_THE_RIGHT | s-arrow-to-the-right ||
+|| Solid.ARROW_TOP | s-arrow-top ||
+|| Solid.ATTACH_2 | s-attach-2 ||
+|| Solid.AUTO_CHECK_IN | s-auto-check-in ||
+|| Solid.AUTO_SELECTION | s-auto-selection ||
+|| Solid.BACK | s-back ||
+|| Solid.BACK_10 | s-back-10 ||
+|| Solid.BACK_15 | s-back-15 ||
+|| Solid.BALL_ONE | s-ball-one ||
+|| Solid.BAN | s-ban ||
+|| Solid.BANK_CARD | s-bank-card ||
+|| Solid.BATTERY_1_STICK | s-battery-1-stick ||
+|| Solid.BATTERY_2_STICKS | s-battery-2-sticks ||
+|| Solid.BATTERY_NO_CHARGE | s-battery-no-charge ||
+|| Solid.BEER | s-beer ||
+|| Solid.BITRIX_GPT | s-bitrix-gpt ||
+|| Solid.BLACK_LIST | s-black-list ||
+|| Solid.BLOCK_INSERTION | s-block-insertion ||
+|| Solid.BLUETOOTH | s-bluetooth ||
+|| Solid.BOLD | s-bold ||
+|| Solid.BOOK_OPEN | s-book-open ||
+|| Solid.BOOKMARK_4 | s-bookmark-4 ||
+|| Solid.BOTTOM_MENU | s-bottom-menu ||
+|| Solid.BOTTOM_TOP_COLLAPSE | s-bottom-top-collapse ||
+|| Solid.BOX_WITH_LID | s-box-with-lid ||
+|| Solid.BRANCH_NETWORK | s-branch-network ||
+|| Solid.BROOM | s-broom ||
+|| Solid.BULLETED_LIST | s-bulleted-list ||
+|| Solid.BUSINESS_PROCESS_PROGRESS | s-business-process-progress ||
+|| Solid.CAKE_CELEBRATING | s-cake-celebrating ||
+|| Solid.CALENDAR | s-calendar ||
+|| Solid.CALENDAR_SHARE | s-calendar-share ||
+|| Solid.CALENDAR_WITH_CHECKS | s-calendar-with-checks ||
+|| Solid.CARD | s-card ||
+|| Solid.CHANGE_FUNNEL | s-change-funnel ||
+|| Solid.CHANGE_ORDER_3 | s-change-order-3 ||
+|| Solid.CHANGE_PLACES | s-change-places ||
+|| Solid.CHAT_LIST | s-chat-list ||
+|| Solid.CHECK_DEFERRED | s-check-deferred ||
+|| Solid.CHECK_IN_CANCEL | s-check-in-cancel ||
+|| Solid.CHECK_IN_NEGATIVE | s-check-in-negative ||
+|| Solid.CHECK_LIST | s-check-list ||
+|| Solid.CHEVRON_DOWN | s-chevron-down ||
+|| Solid.CHEVRON_TO_THE_LEFT | s-chevron-to-the-left ||
+|| Solid.CHEVRON_TO_THE_RIGHT | s-chevron-to-the-right ||
+|| Solid.CHEVRON_UP | s-chevron-up ||
+|| Solid.CIRCLE_CHECK_FORWARD | s-circle-check-forward ||
+|| Solid.CIRCLE_CROSS | s-circle-cross ||
+|| Solid.CIRCLE_MINUS | s-circle-minus ||
+|| Solid.CIRCLE_MORE | s-circle-more ||
+|| Solid.CIRCLE_PLUS | s-circle-plus ||
+|| Solid.CLAW | s-claw ||
+|| Solid.CLOCK_BACK | s-clock-back ||
+|| Solid.CLOUD_DOWNLOAD | s-cloud-download ||
+|| Solid.CLOUD_SYNC_CROSS | s-cloud-sync-cross ||
+|| Solid.CLOUD_TIME | s-cloud-time ||
+|| Solid.CLOUD_WITH_CHECK | s-cloud-with-check ||
+|| Solid.COLLAB_ADD | s-collab-add ||
+|| Solid.COLLAPSE | s-collapse ||
+|| Solid.COLLECTION | s-collection ||
+|| Solid.COLUMNS_SIDEBAR_PENDING | s-columns-sidebar-pending ||
+|| Solid.COLUMNS_SIDEBAR_PENDING_LEFT | s-columns-sidebar-pending-left ||
+|| Solid.COMMANDS | s-commands ||
+|| Solid.COMPASS | s-compass ||
+|| Solid.CONDITION | s-condition ||
+|| Solid.CONNECTION | s-connection ||
+|| Solid.CONTACT | s-contact ||
+|| Solid.CONTACT_DETAILS | s-contact-details ||
+|| Solid.CONTRAST | s-contrast ||
+|| Solid.COOKIES | s-cookies ||
+|| Solid.COPY_LINK | s-copy-link ||
+|| Solid.CORE | s-core ||
+|| Solid.CREATE_FILE | s-create-file ||
+|| Solid.CRM_FIELD_EXCEPT | s-crm-field-except ||
+|| Solid.CRM_FIELD_LINKED | s-crm-field-linked ||
+|| Solid.CRM_FIELD_SIMPLE | s-crm-field-simple ||
+|| Solid.CRM_FORM | s-crm-form ||
+|| Solid.CRM_ONLINE_STORE | s-crm-online-store ||
+|| Solid.CRM_OPTIONAL_ACCEPTED | s-crm-optional-accepted ||
+|| Solid.CRM_OPTIONAL_NOT_ACCEPTED | s-crm-optional-not-accepted ||
+|| Solid.CRM_PAYMENT_AND_DELIVERY | s-crm-payment-and-delivery ||
+|| Solid.CRM_REQUIRED_CONSENT | s-crm-required-consent ||
+|| Solid.CROSS | s-cross ||
+|| Solid.CROSSED_EYE | s-crossed-eye ||
+|| Solid.CROWN_FORWARD | s-crown-forward ||
+|| Solid.CUP_WINNER | s-cup-winner ||
+|| Solid.CURSORS_STRIKE | s-cursors-strike ||
+|| Solid.DATA_READING | s-data-reading ||
+|| Solid.DAY_OFF | s-day-off ||
+|| Solid.DELETE_EVENT | s-delete-event ||
+|| Solid.DEMONSTRATION_ON | s-demonstration-on ||
+|| Solid.DIAL_10 | s-dial-10 ||
+|| Solid.DIAL_20 | s-dial-20 ||
+|| Solid.DIGITS_123 | s-digits-123 ||
+|| Solid.DIGITS_24 | s-digits-24 ||
+|| Solid.DISCOUNT | s-discount ||
+|| Solid.DISIKE | s-disike ||
+|| Solid.DISTRIBUTION | s-distribution ||
+|| Solid.DO_NOT_USE_CAPTCHA | s-do-not-use-captcha ||
+|| Solid.DOTS | s-dots ||
+|| Solid.DOUBLE_CHECK | s-double-check ||
+|| Solid.DOWNLOAD | s-download ||
+|| Solid.DRAG | s-drag ||
+|| Solid.EARTH_WITH_CHECK | s-earth-with-check ||
+|| Solid.EARTH_WITH_CLOCK | s-earth-with-clock ||
+|| Solid.EARTH_WITH_CROSS | s-earth-with-cross ||
+|| Solid.EARTH_WITH_STOP | s-earth-with-stop ||
+|| Solid.EARTH_WITH_TREE | s-earth-with-tree ||
+|| Solid.EDIT | s-edit ||
+|| Solid.EMPTY_BATTERY | s-empty-battery ||
+|| Solid.EMPTY_MESSAGE | s-empty-message ||
+|| Solid.EXCEL | s-excel ||
+|| Solid.EXCLAMATION | s-exclamation ||
+|| Solid.EXCLAMATION_CIRCLE | s-exclamation-circle ||
+|| Solid.EXPAND | s-expand ||
+|| Solid.EXPERT_MODE | s-expert-mode ||
+|| Solid.EXPORT | s-export ||
+|| Solid.FACE_IDENT | s-face-ident ||
+|| Solid.FEEDBACK | s-feedback ||
+|| Solid.FEEDBACK_FORM | s-feedback-form ||
+|| Solid.FILE_WITH_CALENDAR | s-file-with-calendar ||
+|| Solid.FILE_WITH_CHECK | s-file-with-check ||
+|| Solid.FILE_WITH_CHECK_2 | s-file-with-check-2 ||
+|| Solid.FILE_WITH_CROWN | s-file-with-crown ||
+|| Solid.FILE_WITH_PERSON | s-file-with-person ||
+|| Solid.FILL_OUT_AGAIN | s-fill-out-again ||
+|| Solid.FILTER | s-filter ||
+|| Solid.FILTER_2 | s-filter-2 ||
+|| Solid.FILTER_2_LINES | s-filter-2-lines ||
+|| Solid.FILTER_FUNNEL | s-filter-funnel ||
+|| Solid.FIND_FILTERS | s-find-filters ||
+|| Solid.FINGERPRINT | s-fingerprint ||
+|| Solid.FLAG | s-flag ||
+|| Solid.FLAG_WITH_CROSS | s-flag-with-cross ||
+|| Solid.FLOWER | s-flower ||
+|| Solid.FOLDER_24 | s-folder-24 ||
+|| Solid.FOLDER_PLUS | s-folder-plus ||
+|| Solid.FOLDERS | s-folders ||
+|| Solid.FORM | s-form ||
+|| Solid.FORWARD | s-forward ||
+|| Solid.FORWARD_10 | s-forward-10 ||
+|| Solid.FORWARD_16 | s-forward-16 ||
+|| Solid.FRAME_CREATE | s-frame-create ||
+|| Solid.FREELANCE | s-freelance ||
+|| Solid.FUNCTION | s-function ||
+|| Solid.GALAXY | s-galaxy ||
+|| Solid.GALAXY_SERVER | s-galaxy-server ||
+|| Solid.GLASSES | s-glasses ||
+|| Solid.GLOBE_EXTRANET | s-globe-extranet ||
+|| Solid.GO_TO | s-go-to ||
+|| Solid.GOOGLE_MAPS | s-google-maps ||
+|| Solid.GRAPHS_SETTINGS | s-graphs-settings ||
+|| Solid.HAMBURGER_MENU | s-hamburger-menu ||
+|| Solid.HEADLINES | s-headlines ||
+|| Solid.HEADLINES_H1 | s-headlines-h1 ||
+|| Solid.HEADLINES_H2 | s-headlines-h2 ||
+|| Solid.HEADLINES_H3 | s-headlines-h3 ||
+|| Solid.HEADLINES_H4 | s-headlines-h4 ||
+|| Solid.HEADLINES_H5 | s-headlines-h5 ||
+|| Solid.HEADSET | s-headset ||
+|| Solid.HIDE_3 | s-hide-3 ||
+|| Solid.HIDE_4 | s-hide-4 ||
+|| Solid.HOME_STAR | s-home-star ||
+|| Solid.HOURGLASS | s-hourglass ||
+|| Solid.IDEA_LAMP | s-idea-lamp ||
+|| Solid.IMAGE | s-image ||
+|| Solid.IMAGE_PLUS | s-image-plus ||
+|| Solid.IMPORT | s-import ||
+|| Solid.INFO_CIRCLE | s-info-circle ||
+|| Solid.INTERVAL | s-interval ||
+|| Solid.INVENTORY_MANAGEMENT | s-inventory-management ||
+|| Solid.INVOICE | s-invoice ||
+|| Solid.IP_ADDRESS | s-ip-address ||
+|| Solid.IP_ADDRESS_CROSSED | s-ip-address-crossed ||
+|| Solid.ITALIC | s-italic ||
+|| Solid.KEYBOARD | s-keyboard ||
+|| Solid.LAYERS | s-layers ||
+|| Solid.LEFT_RIGHT | s-left-right ||
+|| Solid.LEGAL_PROCESS | s-legal-process ||
+|| Solid.LIBRARY_BASE | s-library-base ||
+|| Solid.LIGHTNING_PLUS | s-lightning-plus ||
+|| Solid.LINK | s-link ||
+|| Solid.LINK_SETTINGS | s-link-settings ||
+|| Solid.LINK_UPDATE | s-link-update ||
+|| Solid.LIST_TASKS_ADD | s-list-tasks-add ||
+|| Solid.LIST_VIEWER | s-list-viewer ||
+|| Solid.LOCATION_PLUS | s-location-plus ||
+|| Solid.LOCATION_TIME | s-location-time ||
+|| Solid.LOCK | s-lock ||
+|| Solid.LOCK_2 | s-lock-2 ||
+|| Solid.LOG_IN | s-log-in ||
+|| Solid.LOG_OUT | s-log-out ||
+|| Solid.LOGIN_HISTORY | s-login-history ||
+|| Solid.LOGO_ANDROID | s-logo-android ||
+|| Solid.LOGO_APPLE | s-logo-apple ||
+|| Solid.LOWER_LEFT_ARROW | s-lower-left-arrow ||
+|| Solid.LOWER_RIGHT_ARROW | s-lower-right-arrow ||
+|| Solid.MAP | s-map ||
+|| Solid.MARTINI_GLASS | s-martini-glass ||
+|| Solid.MAXIMIZE | s-maximize ||
+|| Solid.MAXIMIZE_2 | s-maximize-2 ||
+|| Solid.MCP | s-mcp ||
+|| Solid.MCP_LETTERS | s-mcp-letters ||
+|| Solid.MENTION | s-mention ||
+|| Solid.MERGE | s-merge ||
+|| Solid.MESSENGER | s-messenger ||
+|| Solid.MICROPHONE_AI | s-microphone-ai ||
+|| Solid.MICROPHONE_SOUNDS_AI | s-microphone-sounds-ai ||
+|| Solid.MINIMIZE | s-minimize ||
+|| Solid.MINIMIZE_2 | s-minimize-2 ||
+|| Solid.MINUS | s-minus ||
+|| Solid.MOBILE | s-mobile ||
+|| Solid.MOBILE_FILL | s-mobile-fill ||
+|| Solid.MONEY_PRIZE | s-money-prize ||
+|| Solid.MORE | s-more ||
+|| Solid.MORE_VERTICAL | s-more-vertical ||
+|| Solid.MOVE_TO_CHECKLIST | s-move-to-checklist ||
+|| Solid.MULTI_PAGE_FORM | s-multi-page-form ||
+|| Solid.MULTICHOICE_OFF | s-multichoice-off ||
+|| Solid.MULTICHOICE_ON | s-multichoice-on ||
+|| Solid.MUSIC | s-music ||
+|| Solid.NEXT | s-next ||
+|| Solid.NO_COMPASS | s-no-compass ||
+|| Solid.NO_WIFI | s-no-wifi ||
+|| Solid.NON_FAVORITE | s-non-favorite ||
+|| Solid.NOTIFICATION_OFF | s-notification-off ||
+|| Solid.NOTIFICATION_SETTINGS | s-notification-settings ||
+|| Solid.NOTIFICATION_WITH_CROSS | s-notification-with-cross ||
+|| Solid.NUMBERED_LIST | s-numbered-list ||
+|| Solid.ONLINE_BANK | s-online-bank ||
+|| Solid.ONLINE_EVENTS | s-online-events ||
+|| Solid.OPEN_SEQUENCE | s-open-sequence ||
+|| Solid.OUTLINE_ICON_BOLD_AI_PROJECTS_2 | s-outline-icon-bold-ai-projects-2 ||
+|| Solid.PALETTE | s-palette ||
+|| Solid.PARTNER_NFC | s-partner-nfc ||
+|| Solid.PARTS_RECORD | s-parts-record ||
+|| Solid.PARTS_RECORD_PLAY | s-parts-record-play ||
+|| Solid.PARTS_RECORD_STOP | s-parts-record-stop ||
+|| Solid.PATH | s-path ||
+|| Solid.PAYMENT | s-payment ||
+|| Solid.PERSON_DETECT | s-person-detect ||
+|| Solid.PHONE_DOWN | s-phone-down ||
+|| Solid.PING | s-ping ||
+|| Solid.PLANNING | s-planning ||
+|| Solid.PLANNING_2 | s-planning-2 ||
+|| Solid.PLUG_LEFT | s-plug-left ||
+|| Solid.PLUG_RIGHT | s-plug-right ||
+|| Solid.POINT_LEFT | s-point-left ||
+|| Solid.POINT_RIGHT | s-point-right ||
+|| Solid.POWER | s-power ||
+|| Solid.PREVIOUS | s-previous ||
+|| Solid.PROCESS | s-process ||
+|| Solid.PROCESS_STOP | s-process-stop ||
+|| Solid.PRODUCTS_PAYMENT | s-products-payment ||
+|| Solid.PRODUCTS_SHIRT | s-products-shirt ||
+|| Solid.PROMPT_VAR | s-prompt-var ||
+|| Solid.PULSE | s-pulse ||
+|| Solid.QUANTITY | s-quantity ||
+|| Solid.QUESTION | s-question ||
+|| Solid.QUESTION_L | s-question-l ||
+|| Solid.QUICK_CRM_FILL | s-quick-crm-fill ||
+|| Solid.QUOTE | s-quote ||
+|| Solid.RECEIPT_NOTE | s-receipt-note ||
+|| Solid.RECENT_ITEMS | s-recent-items ||
+|| Solid.RECORD_ON | s-record-on ||
+|| Solid.REDIRECT | s-redirect ||
+|| Solid.REDO | s-redo ||
+|| Solid.REGISTRATION_ON_SITE | s-registration-on-site ||
+|| Solid.RELATED_TASKS | s-related-tasks ||
+|| Solid.REPEAT_CYCLE | s-repeat-cycle ||
+|| Solid.REPEAT_SALES | s-repeat-sales ||
+|| Solid.REPLY | s-reply ||
+|| Solid.REPLY_TO_ALL | s-reply-to-all ||
+|| Solid.RESUME | s-resume ||
+|| Solid.REVEAL_3 | s-reveal-3 ||
+|| Solid.REVEAL_4 | s-reveal-4 ||
+|| Solid.SALE_TAG | s-sale-tag ||
+|| Solid.SAVE_TEMPLATE | s-save-template ||
+|| Solid.SAVE_TEMPLATE_PLUS | s-save-template-plus ||
+|| Solid.SCRUM | s-scrum ||
+|| Solid.SEARCH | s-search ||
+|| Solid.SENDED | s-sended ||
+|| Solid.SERVICES | s-services ||
+|| Solid.SHARE | s-share ||
+|| Solid.SHARE_TASK | s-share-task ||
+|| Solid.SHIELD_ATTENTION | s-shield-attention ||
+|| Solid.SHOP_ORDER | s-shop-order ||
+|| Solid.SHUFFLE | s-shuffle ||
+|| Solid.SICK | s-sick ||
+|| Solid.SIGMA_SUMM | s-sigma-summ ||
+|| Solid.SIGN_DEFAULT | s-sign-default ||
+|| Solid.SIGNAL | s-signal ||
+|| Solid.SIGNAL_1 | s-signal-1 ||
+|| Solid.SIGNAL_2 | s-signal-2 ||
+|| Solid.SIZE_W_L | s-size-w-l ||
+|| Solid.SLASH | s-slash ||
+|| Solid.SMS | s-sms ||
+|| Solid.SORT_ACTIVITY | s-sort-activity ||
+|| Solid.SORT_CALENDAR | s-sort-calendar ||
+|| Solid.SPEAKER | s-speaker ||
+|| Solid.SPEAKER_ADD | s-speaker-add ||
+|| Solid.SPEED_0_5 | s-speed-0-5 ||
+|| Solid.SPEED_0_7 | s-speed-0-7 ||
+|| Solid.SPEED_1 | s-speed-1 ||
+|| Solid.SPEED_1_2 | s-speed-1-2 ||
+|| Solid.SPEED_1_5 | s-speed-1-5 ||
+|| Solid.SPEED_1_7 | s-speed-1-7 ||
+|| Solid.SPEED_2 | s-speed-2 ||
+|| Solid.SPEED_METER | s-speed-meter ||
+|| Solid.SPOILER | s-spoiler ||
+|| Solid.SSO | s-sso ||
+|| Solid.STAGE_MINUS | s-stage-minus ||
+|| Solid.STAGE_PLUS | s-stage-plus ||
+|| Solid.STAGES | s-stages ||
+|| Solid.START_EDUCATION | s-start-education ||
+|| Solid.STATISTICS_ARROW | s-statistics-arrow ||
+|| Solid.STICKER | s-sticker ||
+|| Solid.STOP | s-stop ||
+|| Solid.STRESS_NO | s-stress-no ||
+|| Solid.STRIKETHROUGH | s-strikethrough ||
+|| Solid.STRUCTURE_HORIZONTAL | s-structure-horizontal ||
+|| Solid.STRUCTURE_VERTICAL | s-structure-vertical ||
+|| Solid.SUBSCRIPT | s-subscript ||
+|| Solid.SUBTASK | s-subtask ||
+|| Solid.SUITCASE | s-suitcase ||
+|| Solid.SUN | s-sun ||
+|| Solid.SUPERSCRIPT | s-superscript ||
+|| Solid.SWITCH_CAMERA | s-switch-camera ||
+|| Solid.TABLET | s-tablet ||
+|| Solid.TAG | s-tag ||
+|| Solid.TELEPHONY | s-telephony ||
+|| Solid.TEMPLATE_TASK | s-template-task ||
+|| Solid.TEXT | s-text ||
+|| Solid.TEXT_FORMAT_BOTTOM | s-text-format-bottom ||
+|| Solid.TEXT_FORMAT_CANCEL | s-text-format-cancel ||
+|| Solid.TEXT_FORMAT_RESET | s-text-format-reset ||
+|| Solid.TEXT_FORMAT_TOP | s-text-format-top ||
+|| Solid.TEXT_FORMAT_TOP_LEFT | s-text-format-top-left ||
+|| Solid.TEXT_FORMAT_TOP_RIGHT | s-text-format-top-right ||
+|| Solid.THEME | s-theme ||
+|| Solid.THREAD | s-thread ||
+|| Solid.THREAD_SINGLE | s-thread-single ||
+|| Solid.THREADS | s-threads ||
+|| Solid.THREE_SQUARES | s-three-squares ||
+|| Solid.TIMELINE | s-timeline ||
+|| Solid.TIMER | s-timer ||
+|| Solid.TIMER_DOT | s-timer-dot ||
+|| Solid.TOP_BOTTOM_EXPAND | s-top-bottom-expand ||
+|| Solid.TOPIC | s-topic ||
+|| Solid.TRANSCRIPTION | s-transcription ||
+|| Solid.TRANSLATION | s-translation ||
+|| Solid.TREND_DOWN | s-trend-down ||
+|| Solid.TREND_UP | s-trend-up ||
+|| Solid.UNDERLINE | s-underline ||
+|| Solid.UNDO | s-undo ||
+|| Solid.UNIVERSAL_ACCESS | s-universal-access ||
+|| Solid.UNLINK | s-unlink ||
+|| Solid.UNLOCK | s-unlock ||
+|| Solid.UPLOAD | s-upload ||
+|| Solid.UPLOAD_DOCUMENT | s-upload-document ||
+|| Solid.UPLOAD_FILE | s-upload-file ||
+|| Solid.VACATION | s-vacation ||
+|| Solid.VIBE_PLUS | s-vibe-plus ||
+|| Solid.VIBE_PLUS_2 | s-vibe-plus-2 ||
+|| Solid.VIBECODE | s-vibecode ||
+|| Solid.VIDEO_RECORD | s-video-record ||
+|| Solid.VIDEO_RECORD_2 | s-video-record-2 ||
+|| Solid.VIDEO_RECORD_3 | s-video-record-3 ||
+|| Solid.VIDEO_RECORD_4 | s-video-record-4 ||
+|| Solid.VIDEO_RECORD_5 | s-video-record-5 ||
+|| Solid.VIRTUAL_SERVER | s-virtual-server ||
+|| Solid.VIRTUAL_STORAGE | s-virtual-storage ||
+|| Solid.VK_LEAD_FORM | s-vk-lead-form ||
+|| Solid.WEBHOOK | s-webhook ||
+|| Solid.WIFI | s-wifi ||
+|| Solid.WINDOW_RING | s-window-ring ||
+|| Solid.YANDEX_MAPS | s-yandex-maps ||
+|| Solid.ZOOM_IN | s-zoom-in ||
+|| Solid.ZOOM_OUT | s-zoom-out ||
 |#
 
 {% endcut %}
