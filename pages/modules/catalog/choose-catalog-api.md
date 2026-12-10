@@ -86,7 +86,7 @@ description: 'Как выбрать API торгового каталога. М�
 || [Обновить существующую цену](./availability-prices-subscription.md#update-product-price) | `\Bitrix\Catalog\Model\Price::update()` | Метод меняет найденную запись цены и не создает дубль для того же типа цены ||
 || [Создать цену, если записи нет](./availability-prices-subscription.md#update-product-price) | `\Bitrix\Catalog\Model\Price::add()` | Метод создает новую цену, если для товара и типа цены еще нет записи ||
 || [Создать диапазонную цену](./availability-prices-subscription.md#create-quantity-prices) | `\Bitrix\Catalog\Model\Price::add()` с `QUANTITY_FROM` и `QUANTITY_TO` | Диапазонная цена нужна, когда стоимость зависит от количества товара ||
-|| [Получить цену для количества](./availability-prices-subscription.md#get-quantity-price) | `\CCatalogProduct::GetNearestQuantityPrice()` | Метод выбирает подходящую диапазонную цену для заданного количества ||
+|| [Найти количество, для которого есть цена](./availability-prices-subscription.md#get-quantity-price) | `\CCatalogProduct::GetNearestQuantityPrice()` | Метод возвращает ближайшее количество, для которого у товара есть диапазонная цена. Саму цену рассчитайте через `GetOptimalPrice()` ||
 || [Рассчитать итоговую цену](./availability-prices-subscription.md#final-price) | `\CCatalogProduct::GetOptimalPrice()` | Метод учитывает права пользователя, скидки, купоны, диапазонные цены и сайт ||
 || [Округлить цену по правилам типа цены](./availability-prices-subscription.md#round-price-rules) | `\Bitrix\Catalog\Product\Price::roundPrice()` | Метод применяет правила округления, настроенные для типа цены ||
 |#

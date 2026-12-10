@@ -406,4 +406,6 @@ if (!$result->isSuccess())
 
 -  [сформировать кассовые чеки](./cashbox-checks.md),
 
+-  [обменяться заказами с 1С или другой внешней системой](./exchange-import-export.md),
+
 -  [оптимизировать массовые операции](./performance.md).
