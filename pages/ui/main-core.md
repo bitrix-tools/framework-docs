@@ -220,7 +220,7 @@ document.getElementById('delete-unit').addEventListener('click', () => {
 
 -  `Runtime.clone(value)` — возвращает глубокую копию значения,
 
--  `Runtime.merge(...targets)` — объединяет объекты с учетом вложенности.
+-  `Runtime.merge(...targets)` — объединяет объекты с учетом вложенности. С версии `main` 26.1200.0 функция пропускает ключ `__proto__`, например из объекта после `JSON.parse`, и не меняет прототип результата. Так же работают `BX.merge` и `BX.mergeEx`.
 
 ## Извлечь скрипты и стили из HTML {#extract-assets}
 
@@ -345,6 +345,35 @@ catch (error)
         throw error;
     }
 }
+```
+
+### Вызвать действие компонента через HttpClient {#http-client-component-action}
+
+Метод `HttpClient.componentAction(component, action, options)` вызывает действие компонента и возвращает содержимое поля `data` ответа. Он заменяет `BX.ajax.runComponentAction` в новом коде. Метод `HttpClient.componentActionRaw(component, action, options)` возвращает весь ответ с полями `status`, `data` и `errors`. Методы доступны с версии `main` 26.1200.0.
+
+Передайте имя компонента, например `my:unit.list`, и имя действия без суффикса `Action`. Объект `options` принимает те же ключи, что `HttpClient.action`, и еще два:
+
+-  `mode` — где находится действие. `ajax` — метод контроллера из файла `ajax.php` компонента, значение по умолчанию. `class` — метод класса компонента из `class.php`,
+
+-  `signedParameters` — строка подписанных параметров из `getSignedParameters()` компонента. Сервер читает их только из тела запроса `POST`, поэтому передавайте параметры действия в `data`, а не в `json`.
+
+При ошибке метод отклоняет `Promise` так же, как `HttpClient.action`. Как подготовить действие и подписанные параметры, описано в статье [Компоненты](../framework/components.md).
+
+**Пример.** Код вызывает действие `greet` из класса компонента и выводит результат.
+
+```js
+import { HttpClient } from 'main.core';
+
+// componentName и signedParameters шаблон компонента передал в JavaScript
+const greeting = await HttpClient.componentAction(componentName, 'greet', {
+    mode: 'class',
+    signedParameters,
+    data: {
+        person: 'Admin',
+    },
+});
+
+console.log(greeting); // Hi Admin!
 ```
 
 ### Отправить произвольный запрос

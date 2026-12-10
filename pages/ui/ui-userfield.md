@@ -112,6 +112,24 @@ class DocumentFieldAccess extends \Bitrix\Main\UserField\UserFieldAccess
 
 Метод `getRestrictedTypes()` возвращает типы, которые нельзя создать через контроллер. В базовом классе это `resourcebooking`, `mail_message`, `hlblock` и `string_formatted`, а также `rich_text`, если форматированный текст в полях выключен. Чтобы запретить свои типы, переопределите метод и добавьте их к списку родителя.
 
+Метод `getRestrictedTypesForEntity($entityId)` возвращает запрещенные типы для объекта с кодом `$entityId`. Метод доступен с версии `main` 26.1200.0. В базовом классе он возвращает результат `getRestrictedTypes()`. Проверка `canAdd($field)` и список типов, который контроллер отдает форме создания поля, используют этот метод. Переопределите его, если запрет зависит от объекта, например тип можно создать у одного объекта модуля и нельзя у другого. Если код объекта неизвестен, метод получает `null`.
+
+**Пример.** Класс доступа запрещает тип Файл у объекта `VENDOR_DOCUMENT`. У остальных объектов модуля действуют общие запреты.
+
+```php
+public function getRestrictedTypesForEntity(?string $entityId = null): array
+{
+    $types = parent::getRestrictedTypesForEntity($entityId);
+
+    if ($entityId === 'VENDOR_DOCUMENT')
+    {
+        $types[] = 'file';
+    }
+
+    return $types;
+}
+```
+
 Метод `getDefaultSettings($field)` возвращает настройки, которые контроллер подставит в новое поле. Значения из запроса имеют приоритет. По умолчанию метод возвращает пустой массив.
 
 ### Зарегистрировать класс доступа

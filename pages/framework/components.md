@@ -1285,6 +1285,8 @@ BX.ExampleComponent = class
 
 Метод возвращает Promise. При успехе ответ содержит `status: 'success'`, результат действия в `data` и пустой массив `errors`. При ошибке Promise отклоняется, а ответ содержит `status: 'error'` и список ошибок в `errors`.
 
+С версии `main` 26.1200.0 действие компонента можно вызвать и методом `HttpClient.componentAction()` из ядра `main.core`. Метод принимает те же параметры и возвращает нативный `Promise` с данными ответа. Как его использовать, описано в разделе [Вызвать действие компонента через HttpClient](../ui/main-core.md#http-client-component-action).
+
 **Пример.** Код внутри метода класса `BX.ExampleComponent` вызывает действие `greet` из `class.php` и обрабатывает ответ и ошибки. Свойства `this.componentName` и `this.signedParameters` класс получил из шаблона:
 
 ```javascript

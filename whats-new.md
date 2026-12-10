@@ -22,6 +22,11 @@ title: Что нового
 
 #### 10 декабря
 
+- Обновили статью [JS-ядро main.core и события](./pages/ui/main-core.md#http-client-component-action) — описали методы `HttpClient.componentAction` и `componentActionRaw` для вызова действий компонента. Указали, что `Runtime.merge`, `BX.merge` и `BX.mergeEx` не копируют ключ `__proto__`. В статье [Компоненты](./pages/framework/components.md) добавили ссылку на новый способ вызова.
+- Обновили статью [Пользовательские поля](./pages/cms-basics/userfields.md#add-errors) — описали проверку типов значений в методах `Add` и `Update` класса `CUserTypeEntity`.
+- Обновили статью [Отладка запросов](./pages/database/sql-tracker.md#queries) — добавили метод `SqlTrackerQuery::getQueryStartTime()`.
+- Обновили статью [Настройки пользовательского поля ui.userfield и ui.userfieldfactory](./pages/ui/ui-userfield.md) — описали метод `UserFieldAccess::getRestrictedTypesForEntity()` для запрета типов полей у отдельного объекта.
+- Обновили в [справочнике API](./pages/api-reference/main/web/uri/index.md) методы `Uri::getAuthority`, `getUri`, `withPort` и `withScheme`. Порт выводится для любой схемы, кроме стандартных портов `http`, `https` и `ftp`. Метод `withScheme` приводит схему к нижнему регистру.
 - Добавили в [справочник API](./pages/api-reference/main/index.md) 17 классов модуля main. Text — Base32, Converter, DateConverter, DateConverterResult, Diff, GeoHash, HtmlConverter, StringHelper, UtfSafeString. Нумератор — DateNumberGenerator, PrefixNumberGenerator, RandomNumberGenerator, Sequenceable, UserConfigurable. Routing — RoutingConfigurator, RoutingConfiguration, PublicPageController.
 - Обновили статью [Репликация и кластер](./pages/performance/replication-and-clustering.md) — добавили подготовку серверов с примерами `my.cnf`, привилегии для Master-Master репликации, действия при ошибках репликации и отключение slave-базы. Описали, зачем нужна Master-Master репликация, как разделить серверы кластера по группам константой `BX_CLUSTER_GROUP` и что происходит с сайтом, если главная база недоступна.
 
