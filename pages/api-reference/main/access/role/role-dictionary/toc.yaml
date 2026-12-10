@@ -1,0 +1,7 @@
+title: RoleDictionary
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить название роли
+    href: get-role-name.md

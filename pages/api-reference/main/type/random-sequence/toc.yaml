@@ -1,0 +1,13 @@
+title: RandomSequence
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать последовательность
+    href: construct.md
+  - name: Получить следующее число
+    href: get-next.md
+  - name: Получить число в диапазоне
+    href: rand.md
+  - name: Получить строку из букв и цифр
+    href: rand-string.md

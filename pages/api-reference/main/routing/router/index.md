@@ -37,5 +37,6 @@ description: Класс Bitrix\Main\Routing\Router хранит маршруты
 
 ## Смотрите также
 
+- [RoutingConfigurator](../routing-configurator/index.md)
 - [Роутинг](../../../../framework/routing.md)
 - [Контроллеры](../../../../framework/controllers.md)

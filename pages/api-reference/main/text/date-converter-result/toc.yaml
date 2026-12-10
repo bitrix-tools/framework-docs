@@ -1,0 +1,21 @@
+title: DateConverterResult
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать результат
+    href: construct.md
+  - name: Получить дату
+    href: get-date.md
+  - name: Получить найденный фрагмент
+    href: get-text.md
+  - name: Получить позицию фрагмента
+    href: get-text-position.md
+  - name: Получить длину фрагмента
+    href: get-text-length.md
+  - name: Получить тип результата
+    href: get-type.md
+  - name: Получить слово, которое задает день
+    href: get-metrics.md
+  - name: Получить уточняющие слова
+    href: get-metric-modifier.md

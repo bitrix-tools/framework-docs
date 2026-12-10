@@ -24,7 +24,7 @@ public function getController()
 - замыкание `\Closure`,
 - массив из имени класса контроллера и имени действия, например `[UnitController::class, 'view']`,
 - строка с именем класса действия, которое реализует интерфейс `Bitrix\Main\Engine\Contract\RoutableAction`,
-- объект `Bitrix\Main\Routing\Controllers\PublicPageController` для публичной страницы.
+- объект [`Bitrix\Main\Routing\Controllers\PublicPageController`](../controllers/public-page-controller/index.md) для публичной страницы.
 
 Файл `/bitrix/routing_index.php` вызывает обработчик по его виду. Для обработчика другого вида файл выбрасывает исключение `Bitrix\Main\SystemException`.
 

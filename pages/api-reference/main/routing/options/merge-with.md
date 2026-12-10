@@ -9,7 +9,7 @@ description: Метод Routing\Options::mergeWith добавляет к нас�
 
 {% endnote %}
 
-Метод `Options::mergeWith` добавляет к текущим настройкам настройки родительской группы. Конфигуратор маршрутов `RoutingConfigurator` вызывает метод, когда метод `group` открывает вложенную группу.
+Метод `Options::mergeWith` добавляет к текущим настройкам настройки родительской группы. Конфигуратор маршрутов [RoutingConfigurator](../routing-configurator/index.md) вызывает метод, когда метод [group](../routing-configuration/group.md) открывает вложенную группу.
 
 Сигнатура метода в классе `Bitrix\Main\Routing\Options`:
 

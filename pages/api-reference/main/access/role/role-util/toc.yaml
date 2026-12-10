@@ -1,0 +1,21 @@
+title: RoleUtil
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить все роли
+    href: get-roles.md
+  - name: Создать роль
+    href: create-role.md
+  - name: Получить связи роли
+    href: get-members.md
+  - name: Удалить роль
+    href: delete-role.md
+  - name: Изменить название роли
+    href: update-title.md
+  - name: Получить права роли
+    href: get-permissions.md
+  - name: Заменить права роли
+    href: update-permissions.md
+  - name: Заменить связи роли
+    href: update-role-relations.md

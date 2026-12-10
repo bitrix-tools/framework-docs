@@ -1,0 +1,15 @@
+title: Cookie
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить имя cookie без префикса
+    href: get-original-name.md
+  - name: Задать режим передачи cookie
+    href: set-spread.md
+  - name: Получить режим передачи cookie
+    href: get-spread.md
+  - name: Получить домен cookie из настроек сайтов
+    href: get-cookie-domain.md
+  - name: Удалить недопустимые символы из имени cookie
+    href: normalize-name.md

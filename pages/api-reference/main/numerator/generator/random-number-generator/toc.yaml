@@ -1,0 +1,13 @@
+title: RandomNumberGenerator
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Записать длину строки
+    href: set-config.md
+  - name: Получить настройки генератора
+    href: get-config.md
+  - name: Получить поле формы настроек
+    href: get-settings-fields.md
+  - name: Проверить конфигурацию
+    href: validate-config.md

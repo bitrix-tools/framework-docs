@@ -9,7 +9,7 @@ description: Метод Route::setOptions задает маршруту объе
 
 {% endnote %}
 
-Метод `Route::setOptions` задает маршруту объект настроек. Метод `release` класса `RoutingConfiguration` вызывает `setOptions`, когда метод [Router::releaseRoutes](../router/release-routes.md) переносит маршруты в маршрутизатор.
+Метод `Route::setOptions` задает маршруту объект настроек. Метод [release](../routing-configuration/release.md) класса [RoutingConfiguration](../routing-configuration/index.md) вызывает `setOptions`, когда метод [Router::releaseRoutes](../router/release-routes.md) переносит маршруты в маршрутизатор.
 
 Сигнатура метода в классе `Bitrix\Main\Routing\Route`:
 

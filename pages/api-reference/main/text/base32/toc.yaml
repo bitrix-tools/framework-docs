@@ -1,0 +1,9 @@
+title: Base32
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Закодировать строку
+    href: encode.md
+  - name: Декодировать строку
+    href: decode.md

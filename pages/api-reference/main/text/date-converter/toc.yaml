@@ -1,0 +1,7 @@
+title: DateConverter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Найти дату в тексте
+    href: decode.md

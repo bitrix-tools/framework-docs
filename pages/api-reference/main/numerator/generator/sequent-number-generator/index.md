@@ -19,7 +19,7 @@ description: Класс Bitrix\Main\Numerator\Generator\SequentNumberGenerator �
 
 ## Методы класса
 
-В таблице — методы, которых нет у базового класса [NumberGenerator](../number-generator/index.md). Класс реализует интерфейс настроек `Bitrix\Main\Numerator\Generator\Contract\UserConfigurable` и интерфейс счетчика `Bitrix\Main\Numerator\Generator\Contract\Sequenceable`.
+В таблице — методы, которых нет у базового класса [NumberGenerator](../number-generator/index.md). Класс реализует интерфейс настроек [UserConfigurable](../contract/user-configurable/index.md) и интерфейс счетчика [Sequenceable](../contract/sequenceable/index.md).
 
 | Метод | Описание | С версии |
 | --- | --- | --- |

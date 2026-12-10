@@ -1,0 +1,23 @@
+title: IpAddress
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект IP-адреса
+    href: construct.md
+  - name: Создать объект по имени хоста
+    href: create-by-name.md
+  - name: Создать объект по хосту из URI
+    href: create-by-uri.md
+  - name: Получить адрес строкой
+    href: get.md
+  - name: Проверить, частный ли адрес
+    href: is-private.md
+  - name: Проверить формат IPv4
+    href: is-ipv4.md
+  - name: Проверить вхождение в подсеть
+    href: match-range.md
+  - name: Получить адрес числом
+    href: to-unsigned.md
+  - name: Получить подсеть адреса
+    href: to-range.md

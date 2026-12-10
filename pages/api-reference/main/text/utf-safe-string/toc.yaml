@@ -1,0 +1,15 @@
+title: UtfSafeString
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Найти последнее вхождение подстроки
+    href: get-last-position.md
+  - name: Отрезать неполный символ в конце строки
+    href: rtrim-invalid-utf.md
+  - name: Заменить недопустимые байты
+    href: escape-invalid-utf.md
+  - name: Дополнить строку до длины в символах
+    href: pad.md
+  - name: Проверить кодировку UTF-8
+    href: check-encoding.md

@@ -1,0 +1,19 @@
+title: JWT
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить токен и получить данные
+    href: decode.md
+  - name: Создать подписанный токен
+    href: encode.md
+  - name: Подписать строку
+    href: sign.md
+  - name: Разобрать JSON в объект
+    href: json-decode.md
+  - name: Закодировать данные в JSON
+    href: json-encode.md
+  - name: Декодировать строку base64url
+    href: urlsafe-b64-decode.md
+  - name: Закодировать строку в base64url
+    href: urlsafe-b64-encode.md

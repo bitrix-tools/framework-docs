@@ -1,0 +1,15 @@
+title: RoutingConfigurator
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать конфигуратор маршрутов
+    href: construct.md
+  - name: Создать конфигурацию маршрута
+    href: create-configuration.md
+  - name: Дополнить настройки конфигуратора
+    href: merge-options-with.md
+  - name: Получить маршрутизатор
+    href: get-router.md
+  - name: Связать конфигуратор с маршрутизатором
+    href: set-router.md

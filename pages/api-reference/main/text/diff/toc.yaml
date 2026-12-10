@@ -1,0 +1,9 @@
+title: Diff
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Сравнить версии текста в HTML
+    href: get-diff-html.md
+  - name: Получить список правок
+    href: get-diff-script.md

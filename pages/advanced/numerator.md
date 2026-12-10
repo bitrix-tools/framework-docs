@@ -60,12 +60,12 @@ $templateWords = Numerator::getTemplateWordsForType();
 
 #|
 || **Генератор** | **Служебные слова** ||
-|| `RandomNumberGenerator` |`{RANDOM}` — случайная строка из заглавных латинских букв и цифр, по умолчанию из пяти символов ||
-|| `DateNumberGenerator` |`{DAY}` — день месяца в момент генерации номера с ведущим нулем, например `01` или `23`
-`{MONTH}` — месяц в момент генерации номера с ведущим нулем, например `03` или `11`
+|| [`RandomNumberGenerator`](../api-reference/main/numerator/generator/random-number-generator/index.md) |`{RANDOM}` — случайная строка из заглавных латинских букв и цифр, по умолчанию из пяти символов ||
+|| [`DateNumberGenerator`](../api-reference/main/numerator/generator/date-number-generator/index.md) |`{DAY}` — день месяца в момент генерации номера. Генератор берет день по краткому формату даты из региональных настроек и оставляет только цифры. Для формата `DD.MM.YYYY` — две цифры с ведущим нулем, например `01` или `23`
+`{MONTH}` — месяц в момент генерации номера. Генератор берет месяц по краткому формату даты из региональных настроек и оставляет только цифры. Для формата `DD.MM.YYYY` — две цифры с ведущим нулем, например `03` или `11`
 `{YEAR}` — год в момент генерации номера из четырех цифр ||
 || [`SequentNumberGenerator`](../api-reference/main/numerator/generator/sequent-number-generator/index.md) | `{NUMBER}` — последовательный номер из счетчика нумератора ||
-|| `PrefixNumberGenerator` | `{PREFIX}` — фиксированный текст, который задан в настройках ||
+|| [`PrefixNumberGenerator`](../api-reference/main/numerator/generator/prefix-number-generator/index.md) | `{PREFIX}` — фиксированный текст, который задан в настройках ||
 |#
 
 **Пример.** Нумератор из раздела [Создать нумератор](#create) с шаблоном `{PREFIX}__{YEAR}/{NUMBER}--{RANDOM}` и параметрами `prefix = 'DOC'`, `length = 6` для `{RANDOM}`, `start = 3` и `step = 2`. Последовательные номера — `3`, `5`, `7`. Для первого номера в 2025 году преобразование выглядит так:
@@ -179,16 +179,16 @@ $numerator = Numerator::create();
 `template` — шаблон номера, обязательный параметр
 `type` — тип нумератора, строка. Задает генераторы, доступные нумератору, и тип для поиска методами `getOneByType` и `getListByType`. Передавайте тип всегда. Без него нумератор сохраняется с типом `DEFAULT`
 `code` — символьный код нумератора, непустая строка. Код уникален, по нему нумератор загружает метод `loadByCode` ||
-|| `SequentNumberGenerator` | `start` — с какого числа начинать, по умолчанию `1`
+|| [`SequentNumberGenerator`](../api-reference/main/numerator/generator/sequent-number-generator/index.md) | `start` — с какого числа начинать, по умолчанию `1`
 `step` — шаг для увеличения номера, по умолчанию `1`
 `length` — минимальная длина номера, по умолчанию `0`. Короткий номер дополняется слева строкой из `padString`
 `padString` — строка для дополнения номера до длины `length`, по умолчанию `'0'`
 `periodicBy` — сбрасывать счетчик в `start` при наступлении нового периода. Значения `'day'`, `'month'`, `'year'`. По умолчанию счетчик не сбрасывается
 `timezone` — идентификатор часового пояса PHP, по которому определяется наступление нового периода. Если пояс не задан, период определяется по UTC
 `isDirectNumeration` — сквозная нумерация, по умолчанию `false`. При `true` у нумератора один счетчик, [хеш](#hash) не учитывается ||
-|| `RandomNumberGenerator` | `length` — длина случайной строки, по умолчанию `5` ||
-|| `PrefixNumberGenerator` | `prefix` — строка, которая подставляется вместо `{PREFIX}`, по умолчанию пустая ||
-|| `DateNumberGenerator` | Без параметров ||
+|| [`RandomNumberGenerator`](../api-reference/main/numerator/generator/random-number-generator/index.md) | `length` — длина случайной строки, по умолчанию `5` ||
+|| [`PrefixNumberGenerator`](../api-reference/main/numerator/generator/prefix-number-generator/index.md) | `prefix` — строка, которая подставляется вместо `{PREFIX}`, по умолчанию пустая ||
+|| [`DateNumberGenerator`](../api-reference/main/numerator/generator/date-number-generator/index.md) | Без параметров ||
 |#
 
 Слова `{YEAR}`, `{MONTH}` и `{DAY}` берут дату по часовому поясу PHP на сервере. Если они есть в шаблоне вместе со сбросом счетчика `periodicBy`, задайте в `timezone` тот же пояс. Иначе смена даты в номере и сброс счетчика произойдут в разное время.
@@ -664,7 +664,7 @@ EventManager::getInstance()->registerEventHandler(
 
    -  `parseTemplate` — получает шаблон и возвращает его с подставленным значением. Остальные слова оставьте без изменений, их обработают другие генераторы.
 
-3. Если у генератора есть настройки, реализуйте интерфейс `\Bitrix\Main\Numerator\Generator\Contract\UserConfigurable` и его методы:
+3. Если у генератора есть настройки, реализуйте интерфейс [`\Bitrix\Main\Numerator\Generator\Contract\UserConfigurable`](../api-reference/main/numerator/generator/contract/user-configurable/index.md) и его методы:
 
    -  `getConfig` — возвращает текущие настройки генератора. Нумератор сохраняет их и при загрузке передает обратно в `setConfig`,
 

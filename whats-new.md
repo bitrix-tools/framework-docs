@@ -20,10 +20,16 @@ title: Что нового
 
 ### 2026
 
+#### 10 декабря
+
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 17 классов модуля main. Text — Base32, Converter, DateConverter, DateConverterResult, Diff, GeoHash, HtmlConverter, StringHelper, UtfSafeString. Нумератор — DateNumberGenerator, PrefixNumberGenerator, RandomNumberGenerator, Sequenceable, UserConfigurable. Routing — RoutingConfigurator, RoutingConfiguration, PublicPageController.
+- Обновили статью [Репликация и кластер](./pages/performance/replication-and-clustering.md) — добавили подготовку серверов с примерами `my.cnf`, привилегии для Master-Master репликации, действия при ошибках репликации и отключение slave-базы. Описали, зачем нужна Master-Master репликация, как разделить серверы кластера по группам константой `BX_CLUSTER_GROUP` и что происходит с сайтом, если главная база недоступна.
+
 #### 9 декабря
 
 - Добавили статью [Разработка с ИИ-агентами](./pages/get-started/ai-agents.md) — описали набор правил Bitrix Best Practice для ИИ-агентов, его установку и связь тем правил со статьями документации.
 - Добавили в [справочник API](./pages/api-reference/main/index.md) девять классов модуля main. Messenger — AbstractMessage, ItemIdParam, DelayParam. Нумератор — Numerator, NumberGenerator, SequentNumberGenerator, NumeratorTable, Hashable, DynamicConfigurable.
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 27 классов модуля main. Система прав Access — AccessCode, AccessibleController, AccessibleItem, AccessibleUser, BaseAccessController, UserModel, AbstractRule, RuleControllerFactory, AccessPermissionTable, AccessRoleTable, AccessRoleRelationTable, RoleDictionary, RoleUtil. Type — Arrayable, Jsonable, IRequestFilter, ParameterDictionary, RandomSequence. Web — Cookie, IpAddress, JWT, MimeType, Http\Request, DOM\Document, StyleInliner, UserAgent\Browser, DeviceType.
 
 #### 8 декабря
 

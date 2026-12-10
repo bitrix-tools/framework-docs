@@ -1,0 +1,15 @@
+title: StringHelper
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Перевести строку в верхний регистр
+    href: strtoupper.md
+  - name: Перевести имя в snake_case
+    href: camel2snake.md
+  - name: Перевести имя в CamelCase
+    href: snake2camel.md
+  - name: Заменить подстроки в строке или массиве
+    href: str-replace.md
+  - name: Проверить приведение к строке
+    href: is-stringable.md

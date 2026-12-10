@@ -62,7 +62,7 @@ description: Класс Bitrix\Main\Type\Dictionary хранит пары «кл
 
 | Класс | Назначение |
 | --- | --- |
-| `Bitrix\Main\Type\ParameterDictionary` | Словарь только для чтения. Запись через `[]`, `unset`, вызовы `set` с ключом и `setValues` выбрасывают `Bitrix\Main\NotSupportedException` |
+| [ParameterDictionary](../parameter-dictionary/index.md) | Словарь только для чтения. Запись через `[]`, `unset`, вызовы `set` с ключом и `setValues` выбрасывают `Bitrix\Main\NotSupportedException` |
 | [Request](../../request/index.md) | Базовый класс запроса, наследует `ParameterDictionary` |
 | [HttpRequest](../../http-request/index.md) | HTTP-запрос, наследует `Request`. Методы словаря читают общий массив GET и POST |
 | `Bitrix\Main\Server` | Данные сервера, наследует `ParameterDictionary`. Объект возвращает [Context::getServer](../../context/get-server.md) |
@@ -72,7 +72,7 @@ description: Класс Bitrix\Main\Type\Dictionary хранит пары «кл
 | `Bitrix\Main\Copy\ContainerCollection` | Набор контейнеров для копирования. Запись через `[]` принимает только объект `Bitrix\Main\Copy\Container` |
 | `Bitrix\Main\Authentication\Policy\RulesCollection` | Набор правил политики безопасности. Метод `getValues` возвращает значения правил, а не объекты правил |
 
-Методы `ParameterDictionary::getRaw` и `ParameterDictionary::toArrayRaw` возвращают значения до фильтра. Если фильтр не применяли, `toArrayRaw` возвращает `null`, а `getRaw` — текущее значение.
+Методы [ParameterDictionary::getRaw](../parameter-dictionary/get-raw.md) и [ParameterDictionary::toArrayRaw](../parameter-dictionary/to-array-raw.md) возвращают значения до фильтра. Если фильтр не применяли, `toArrayRaw` возвращает `null`, а `getRaw` — текущее значение.
 
 ## Смотрите также
 

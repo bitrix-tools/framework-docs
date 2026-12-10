@@ -1,0 +1,19 @@
+title: BaseAccessController
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить контроллер доступа для пользователя
+    href: get-instance.md
+  - name: Проверить право по идентификаторам пользователя и объекта
+    href: can.md
+  - name: Получить модель пользователя
+    href: get-user.md
+  - name: Проверить право по идентификатору объекта
+    href: check-by-item-id.md
+  - name: Проверить право для модели объекта
+    href: check.md
+  - name: Проверить несколько действий
+    href: batch-check.md
+  - name: Получить фильтр доступных записей
+    href: get-entity-filter.md
