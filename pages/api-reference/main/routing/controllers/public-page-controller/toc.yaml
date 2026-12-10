@@ -1,0 +1,9 @@
+title: PublicPageController
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать обработчик для файла публичной страницы
+    href: construct.md
+  - name: Получить путь к файлу публичной страницы
+    href: get-path.md

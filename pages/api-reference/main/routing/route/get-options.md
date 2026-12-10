@@ -9,7 +9,7 @@ description: Метод Route::getOptions возвращает объект Opti
 
 {% endnote %}
 
-Метод `Route::getOptions` возвращает настройки маршрута. Конфигурация маршрута `RoutingConfiguration` задает настройки методом [setOptions](set-options.md).
+Метод `Route::getOptions` возвращает настройки маршрута. Конфигурация маршрута [RoutingConfiguration](../routing-configuration/index.md) задает настройки методом [setOptions](set-options.md).
 
 Сигнатура метода в классе `Bitrix\Main\Routing\Route`:
 

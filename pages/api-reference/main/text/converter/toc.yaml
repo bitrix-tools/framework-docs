@@ -1,0 +1,17 @@
+title: Converter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить объект для HTML
+    href: get-html-converter.md
+  - name: Получить объект для XML
+    href: get-xml-converter.md
+  - name: Получить объект без преобразования
+    href: get-empty-converter.md
+  - name: Привести тип текста к константе
+    href: init-text-type.md
+  - name: Закодировать значение
+    href: encode.md
+  - name: Декодировать значение
+    href: decode.md

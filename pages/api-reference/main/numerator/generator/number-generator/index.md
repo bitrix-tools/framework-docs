@@ -34,7 +34,7 @@ description: Абстрактный класс Bitrix\Main\Numerator\Generator\N
 
 - Метод [parseTemplate](parse-template.md) объявлен абстрактным.
 - Статические методы [getTemplateWordsForParse](get-template-words-for-parse.md), [getTemplateWordsSettings](get-template-words-settings.md) и [getAvailableForType](get-available-for-type.md) в базовом классе выбрасывают `Bitrix\Main\NotImplementedException`.
-- Если у генератора есть настройки, реализуйте интерфейс `Bitrix\Main\Numerator\Generator\Contract\UserConfigurable` с методами `setConfig`, `getConfig`, `getSettingsFields` и `validateConfig`. Пример реализации — [SequentNumberGenerator](../sequent-number-generator/index.md). Если генератору нужны данные объекта, реализуйте интерфейс [DynamicConfigurable](../contract/dynamic-configurable/index.md).
+- Если у генератора есть настройки, реализуйте интерфейс [UserConfigurable](../contract/user-configurable/index.md) с методами `setConfig`, `getConfig`, `getSettingsFields` и `validateConfig`. Пример реализации — [SequentNumberGenerator](../sequent-number-generator/index.md). Если генератору нужны данные объекта, реализуйте интерфейс [DynamicConfigurable](../contract/dynamic-configurable/index.md).
 
 Для наследников в классе есть защищенные методы:
 
@@ -52,12 +52,12 @@ description: Абстрактный класс Bitrix\Main\Numerator\Generator\N
 
 ## Реализации
 
-| Класс | Служебные слова |
-| --- | --- |
-| [SequentNumberGenerator](../sequent-number-generator/index.md) | `{NUMBER}` |
-| `DateNumberGenerator` | `{DAY}`, `{MONTH}`, `{YEAR}` |
-| `RandomNumberGenerator` | `{RANDOM}` |
-| `PrefixNumberGenerator` | `{PREFIX}` |
+| Класс | Служебные слова | Собственные методы |
+| --- | --- | --- |
+| [SequentNumberGenerator](../sequent-number-generator/index.md) | `{NUMBER}` | Методы интерфейсов [UserConfigurable](../contract/user-configurable/index.md) и [Sequenceable](../contract/sequenceable/index.md) — [setConfig](../sequent-number-generator/set-config.md), [getConfig](../sequent-number-generator/get-config.md), [getSettingsFields](../sequent-number-generator/get-settings-fields.md), [validateConfig](../sequent-number-generator/validate-config.md), [getNextNumber](../sequent-number-generator/get-next-number.md), [setNextNumber](../sequent-number-generator/set-next-number.md), [setNumberHash](../sequent-number-generator/set-number-hash.md) |
+| [DateNumberGenerator](../date-number-generator/index.md) | `{DAY}`, `{MONTH}`, `{YEAR}` | Нет |
+| [RandomNumberGenerator](../random-number-generator/index.md) | `{RANDOM}` | Методы интерфейса [UserConfigurable](../contract/user-configurable/index.md) — [setConfig](../random-number-generator/set-config.md), [getConfig](../random-number-generator/get-config.md), [getSettingsFields](../random-number-generator/get-settings-fields.md), [validateConfig](../random-number-generator/validate-config.md) |
+| [PrefixNumberGenerator](../prefix-number-generator/index.md) | `{PREFIX}` | Методы интерфейса [UserConfigurable](../contract/user-configurable/index.md) — [setConfig](../prefix-number-generator/set-config.md), [getConfig](../prefix-number-generator/get-config.md), [getSettingsFields](../prefix-number-generator/get-settings-fields.md), [validateConfig](../prefix-number-generator/validate-config.md) |
 
 Все четыре класса находятся в пространстве имен `Bitrix\Main\Numerator\Generator` и доступны нумераторам любого типа.
 

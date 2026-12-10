@@ -463,12 +463,37 @@ items:
             include:
               path: numerator/generator/sequent-number-generator/toc.yaml
               mode: link
+          - name: DateNumberGenerator
+            href: numerator/generator/date-number-generator/index.md
+            include:
+              path: numerator/generator/date-number-generator/toc.yaml
+              mode: link
+          - name: PrefixNumberGenerator
+            href: numerator/generator/prefix-number-generator/index.md
+            include:
+              path: numerator/generator/prefix-number-generator/toc.yaml
+              mode: link
+          - name: RandomNumberGenerator
+            href: numerator/generator/random-number-generator/index.md
+            include:
+              path: numerator/generator/random-number-generator/toc.yaml
+              mode: link
           - name: Contract
             items:
               - name: DynamicConfigurable
                 href: numerator/generator/contract/dynamic-configurable/index.md
                 include:
                   path: numerator/generator/contract/dynamic-configurable/toc.yaml
+                  mode: link
+              - name: Sequenceable
+                href: numerator/generator/contract/sequenceable/index.md
+                include:
+                  path: numerator/generator/contract/sequenceable/toc.yaml
+                  mode: link
+              - name: UserConfigurable
+                href: numerator/generator/contract/user-configurable/index.md
+                include:
+                  path: numerator/generator/contract/user-configurable/toc.yaml
                   mode: link
       - name: Model
         items:
@@ -634,6 +659,23 @@ items:
         include:
           path: routing/options/toc.yaml
           mode: link
+      - name: RoutingConfigurator
+        href: routing/routing-configurator/index.md
+        include:
+          path: routing/routing-configurator/toc.yaml
+          mode: link
+      - name: RoutingConfiguration
+        href: routing/routing-configuration/index.md
+        include:
+          path: routing/routing-configuration/toc.yaml
+          mode: link
+      - name: Controllers
+        items:
+          - name: PublicPageController
+            href: routing/controllers/public-page-controller/index.md
+            include:
+              path: routing/controllers/public-page-controller/toc.yaml
+              mode: link
   - name: Security
     items:
       - name: Random
@@ -657,6 +699,31 @@ items:
           mode: link
   - name: Text
     items:
+      - name: Base32
+        href: text/base32/index.md
+        include:
+          path: text/base32/toc.yaml
+          mode: link
+      - name: Converter
+        href: text/converter/index.md
+        include:
+          path: text/converter/toc.yaml
+          mode: link
+      - name: DateConverter
+        href: text/date-converter/index.md
+        include:
+          path: text/date-converter/toc.yaml
+          mode: link
+      - name: DateConverterResult
+        href: text/date-converter-result/index.md
+        include:
+          path: text/date-converter-result/toc.yaml
+          mode: link
+      - name: Diff
+        href: text/diff/index.md
+        include:
+          path: text/diff/toc.yaml
+          mode: link
       - name: Emoji
         href: text/emoji/index.md
         include:
@@ -667,10 +734,30 @@ items:
         include:
           path: text/encoding/toc.yaml
           mode: link
+      - name: GeoHash
+        href: text/geo-hash/index.md
+        include:
+          path: text/geo-hash/toc.yaml
+          mode: link
+      - name: HtmlConverter
+        href: text/html-converter/index.md
+        include:
+          path: text/html-converter/toc.yaml
+          mode: link
       - name: HtmlFilter
         href: text/html-filter/index.md
         include:
           path: text/html-filter/toc.yaml
+          mode: link
+      - name: StringHelper
+        href: text/string-helper/index.md
+        include:
+          path: text/string-helper/toc.yaml
+          mode: link
+      - name: UtfSafeString
+        href: text/utf-safe-string/index.md
+        include:
+          path: text/utf-safe-string/toc.yaml
           mode: link
   - name: Type
     items:

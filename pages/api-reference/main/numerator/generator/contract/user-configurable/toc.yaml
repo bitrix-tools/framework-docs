@@ -1,0 +1,13 @@
+title: UserConfigurable
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Принять настройки генератора
+    href: set-config.md
+  - name: Получить настройки генератора
+    href: get-config.md
+  - name: Получить поля формы настроек
+    href: get-settings-fields.md
+  - name: Проверить конфигурацию
+    href: validate-config.md

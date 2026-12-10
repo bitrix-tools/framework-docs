@@ -13,7 +13,7 @@ description: Класс Bitrix\Main\Routing\Route хранит шаблон URL,
 
 ## Когда использовать
 
-Объект `Route` описывает один маршрут: шаблон URL, обработчик и настройки. Конфигуратор маршрутов `RoutingConfigurator` создает объекты из файлов маршрутов, поэтому создавать их конструктором в коде приложения не нужно.
+Объект `Route` описывает один маршрут: шаблон URL, обработчик и настройки. Конфигуратор маршрутов [RoutingConfigurator](../routing-configurator/index.md) создает объекты из файлов маршрутов, поэтому создавать их конструктором в коде приложения не нужно.
 
 Чтобы прочитать параметры текущего маршрута, получите объект одним из способов:
 
@@ -45,5 +45,6 @@ description: Класс Bitrix\Main\Routing\Route хранит шаблон URL,
 ## Смотрите также
 
 - [Router](../router/index.md)
+- [RoutingConfiguration](../routing-configuration/index.md)
 - [Роутинг](../../../../framework/routing.md)
 - [Контроллеры](../../../../framework/controllers.md)

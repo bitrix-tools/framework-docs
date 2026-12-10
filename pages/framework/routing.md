@@ -78,7 +78,7 @@ try_files $uri $uri/ /bitrix/routing_index.php;
 
 {% endnote %}
 
-Создайте файл `/local/routes/web.php` с маршрутами, например:
+Файл маршрутов возвращает функцию, которая получает конфигуратор маршрутов [`RoutingConfigurator`](../api-reference/main/routing/routing-configurator/index.md). Создайте файл `/local/routes/web.php` с маршрутами, например:
 
 ```php
 <?php
@@ -169,7 +169,7 @@ return static function (RoutingConfigurator $routes) {
 
    {% note warning "" %}
 
-   Используйте `PublicPageController` только для миграции со старого движка маршрутизации [urlrewrite.php](./routing#urlrewrite-migration). В остальных случаях применяйте контроллеры. Как перенести существующую страницу на контроллер, описано в разделе [Публичные страницы на контроллерах](./routing#controller-public-pages).
+   Используйте [`PublicPageController`](../api-reference/main/routing/controllers/public-page-controller/index.md) только для миграции со старого движка маршрутизации [urlrewrite.php](./routing#urlrewrite-migration). В остальных случаях применяйте контроллеры. Как перенести существующую страницу на контроллер, описано в разделе [Публичные страницы на контроллерах](./routing#controller-public-pages).
 
    {% endnote %}
 
@@ -195,7 +195,7 @@ return static function (RoutingConfigurator $routes)
 
 ## HTTP-методы {#http-methods}
 
-Метод `$routes->any()` означает, что любой HTTP-метод будет обрабатывать маршрут. При необходимости укажите конкретный метод.
+Метод [`$routes->any()`](../api-reference/main/routing/routing-configuration/any.md) означает, что любой HTTP-метод будет обрабатывать маршрут. При необходимости укажите конкретный метод.
 
 ```php
 $routes->post('/blog/post/', [PostController::class, 'create']);
@@ -203,16 +203,14 @@ $routes->get('/blog/post/{code}', [PostController::class, 'view']);
 $routes->put('/blog/post/{code}', [PostController::class, 'update']);
 $routes->patch('/blog/post/{code}', [PostController::class, 'update']);
 $routes->delete('/blog/post/{code}', [PostController::class, 'delete']);
-
-$routes->head('/blog/post/{code}', static fn() => 'health check');
 $routes->options('/blog/post/{code}', [PostController::class, 'options']);
 ```
 
-В этом примере шесть правил используют один маршрут `/blog/post/{code}`, но обработчик зависит от HTTP-метода запроса.
+В этом примере пять правил используют один маршрут `/blog/post/{code}`, но обработчик зависит от HTTP-метода запроса.
 
 {% note info "" %}
 
-При использовании `$routes->get` система добавляет обработчик для HTTP-методов `GET` и `HEAD`.
+При использовании `$routes->get` система добавляет обработчик для HTTP-методов `GET` и `HEAD`. Отдельного метода `head` у конфигуратора нет, вызов `$routes->head()` выбрасывает исключение `Bitrix\Main\SystemException`.
 
 {% endnote %}
 
@@ -261,7 +259,7 @@ class PostViewAction extends \Bitrix\Main\Engine\Action implements \Bitrix\Main\
 }
 ```
 
-При использовании `PublicPageController` параметры добавляются в глобальные переменные `$_GET` и `$_REQUEST`.
+При использовании [`PublicPageController`](../api-reference/main/routing/controllers/public-page-controller/index.md) параметры добавляются в глобальные переменные `$_GET` и `$_REQUEST`.
 
 Доступ к значениям параметров также можно получить через объект текущего маршрута.
 
@@ -335,7 +333,7 @@ $routes
 
 ### Группировка маршрутов {#route-groups}
 
-Группы маршрутов объединяют несколько маршрутов с общими характеристиками. Это помогает избежать дублирования кода. Общие настройки можно изменить в одном месте.
+Группы маршрутов объединяют несколько маршрутов с общими характеристиками. Группу объявляет метод [`group`](../api-reference/main/routing/routing-configuration/group.md) в конце цепочки настроек. Это помогает избежать дублирования кода. Общие настройки можно изменить в одном месте.
 
 В случае с блогом у нас есть маршруты без группировки.
 
@@ -668,7 +666,7 @@ public function indexAction(): \Bitrix\Main\Engine\Response\Render\Component
 
 {% note warning "Не изменяйте системный обработчик" %}
 
-Не изменяйте `/bitrix/routing_index.php` в режиме правки: это общий системный обработчик маршрутов. Если параметры компонента или физический файл страницы нужно редактировать стандартными средствами, оставьте страницу в публичной части или используйте `PublicPageController` как переходный вариант.
+Не изменяйте `/bitrix/routing_index.php` в режиме правки: это общий системный обработчик маршрутов. Если параметры компонента или физический файл страницы нужно редактировать стандартными средствами, оставьте страницу в публичной части или используйте [`PublicPageController`](../api-reference/main/routing/controllers/public-page-controller/index.md) как переходный вариант.
 
 {% endnote %}
 
@@ -678,7 +676,7 @@ public function indexAction(): \Bitrix\Main\Engine\Response\Render\Component
 |---|---|
 | Страница с редактируемым файлом представления | Маршрут на действие контроллера с `renderView()` |
 | Страница из одного компонента с параметрами в коде контроллера | Маршрут на действие контроллера с `renderComponent()` |
-| Страница с настройкой параметров компонента и областями редактирования элементов стандартными средствами | Публичная страница или `PublicPageController` |
+| Страница с настройкой параметров компонента и областями редактирования элементов стандартными средствами | Публичная страница или [`PublicPageController`](../api-reference/main/routing/controllers/public-page-controller/index.md) |
 | Редактирование физического файла публичной страницы | Публичная страница или `PublicPageController` |
 | Постепенный перенос существующего сайта на роутинг | `PublicPageController` на время миграции |
 
@@ -714,7 +712,7 @@ $routes
 ;
 ```
 
-Контроллер `Bitrix\Main\Routing\Controllers\PublicPageController` подключит нужный физический файл. Это переходный вариант: после миграции правил переведите страницы на контроллеры по сценарию из раздела [Публичные страницы на контроллерах](./routing#controller-public-pages).
+Контроллер [`Bitrix\Main\Routing\Controllers\PublicPageController`](../api-reference/main/routing/controllers/public-page-controller/index.md) подключит нужный физический файл. Это переходный вариант: после миграции правил переведите страницы на контроллеры по сценарию из раздела [Публичные страницы на контроллерах](./routing#controller-public-pages).
 
 **Пример.** Тот же маршрут с контроллером в качестве обработчика:
 

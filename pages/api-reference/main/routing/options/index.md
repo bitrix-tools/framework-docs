@@ -15,7 +15,7 @@ description: Класс Bitrix\Main\Routing\Options хранит настрой�
 
 Класс `Options` хранит настройки маршрута — HTTP-методы, префикс, имя, регулярные выражения и значения по умолчанию параметров. Метод [Route::getOptions](../route/get-options.md) возвращает настройки маршрута.
 
-В файле маршрутов объект создавать не нужно. Методы конфигуратора маршрутов `RoutingConfigurator` с теми же именами — `prefix`, `name`, `where`, `default` и другие — передают значения в объект `Options` и возвращают конфигурацию `RoutingConfiguration` для цепочки вызовов. Методы `Options`, которые задают настройки, ничего не возвращают.
+В файле маршрутов объект создавать не нужно. Методы конфигуратора маршрутов [RoutingConfigurator](../routing-configurator/index.md) с теми же именами — `prefix`, `name`, `where`, `default` и другие — передают значения в объект `Options` и возвращают конфигурацию [RoutingConfiguration](../routing-configuration/index.md) для цепочки вызовов. Методы `Options`, которые задают настройки, ничего не возвращают.
 
 Методы `get*` и `has*` читают настройки, например [getFullName](get-full-name.md) и [getWhere](get-where.md).
 
@@ -46,10 +46,12 @@ description: Класс Bitrix\Main\Routing\Options хранит настрой�
 
 ## Свойство optionList
 
-Статическое свойство `Options::$optionList` содержит имена настроек `methods`, `middleware`, `prefix`, `name`, `domain`, `where` и `default`. Классы `RoutingConfigurator` и `RoutingConfiguration` передают в `Options` вызовы только с этими именами. Класс `RoutingConfigurator` принимает еще методы объявления маршрутов `get`, `post`, `group` и другие. Для остальных имен классы выбрасывают `Bitrix\Main\SystemException`.
+Статическое свойство `Options::$optionList` содержит имена настроек `methods`, `middleware`, `prefix`, `name`, `domain`, `where` и `default`. Классы [RoutingConfigurator](../routing-configurator/index.md) и [RoutingConfiguration](../routing-configuration/index.md) передают в `Options` вызовы только с этими именами. Класс `RoutingConfigurator` принимает еще методы объявления маршрутов `get`, `post`, `group` и другие. Для остальных имен классы выбрасывают `Bitrix\Main\SystemException`.
 
 ## Смотрите также
 
 - [Route](../route/index.md)
 - [Router](../router/index.md)
+- [RoutingConfigurator](../routing-configurator/index.md)
+- [RoutingConfiguration](../routing-configuration/index.md)
 - [Роутинг](../../../../framework/routing.md)

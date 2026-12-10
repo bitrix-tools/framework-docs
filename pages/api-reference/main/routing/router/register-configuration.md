@@ -9,7 +9,7 @@ description: Метод Router::registerConfiguration добавляет нас�
 
 {% endnote %}
 
-Метод `Router::registerConfiguration` добавляет настройку маршрута в список маршрутизатора. Объект `RoutingConfigurator` вызывает метод сам для каждого маршрута, который объявляют методами `get`, `post`, `any` и другими. Маршрут из настройки появится в списке только после вызова [releaseRoutes](release-routes.md).
+Метод `Router::registerConfiguration` добавляет настройку маршрута в список маршрутизатора. Объект [RoutingConfigurator](../routing-configurator/index.md) вызывает метод сам для каждого маршрута, который объявляют методами `get`, `post`, `any` и другими. Маршрут из настройки появится в списке только после вызова [releaseRoutes](release-routes.md).
 
 Сигнатура метода в классе `Bitrix\Main\Routing\Router`:
 
@@ -23,7 +23,7 @@ public function registerConfiguration($configuration)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| configuration\* | `Bitrix\Main\Routing\RoutingConfiguration` | Задает настройку маршрута |
+| configuration\* | [`Bitrix\Main\Routing\RoutingConfiguration`](../routing-configuration/index.md) | Задает настройку маршрута |
 
 Тип в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.
 
@@ -33,7 +33,7 @@ public function registerConfiguration($configuration)
 
 ## Примеры
 
-**Пример.** Код создает настройку через `RoutingConfigurator::createConfiguration`, который вызывает `registerConfiguration`. После `releaseRoutes` маршрутизатор получает один маршрут:
+**Пример.** Код создает настройку через [RoutingConfigurator::createConfiguration](../routing-configurator/create-configuration.md), который вызывает `registerConfiguration`. После `releaseRoutes` маршрутизатор получает один маршрут:
 
 ```php
 <?php

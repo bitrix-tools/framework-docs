@@ -22,6 +22,7 @@ title: Что нового
 
 #### 10 декабря
 
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 17 классов модуля main. Text — Base32, Converter, DateConverter, DateConverterResult, Diff, GeoHash, HtmlConverter, StringHelper, UtfSafeString. Нумератор — DateNumberGenerator, PrefixNumberGenerator, RandomNumberGenerator, Sequenceable, UserConfigurable. Routing — RoutingConfigurator, RoutingConfiguration, PublicPageController.
 - Обновили статью [Репликация и кластер](./pages/performance/replication-and-clustering.md) — добавили подготовку серверов с примерами `my.cnf`, привилегии для Master-Master репликации, действия при ошибках репликации и отключение slave-базы. Описали, зачем нужна Master-Master репликация, как разделить серверы кластера по группам константой `BX_CLUSTER_GROUP` и что происходит с сайтом, если главная база недоступна.
 
 #### 9 декабря

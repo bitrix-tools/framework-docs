@@ -9,7 +9,7 @@ description: Метод Routing\Options::methods задает список HTTP-
 
 {% endnote %}
 
-Метод `Options::methods` задает HTTP-методы, на которые отвечает маршрут. Методы конфигурации маршрута `RoutingConfiguration` — `get`, `post`, `match` и другие — вызывают его сами. Например, `get` задает `['GET', 'HEAD']`.
+Метод `Options::methods` задает HTTP-методы, на которые отвечает маршрут. Методы конфигурации маршрута [RoutingConfiguration](../routing-configuration/index.md) — `get`, `post`, `match` и другие — вызывают его сами. Например, `get` задает `['GET', 'HEAD']`.
 
 Сигнатура метода в классе `Bitrix\Main\Routing\Options`:
 

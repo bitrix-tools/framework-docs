@@ -1,0 +1,29 @@
+title: RoutingConfiguration
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Объявить маршрут для запросов GET и HEAD
+    href: get.md
+  - name: Объявить маршрут для запросов POST
+    href: post.md
+  - name: Объявить маршрут для запросов PUT
+    href: put.md
+  - name: Объявить маршрут для запросов PATCH
+    href: patch.md
+  - name: Объявить маршрут для запросов OPTIONS
+    href: options.md
+  - name: Объявить маршрут для запросов DELETE
+    href: delete.md
+  - name: Объявить маршрут без ограничения HTTP-методов
+    href: any.md
+  - name: Объявить маршрут для нескольких HTTP-методов
+    href: match.md
+  - name: Объединить маршруты в группу
+    href: group.md
+  - name: Связать конфигурацию с конфигуратором
+    href: set-configurator.md
+  - name: Задать настройки конфигурации
+    href: set-options.md
+  - name: Получить маршрут конфигурации
+    href: release.md

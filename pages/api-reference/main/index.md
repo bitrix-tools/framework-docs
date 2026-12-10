@@ -87,7 +87,12 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Hashable](numerator/hashable/index.md) | `Bitrix\Main\Numerator` | Сообщает нумератору хеш счетчика, например идентификатор компании |
 | [NumberGenerator](numerator/generator/number-generator/index.md) | `Bitrix\Main\Numerator\Generator` | Подставляет значение слова в шаблон номера, служит базовым классом генераторов |
 | [SequentNumberGenerator](numerator/generator/sequent-number-generator/index.md) | `Bitrix\Main\Numerator\Generator` | Подставляет в номер число из счетчика нумератора |
+| [DateNumberGenerator](numerator/generator/date-number-generator/index.md) | `Bitrix\Main\Numerator\Generator` | Подставляет в номер текущий день, месяц и год |
+| [PrefixNumberGenerator](numerator/generator/prefix-number-generator/index.md) | `Bitrix\Main\Numerator\Generator` | Подставляет вместо `{PREFIX}` строку из настроек нумератора |
+| [RandomNumberGenerator](numerator/generator/random-number-generator/index.md) | `Bitrix\Main\Numerator\Generator` | Подставляет вместо `{RANDOM}` случайную строку из заглавных латинских букв и цифр |
 | [DynamicConfigurable](numerator/generator/contract/dynamic-configurable/index.md) | `Bitrix\Main\Numerator\Generator\Contract` | Принимает в генератор данные объекта, для которого выдают номер |
+| [Sequenceable](numerator/generator/contract/sequenceable/index.md) | `Bitrix\Main\Numerator\Generator\Contract` | Описывает генератор, который ведет счетчик номеров в базе данных |
+| [UserConfigurable](numerator/generator/contract/user-configurable/index.md) | `Bitrix\Main\Numerator\Generator\Contract` | Описывает генератор с настройками, которые нумератор хранит в базе данных |
 | [NumeratorTable](numerator/model/numerator-table/index.md) | `Bitrix\Main\Numerator\Model` | Хранит нумераторы через ORM, читает их списком и по коду |
 | [DataManager](orm/data/data-manager/index.md) | `Bitrix\Main\ORM\Data` | Описывает таблицу и поля ORM, выбирает, добавляет, изменяет и удаляет записи, служит базовым классом таблиц |
 | [Result](orm/data/result/index.md) | `Bitrix\Main\ORM\Data` | Хранит результат операции ORM и объект записи, предупреждает о непрочитанных ошибках |
@@ -116,12 +121,24 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Router](routing/router/index.md) | `Bitrix\Main\Routing` | Находит маршрут для запроса и строит URL по имени маршрута |
 | [Route](routing/route/index.md) | `Bitrix\Main\Routing` | Хранит шаблон URL, обработчик и настройки маршрута, возвращает значения параметров из пути запроса |
 | [Options](routing/options/index.md) | `Bitrix\Main\Routing` | Хранит HTTP-методы, префикс, имя и настройки параметров маршрута |
+| [RoutingConfigurator](routing/routing-configurator/index.md) | `Bitrix\Main\Routing` | Объявляет маршруты в файле маршрутов и передает их маршрутизатору |
+| [RoutingConfiguration](routing/routing-configuration/index.md) | `Bitrix\Main\Routing` | Хранит один маршрут или группу маршрутов вместе с настройками |
+| [PublicPageController](routing/controllers/public-page-controller/index.md) | `Bitrix\Main\Routing\Controllers` | Подключает по маршруту файл публичной страницы |
 | [Random](security/random/index.md) | `Bitrix\Main\Security` | Генерирует случайные числа, строки и байты |
 | [Signer](security/sign/signer/index.md) | `Bitrix\Main\Security\Sign` | Подписывает строки ключом и проверяет подпись |
 | [SessionInterface](session/session-interface/index.md) | `Bitrix\Main\Session` | Описывает сессию пользователя — запуск, сохранение, идентификатор, значения по ключу |
+| [Base32](text/base32/index.md) | `Bitrix\Main\Text` | Кодирует данные в Base32 и декодирует обратно |
+| [Converter](text/converter/index.md) | `Bitrix\Main\Text` | Задает кодирование значений для HTML и XML и возвращает готовые объекты-кодировщики |
+| [DateConverter](text/date-converter/index.md) | `Bitrix\Main\Text` | Находит в тексте слова о дате и времени, например «завтра утром», и вычисляет дату |
+| [DateConverterResult](text/date-converter-result/index.md) | `Bitrix\Main\Text` | Хранит дату, найденную в тексте, и позицию фрагмента |
+| [Diff](text/diff/index.md) | `Bitrix\Main\Text` | Сравнивает две версии текста по словам и выделяет правки в HTML |
 | [Emoji](text/emoji/index.md) | `Bitrix\Main\Text` | Заменяет эмодзи текстовыми кодами для хранения и восстанавливает их |
 | [Encoding](text/encoding/index.md) | `Bitrix\Main\Text` | Переводит строки и массивы из одной кодировки в другую |
+| [GeoHash](text/geo-hash/index.md) | `Bitrix\Main\Text` | Кодирует широту и долготу в строку geohash и обратно |
+| [HtmlConverter](text/html-converter/index.md) | `Bitrix\Main\Text` | Экранирует значения для HTML с учетом типа текста |
 | [HtmlFilter](text/html-filter/index.md) | `Bitrix\Main\Text` | Экранирует специальные символы HTML |
+| [StringHelper](text/string-helper/index.md) | `Bitrix\Main\Text` | Меняет регистр и стиль имен между camelCase и snake_case, заменяет подстроки в массивах |
+| [UtfSafeString](text/utf-safe-string/index.md) | `Bitrix\Main\Text` | Работает со строками UTF-8 по символам и исправляет недопустимые байты |
 | [Arrayable](type/contract/arrayable/index.md) | `Bitrix\Main\Type\Contract` | Описывает объект, который отдает свои данные массивом для ответа JSON |
 | [Jsonable](type/contract/jsonable/index.md) | `Bitrix\Main\Type\Contract` | Описывает объект, который сам кодирует свои данные в строку JSON |
 | [Collection](type/collection/index.md) | `Bitrix\Main\Type` | Сортирует массивы по колонкам и работает со значениями по вложенному ключу |

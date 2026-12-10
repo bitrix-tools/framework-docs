@@ -1,0 +1,9 @@
+title: GeoHash
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Закодировать координаты
+    href: encode.md
+  - name: Получить координаты по строке
+    href: decode.md
