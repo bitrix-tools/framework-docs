@@ -20,6 +20,10 @@ title: Что нового
 
 ### 2026
 
+#### 11 декабря
+
+- Обновили статью [Подписки по тегам](./pages/modules/pull/watch-subscriptions.md#add-multi) — описали метод `CPullWatch::AddMulti`, который подписывает пользователя на несколько тегов за один вызов.
+
 #### 10 декабря
 
 - Обновили статью [JS-ядро main.core и события](./pages/ui/main-core.md#http-client-component-action) — описали методы `HttpClient.componentAction` и `componentActionRaw` для вызова действий компонента. Указали, что `Runtime.merge`, `BX.merge` и `BX.mergeEx` не копируют ключ `__proto__`. В статье [Компоненты](./pages/framework/components.md) добавили ссылку на новый способ вызова.
