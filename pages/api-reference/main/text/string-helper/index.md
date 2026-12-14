@@ -31,4 +31,3 @@ description: Класс Bitrix\Main\Text\StringHelper переводит стр�
 
 - [Engine\Response\Converter](../../engine/response/converter/index.md)
 - [Encoding](../encoding/index.md)
-- [UtfSafeString](../utf-safe-string/index.md)

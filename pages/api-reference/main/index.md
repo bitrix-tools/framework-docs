@@ -138,7 +138,6 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [HtmlConverter](text/html-converter/index.md) | `Bitrix\Main\Text` | Экранирует значения для HTML с учетом типа текста |
 | [HtmlFilter](text/html-filter/index.md) | `Bitrix\Main\Text` | Экранирует специальные символы HTML |
 | [StringHelper](text/string-helper/index.md) | `Bitrix\Main\Text` | Меняет регистр и стиль имен между camelCase и snake_case, заменяет подстроки в массивах |
-| [UtfSafeString](text/utf-safe-string/index.md) | `Bitrix\Main\Text` | Работает со строками UTF-8 по символам и исправляет недопустимые байты |
 | [Arrayable](type/contract/arrayable/index.md) | `Bitrix\Main\Type\Contract` | Описывает объект, который отдает свои данные массивом для ответа JSON |
 | [Jsonable](type/contract/jsonable/index.md) | `Bitrix\Main\Type\Contract` | Описывает объект, который сам кодирует свои данные в строку JSON |
 | [Collection](type/collection/index.md) | `Bitrix\Main\Type` | Сортирует массивы по колонкам и работает со значениями по вложенному ключу |

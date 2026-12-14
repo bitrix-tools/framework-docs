@@ -754,11 +754,6 @@ items:
         include:
           path: text/string-helper/toc.yaml
           mode: link
-      - name: UtfSafeString
-        href: text/utf-safe-string/index.md
-        include:
-          path: text/utf-safe-string/toc.yaml
-          mode: link
   - name: Type
     items:
       - name: Contract
