@@ -1,6 +1,6 @@
 ---
 title: Операции с сущностями и события
-description: "Операции с сущностями. ORM Bitrix Framework: ключевые концепции, примеры и рекомендации."
+description: "Операции с сущностями ORM Bitrix Framework: add, update, delete, addMulti, updateMulti и deleteByFilter, проверка результата, события ORM и их обработчики, модификаторы значений полей и SqlExpression."
 ---
 
 Сущность ORM связывает PHP-класс с таблицей базы данных. Через класс-наследник [`DataManager`](../api-reference/main/orm/data/data-manager/index.md) можно добавлять, обновлять и удалять записи, проверять результат операции и подключать обработчики событий.
@@ -37,13 +37,15 @@ description: "Операции с сущностями. ORM Bitrix Framework: к
 
 {% endnote %}
 
-### Добавить запись
+### Добавить запись {#add-record}
 
 Метод `add` принимает массив значений, где ключи совпадают с именами полей в карте ORM-класса.
 
 **Пример.** Код добавляет книгу и получает ее идентификатор. ISBN передан с дефисами: обработчик `onBeforeAdd` уберет их до проверки.
 
 ```php
+use SomePartner\MyBooksCatalog\BookTable;
+
 $result = BookTable::add([
     'ISBN' => '978-0321127426',
     'TITLE' => 'Patterns of Enterprise Application Architecture',
@@ -57,19 +59,25 @@ if ($result->isSuccess())
 }
 ```
 
-Метод `add` возвращает объект `Bitrix\Main\ORM\Data\AddResult`. Чтобы получить идентификатор записи, созданной методом `add`, используйте `getId()`.
+Метод `add` возвращает объект [`Bitrix\Main\ORM\Data\AddResult`](../api-reference/main/orm/data/add-result/index.md). Чтобы получить идентификатор записи, созданной методом `add`, используйте `getId()`.
 
 Если у сущности составной ключ, `getId()` вернет массив значений ключа.
 
-Метод `addMulti()` добавляет несколько записей одним вызовом. Он принимает массив записей и возвращает такой же объект результата.
+Метод `addMulti()` добавляет несколько записей одним вызовом. Он принимает массив записей, каждая запись — массив значений полей, как в `add()`. Сначала метод проверяет все записи. Если хотя бы одна запись не прошла проверку, метод не добавляет ни одной.
+
+Метод `addMulti()` возвращает объект `Bitrix\Main\ORM\Data\AddResult`, но для двух и более записей не сохраняет в нем идентификаторы. Метод `getId()` после такого вызова вернет `null` даже при успешном добавлении. Если идентификаторы новых записей нужны, добавляйте записи по одной методом `add()`. Подробнее о методе читайте на странице [DataManager::addMulti](../api-reference/main/orm/data/data-manager/add-multi.md).
 
 Параметр `$ignoreEvents` управляет обработчиками событий. По умолчанию он равен `false`, поэтому события ORM выполняются. Значение `true` отключает обработчики при массовом добавлении.
+
+Если события включены, а поле `ID` автоинкрементное, как у `BookTable`, метод выдает уведомление `E_USER_NOTICE`. Если обработчики при массовом добавлении не нужны, передайте `true`, и уведомления не будет.
 
 Со значением `true` ORM не вызывает и обработчик `onBeforeAdd`, который убирает дефисы из ISBN. Поэтому в примере ниже ISBN передан без дефисов: иначе значение не пройдет валидатор `/^\d{13}$/`.
 
 **Пример.** Код добавляет две книги с отключенными событиями.
 
 ```php
+use SomePartner\MyBooksCatalog\BookTable;
+
 $result = BookTable::addMulti([
     [
         'ISBN' => '9780321127426',
@@ -91,14 +99,15 @@ if (!$result->isSuccess())
 
 Для полей с типами `DateField` и `DatetimeField` передавайте объекты [`Bitrix\Main\Type\Date`](../api-reference/main/type/date/index.md) и [`Bitrix\Main\Type\DateTime`](../api-reference/main/type/date-time/index.md). Поле не примет строку с датой в `add()` и `update()`. Указывайте формат строки вторым аргументом конструктора, например `'Y-m-d'`: без него конструктор разбирает строку по формату даты сайта. Подробнее о работе с датами читайте в статье [Дата и время](./../advanced/datetime.md).
 
-### Обновить запись
+### Обновить запись {#update-record}
 
-Метод `update` принимает первичный ключ записи и массив новых значений. Методы `update` и `updateMulti` возвращают объект `Bitrix\Main\ORM\Data\UpdateResult`.
+Метод `update` принимает первичный ключ записи и массив новых значений. Методы `update` и `updateMulti` возвращают объект [`Bitrix\Main\ORM\Data\UpdateResult`](../api-reference/main/orm/data/update-result/index.md).
 
 В примерах `$id` — значение первичного ключа записи. После добавления записи его можно получить через `$result->getId()`.
 
 ```php
 use Bitrix\Main\Type\Date;
+use SomePartner\MyBooksCatalog\BookTable;
 
 $result = BookTable::update($id, [
     'PUBLISH_DATE' => new Date('2002-11-15', 'Y-m-d'),
@@ -123,6 +132,8 @@ else
 **Пример.** Код обновляет запись и отдельно обрабатывает случай, когда ни одна строка не изменилась.
 
 ```php
+use SomePartner\MyBooksCatalog\BookTable;
+
 $result = BookTable::update($id, [
     'TITLE' => 'Refactoring',
 ]);
@@ -139,9 +150,13 @@ elseif ($result->getAffectedRowsCount() === 0)
 
 Метод `updateMulti()` обновляет несколько записей одним набором значений. Он принимает массив первичных ключей и массив новых значений.
 
+Метод `updateMulti()` строже проверяет массив значений, чем `update()`. Ключ, которого нет в карте полей, вызывает исключение `Bitrix\Main\ArgumentException`, а поле первичного ключа — `Bitrix\Main\SystemException`. Подробнее о методе читайте на странице [DataManager::updateMulti](../api-reference/main/orm/data/data-manager/update-multi.md).
+
 Параметр `$ignoreEvents` работает так же, как в `addMulti()`: значение `true` отключает обработчики событий при массовом обновлении.
 
 ```php
+use SomePartner\MyBooksCatalog\BookTable;
+
 $result = BookTable::updateMulti(
     [$firstBookId, $secondBookId],
     ['READERS_COUNT' => 0],
@@ -158,11 +173,13 @@ else
 }
 ```
 
-### Удалить запись
+### Удалить запись {#delete-record}
 
 Метод `delete` удаляет запись по первичному ключу.
 
 ```php
+use SomePartner\MyBooksCatalog\BookTable;
+
 $result = BookTable::delete($id);
 if ($result->isSuccess())
 {
@@ -179,6 +196,8 @@ else
 **Пример.** Код удаляет запись о наличии книги в магазине. Первичный ключ класса `StoreBookTable` состоит из полей `STORE_ID` и `BOOK_ID`.
 
 ```php
+use SomePartner\MyBooksCatalog\StoreBookTable;
+
 $result = StoreBookTable::delete([
     'BOOK_ID' => $bookId,
     'STORE_ID' => $storeId,
@@ -210,16 +229,46 @@ class BookTable extends DataManager
 **Пример.** Код удаляет книги без читателей, то есть со значением `READERS_COUNT` меньше единицы.
 
 ```php
+use SomePartner\MyBooksCatalog\BookTable;
+
 BookTable::deleteByFilter([
     '<READERS_COUNT' => 1,
 ]);
 ```
 
-`deleteByFilter()` не удаляет записи по пустому фильтру. Если нужно удалить все записи таблицы, используйте отдельный сценарий очистки таблицы.
+Метод `deleteByFilter()` ничего не возвращает, в том числе число удаленных записей. Об ошибке метод сообщает исключением:
+
+-  `Bitrix\Main\ArgumentException` — фильтр пустой. Удалить этим методом все записи таблицы нельзя,
+
+-  `Bitrix\Main\SystemException` — в фильтре есть поле, которого нет в карте полей,
+
+-  `Bitrix\Main\DB\SqlQueryException` — фильтр ссылается на поле связи, например `PUBLISHER`. Фильтруйте по полям самой сущности, например `PUBLISHER_ID`.
+
+Если фильтр собирается из входных данных, он может оказаться пустым. Оберните вызов в `try ... catch`, чтобы обработать такой случай.
+
+**Пример.** Код удаляет книги по фильтру из переменной `$filter` и обрабатывает пустой фильтр.
+
+```php
+use Bitrix\Main\ArgumentException;
+use SomePartner\MyBooksCatalog\BookTable;
+
+try
+{
+    BookTable::deleteByFilter($filter);
+}
+catch (ArgumentException $e)
+{
+    // Фильтр пустой, записи не удалены
+}
+```
+
+Метод `deleteByFilter()` не отправляет события `OnBeforeDelete`, `OnDelete` и `OnAfterDelete` и не вызывает их обработчики в классе сущности. Если при удалении нужно выполнить связанное действие, удаляйте записи методом `delete()` или переопределите в классе метод `onBeforeDeleteByFilter()`. Как это сделать, читайте на странице [DeleteByFilterTrait](../api-reference/main/orm/data/internal/delete-by-filter-trait/index.md). Полный перечень ограничений метода — на странице [DeleteByFilterTrait::deleteByFilter](../api-reference/main/orm/data/internal/delete-by-filter-trait/delete-by-filter.md).
 
 ## События {#events}
 
-События ORM срабатывают при `add`, `update` и `delete`: до проверки данных, перед SQL-запросом и после успешной операции.
+События ORM срабатывают при вызове `add`, `update` и `delete`. Методы `addMulti` и `updateMulti` тоже отправляют события, если их не отключили параметром `$ignoreEvents`. Метод `deleteByFilter()` событий не отправляет.
+
+Каждая операция отправляет три события — до проверки данных, перед SQL-запросом и после успешной операции.
 
 Используйте события, чтобы нормализовать значения, остановить операцию с ошибкой или выполнить связанное действие после сохранения.
 
@@ -242,21 +291,21 @@ BookTable::deleteByFilter([
 
 -  в `OnBeforeDelete` через `EventResult` можно вернуть ошибку и прервать удаление,
 
--  в `OnAdd`, `OnUpdate`, `OnDelete` и событиях `OnAfter*` обычно выполняют сопутствующую логику: логирование, очистку кеша или запуск связанных действий.
+-  в `OnAdd`, `OnUpdate`, `OnDelete` и событиях `OnAfter*` ошибка из `EventResult` операцию не прерывает, поэтому в них выполняют сопутствующую логику — логирование, очистку кеша или запуск связанных действий.
 
-### Зарегистрировать обработчик
+### Зарегистрировать обработчик {#register-handler}
 
 Регистрация обработчика связывает событие сущности с обработчиком, который выполнится при операции.
 
-`Bitrix\Main\ORM\EventManager` регистрирует обработчик для конкретного класса сущности и события. Обработчик получает объект [`Bitrix\Main\ORM\Event`](../api-reference/main/orm/event/index.md).
+Класс `Bitrix\Main\ORM\EventManager` регистрирует обработчик для конкретного класса сущности и события. Экземпляр класса возвращает метод `EventManager::getInstance()`. Обработчик получает объект [`Bitrix\Main\ORM\Event`](../api-reference/main/orm/event/index.md).
 
 Обработчик можно подключить тремя способами:
 
 -  статическим методом класса-наследника [`DataManager`](../api-reference/main/orm/data/data-manager/index.md) — для правил самой сущности: нормализации полей, обязательных проверок, запрета удаления,
 
--  через [`EventManager::addEventHandler()`](../api-reference/main/event-manager/add-event-handler.md) — для временной регистрации,
+-  через `EventManager::getInstance()->addEventHandler()` — для временной регистрации,
 
--  через [`EventManager::registerEventHandler()`](../api-reference/main/event-manager/register-event-handler.md) — для постоянной регистрации обработчиков модуля или интеграции.
+-  через `EventManager::getInstance()->registerEventHandler()` — для постоянной регистрации обработчиков модуля или интеграции.
 
 {% note info "" %}
 
@@ -266,7 +315,9 @@ BookTable::deleteByFilter([
 
 {% endnote %}
 
-Методы `addEventHandler()` и `registerEventHandler()` принимают класс сущности и код события, но хранят регистрацию по-разному:
+Методы `addEventHandler()` и `registerEventHandler()` класса `Bitrix\Main\ORM\EventManager` принимают первым аргументом класс сущности, например `BookTable::class`. Одноименные методы `Bitrix\Main\EventManager` принимают вместо него код модуля, поэтому для событий ORM используйте класс из пространства имен `Bitrix\Main\ORM`. Вторым аргументом передайте код события, например константу `DataManager::EVENT_ON_BEFORE_ADD`.
+
+Регистрацию методы хранят по-разному:
 
 -  `addEventHandler()` регистрирует обработчик только на время текущего запроса. Вызывайте метод на каждом запросе: разместите вызов в `/local/php_interface/init.php` или в `include.php` модуля. Метод принимает callable.
 
@@ -363,13 +414,13 @@ use Bitrix\Main\ORM\Fields\Validators\RegExpValidator;
 
 {% endnote %}
 
-### Запретить обновление поля
+### Запретить обновление поля {#deny-field-update}
 
 Метод `unsetFields()` удаляет поле из данных операции. Используйте этот способ, если обновление поля нужно пропустить без ошибки.
 
 Если после `unsetFields()` не осталось полей для обновления, `update` завершится без ошибки и без изменения записи.
 
-Примеры этого раздела — варианты одного метода `onBeforeUpdate` класса `BookTable`. В классе может быть только один такой метод: выберите вариант или объедините проверки в одном методе.
+Пример этого раздела и примеры раздела [Прервать операцию ошибкой](#add-error) — варианты одного метода `onBeforeUpdate` класса `BookTable`. В классе может быть только один такой метод. Выберите вариант или объедините проверки в одном методе.
 
 **Пример.** Обработчик исключает поле `ISBN` из обновления без ошибки.
 
@@ -400,7 +451,11 @@ class BookTable extends DataManager
 }
 ```
 
+### Прервать операцию ошибкой {#add-error}
+
 Метод `addError()` прерывает операцию и добавляет ошибку в объект результата. Метод принимает только объекты `Bitrix\Main\ORM\EntityError` и `Bitrix\Main\ORM\Fields\FieldError`. Если передать объект [`Bitrix\Main\Error`](../api-reference/main/error/index.md), PHP выбросит `TypeError`.
+
+Примеры ниже — варианты метода `onBeforeUpdate` класса `BookTable`, как и пример раздела [Запретить обновление поля](#deny-field-update). Объедините проверки, если нужны несколько.
 
 Тексты ошибок в примерах получает метод [`Loc::getMessage()`](../api-reference/main/localization/loc/get-message.md). Он сам подключает языковой файл для файла, из которого его вызвали. Для класса в `/local/modules/somepartner.mybookscatalog/lib/booktable.php` фразы `BOOK_ERROR_*` храните в файле `/local/modules/somepartner.mybookscatalog/lang/ru/lib/booktable.php`. Как устроены языковые файлы, читайте в статье [Локализация](./../advanced/localization.md).
 
@@ -473,7 +528,13 @@ class BookTable extends DataManager
 
 Данные можно хранить в одном формате, а возвращать из ORM в другом. Для массивов используйте `ArrayField`: он подключает модификаторы сохранения и чтения.
 
-Метод `configureSerializationJson()` сохраняет массив в базе данных как JSON-строку.
+По умолчанию поле [`ArrayField`](../api-reference/main/orm/fields/array-field/index.md) сохраняет массив в базе данных как JSON-строку. Формат хранения задают два метода:
+
+-  `configureSerializationJson()` — JSON-строка, как по умолчанию,
+
+-  `configureSerializationPhp()` — строка в формате PHP-функции `serialize()`.
+
+**Пример.** Поле `EDITIONS_ISBN` хранит массив ISBN в формате JSON.
 
 ```php
 use Bitrix\Main\ORM\Fields\ArrayField;
@@ -518,8 +579,11 @@ use Bitrix\Main\ORM\Fields\TextField;
 
 Например, чтобы увеличить `READERS_COUNT` на 1, передайте в `update` выражение `?# + 1`. Так база изменит текущее значение поля без отдельной выборки записи.
 
+В плейсхолдер `?#` передавайте имя колонки в таблице, а не имя поля. Если у поля задан `configureColumnName()`, передайте значение оттуда. Например, для поля `ISBN` из модели `BookTable` передайте `ISBNCODE`. У поля `READERS_COUNT` имя колонки совпадает с именем поля.
+
 ```php
 use Bitrix\Main\DB\SqlExpression;
+use SomePartner\MyBooksCatalog\BookTable;
 
 BookTable::update($id, [
     'READERS_COUNT' => new SqlExpression('?# + 1', 'READERS_COUNT'),
@@ -528,15 +592,16 @@ BookTable::update($id, [
 
 Плейсхолдеры в `SqlExpression` экранируют значения и идентификаторы.
 
-Список плейсхолдеров и правила их применения смотрите в статье [SqlExpression и SqlHelper](./../database/sql-helper-and-expression.md).
+Список плейсхолдеров и правила их применения смотрите в статье [Формирование SQL-запросов: SqlHelper и SqlExpression](./../database/sql-helper-and-expression.md).
 
 Если прибавляемое значение приходит из переменной, добавьте для него отдельный плейсхолдер.
 
 ```php
 use Bitrix\Main\DB\SqlExpression;
+use SomePartner\MyBooksCatalog\BookTable;
 
 BookTable::update($id, [
-    // ?# экранирует имя поля, ?i приводит значение к целому числу.
+    // ?# экранирует имя колонки, ?i приводит значение к целому числу
     'READERS_COUNT' => new SqlExpression('?# + ?i', 'READERS_COUNT', $readersCount),
 ]);
 ```
