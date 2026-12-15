@@ -1,0 +1,11 @@
+title: BFile
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать ответ по ID файла
+    href: create-by-file-id.md
+  - name: Создать ответ по описанию файла
+    href: create-by-file-data.md
+  - name: Получить описание файла
+    href: get-file.md

@@ -19,7 +19,7 @@ public static function getInstance()
 
 ## Возвращаемое значение
 
-Метод возвращает объект наследника `Application`. После подключения пролога это `Bitrix\Main\HttpApplication`.
+Метод возвращает объект наследника `Application`. После подключения пролога это [HttpApplication](../http-application/index.md).
 
 ## Особенности
 

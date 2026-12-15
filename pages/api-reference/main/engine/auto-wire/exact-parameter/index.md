@@ -15,7 +15,7 @@ description: Класс Bitrix\Main\Engine\AutoWire\ExactParameter создае�
 
 Класс `ExactParameter` — правило автоподстановки аргументов действия контроллера. Правило создает объект для аргумента, у которого совпадают и класс, и имя. Например, действие получает объект записи вместо ее идентификатора. Контроллер возвращает правила из методов [getAutoWiredParameters](../../controller/get-auto-wired-parameters.md) и [getPrimaryAutoWiredParameter](../../controller/get-primary-auto-wired-parameter.md).
 
-Класс отличается от родителя `Bitrix\Main\Engine\AutoWire\Parameter` в трех местах:
+Класс отличается от родителя [Parameter](../parameter/index.md) в трех местах:
 
 - правило срабатывает только для аргумента с именем из конструктора, а `Parameter` — для любого аргумента нужного класса,
 - функция-конструктор получает значения из запроса по именам своих аргументов, а у `Parameter` функция получает одно значение по имени, по умолчанию `<имя аргумента>Id`,
@@ -50,7 +50,7 @@ description: Класс Bitrix\Main\Engine\AutoWire\ExactParameter создае�
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\Engine\AutoWire\Parameter`.
+Класс наследует [Parameter](../parameter/index.md).
 
 ### Реализация методов базового класса
 
@@ -64,7 +64,7 @@ description: Класс Bitrix\Main\Engine\AutoWire\ExactParameter создае�
 
 ### Унаследованные методы
 
-Методы `getClassName`, `setClassName`, `getConstructor`, `setConstructor`, `getExternalNameConstructor`, `setExternalNameConstructor` и `generateExternalName` работают как в классе `Parameter`.
+Методы [getClassName](../parameter/get-class-name.md), [setClassName](../parameter/set-class-name.md), [getConstructor](../parameter/get-constructor.md), [setConstructor](../parameter/set-constructor.md), [getExternalNameConstructor](../parameter/get-external-name-constructor.md), [setExternalNameConstructor](../parameter/set-external-name-constructor.md) и [generateExternalName](../parameter/generate-external-name.md) работают как в классе [Parameter](../parameter/index.md).
 
 ## Примеры
 

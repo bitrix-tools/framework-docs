@@ -27,8 +27,9 @@ description: Класс Bitrix\Main\DB\MysqliConnection реализует со�
 
 | Метод | Описание |
 | --- | --- |
-| `selectDatabase($database)` | Делает базу данных `database` текущей для подключения и возвращает `true` при успехе. Подключение должно быть открыто. Не меняет значение [getDatabase](../connection/get-database.md). Объявлен абстрактным в `MysqlCommonConnection`, реализован в `MysqliConnection` |
-| `setStorageEngine()` | Задает движок таблиц по умолчанию из ключа `engine` настроек соединения запросом `SET default_storage_engine`, а при ошибке — `SET storage_engine`. Если ключа нет, ничего не делает. Исключение `SqlQueryException` перехватывает. Объявлен в `MysqlCommonConnection` |
+| `selectDatabase` | Делает базу данных `database` текущей для подключения и возвращает `true` при успехе. Подключение должно быть открыто. Не меняет значение [getDatabase](../connection/get-database.md). Объявлен абстрактным в `MysqlCommonConnection`, реализован в `MysqliConnection` |
+| `setStorageEngine` | Задает движок таблиц по умолчанию из ключа `engine` настроек соединения запросом `SET default_storage_engine`, а при ошибке — `SET storage_engine`. Если ключа нет, ничего не делает. Исключение `SqlQueryException` перехватывает. Объявлен в `MysqlCommonConnection` |
+| `isTransactionActive` | Возвращает `true`, если на соединении открыта транзакция, которую начал [startTransaction](../connection/start-transaction.md). Объявлен в `MysqlCommonConnection` |
 
 ## Наследование
 

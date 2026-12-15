@@ -9,7 +9,7 @@ description: Метод Application::run выполняет контроллер
 
 {% endnote %}
 
-Метод `Application::run` выполняет контроллер и действие, которые указаны в запросе, и отправляет ответ. В базовом классе метод пустой. `HttpApplication` находит контроллер по параметру `action` и выполняет его — так работает файл `/bitrix/services/main/ajax.php`, который обрабатывает вызовы `BX.ajax.runAction`.
+Метод `Application::run` выполняет контроллер и действие, которые указаны в запросе, и отправляет ответ. В базовом классе метод пустой. [HttpApplication](../http-application/index.md) находит контроллер по параметру `action` и выполняет его — так работает файл `/bitrix/services/main/ajax.php`, который обрабатывает вызовы `BX.ajax.runAction`.
 
 Сигнатура метода в классе `Bitrix\Main\Application`:
 

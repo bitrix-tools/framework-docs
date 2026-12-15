@@ -1,0 +1,13 @@
+title: Content
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Подготовить текст для поискового индекса
+    href: prepare-string-token.md
+  - name: Подготовить число для поискового индекса
+    href: prepare-integer-token.md
+  - name: Проверить, состоит ли значение из цифр
+    href: is-integer-token.md
+  - name: Проверить, подходит ли строка для полнотекстового поиска
+    href: can-use-fulltext-search.md

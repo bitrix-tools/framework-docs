@@ -1,0 +1,49 @@
+title: BaseType
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить описание типа
+    href: get-user-type-description.md
+  - name: Получить тип колонки в базе данных
+    href: get-db-column-type.md
+  - name: Получить значение по умолчанию
+    href: get-default-value.md
+  - name: Проверить, может ли поле быть обязательным
+    href: is-mandatory-supported.md
+  - name: Проверить, может ли поле быть множественным
+    href: is-multiplicity-supported.md
+  - name: Вывести поле в заданном режиме
+    href: render-field.md
+  - name: Вывести значение в публичной части
+    href: render-view.md
+  - name: Вывести контрол в публичной форме
+    href: render-edit.md
+  - name: Вывести настройки типа
+    href: render-settings.md
+  - name: Вывести контрол в административной форме
+    href: render-edit-form.md
+  - name: Вывести значение в административном списке
+    href: render-admin-list-view.md
+  - name: Вывести контрол в административном списке
+    href: render-admin-list-edit.md
+  - name: Вывести контрол в фильтре списка
+    href: render-filter.md
+  - name: Получить значение без разметки
+    href: render-text.md
+  - name: Получить HTML настроек типа
+    href: get-settings-html.md
+  - name: Получить HTML для просмотра
+    href: get-public-view.md
+  - name: Получить HTML контрола для публичной формы
+    href: get-public-edit.md
+  - name: Получить HTML контрола для административной формы
+    href: get-edit-form-html.md
+  - name: Получить HTML значения для административного списка
+    href: get-admin-list-view-html.md
+  - name: Получить HTML контрола для административного списка
+    href: get-admin-list-edit-html.md
+  - name: Получить HTML контрола для фильтра
+    href: get-filter-html.md
+  - name: Получить текст значения
+    href: get-public-text.md

@@ -1,0 +1,13 @@
+title: Helper
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Собрать строку полнотекстового поиска
+    href: match-against-wildcard.md
+  - name: Разбить фразу для полнотекстового поиска
+    href: parse-fulltext-phrase.md
+  - name: Получить минимальную длину слова
+    href: get-min-token-size.md
+  - name: Разбить строку на слова
+    href: split-words.md

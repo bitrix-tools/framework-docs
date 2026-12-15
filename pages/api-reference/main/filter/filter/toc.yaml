@@ -1,0 +1,23 @@
+title: Filter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать фильтр
+    href: construct.md
+  - name: Получить идентификатор фильтра
+    href: get-id.md
+  - name: Получить поля фильтра
+    href: get-fields.md
+  - name: Получить поле по идентификатору
+    href: get-field.md
+  - name: Получить поля по умолчанию
+    href: get-default-field-ids.md
+  - name: Получить поля для компонента
+    href: get-field-arrays.md
+  - name: Получить основной провайдер
+    href: get-entity-data-provider.md
+  - name: Подготовить условия провайдером
+    href: prepare-list-filter-params.md
+  - name: Получить значения для выборки
+    href: get-value.md

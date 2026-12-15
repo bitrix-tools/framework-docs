@@ -1,0 +1,11 @@
+title: LoggerFactory
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать фабрику логгеров
+    href: construct.md
+  - name: Создать логгер по идентификатору
+    href: create-by-id.md
+  - name: Создать логгер по умолчанию
+    href: create-default.md

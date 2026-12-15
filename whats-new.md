@@ -20,6 +20,10 @@ title: Что нового
 
 ### 2026
 
+#### 15 декабря
+
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 30 классов модуля main: HttpApplication, UserAccessTable, UserGroupTable, UserFieldTable, UrlRewriter, AbstractCommand, EntityCollection, EntityInterface, Content, TimeSigner, BaseType, ValidationService. Diag — Logger, LoggerFactory, FileLogger. Engine — Parameter, JsonPayload, BFile. Filter — Filter. Grid — Grid, Settings, Columns, DataProvider, Rows, RowAssembler, FieldAssembler. ORM — MergeTrait, Helper. UI — FileInputUtility, ItemAttributes.
+
 #### 14 декабря
 
 - Обновили статью [Агенты и фоновые задачи](./pages/framework/background-jobs.md#find-slow-agents) — описали, как найти медленных агентов через журнал монитора производительности.
@@ -27,7 +31,6 @@ title: Что нового
 #### 11 декабря
 
 - Обновили статью [Поля и данные клиента](./pages/modules/crm/fields-and-client-data.md#required-operation-fields) — описали метод операции `setSubmittedFieldNames()`. С ним операция проверяет обязательные поля из формы, даже если их значения не изменились.
-
 - Обновили статью [Подписки по тегам](./pages/modules/pull/watch-subscriptions.md#add-multi) — описали метод `CPullWatch::AddMulti`, который подписывает пользователя на несколько тегов за один вызов.
 
 #### 10 декабря

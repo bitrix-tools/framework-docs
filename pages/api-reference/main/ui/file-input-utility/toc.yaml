@@ -1,0 +1,29 @@
+title: FileInputUtility
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить общий объект
+    href: instance.md
+  - name: Создать объект
+    href: construct.md
+  - name: Проверить доступность сессии
+    href: is-accessible.md
+  - name: Зарегистрировать поле загрузки
+    href: register-control.md
+  - name: Привязать файл к полю
+    href: register-file.md
+  - name: Снять привязку файла к полю
+    href: un-register-file.md
+  - name: Отобрать файлы поля
+    href: check-files.md
+  - name: Удалить отмеченные файлы
+    href: check-deleted-files.md
+  - name: Проверить привязку файла
+    href: check-file.md
+  - name: Получить имя поля по CID
+    href: get-control-by-cid.md
+  - name: Проверить регистрацию CID
+    href: is-cid-registered.md
+  - name: Получить имя поля загрузки для пользовательского поля
+    href: get-user-field-cid.md

@@ -1,0 +1,19 @@
+title: UrlRewriter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить правила
+    href: get-list.md
+  - name: Добавить правило
+    href: add.md
+  - name: Изменить правила
+    href: update.md
+  - name: Удалить правила
+    href: delete.md
+  - name: Пересоздать правила всех страниц
+    href: reindex-all.md
+  - name: Создать правила по файлу страницы
+    href: reindex-file.md
+  - name: Проверить, подходит ли файл для обработки
+    href: check-path.md

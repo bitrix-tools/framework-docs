@@ -19,7 +19,7 @@ public function getPrimaryAutoWiredParameter()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Engine\AutoWire\Parameter` или `null`. Базовый класс возвращает `null`.
+Метод возвращает объект [Parameter](../auto-wire/parameter/index.md) или `null`. Базовый класс возвращает `null`.
 
 ## Примеры
 

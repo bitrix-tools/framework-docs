@@ -9,7 +9,7 @@ description: Метод Grid\Row\Action\Action::processRequest обрабаты�
 
 {% endnote %}
 
-Метод `Action::processRequest` выполняет действие строки по HTTP-запросу. Объект `Rows` вызывает его, когда идентификатор действия из запроса совпадает со значением [getId](get-id.md). Перед вызовом объект проверяет CSRF-токен.
+Метод `Action::processRequest` выполняет действие строки по HTTP-запросу. Объект [Rows](../../rows/index.md) вызывает его, когда идентификатор действия из запроса совпадает со значением [getId](get-id.md). Перед вызовом объект проверяет CSRF-токен.
 
 Сигнатура метода в интерфейсе `Bitrix\Main\Grid\Row\Action\Action`:
 

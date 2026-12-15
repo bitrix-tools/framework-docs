@@ -1,0 +1,15 @@
+title: Grid\Settings
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать настройки грида
+    href: construct.md
+  - name: Получить идентификатор грида
+    href: get-id.md
+  - name: Задать режим вывода
+    href: set-mode.md
+  - name: Проверить режим HTML
+    href: is-html-mode.md
+  - name: Проверить режим Excel
+    href: is-excel-mode.md

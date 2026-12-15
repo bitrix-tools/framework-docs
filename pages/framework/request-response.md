@@ -498,7 +498,7 @@ Application::getInstance()->end(0, $response);
 
 #### BFile {#response-bfile}
 
-Класс [BFile](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-BFile.html) отдает файл, сохраненный через `CFile`. Ответ создают статические методы:
+Класс [BFile](../api-reference/main/engine/response/b-file/index.md) отдает файл, сохраненный через `CFile`. Ответ создают статические методы:
 
 -  `BFile::createByFileId($fileId, $name)` — по ID файла. Если файла с таким ID нет, метод бросает исключение `\Bitrix\Main\ObjectNotFoundException`,
 

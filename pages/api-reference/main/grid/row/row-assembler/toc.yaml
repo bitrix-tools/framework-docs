@@ -1,0 +1,7 @@
+title: Grid\Row\RowAssembler
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Подготовить строки к выводу
+    href: prepare-rows.md

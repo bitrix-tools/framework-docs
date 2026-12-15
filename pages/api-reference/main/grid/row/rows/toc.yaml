@@ -1,0 +1,13 @@
+title: Grid\Row\Rows
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать коллекцию строк
+    href: construct.md
+  - name: Подготовить строки к выводу
+    href: prepare-rows.md
+  - name: Получить действия строк
+    href: get-actions.md
+  - name: Обработать запрос к действию строки
+    href: process-request.md

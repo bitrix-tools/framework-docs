@@ -54,3 +54,4 @@ array (
 
 - [DataManager::isUts](is-uts.md)
 - [DataManager::isUtm](is-utm.md)
+- [UserFieldTable::attachFields](../../../user-field-table/attach-fields.md)

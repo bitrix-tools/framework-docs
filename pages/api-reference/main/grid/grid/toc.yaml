@@ -1,0 +1,39 @@
+title: Grid\Grid
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор грида
+    href: get-id.md
+  - name: Получить настройки грида
+    href: get-settings.md
+  - name: Получить пользовательские настройки грида
+    href: get-options.md
+  - name: Получить колонки грида
+    href: get-columns.md
+  - name: Получить коллекцию строк
+    href: get-rows.md
+  - name: Получить панель групповых действий
+    href: get-panel.md
+  - name: Получить фильтр грида
+    href: get-filter.md
+  - name: Получить постраничную навигацию
+    href: get-pagination.md
+  - name: Обработать запрос к действиям грида
+    href: process-request.md
+  - name: Получить параметры для getList
+    href: get-orm-params.md
+  - name: Получить поля для запроса
+    href: get-orm-select.md
+  - name: Получить условия фильтра
+    href: get-orm-filter.md
+  - name: Получить сортировку для запроса
+    href: get-orm-order.md
+  - name: Получить идентификаторы видимых колонок
+    href: get-visible-columns-ids.md
+  - name: Задать данные строк
+    href: set-raw-rows.md
+  - name: Получить строки для вывода
+    href: prepare-rows.md
+  - name: Получить колонки для вывода
+    href: prepare-columns.md

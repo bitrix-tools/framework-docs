@@ -1,0 +1,27 @@
+title: UserFieldTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить связь с подписями поля
+    href: get-labels-reference.md
+  - name: Получить имена полей с подписями
+    href: get-label-fields.md
+  - name: Получить список подписей для выборки
+    href: get-labels-select.md
+  - name: Получить описание поля с подписями
+    href: get-field-data.md
+  - name: Подключить пользовательские поля к ORM-классу
+    href: attach-fields.md
+  - name: Задать формат хранения множественных значений
+    href: set-multiple-field-serialization.md
+  - name: Переписать условие связи
+    href: rewrite-uts-reference.md
+  - name: Преобразовать даты со временем в строку
+    href: serialize-multiple-datetime.md
+  - name: Восстановить даты со временем из строки
+    href: unserialize-multiple-datetime.md
+  - name: Преобразовать даты в строку
+    href: serialize-multiple-date.md
+  - name: Восстановить даты из строки
+    href: unserialize-multiple-date.md

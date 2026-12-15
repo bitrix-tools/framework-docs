@@ -1,0 +1,11 @@
+title: Logger
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Записать сообщение
+    href: log.md
+  - name: Задать уровень сообщений
+    href: set-level.md
+  - name: Задать форматтер сообщений
+    href: set-formatter.md

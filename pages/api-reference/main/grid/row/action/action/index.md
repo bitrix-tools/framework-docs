@@ -17,7 +17,7 @@ description: Интерфейс Bitrix\Main\Grid\Row\Action\Action описыв�
 
 Ядро реализует интерфейс в абстрактных классах `BaseAction` и `MenuAction` и в классе `SeparatorAction`. Класс `BaseAction` строит пункт меню из своих свойств. Наследник `BaseAction` задает текст пункта, идентификатор и обработку запроса.
 
-Метод `prepareActions` наследника `Bitrix\Main\Grid\Row\Action\DataProvider` возвращает действия строк. Для каждой строки метод `prepareControls` провайдера собирает пункты меню из `getControl`. Объект `Bitrix\Main\Grid\Row\Rows` находит действие по идентификатору из запроса и вызывает `processRequest`.
+Метод `prepareActions` наследника `Bitrix\Main\Grid\Row\Action\DataProvider` возвращает действия строк. Для каждой строки метод `prepareControls` провайдера собирает пункты меню из `getControl`. Объект [Rows](../../rows/index.md) находит действие по идентификатору из запроса и вызывает `processRequest`.
 
 Подробнее о меню строки — в разделе «Добавить действия» статьи [Грид main.ui.grid](../../../../../../ui/main-ui-grid.md).
 

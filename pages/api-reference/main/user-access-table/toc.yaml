@@ -1,0 +1,9 @@
+title: UserAccessTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить валидаторы идентификатора провайдера
+    href: validate-provider-id.md
+  - name: Получить валидаторы кода доступа
+    href: validate-access-code.md

@@ -19,7 +19,7 @@ description: Класс Bitrix\Main\Security\Sign\Signer подписывает 
 
 Например, класс `Bitrix\Main\Component\ParameterSigner` подписывает параметры компонента через `Signer`, а контроллер проверяет их методом [Controller::getUnsignedParameters](../../../engine/controller/get-unsigned-parameters.md).
 
-Класс `Bitrix\Main\Security\Sign\TimeSigner` добавляет к подписи срок действия. Он не наследует `Signer`, а создает его объект внутри себя.
+Класс [TimeSigner](../time-signer/index.md) добавляет к подписи срок действия. Он не наследует `Signer`, а создает его объект внутри себя.
 
 ## Как устроена подпись
 

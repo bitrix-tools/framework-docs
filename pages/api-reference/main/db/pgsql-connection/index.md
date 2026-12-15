@@ -27,6 +27,7 @@ description: Класс Bitrix\Main\DB\PgsqlConnection реализует сое
 | --- | --- | --- |
 | [getTableFullTextFields](get-table-full-text-fields.md) | Возвращает колонки таблицы из выражений ее индексов | |
 | [connectionErrorHandler](connection-error-handler.md) | Превращает ошибку PHP при подключении в исключение `ConnectionException` | |
+| `isTransactionActive` | Возвращает `true`, если уровень вложенности транзакций больше нуля, то есть на соединении открыта транзакция, которую начал [startTransaction](../connection/start-transaction.md) | |
 
 ## Наследование
 

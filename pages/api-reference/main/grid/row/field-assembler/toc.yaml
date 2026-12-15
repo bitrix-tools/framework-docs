@@ -1,0 +1,11 @@
+title: Grid\Row\FieldAssembler
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификаторы колонок
+    href: get-column-ids.md
+  - name: Создать копию сборщика для других колонок
+    href: clone.md
+  - name: Подготовить значения колонок
+    href: prepare-rows.md

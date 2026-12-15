@@ -1,0 +1,71 @@
+title: ItemAttributes
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать атрибуты по ID файла
+    href: build-by-file-id.md
+  - name: Создать атрибуты по ID файла без исключения
+    href: try-build-by-file-id.md
+  - name: Создать атрибуты по массиву данных файла
+    href: build-by-file-data.md
+  - name: Создать атрибуты по массиву данных без исключения
+    href: try-build-by-file-data.md
+  - name: Создать атрибуты для файла неизвестного типа
+    href: build-as-unknown-type.md
+  - name: Получить атрибуты строкой для HTML-тега
+    href: to-string.md
+  - name: Получить атрибуты для свойства dataset
+    href: to-data-set.md
+  - name: Получить атрибуты для директивы v-bind
+    href: to-vue-bind.md
+  - name: Задать заголовок файла
+    href: set-title.md
+  - name: Объединить файлы в группу
+    href: set-group-by.md
+  - name: Получить идентификатор группы
+    href: get-group-by.md
+  - name: Убрать файл из группы
+    href: unset-group-by.md
+  - name: Задать тип просмотрщика
+    href: set-viewer-type.md
+  - name: Получить тип просмотрщика
+    href: get-viewer-type.md
+  - name: Задать JS-класс для показа файла
+    href: set-type-class.md
+  - name: Получить имя JS-класса
+    href: get-type-class.md
+  - name: Задать JS-расширение для файла
+    href: set-extension.md
+  - name: Получить имя JS-расширения
+    href: get-extension.md
+  - name: Задать источники видео
+    href: set-sources.md
+  - name: Получить источники видео
+    href: get-sources.md
+  - name: Удалить источники видео
+    href: clear-sources.md
+  - name: Задать ширину видео
+    href: set-width.md
+  - name: Получить ширину видео
+    href: get-width.md
+  - name: Задать высоту видео
+    href: set-height.md
+  - name: Получить высоту видео
+    href: get-height.md
+  - name: Добавить действие с файлом
+    href: add-action.md
+  - name: Получить список действий
+    href: get-actions.md
+  - name: Удалить все действия
+    href: clear-actions.md
+  - name: Задать произвольный атрибут
+    href: set-attribute.md
+  - name: Получить значение атрибута
+    href: get-attribute.md
+  - name: Получить все атрибуты
+    href: get-attributes.md
+  - name: Проверить, задан ли атрибут
+    href: isset-attribute.md
+  - name: Удалить атрибут
+    href: unset-attribute.md

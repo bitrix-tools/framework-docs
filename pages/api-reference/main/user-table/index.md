@@ -70,7 +70,7 @@ description: Класс Bitrix\Main\UserTable читает данные поль
 
 | Поле | Связанный ORM-класс | Описание |
 | --- | --- | --- |
-| `GROUPS` | `Bitrix\Main\UserGroupTable` | Привязки пользователя к группам |
+| `GROUPS` | [Bitrix\Main\UserGroupTable](../user-group-table/index.md) | Привязки пользователя к группам |
 | `INDEX` | `Bitrix\Main\UserIndexTable` | Запись поискового индекса пользователя |
 | `ACTIVE_LANGUAGE` | `Bitrix\Main\Localization\LanguageTable` | Активный язык с кодом из `LANGUAGE_ID` |
 | `PHONE_AUTH` | `Bitrix\Main\UserPhoneAuthTable` | Данные авторизации по номеру телефона |

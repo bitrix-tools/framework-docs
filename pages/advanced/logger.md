@@ -7,7 +7,7 @@ Bitrix Framework записывает события, ошибки и отлад
 
 Bitrix Framework предоставляет четыре логгера:
 
--  `\Bitrix\Main\Diag\Logger` — базовый класс для других логгеров,
+-  [Bitrix\Main\Diag\Logger](../api-reference/main/diag/logger/index.md) — базовый класс для других логгеров,
 
 -  `\Bitrix\Main\Diag\FileLogger` — записывает сообщения в файл,
 
@@ -246,7 +246,7 @@ $object->doSomething();
 
 ### Получить логгер через фабрику
 
-Фабрика — это встроенный механизм Bitrix Framework, который создает логгер по текстовому идентификатору. Фабрика позволяет получать логгер внутри класса, а не передавать его вручную.
+Фабрика [LoggerFactory](../api-reference/main/diag/logger-factory/index.md) — это встроенный механизм Bitrix Framework, который создает логгер по текстовому идентификатору. Фабрика позволяет получать логгер внутри класса, а не передавать его вручную.
 
 1. Создайте класс с интерфейсом `\Psr\Log\LoggerAwareInterface`. Можно использовать трейт `\Psr\Log\LoggerAwareTrait`.
 

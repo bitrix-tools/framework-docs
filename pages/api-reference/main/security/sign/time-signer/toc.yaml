@@ -1,0 +1,25 @@
+title: TimeSigner
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект подписи со сроком действия
+    href: construct.md
+  - name: Задать ключ подписи
+    href: set-key.md
+  - name: Получить разделитель
+    href: get-separator.md
+  - name: Задать разделитель
+    href: set-separator.md
+  - name: Получить подпись строки и срока действия
+    href: get-signature.md
+  - name: Подписать строку на срок
+    href: sign.md
+  - name: Проверить подпись со сроком и получить строку
+    href: unsign.md
+  - name: Проверить подпись и срок действия
+    href: validate.md
+  - name: Соединить значения
+    href: pack.md
+  - name: Разбить строку по разделителю
+    href: unpack.md

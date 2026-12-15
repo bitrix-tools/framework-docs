@@ -11,7 +11,7 @@ description: Абстрактный метод Application::start заверша
 
 Абстрактный метод `Application::start` завершает подготовку запроса. Пролог ядра вызывает метод после [initialize](initialize.md) и настройки языка и сайта. Вызывать метод в коде приложения не нужно.
 
-`HttpApplication` в этом методе разбирает тело запроса в формате JSON. Если запрос пришел с заголовком `Content-Type: application/json` или с типом, который заканчивается на `+json`, метод `HttpRequest::getJsonList` возвращает данные из тела.
+[HttpApplication](../http-application/index.md) в этом методе разбирает тело запроса в формате JSON. Если запрос пришел с заголовком `Content-Type: application/json` или с типом, который заканчивается на `+json`, метод `HttpRequest::getJsonList` возвращает данные из тела.
 
 Сигнатура метода в классе `Bitrix\Main\Application`:
 

@@ -1,0 +1,7 @@
+title: AbstractCommand
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Выполнить команду
+    href: run.md

@@ -1,0 +1,11 @@
+title: JsonPayload
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить данные массивом
+    href: get-data.md
+  - name: Получить словарь данных
+    href: get-data-list.md
+  - name: Получить тело запроса без разбора
+    href: get-raw.md

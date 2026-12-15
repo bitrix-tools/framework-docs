@@ -24,7 +24,7 @@ public function createExceptionHandlerOutput()
 | Приложение | Класс | Вывод |
 | --- | --- | --- |
 | `Application` | `Bitrix\Main\Diag\ExceptionHandlerOutput` | Текст исключения |
-| `HttpApplication` | `Bitrix\Main\Diag\HttpExceptionHandlerOutput` | Ответ с кодом 500. В режиме отладки — текст исключения, иначе — страница `/error.php` или общее сообщение об ошибке |
+| [HttpApplication](../http-application/index.md) | `Bitrix\Main\Diag\HttpExceptionHandlerOutput` | Ответ с кодом 500. В режиме отладки — текст исключения, иначе — страница `/error.php` или общее сообщение об ошибке |
 
 ## Примеры
 

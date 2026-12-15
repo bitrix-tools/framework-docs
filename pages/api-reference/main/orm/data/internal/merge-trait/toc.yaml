@@ -1,0 +1,7 @@
+title: MergeTrait
+href: index.md
+items:
+  - name: Обзор трейта
+    href: index.md
+  - name: Добавить или изменить запись
+    href: merge.md

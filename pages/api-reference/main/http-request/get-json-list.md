@@ -85,3 +85,4 @@ var_dump($request->getJsonList()->get('code'), $request->getJsonList()->get('siz
 - [HttpRequest::decodeJson](decode-json.md)
 - [HttpRequest::isJson](is-json.md)
 - [HttpRequest::getInput](get-input.md)
+- [JsonPayload](../engine/json-payload/index.md)

@@ -23,7 +23,7 @@ public function getAccessCodes(): array;
 
 ## Особенности
 
-Реализация [UserModel::getAccessCodes](../user-model/get-access-codes.md) читает коды через ORM-класс `Bitrix\Main\UserAccessTable`. Для пользователя с идентификатором `0` она возвращает пустой массив.
+Реализация [UserModel::getAccessCodes](../user-model/get-access-codes.md) читает коды через ORM-класс [Bitrix\Main\UserAccessTable](../../../user-access-table/index.md). Для пользователя с идентификатором `0` она возвращает пустой массив.
 
 ## Примеры
 

@@ -1,0 +1,19 @@
+title: Grid\Column\Columns
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать коллекцию колонок
+    href: construct.md
+  - name: Получить итератор колонок
+    href: get-iterator.md
+  - name: Получить количество колонок
+    href: count.md
+  - name: Получить колонку по идентификатору
+    href: get-column.md
+  - name: Получить все колонки
+    href: get-columns.md
+  - name: Получить список полей для запроса
+    href: get-select.md
+  - name: Отобрать значения редактируемых колонок
+    href: prepare-editable-columns-values.md

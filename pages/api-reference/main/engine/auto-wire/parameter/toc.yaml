@@ -1,0 +1,29 @@
+title: Parameter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать правило автоподстановки
+    href: construct.md
+  - name: Проверить, подходит ли правило аргументу
+    href: match.md
+  - name: Получить приоритет правила
+    href: get-priority.md
+  - name: Найти значение в параметрах запроса
+    href: capture-data.md
+  - name: Создать объект для аргумента
+    href: construct-value.md
+  - name: Построить имя параметра запроса
+    href: generate-external-name.md
+  - name: Получить класс правила
+    href: get-class-name.md
+  - name: Задать класс правила
+    href: set-class-name.md
+  - name: Получить функцию-конструктор
+    href: get-constructor.md
+  - name: Задать функцию-конструктор
+    href: set-constructor.md
+  - name: Получить функцию имени параметра
+    href: get-external-name-constructor.md
+  - name: Задать функцию имени параметра
+    href: set-external-name-constructor.md

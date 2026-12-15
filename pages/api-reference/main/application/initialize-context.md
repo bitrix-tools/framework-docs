@@ -9,7 +9,7 @@ description: Абстрактный метод Application::initializeContext с
 
 {% endnote %}
 
-Абстрактный метод `Application::initializeContext` создает контекст запроса и сохраняет его методом [setContext](set-context.md). Наследник реализует метод под свой тип приложения. `HttpApplication` создает объект `HttpContext` с запросом `HttpRequest`, ответом `HttpResponse` и данными сервера.
+Абстрактный метод `Application::initializeContext` создает контекст запроса и сохраняет его методом [setContext](set-context.md). Наследник реализует метод под свой тип приложения. [HttpApplication](../http-application/index.md) создает объект `HttpContext` с запросом `HttpRequest`, ответом `HttpResponse` и данными сервера.
 
 Метод [initialize](initialize.md) вызывает его сам. Еще его вызывает файл `/bitrix/modules/main/include/routing_index.php`, который обрабатывает запросы по маршрутам.
 
