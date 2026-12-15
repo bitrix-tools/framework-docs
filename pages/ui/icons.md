@@ -330,35 +330,6 @@ Extension::load('ui.icon-set.outline');
 
 Что передать в API, определяет тип параметра с иконкой. Параметру типа `string` передайте `->value`, параметру с типом перечисления — само значение.
 
-Строку принимает параметр `$icon` у [действия в ячейке таблицы ui.data-grid](./data-grid/cells.md#cell-action). Параметр работает только с иконками набора `Outline`.
-
-**Пример.** Действие «В избранное» с иконкой звезды.
-
-```php
-use Bitrix\Main\Loader;
-use Bitrix\UI\DataGrid\CellAction;
-use Bitrix\Ui\Public\Enum\IconSet\Outline;
-
-Loader::includeModule('ui');
-
-$action = new CellAction('favorite', 'В избранное', false, Outline::FAVORITE->value);
-```
-
-Перечисление принимает параметр `$icon` у [значка `Badge` в названии строки таблицы](./data-grid/cells.md#title). Подходит только перечисление `Outline`. Если иконка задана, значок показывает ее вместо текста, а текст уходит в подсказку. Цвет иконки задает параметр `$tone`.
-
-**Пример.** Значок «Срочно» с иконкой огня в цвете предупреждения.
-
-```php
-use Bitrix\Main\Loader;
-use Bitrix\UI\DataGrid\Badge;
-use Bitrix\UI\DataGrid\BadgeTone;
-use Bitrix\Ui\Public\Enum\IconSet\Outline;
-
-Loader::includeModule('ui');
-
-$badge = new Badge('Срочно', icon: Outline::FIRE, tone: BadgeTone::Warning);
-```
-
 ## Список иконок {#icons-list}
 
 {% cut "Actions" %}

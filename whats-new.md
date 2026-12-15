@@ -24,7 +24,7 @@ title: Что нового
 
 - Обновили статью [Объявления для скринридера LiveAnnouncer](./pages/ui/a11y/live-announcer.md#repeat-message) — описали третий параметр метода `announce()` с опцией `preserveDuplicates`, которая объявляет каждое повторение одинакового сообщения. Указали, как проверить объявление в браузере с поддержкой `document.ariaNotify()`.
 - Обновили статью [Настройки пользовательского поля ui.userfield и ui.userfieldfactory](./pages/ui/ui-userfield.md#show-menu) — тип `rich_text` доступен всегда: он есть в меню типов и не входит в запрещенные типы `getRestrictedTypes()`.
-- Обновили статью [Системный диалог](./pages/ui/system-dialog.md#close-confirmation) — описали подтверждение закрытия диалога: параметр `closeConfirmation` и метод `setCloseConfirmation()`. Диалог спрашивает пользователя перед закрытием кнопкой в шапке, клавишей `Esc` или кликом вне окна.
+- Обновили статью [Системный диалог](./pages/ui/system-dialog.md#close-confirmation) — описали подтверждение закрытия диалога: параметр `closeConfirmation` и метод `setCloseConfirmation()`. Диалог спрашивает пользователя перед закрытием кнопкой в шапке, клавишей `Esc` или кликом вне окна. Поле `shouldConfirm` открывает окно подтверждения только после правок, метод `requestClose()` закрывает диалог с подтверждением из своей кнопки.
 - Обновили статью [Системный чип](./pages/ui/system-chip.md#php) — описали вывод чипа из PHP классом `\Bitrix\UI\Public\System\Chip\Chip` и стопку изображений: параметр `images`, методы `setImages()` и `getImages()`. Указали, что текст чипа выводится как обычный текст без HTML-разметки.
 - Обновили статью [Системное поле ввода](./pages/ui/system-input.md#label-and-description) — описали параметры `inputId`, `errorId` и `ariaDescribedBy` для связи поля с внешней подписью и пояснением и атрибут `aria-invalid` при ошибке.
 - Обновили статью [Окно сообщения](./pages/ui/dialogs-messagebox.md) — оформление Air Design теперь включено по умолчанию, описали, как его отключить. Метод `MessageBox.show()` возвращает экземпляр окна.
@@ -57,11 +57,6 @@ title: Что нового
 
 #### 8 декабря
 
-- Добавили новую статью [Таблица ui.data-grid](./pages/ui/data-grid/index.md).
-- Добавили новую статью [Серверный источник данных ui.data-grid](./pages/ui/data-grid/server.md).
-- Добавили новую статью [Колонки и ячейки ui.data-grid](./pages/ui/data-grid/cells.md).
-- Добавили новую статью [Управление таблицей ui.data-grid из JavaScript](./pages/ui/data-grid/js.md).
-- Обновили статью [Таблица main.ui.grid](./pages/ui/main-ui-grid.md#ui-data-grid) — добавили раздел о переходе на таблицу `ui.data-grid`. Описали, чем новая таблица отличается, как перевести страницу на серверный источник данных и как новая таблица переносит вид, который пользователь настроил в `main.ui.grid`.
 - Добавили в [справочник API](./pages/api-reference/main/index.md) 30 классов модуля main: TaggedCache, HttpRequest, Request, SiteTable, Signer, Errorable, ErrorableImplementation, LanguageTable, Dictionary, Snippet, IO\Directory, UrlManager, HttpMethod, ExactParameter, Response\Json, AjaxJson, Converter, DataType\Page, ORM\Data\Result, AddResult, UpdateResult, DeleteByFilterTrait, ORM\EventResult, ScalarField, FieldError, EnumField, ArrayField, OneToMany, EntityObject, Collection. Сгруппировали меню справочника по пространствам имен.
 - Обновили статью [Иконки](./pages/ui/icons.md#php-enums) — описали PHP-перечисления `Bitrix\Ui\Public\Enum\IconSet`, подключение модуля `ui` и выбор между значением `->value` и самим перечислением для параметров API. Добавили новые иконки в списки наборов `Outline` и `Solid`.
 
