@@ -60,7 +60,7 @@ description: Класс Bitrix\Main\DB\PgsqlConnection реализует сое
 
 ### Унаследованные методы
 
-Остальные методы работают как в классе [Connection](../connection/index.md#методы-класса). Метод `getMaxAllowedPacket` работает как в классе `Bitrix\Main\Data\Connection` и возвращает `PHP_INT_MAX`.
+Остальные методы работают как в классе [Connection](../connection/index.md#methods). Метод `getMaxAllowedPacket` работает как в классе `Bitrix\Main\Data\Connection` и возвращает `PHP_INT_MAX`.
 
 ## Смотрите также
 

@@ -25,7 +25,7 @@ description: Трейт Bitrix\Main\ORM\Data\Internal\DeleteByFilterTrait доб
 | --- | --- | --- |
 | [deleteByFilter](delete-by-filter.md) | Удаляет записи, которые подходят под фильтр | |
 
-## Что можно переопределить
+## Что можно переопределить {#override}
 
 Трейт объявляет пустой метод `protected static function onBeforeDeleteByFilter(string $where)`. Метод `deleteByFilter` вызывает его перед запросом `DELETE` и передает готовое условие SQL вместе с ключевым словом `where`. Вывод примера ниже показывает, как выглядит условие.
 

@@ -33,7 +33,7 @@ description: Класс Bitrix\Main\DB\PgsqlResult реализует резул
 
 ### Унаследованные методы
 
-Методы чтения строк, преобразования значений и общего числа строк работают как в классе [Result](../result/index.md#методы-класса). Методы [getLength](../result/get-length.md) и [hasBigFields](../result/has-big-fields.md) работают как в базовом классе и возвращают `0` и `false`.
+Методы чтения строк, преобразования значений и общего числа строк работают как в классе [Result](../result/index.md#methods). Методы [getLength](../result/get-length.md) и [hasBigFields](../result/has-big-fields.md) работают как в базовом классе и возвращают `0` и `false`.
 
 ## Смотрите также
 

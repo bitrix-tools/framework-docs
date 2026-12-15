@@ -27,7 +27,7 @@ description: Класс Bitrix\Main\HttpResponse хранит статус, за
 
 Подробнее — в статьях [Запрос и ответ](../../../framework/request-response.md) и [Cookie](../../../framework/cookies.md).
 
-## Методы класса
+## Методы класса {#methods}
 
 | Метод | Описание | С версии |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ description: Класс Bitrix\Main\HttpResponse хранит статус, за
 | `__construct()` | Создает пустую коллекцию заголовков `Bitrix\Main\Web\HttpHeaders` |
 | `flush($text = '')` | Очищает все буферы вывода, отправляет статус, заголовки, cookie и текст. Если в PHP есть функция `fastcgi_finish_request`, вызывает ее, и дальнейший вывод скрипта клиент не получает. Без этой функции добавляет заголовок `Content-Length` |
 
-### Унаследованные методы
+### Унаследованные методы {#inherited-methods}
 
 | Метод | Описание |
 | --- | --- |

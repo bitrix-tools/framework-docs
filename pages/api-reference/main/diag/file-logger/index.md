@@ -143,7 +143,7 @@ third message
 
 ### Унаследованные методы
 
-Методы [log](../logger/log.md), [setLevel](../logger/set-level.md), [setFormatter](../logger/set-formatter.md) и методы PSR-3 `error`, `warning`, `info` и другие работают как в классе [Logger](../logger/index.md#методы-класса).
+Методы [log](../logger/log.md), [setLevel](../logger/set-level.md), [setFormatter](../logger/set-formatter.md) и методы PSR-3 `error`, `warning`, `info` и другие работают как в классе [Logger](../logger/index.md#methods).
 
 ## Смотрите также
 

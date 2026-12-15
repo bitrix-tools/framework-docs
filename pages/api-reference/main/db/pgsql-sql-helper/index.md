@@ -73,7 +73,7 @@ description: Класс Bitrix\Main\DB\PgsqlSqlHelper реализует экр�
 
 ### Унаследованные методы
 
-Остальные методы работают как в классе [SqlHelper](../sql-helper/index.md#методы-класса).
+Остальные методы работают как в классе [SqlHelper](../sql-helper/index.md#methods).
 
 ## Смотрите также
 

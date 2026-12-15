@@ -66,9 +66,9 @@ JS-метод `BX.ajax.runAction` выполняет обещание, толь�
 
 Остальные методы класс получает от родителей:
 
-- `send` работает как в классе [Json](../json/index.md#реализация-методов-базового-класса) и добавляет заголовок `Content-Type: application/json; charset=UTF-8`,
-- методы заголовков, cookie и статуса работают как в классе [HttpResponse](../../../http-response/index.md#методы-класса),
-- `setContent`, `appendContent`, `getContent` и `clear` работают как в классе `Bitrix\Main\Response`, их список — на странице [HttpResponse](../../../http-response/index.md#унаследованные-методы).
+- `send` работает как в классе [Json](../json/index.md#implemented-methods) и добавляет заголовок `Content-Type: application/json; charset=UTF-8`,
+- методы заголовков, cookie и статуса работают как в классе [HttpResponse](../../../http-response/index.md#methods),
+- `setContent`, `appendContent`, `getContent` и `clear` работают как в классе `Bitrix\Main\Response`, их список — на странице [HttpResponse](../../../http-response/index.md#inherited-methods).
 
 ## Наследники
 

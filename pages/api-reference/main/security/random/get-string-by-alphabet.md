@@ -24,7 +24,7 @@ public static function getStringByAlphabet($length, $alphabet, $requireAll = fal
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | length\* | `int` | Задает длину строки |
-| alphabet\* | `int` | Задает маску наборов символов, например `Random::ALPHABET_NUM \| Random::ALPHABET_SPECIAL`. Константы перечислены на странице [класса](index.md#константы). Маска `0` вызывает ошибку PHP `DivisionByZeroError` |
+| alphabet\* | `int` | Задает маску наборов символов, например `Random::ALPHABET_NUM \| Random::ALPHABET_SPECIAL`. Константы перечислены на странице [класса](index.md#constants). Маска `0` вызывает ошибку PHP `DivisionByZeroError` |
 | requireAll | `bool` | Требует символ из каждого набора, если равен `true` и наборов больше одного. По умолчанию — `false` |
 
 Типы в таблице описывают назначение аргументов. Сигнатура PHP не объявляет их.

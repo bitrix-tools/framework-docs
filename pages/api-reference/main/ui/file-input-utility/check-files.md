@@ -92,4 +92,4 @@ finally
 
 - [FileInputUtility::checkFile](check-file.md)
 - [FileInputUtility::checkDeletedFiles](check-deleted-files.md)
-- [Загрузка файлов Uploader](../../../../ui/uploader.md#проверить-файл-перед-сохранением)
+- [Загрузка файлов Uploader](../../../../ui/uploader.md#check-file-before-save)

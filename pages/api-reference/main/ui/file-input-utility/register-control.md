@@ -9,7 +9,7 @@ description: Метод FileInputUtility::registerControl регистрируе
 
 {% endnote %}
 
-Метод `FileInputUtility::registerControl` регистрирует поле загрузки в сессии и возвращает его `CID`. К этому `CID` метод [registerFile](register-file.md) привязывает файлы. Разница между `CID` и `controlId` описана в разделе [Как устроен контроль](index.md#как-устроен-контроль).
+Метод `FileInputUtility::registerControl` регистрирует поле загрузки в сессии и возвращает его `CID`. К этому `CID` метод [registerFile](register-file.md) привязывает файлы. Разница между `CID` и `controlId` описана в разделе [Как устроен контроль](index.md#control).
 
 Сигнатура метода в классе `Bitrix\Main\UI\FileInputUtility`:
 

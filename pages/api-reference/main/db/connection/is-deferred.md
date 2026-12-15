@@ -41,4 +41,4 @@ var_dump($connection->isDeferred(), $connection->isPersistent());
 ## Смотрите также
 
 - [Connection::isPersistent](is-persistent.md)
-- [Константы класса Connection](index.md#константы)
+- [Константы класса Connection](index.md#constants)

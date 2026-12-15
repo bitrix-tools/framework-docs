@@ -49,7 +49,7 @@ description: Класс Bitrix\Main\Engine\Response\BFile отдает клие�
 
 Методы `getName`, `setName`, `getContentType`, `setContentType`, `isShowInline`, `showInline`, `getCacheTime`, `setCacheTime`, `getPath` и `setPath` работают как в классе `File`. Путь из `setPath` на отправку `BFile` не влияет.
 
-Методы заголовков, cookie и статуса класс получает от [HttpResponse](../../../http-response/index.md#методы-класса).
+Методы заголовков, cookie и статуса класс получает от [HttpResponse](../../../http-response/index.md#methods).
 
 ## Наследники
 

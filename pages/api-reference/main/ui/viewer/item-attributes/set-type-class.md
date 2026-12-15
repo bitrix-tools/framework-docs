@@ -65,4 +65,4 @@ data-viewer="" data-viewer-type="demoScheme" data-src="/files/15/" data-viewer-t
 - [ItemAttributes::setViewerType](set-viewer-type.md)
 - [ItemAttributes::setExtension](set-extension.md)
 - [ItemAttributes::getTypeClass](get-type-class.md)
-- [Добавить свой тип файла](../../../../../ui/ui-viewer.md#dobavit-svoj-tip-fajla)
+- [Добавить свой тип файла](../../../../../ui/ui-viewer.md#custom-file-type)

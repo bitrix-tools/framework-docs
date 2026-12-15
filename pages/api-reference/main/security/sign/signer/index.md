@@ -21,7 +21,7 @@ description: Класс Bitrix\Main\Security\Sign\Signer подписывает 
 
 Класс [TimeSigner](../time-signer/index.md) добавляет к подписи срок действия. Он не наследует `Signer`, а создает его объект внутри себя.
 
-## Как устроена подпись
+## Как устроена подпись {#signature-format}
 
 - Алгоритм по умолчанию — HMAC с хеш-функцией `sha256`, класс `Bitrix\Main\Security\Sign\HmacAlgorithm`. Другой алгоритм передают в [конструктор](construct.md).
 - Ключ по умолчанию — значение параметра `signer_default_key` главного модуля. Если параметра нет, `Signer` создает случайный ключ и сохраняет его в параметр. Если в файле `.settings.php` в секции `crypto` задан `crypto_key`, `Signer` добавляет его к ключу. Свой ключ задает метод [setKey](set-key.md).

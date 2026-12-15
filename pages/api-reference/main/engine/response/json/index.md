@@ -33,7 +33,7 @@ description: Класс Bitrix\Main\Engine\Response\Json кодирует дан
 
 Класс наследует [HttpResponse](../../../http-response/index.md), а тот — абстрактный класс `Bitrix\Main\Response`.
 
-### Реализация методов базового класса
+### Реализация методов базового класса {#implemented-methods}
 
 | Метод | Особенность реализации |
 | --- | --- |
@@ -42,9 +42,9 @@ description: Класс Bitrix\Main\Engine\Response\Json кодирует дан
 
 ### Унаследованные методы
 
-Методы заголовков, cookie и статуса работают как в классе [HttpResponse](../../../http-response/index.md#методы-класса).
+Методы заголовков, cookie и статуса работают как в классе [HttpResponse](../../../http-response/index.md#methods).
 
-Методы `setContent`, `appendContent`, `getContent` и `clear` работают как в классе `Bitrix\Main\Response`. Они перечислены на странице [HttpResponse](../../../http-response/index.md#унаследованные-методы).
+Методы `setContent`, `appendContent`, `getContent` и `clear` работают как в классе `Bitrix\Main\Response`. Они перечислены на странице [HttpResponse](../../../http-response/index.md#inherited-methods).
 
 ## Наследники
 

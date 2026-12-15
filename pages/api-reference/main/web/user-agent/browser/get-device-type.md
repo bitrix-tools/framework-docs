@@ -19,7 +19,7 @@ public function getDeviceType(): int
 
 ## Возвращаемое значение
 
-Метод возвращает целое число — константу класса [DeviceType](../device-type/index.md). Список констант — на странице [DeviceType](../device-type/index.md#константы). Если тип не определен, метод возвращает `DeviceType::UNKNOWN`, то есть `0`.
+Метод возвращает целое число — константу класса [DeviceType](../device-type/index.md). Список констант — на странице [DeviceType](../device-type/index.md#constants). Если тип не определен, метод возвращает `DeviceType::UNKNOWN`, то есть `0`.
 
 ## Особенности
 

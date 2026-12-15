@@ -9,7 +9,7 @@ description: Конструктор Converter создает объект с ф�
 
 {% endnote %}
 
-Конструктор `Converter::__construct` создает объект с форматом преобразования. Формат — битовая маска из констант класса. Список констант — на странице [Converter](index.md#константы-формата). Метод [toJson](to-json.md) создает готовый объект для ответа клиенту в camelCase.
+Конструктор `Converter::__construct` создает объект с форматом преобразования. Формат — битовая маска из констант класса. Список констант — на странице [Converter](index.md#format-constants). Метод [toJson](to-json.md) создает готовый объект для ответа клиенту в camelCase.
 
 Сигнатура метода в классе `Bitrix\Main\Engine\Response\Converter`:
 

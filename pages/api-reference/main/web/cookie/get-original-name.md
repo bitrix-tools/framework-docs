@@ -9,7 +9,7 @@ description: Метод Cookie::getOriginalName возвращает имя cook
 
 {% endnote %}
 
-Метод `Cookie::getOriginalName` возвращает имя cookie в том виде, в каком его передали в конструктор. Метод [getName](index.md#унаследованные-методы) возвращает полное имя с префиксом, например `BITRIX_SM_city`, а `getOriginalName` — имя `city`.
+Метод `Cookie::getOriginalName` возвращает имя cookie в том виде, в каком его передали в конструктор. Метод [getName](index.md#inherited-methods) возвращает полное имя с префиксом, например `BITRIX_SM_city`, а `getOriginalName` — имя `city`.
 
 Сигнатура метода в классе `Bitrix\Main\Web\Cookie`:
 

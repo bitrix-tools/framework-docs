@@ -44,7 +44,7 @@ description: Класс Bitrix\Main\UserFieldTable читает через ORM �
 | `MULTIPLE_DATE_FORMAT` | `'Y-m-d'` | Формат, в котором хранятся даты множественного поля |
 | `MULTIPLE_DATETIME_FORMAT` | `'Y-m-d H:i:s'` | Формат, в котором хранятся даты со временем множественного поля |
 
-## Поля
+## Поля {#fields}
 
 | Поле | Тип | Описание |
 | --- | --- | --- |

@@ -21,7 +21,7 @@ description: Класс Bitrix\Main\Web\UserAgent\Browser хранит назв�
 
 ## Типы устройств
 
-Тип устройства — константа класса `DeviceType`, например `DeviceType::TABLET` для планшета. Список констант — на странице [DeviceType](../device-type/index.md#константы). Названия типов на языке интерфейса возвращает метод [DeviceType::getDescription](../device-type/get-description.md).
+Тип устройства — константа класса `DeviceType`, например `DeviceType::TABLET` для планшета. Список констант — на странице [DeviceType](../device-type/index.md#constants). Названия типов на языке интерфейса возвращает метод [DeviceType::getDescription](../device-type/get-description.md).
 
 ## Методы класса
 

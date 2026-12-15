@@ -44,14 +44,14 @@ description: Класс Bitrix\Main\Web\Cookie описывает cookie, кот
 
 Класс наследует `Bitrix\Main\Web\Http\Cookie`.
 
-### Реализация методов базового класса
+### Реализация методов базового класса {#implemented-methods}
 
 | Метод | Особенность реализации |
 | --- | --- |
 | `__construct($name, $value, $expires = null, $addPrefix = true)` | Параметры без объявленных типов. Четвертый параметр `$addPrefix` добавляет к имени префикс из опции `cookie_name` главного модуля, по умолчанию `BITRIX_SM_`. Если имя уже начинается с префикса, префикс не повторяется. Если `$expires` равен `null`, срок действия — текущее время плюс 31 104 000 секунд, 360 дней. У родителя по умолчанию `0`. Режим передачи по умолчанию объединяет флаги `SPREAD_DOMAIN` и `SPREAD_SITES`. Флаги `Secure`, `HttpOnly` и `SameSite` берутся из секции `cookies` конфигурации ядра, файл `/bitrix/.settings.php`, ключи `secure`, `http_only` и `samesite`. Без настроек `Secure` — `false`, `HttpOnly` — `true` |
 | `getDomain` | Если домен не задан через `setDomain`, вызывает [getCookieDomain](get-cookie-domain.md) и запоминает результат в объекте. Когда подходящего домена нет, возвращает пустую строку, а не `null` |
 
-### Унаследованные методы
+### Унаследованные методы {#inherited-methods}
 
 Методы `setName`, `getName`, `setValue`, `getValue`, `setExpires`, `getExpires`, `setDomain`, `setPath`, `getPath`, `setSecure`, `getSecure`, `setHttpOnly`, `getHttpOnly`, `setSameSite` и `getSameSite` работают как в классе `Bitrix\Main\Web\Http\Cookie`. Метод `setName` заменяет имя целиком и префикс не добавляет. Константы `SAME_SITE_NONE`, `SAME_SITE_LAX` и `SAME_SITE_STRICT` для `setSameSite` объявлены в родителе.
 

@@ -114,7 +114,7 @@ demo
 
 ### Унаследованные методы
 
-Остальные методы работают как в классе [Application](../application/index.md#методы-класса).
+Остальные методы работают как в классе [Application](../application/index.md#methods).
 
 ## Смотрите также
 

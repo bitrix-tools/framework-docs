@@ -46,7 +46,7 @@ echo json_encode($converter->process($requestData));
 {"UNIT_ID":1,"SHORT_NAME":"kg"}
 ```
 
-## Константы формата
+## Константы формата {#format-constants}
 
 Константы преобразования строки:
 

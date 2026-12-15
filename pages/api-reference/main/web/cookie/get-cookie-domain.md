@@ -35,7 +35,7 @@ public static function getCookieDomain()
 
 Список доменов кешируется на 86 400 секунд, сутки. Результат метод запоминает в статической переменной: повторный вызов в том же процессе PHP не обращается к базе данных, даже если хост поменялся.
 
-Метод [Cookie::getDomain](index.md#реализация-методов-базового-класса) вызывает `getCookieDomain`, если домен не задан через `setDomain`. Тот же домен получает cookie сессии.
+Метод [Cookie::getDomain](index.md#implemented-methods) вызывает `getCookieDomain`, если домен не задан через `setDomain`. Тот же домен получает cookie сессии.
 
 ## Примеры
 

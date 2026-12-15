@@ -40,7 +40,7 @@ description: Класс Bitrix\Main\Type\ParameterDictionary хранит пар
 
 ### Унаследованные методы
 
-Остальные методы работают как в классе [Dictionary](../dictionary/index.md#методы-класса). Метод [set](../dictionary/set.md) с массивом заменяет все значения, метод [clear](../dictionary/clear.md) удаляет их. Исключения эти методы не выбрасывают, а значения до фильтра не меняют.
+Остальные методы работают как в классе [Dictionary](../dictionary/index.md#methods). Метод [set](../dictionary/set.md) с массивом заменяет все значения, метод [clear](../dictionary/clear.md) удаляет их. Исключения эти методы не выбрасывают, а значения до фильтра не меняют.
 
 ## Наследники
 

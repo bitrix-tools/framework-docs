@@ -40,7 +40,7 @@ $connection = Application::getConnection();
 
 {% endnote %}
 
-## Методы класса
+## Методы класса {#methods}
 
 ### Объект и жизненный цикл
 

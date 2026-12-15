@@ -62,7 +62,7 @@ description: Класс Bitrix\Main\DB\MysqliConnection реализует со�
 
 ### Унаследованные методы
 
-Остальные методы работают как в классе [Connection](../connection/index.md#методы-класса).
+Остальные методы работают как в классе [Connection](../connection/index.md#methods).
 
 ## Смотрите также
 

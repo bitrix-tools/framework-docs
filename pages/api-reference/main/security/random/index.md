@@ -30,7 +30,7 @@ description: Класс Bitrix\Main\Security\Random генерирует слу�
 | [getStringByArray](get-string-by-array.md) | Возвращает случайную строку, в которой есть символы из каждого набора | |
 | [getBytes](get-bytes.md) | Возвращает строку случайных байтов | |
 
-## Константы
+## Константы {#constants}
 
 | Константа | Значение | Описание |
 | --- | --- | --- |
