@@ -970,6 +970,16 @@ BX.ajax.runAction('my:content.Iblock.component', {
 }
 ```
 
+Ресурсы из `assets` подключать не нужно: `BX.ajax.runAction()` загружает их сам. Вставьте HTML через `BX.Runtime.html()`: в отличие от `innerHTML`, он выполняет скрипты из шаблона компонента.
+
+```javascript
+BX.ajax.runAction('my:content.Iblock.component', {
+    data: { id: 1 }
+}).then((response) => {
+    BX.Runtime.html(document.getElementById('iblock-container'), response.data.html);
+});
+```
+
 ### Отрисовать расширение {#render-extension}
 
 Для страниц, которые выводят только JS-расширение, используйте `renderExtension()`:
