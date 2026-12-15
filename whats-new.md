@@ -22,6 +22,8 @@ title: Что нового
 
 #### 15 декабря
 
+- Обновили статью [Объявления для скринридера LiveAnnouncer](./pages/ui/a11y/live-announcer.md#repeat-message) — описали третий параметр метода `announce()` с опцией `preserveDuplicates`, которая объявляет каждое повторение одинакового сообщения. Указали, как проверить объявление в браузере с поддержкой `document.ariaNotify()`.
+- Обновили статью [Настройки пользовательского поля ui.userfield и ui.userfieldfactory](./pages/ui/ui-userfield.md#show-menu) — тип `rich_text` доступен всегда: он есть в меню типов и не входит в запрещенные типы `getRestrictedTypes()`.
 - Обновили статью [Системный диалог](./pages/ui/system-dialog.md#close-confirmation) — описали подтверждение закрытия диалога: параметр `closeConfirmation` и метод `setCloseConfirmation()`. Диалог спрашивает пользователя перед закрытием кнопкой в шапке, клавишей `Esc` или кликом вне окна.
 - Обновили статью [Системный чип](./pages/ui/system-chip.md#php) — описали вывод чипа из PHP классом `\Bitrix\UI\Public\System\Chip\Chip` и стопку изображений: параметр `images`, методы `setImages()` и `getImages()`. Указали, что текст чипа выводится как обычный текст без HTML-разметки.
 - Обновили статью [Системное поле ввода](./pages/ui/system-input.md#label-and-description) — описали параметры `inputId`, `errorId` и `ariaDescribedBy` для связи поля с внешней подписью и пояснением и атрибут `aria-invalid` при ошибке.
