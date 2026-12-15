@@ -41,6 +41,7 @@ import {
     SplitButton,
     ButtonColor,
     ButtonIcon,
+    ButtonIconPosition,
     ButtonSize,
     ButtonState,
     ButtonTag,
@@ -112,7 +113,7 @@ const buttonNode = saveButton.render();
 || `color` | `ButtonColor` | Цветовой вариант кнопки. Значения описаны в разделе [Цвет кнопки без Air Design](#color-without-air-design). По умолчанию `null` ||
 || `icon` | `ButtonIcon` или строка | Иконка кнопки. Для стандартных иконок используйте `ButtonIcon`. Для иконок из расширения [`ui.icon-set.api.core`](./icons.md) передайте строковый идентификатор. По умолчанию `null` ||
 || `collapsedIcon` | `ButtonIcon` | Иконка для свернутой кнопки. По умолчанию `null` ||
-|| `iconPosition` | `left`, `right` | Положение иконки относительно текста. По умолчанию `left` ||
+|| `iconPosition` | `ButtonIconPosition` | Положение иконки относительно текста. Значение `LEFT` ставит иконку перед текстом, `RIGHT` — после текста. Значение `RIGHT` работает только с `useAirDesign: true`, у кнопки без Air Design иконка остается перед текстом. По умолчанию `LEFT` ||
 || `state` | `ButtonState` | Задает [состояние кнопки](#button-states). По умолчанию `null` ||
 || `maxWidth` | `number` | Максимальная ширина кнопки в пикселях. По умолчанию `null` ||
 || `noCaps` | `boolean` | Отключает автоматическое преобразование текста в верхний регистр. По умолчанию `false`, для Air-кнопки — `true`. Air-кнопка всегда сохраняет регистр текста, даже если передать `noCaps: false` ||
@@ -350,6 +351,8 @@ const button = new Button({
 
 -  `ButtonIcon` содержит стандартные иконки для действий, статусов, навигации, связи, файлов и бизнес-процессов. Строковый идентификатор добавляет иконку из расширения `ui.icon-set.api.core`. Полный набор описан в статье [Иконки](./icons.md).
 
+-  `ButtonIconPosition` содержит значения `LEFT` и `RIGHT` для параметра `iconPosition` и метода `setIcon()`. Значения — строки `'left'` и `'right'`. Перечисление доступно также как `Button.IconPosition`.
+
 ## Добавить меню
 
 Параметр `menu` принимает настройки [меню из `main.popup`](./main-popup.md). Если в `menu.items` есть пункты, кнопка открывает меню по клику и переводит себя в активное состояние на время показа меню. Метод [`getMenuWindow()`](#menu-and-events) возвращает объект `Menu`, если нужно управлять созданным меню напрямую.
@@ -413,7 +416,7 @@ if (container)
 || `getColor()` | Возвращает текущее значение из `ButtonColor` или `null` ||
 || `setSize(size)` | Меняет значение из `ButtonSize` ||
 || `getSize()` | Возвращает текущее значение из `ButtonSize` или `null` ||
-|| `setIcon(icon, iconPosition)` | Меняет иконку. `iconPosition` принимает `left` или `right` ||
+|| `setIcon(icon, iconPosition)` | Меняет иконку. Параметр `iconPosition` принимает значение из `ButtonIconPosition`, по умолчанию `LEFT`. Значение `RIGHT` работает только у кнопки с Air Design ||
 || `setCollapsedIcon(icon)` | Задает иконку для свернутой кнопки ||
 || `getIcon()` | Возвращает текущую иконку или `null` ||
 || `setState(state)` | Устанавливает [состояние кнопки](#button-states) или очищает его, если передать `null` ||

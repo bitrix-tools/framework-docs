@@ -22,6 +22,10 @@ title: Что нового
 
 #### 15 декабря
 
+- Обновили статью [Системный диалог](./pages/ui/system-dialog.md#close-confirmation) — описали подтверждение закрытия диалога: параметр `closeConfirmation` и метод `setCloseConfirmation()`. Диалог спрашивает пользователя перед закрытием кнопкой в шапке, клавишей `Esc` или кликом вне окна.
+- Обновили статью [Системный чип](./pages/ui/system-chip.md#php) — описали вывод чипа из PHP классом `\Bitrix\UI\Public\System\Chip\Chip` и стопку изображений: параметр `images`, методы `setImages()` и `getImages()`. Указали, что текст чипа выводится как обычный текст без HTML-разметки.
+- Обновили статью [Системное поле ввода](./pages/ui/system-input.md#label-and-description) — описали параметры `inputId`, `errorId` и `ariaDescribedBy` для связи поля с внешней подписью и пояснением и атрибут `aria-invalid` при ошибке.
+- Обновили статью [Окно сообщения](./pages/ui/dialogs-messagebox.md) — оформление Air Design теперь включено по умолчанию, описали, как его отключить. Метод `MessageBox.show()` возвращает экземпляр окна.
 - Добавили в [справочник API](./pages/api-reference/main/index.md) 30 классов модуля main: HttpApplication, UserAccessTable, UserGroupTable, UserFieldTable, UrlRewriter, AbstractCommand, EntityCollection, EntityInterface, Content, TimeSigner, BaseType, ValidationService. Diag — Logger, LoggerFactory, FileLogger. Engine — Parameter, JsonPayload, BFile. Filter — Filter. Grid — Grid, Settings, Columns, DataProvider, Rows, RowAssembler, FieldAssembler. ORM — MergeTrait, Helper. UI — FileInputUtility, ItemAttributes.
 
 #### 14 декабря

@@ -61,6 +61,8 @@ MessageBox.alert(message, title, onOk, okCaption);
 
 -  `okCaption` — текст кнопки `OK`.
 
+**Пример.** Окно с заголовком «Параметры задачи» и кнопкой «Понятно».
+
 ```js
 import { MessageBox } from 'ui.dialogs.messagebox';
 
@@ -75,6 +77,8 @@ MessageBox.alert(
 ![](./_images/dialogs-messagebox-2.png){width=611px height=293px}
 
 Метод возвращает экземпляр `MessageBox`. Используйте его, если после открытия нужно закрыть окно из внешнего кода или получить доступ к методам экземпляра.
+
+Окно `MessageBox.alert()` всегда открывается в оформлении Air Design. Чтобы показать сообщение без него, вызовите `MessageBox.show()` с параметрами `useAirDesign: false`, `buttons: MessageBoxButtons.OK` и `popupOptions: { closeByEsc: true }`. Последний параметр нужен, чтобы окно закрывалось клавишей `Esc`, как окно `alert()`.
 
 ## Запросить подтверждение
 
@@ -126,7 +130,7 @@ MessageBox.confirm(message, title, onOk, okCaption, onCancel, cancelCaption, use
 
 -  `cancelCaption` — текст кнопки `Отмена`.
 
--  `useAirDesign` — включает оформление Air Design для окна и кнопок.
+-  `useAirDesign` — оформление Air Design для окна и кнопок. По умолчанию оформление включено. Чтобы отключить его, передайте `false`.
 
 ```js
 import { MessageBox } from 'ui.dialogs.messagebox';
@@ -146,7 +150,7 @@ MessageBox.confirm(
 
 ## Создать окно с настройками
 
-`MessageBox.show(options)` создает окно по объекту настроек и сразу показывает его. Метод используйте, когда нужен один вызов без дальнейшей работы с экземпляром.
+`MessageBox.show(options)` создает окно по объекту настроек и сразу показывает его.
 
 ```js
 import { MessageBox, MessageBoxButtons } from 'ui.dialogs.messagebox';
@@ -161,9 +165,9 @@ MessageBox.show({
 
 ![](./_images/dialogs-messagebox-4.png){width=604px height=297px}
 
-`MessageBox.show(options)` не возвращает экземпляр окна.
+Метод `MessageBox.show(options)` возвращает экземпляр `MessageBox`, как и `MessageBox.alert()`. Через него после открытия можно вызвать `close()`, `setMessage()`, `setTitle()` или изменить кнопки.
 
-Если после открытия нужно вызвать `close()`, `setMessage()`, `setTitle()` или изменить кнопки, создайте экземпляр `MessageBox` и вызовите `show()`.
+Если окно нужно создать заранее и показать позже, создайте экземпляр `MessageBox` и вызовите `show()`.
 
 ```js
 import { MessageBox, MessageBoxButtons } from 'ui.dialogs.messagebox';
@@ -205,11 +209,11 @@ messageBox.show();
 || `modal` | `boolean` | Затемнение страницы под окном. Передайте `false`, чтобы открыть окно без затемнения. По умолчанию `true` ||
 || `popupOptions` | `object` | Дополнительные настройки окна. Используйте их для параметров контейнера, например `zIndex` или `closeByEsc`. По умолчанию `{}`. Имеет приоритет над внутренними настройками окна ||
 || `minWidth` | `number` | Минимальная ширина окна в пикселях. По умолчанию `300`. При увеличенном размере кнопок — `400` ||
-|| `minHeight` | `number` | Минимальная высота окна в пикселях. По умолчанию `130`. При увеличенном размере кнопок — `200` ||
+|| `minHeight` | `number` | Минимальная высота окна в пикселях. По умолчанию `130`. При увеличенном размере кнопок — `200`. Параметр действует только при `useAirDesign: false` ||
 || `maxWidth` | `number` | Максимальная ширина окна в пикселях. По умолчанию `400`. При увеличенном размере кнопок — `420` ||
 || `cacheable` | `boolean` | Режим кеширования окна. Передайте `true`, если окно должно сохранять созданную разметку между открытиями. По умолчанию `false` ||
 || `mediumButtonSize` | `boolean` | Размер кнопок. Если параметр не передан и есть `title`, используется увеличенный размер. Если `title` не передан, увеличенный размер не включается ||
-|| `useAirDesign` | `boolean` | Включает вариант оформления Air Design для окна и кнопок. По умолчанию `false` ||
+|| `useAirDesign` | `boolean` | Включает вариант оформления Air Design для окна и кнопок. Передайте `false`, чтобы отключить оформление. По умолчанию `true` ||
 || `okCaption` | `string` | Текст кнопки `OK`. По умолчанию `OK` ||
 || `cancelCaption` | `string` | Текст кнопки `Отмена`. По умолчанию `Отмена` ||
 || `yesCaption` | `string` | Текст кнопки `Да`. По умолчанию `Да` ||
@@ -333,4 +337,4 @@ messageBox.setOkCaption('Закрыть');
 messageBox.close();
 ```
 
-Создавайте экземпляр `MessageBox`, когда после открытия нужно управлять окном из кода. Для одноразового сообщения или подтверждения достаточно `MessageBox.alert()`, `MessageBox.confirm()` или `MessageBox.show(options)`.
+Методы `MessageBox.alert()`, `MessageBox.confirm()` и `MessageBox.show(options)` тоже возвращают экземпляр, через который окно можно закрыть или изменить после открытия. Создавайте экземпляр конструктором, когда окно нужно подготовить заранее и показать позже.
