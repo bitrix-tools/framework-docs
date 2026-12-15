@@ -162,6 +162,8 @@ ORM-классы записывают данные в таблицы и, есл�
 
 Замена — `IblockTable::getList()`. Чтобы получить `ID` инфоблока по символьному коду `CODE`, используйте `IblockTable::resolveIdByCode()`. По символьному коду API `API_CODE` метод не ищет, для него используйте `IblockTable::getRow()` с условием `=API_CODE`. Способ описан в разделе [Найти инфоблок по коду](./setup.md#find-iblock).
 
+Классический метод по умолчанию проверяет права текущего пользователя, ORM-запрос — нет. Для списка инфоблоков с учетом прав оставьте `CIBlock::GetList()`. Как метод проверяет права, описано в разделе [Проверить право на инфоблок и его элементы](./../../security/access-control.md#check-iblock-right).
+
 #### CIBlockProperty::GetList() {#property-getlist}
 
 Замена — `PropertyTable::getList()` с условием по `IBLOCK_ID`. Способ описан в разделе [Получить свойства инфоблока](./setup.md#get-properties). Для записи свойств оставьте `CIBlockProperty::Add()`, `Update()` и `Delete()`.

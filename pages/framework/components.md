@@ -437,9 +437,13 @@ $arComponentParameters = [
 if (isset($arCurrentValues['IBLOCK_ID']) && (int)$arCurrentValues['IBLOCK_ID'] > 0)
 {
     $arPropList = [];
-    $rsProps = CIBlockProperty::GetList([], ['IBLOCK_ID' => $arCurrentValues['IBLOCK_ID']]);
+    $rsProps = \Bitrix\Iblock\PropertyTable::getList([
+        'select' => ['ID', 'NAME'],
+        'filter' => ['=IBLOCK_ID' => (int)$arCurrentValues['IBLOCK_ID']],
+        'order' => ['SORT' => 'ASC', 'ID' => 'ASC'],
+    ]);
 
-    while ($arProp = $rsProps->Fetch())
+    while ($arProp = $rsProps->fetch())
     {
         $arPropList[$arProp['ID']] = $arProp['NAME'];
     }

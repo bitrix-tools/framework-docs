@@ -535,16 +535,20 @@ $isUpdated = $userTypeEntity->Update($userFieldId, [
 **Пример.** Код находит раздел с кодом `test_section` в инфоблоке с `ID` 3 и записывает в его поле `UF_DEV2DAY_FIELD` строку `updated value`.
 
 ```php
+use Bitrix\Iblock\SectionTable;
 use Bitrix\Main\Loader;
 
 global $USER_FIELD_MANAGER;
 
 Loader::includeModule('iblock');
 
-$section = \CIBlockSection::GetList([], [
-    'IBLOCK_ID' => 3,
-    'CODE' => 'test_section',
-])->Fetch();
+$section = SectionTable::getRow([
+    'select' => ['ID'],
+    'filter' => [
+        '=IBLOCK_ID' => 3,
+        '=CODE' => 'test_section',
+    ],
+]);
 
 if (!$section)
 {
