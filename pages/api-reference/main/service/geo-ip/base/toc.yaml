@@ -1,0 +1,27 @@
+title: Base
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор записи настроек
+    href: get-id.md
+  - name: Получить сортировку обработчика
+    href: get-sort.md
+  - name: Проверить, включен ли обработчик
+    href: is-active.md
+  - name: Получить название обработчика
+    href: get-title.md
+  - name: Получить описание обработчика
+    href: get-description.md
+  - name: Получить геоданные
+    href: get-data-result.md
+  - name: Получить языки обработчика
+    href: get-supported-languages.md
+  - name: Проверить готовность обработчика
+    href: is-installed.md
+  - name: Получить поля настроек для формы
+    href: get-config-for-admin.md
+  - name: Собрать настройки из формы
+    href: create-config-field.md
+  - name: Получить набор полей обработчика
+    href: get-providing-data.md

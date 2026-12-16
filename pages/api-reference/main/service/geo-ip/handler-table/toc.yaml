@@ -1,0 +1,7 @@
+title: HandlerTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Очистить кеш настроек и геоданных
+    href: clean-cache.md

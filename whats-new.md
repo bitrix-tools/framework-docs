@@ -20,6 +20,10 @@ title: Что нового
 
 ### 2026
 
+#### 16 декабря
+
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 10 классов модуля main. PhoneNumber — Parser, PhoneNumber, Formatter. Service\GeoIp — Manager, Base, Result, Data, ProvidingData, HandlerTable. Provider — PagerInterface.
+
 #### 15 декабря
 
 - Обновили статью [Объявления для скринридера LiveAnnouncer](./pages/ui/a11y/live-announcer.md#repeat-message) — описали третий параметр метода `announce()` с опцией `preserveDuplicates`, которая объявляет каждое повторение одинакового сообщения. Указали, как проверить объявление в браузере с поддержкой `document.ariaNotify()`.

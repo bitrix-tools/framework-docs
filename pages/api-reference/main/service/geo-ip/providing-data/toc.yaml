@@ -1,0 +1,9 @@
+title: ProvidingData
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать набор полей страны
+    href: create-for-country.md
+  - name: Создать набор полей города
+    href: create-for-city.md

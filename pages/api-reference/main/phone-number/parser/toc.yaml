@@ -1,0 +1,19 @@
+title: Parser
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить объект парсера
+    href: get-instance.md
+  - name: Получить страну по умолчанию
+    href: get-default-country.md
+  - name: Получить страну пользователя
+    href: get-user-default-country.md
+  - name: Определить страну
+    href: detect-country.md
+  - name: Получить шаблон поиска номеров
+    href: get-valid-number-pattern.md
+  - name: Разобрать телефонный номер
+    href: parse.md
+  - name: Отделить добавочный номер
+    href: strip-extension.md

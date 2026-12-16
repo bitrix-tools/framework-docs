@@ -1,0 +1,17 @@
+title: PagerInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить размер страницы
+    href: get-limit.md
+  - name: Задать размер страницы
+    href: set-limit.md
+  - name: Получить смещение
+    href: get-offset.md
+  - name: Задать смещение
+    href: set-offset.md
+  - name: Задать номер страницы
+    href: set-page.md
+  - name: Задать размер страницы, синоним setLimit
+    href: set-size.md

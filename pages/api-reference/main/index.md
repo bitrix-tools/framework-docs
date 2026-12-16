@@ -142,6 +142,10 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Join](orm/query/join/index.md) | `Bitrix\Main\ORM\Query` | Строит условие связи и хранит типы SQL-соединения |
 | [Result](orm/query/result/index.md) | `Bitrix\Main\ORM\Query` | Читает строки ORM-выборки массивами, объектами и коллекциями |
 | [Asset](page/asset/index.md) | `Bitrix\Main\Page` | Подключает CSS- и JS-файлы и строки на страницу и объединяет их в наборы |
+| [Parser](phone-number/parser/index.md) | `Bitrix\Main\PhoneNumber` | Разбирает строку с телефонным номером в объект, определяет страну и проверяет номер |
+| [PhoneNumber](phone-number/phone-number/index.md) | `Bitrix\Main\PhoneNumber` | Хранит результат разбора телефонного номера и возвращает номер строкой в нужном формате |
+| [Formatter](phone-number/formatter/index.md) | `Bitrix\Main\PhoneNumber` | Возвращает телефонный номер строкой в формате E.164, международном или национальном формате, сохраняет цифры исходной строки, скрывает цифры звездочками |
+| [PagerInterface](provider/params/pager-interface/index.md) | `Bitrix\Main\Provider\Params` | Описывает размер страницы и смещение для выборки списка провайдером |
 | [Router](routing/router/index.md) | `Bitrix\Main\Routing` | Находит маршрут для запроса и строит URL по имени маршрута |
 | [Route](routing/route/index.md) | `Bitrix\Main\Routing` | Хранит шаблон URL, обработчик и настройки маршрута, возвращает значения параметров из пути запроса |
 | [Options](routing/options/index.md) | `Bitrix\Main\Routing` | Хранит HTTP-методы, префикс, имя и настройки параметров маршрута |
@@ -152,6 +156,12 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Random](security/random/index.md) | `Bitrix\Main\Security` | Генерирует случайные числа, строки и байты |
 | [Signer](security/sign/signer/index.md) | `Bitrix\Main\Security\Sign` | Подписывает строки ключом и проверяет подпись |
 | [TimeSigner](security/sign/time-signer/index.md) | `Bitrix\Main\Security\Sign` | Подписывает строки и ограничивает срок действия подписи |
+| [Manager](service/geo-ip/manager/index.md) | `Bitrix\Main\Service\GeoIp` | Возвращает страну, город, координаты и другие геоданные по IP-адресу |
+| [Base](service/geo-ip/base/index.md) | `Bitrix\Main\Service\GeoIp` | Задает методы обработчика геолокации, от него наследуют свой обработчик |
+| [Result](service/geo-ip/result/index.md) | `Bitrix\Main\Service\GeoIp` | Хранит геоданные и ошибки ответа обработчика |
+| [Data](service/geo-ip/data/index.md) | `Bitrix\Main\Service\GeoIp` | Хранит геоданные по IP-адресу |
+| [ProvidingData](service/geo-ip/providing-data/index.md) | `Bitrix\Main\Service\GeoIp` | Описывает, какие поля сведений о местоположении заполняет обработчик |
+| [HandlerTable](service/geo-ip/handler-table/index.md) | `Bitrix\Main\Service\GeoIp` | Хранит настройки обработчиков геолокации через ORM |
 | [SessionInterface](session/session-interface/index.md) | `Bitrix\Main\Session` | Описывает сессию пользователя — запуск, сохранение, идентификатор, значения по ключу |
 | [Base32](text/base32/index.md) | `Bitrix\Main\Text` | Кодирует данные в Base32 и декодирует обратно |
 | [Converter](text/converter/index.md) | `Bitrix\Main\Text` | Задает кодирование значений для HTML и XML и возвращает готовые объекты-кодировщики |

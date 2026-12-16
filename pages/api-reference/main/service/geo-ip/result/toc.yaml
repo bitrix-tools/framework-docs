@@ -1,0 +1,11 @@
+title: Result
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать результат
+    href: construct.md
+  - name: Получить геоданные
+    href: get-geo-data.md
+  - name: Задать геоданные
+    href: set-geo-data.md

@@ -772,6 +772,32 @@ items:
         include:
           path: page/asset/toc.yaml
           mode: link
+  - name: PhoneNumber
+    items:
+      - name: Parser
+        href: phone-number/parser/index.md
+        include:
+          path: phone-number/parser/toc.yaml
+          mode: link
+      - name: PhoneNumber
+        href: phone-number/phone-number/index.md
+        include:
+          path: phone-number/phone-number/toc.yaml
+          mode: link
+      - name: Formatter
+        href: phone-number/formatter/index.md
+        include:
+          path: phone-number/formatter/toc.yaml
+          mode: link
+  - name: Provider
+    items:
+      - name: Params
+        items:
+          - name: PagerInterface
+            href: provider/params/pager-interface/index.md
+            include:
+              path: provider/params/pager-interface/toc.yaml
+              mode: link
   - name: Routing
     items:
       - name: Router
@@ -831,6 +857,40 @@ items:
             href: security/sign/time-signer/index.md
             include:
               path: security/sign/time-signer/toc.yaml
+              mode: link
+  - name: Service
+    items:
+      - name: GeoIp
+        items:
+          - name: Manager
+            href: service/geo-ip/manager/index.md
+            include:
+              path: service/geo-ip/manager/toc.yaml
+              mode: link
+          - name: Base
+            href: service/geo-ip/base/index.md
+            include:
+              path: service/geo-ip/base/toc.yaml
+              mode: link
+          - name: Result
+            href: service/geo-ip/result/index.md
+            include:
+              path: service/geo-ip/result/toc.yaml
+              mode: link
+          - name: Data
+            href: service/geo-ip/data/index.md
+            include:
+              path: service/geo-ip/data/toc.yaml
+              mode: link
+          - name: ProvidingData
+            href: service/geo-ip/providing-data/index.md
+            include:
+              path: service/geo-ip/providing-data/toc.yaml
+              mode: link
+          - name: HandlerTable
+            href: service/geo-ip/handler-table/index.md
+            include:
+              path: service/geo-ip/handler-table/toc.yaml
               mode: link
   - name: Session
     items:

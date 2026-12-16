@@ -1,0 +1,11 @@
+title: Formatter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Вывести номер в заданном формате
+    href: format.md
+  - name: Отформатировать номер с цифрами исходной строки
+    href: format-original.md
+  - name: Скрыть цифры номера
+    href: mask.md

@@ -1,0 +1,37 @@
+title: Manager
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить код страны
+    href: get-country-code.md
+  - name: Получить название страны
+    href: get-country-name.md
+  - name: Получить название города
+    href: get-city-name.md
+  - name: Получить почтовый индекс
+    href: get-city-post-code.md
+  - name: Получить координаты
+    href: get-geo-position.md
+  - name: Получить широту
+    href: get-geo-position-latitude.md
+  - name: Получить долготу
+    href: get-geo-position-longitude.md
+  - name: Получить название организации
+    href: get-organization-name.md
+  - name: Получить название провайдера
+    href: get-isp-name.md
+  - name: Получить временную зону
+    href: get-timezone-name.md
+  - name: Получить все геоданные
+    href: get-data-result.md
+  - name: Получить IP-адрес посетителя
+    href: get-real-ip.md
+  - name: Получить список обработчиков
+    href: get-handlers.md
+  - name: Получить обработчик по имени класса
+    href: get-handler-by-class-name.md
+  - name: Включить запись ошибок в лог
+    href: set-log-errors.md
+  - name: Сбросить кеш геоданных
+    href: clean-cache.md

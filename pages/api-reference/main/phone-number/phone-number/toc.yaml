@@ -1,0 +1,53 @@
+title: PhoneNumber
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Вывести номер
+    href: format.md
+  - name: Проверить номер
+    href: is-valid.md
+  - name: Получить исходную строку
+    href: get-raw-number.md
+  - name: Получить страну номера
+    href: get-country.md
+  - name: Получить телефонный код страны
+    href: get-country-code.md
+  - name: Получить национальный номер
+    href: get-national-number.md
+  - name: Получить тип номера
+    href: get-number-type.md
+  - name: Проверить наличие добавочного номера
+    href: has-extension.md
+  - name: Получить добавочный номер
+    href: get-extension.md
+  - name: Получить разделитель добавочного номера
+    href: get-extension-separator.md
+  - name: Проверить международный формат
+    href: is-international.md
+  - name: Получить национальный префикс
+    href: get-national-prefix.md
+  - name: Проверить знак плюс
+    href: has-plus.md
+  - name: Записать исходную строку
+    href: set-raw-number.md
+  - name: Записать страну номера
+    href: set-country.md
+  - name: Записать телефонный код страны
+    href: set-country-code.md
+  - name: Записать национальный номер
+    href: set-national-number.md
+  - name: Записать тип номера
+    href: set-number-type.md
+  - name: Записать признак валидности
+    href: set-valid.md
+  - name: Записать добавочный номер
+    href: set-extension.md
+  - name: Записать разделитель добавочного номера
+    href: set-extension-separator.md
+  - name: Записать признак международного формата
+    href: set-international.md
+  - name: Записать национальный префикс
+    href: set-national-prefix.md
+  - name: Записать признак знака плюс
+    href: set-has-plus.md
