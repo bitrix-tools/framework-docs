@@ -1,0 +1,11 @@
+title: ApplicationManager
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить объект менеджера
+    href: get-instance.md
+  - name: Получить список приложений
+    href: get-applications.md
+  - name: Проверить адрес для приложения
+    href: check-scope.md

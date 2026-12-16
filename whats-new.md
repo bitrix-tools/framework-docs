@@ -22,7 +22,7 @@ title: Что нового
 
 #### 16 декабря
 
-- Добавили в [справочник API](./pages/api-reference/main/index.md) 10 классов модуля main. PhoneNumber — Parser, PhoneNumber, Formatter. Service\GeoIp — Manager, Base, Result, Data, ProvidingData, HandlerTable. Provider — PagerInterface.
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 16 классов модуля main. PhoneNumber — Parser, PhoneNumber, Formatter. Service\GeoIp — Manager, Base, Result, Data, ProvidingData, HandlerTable. Provider — PagerInterface.  Authentication — Application, ApplicationManager, ApplicationPasswordTable, Context, Method, ShortCode.
 
 #### 15 декабря
 

@@ -190,6 +190,38 @@ items:
             include:
               path: access/user/user-model/toc.yaml
               mode: link
+  - name: Authentication
+    items:
+      - name: Application
+        href: authentication/application/index.md
+        include:
+          path: authentication/application/toc.yaml
+          mode: link
+      - name: ApplicationManager
+        href: authentication/application-manager/index.md
+        include:
+          path: authentication/application-manager/toc.yaml
+          mode: link
+      - name: ApplicationPasswordTable
+        href: authentication/application-password-table/index.md
+        include:
+          path: authentication/application-password-table/toc.yaml
+          mode: link
+      - name: Context
+        href: authentication/context/index.md
+        include:
+          path: authentication/context/toc.yaml
+          mode: link
+      - name: Method
+        href: authentication/method/index.md
+        include:
+          path: authentication/method/toc.yaml
+          mode: link
+      - name: ShortCode
+        href: authentication/short-code/index.md
+        include:
+          path: authentication/short-code/toc.yaml
+          mode: link
   - name: Command
     items:
       - name: AbstractCommand

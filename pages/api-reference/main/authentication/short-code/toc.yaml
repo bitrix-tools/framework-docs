@@ -1,0 +1,19 @@
+title: ShortCode
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект кода
+    href: construct.md
+  - name: Создать код
+    href: generate.md
+  - name: Проверить код
+    href: verify.md
+  - name: Проверить возможность повторной отправки
+    href: check-date-sent.md
+  - name: Запомнить время отправки
+    href: save-date-sent.md
+  - name: Получить пользователя кода
+    href: get-user.md
+  - name: Удалить коды пользователя
+    href: delete-by-user.md

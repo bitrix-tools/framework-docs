@@ -1,0 +1,49 @@
+title: Context
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор пользователя
+    href: get-user-id.md
+  - name: Задать идентификатор пользователя
+    href: set-user-id.md
+  - name: Получить предыдущего пользователя
+    href: get-previous-user-id.md
+  - name: Задать предыдущего пользователя
+    href: set-previous-user-id.md
+  - name: Получить способ входа
+    href: get-method.md
+  - name: Задать способ входа
+    href: set-method.md
+  - name: Получить идентификатор приложения
+    href: get-application-id.md
+  - name: Задать идентификатор приложения
+    href: set-application-id.md
+  - name: Получить идентификатор пароля приложения
+    href: get-application-password-id.md
+  - name: Задать идентификатор пароля приложения
+    href: set-application-password-id.md
+  - name: Проверить вход с одноразовым паролем
+    href: is-otp-used.md
+  - name: Задать признак входа с одноразовым паролем
+    href: set-otp-used.md
+  - name: Получить идентификатор сохраненной авторизации
+    href: get-stored-auth-id.md
+  - name: Задать идентификатор сохраненной авторизации
+    href: set-stored-auth-id.md
+  - name: Получить идентификатор хеша для входа на хит
+    href: get-hit-auth-id.md
+  - name: Задать идентификатор хеша для входа на хит
+    href: set-hit-auth-id.md
+  - name: Получить идентификатор запроса
+    href: get-request-id.md
+  - name: Задать идентификатор запроса
+    href: set-request-id.md
+  - name: Получить код внешнего источника
+    href: get-external-auth-id.md
+  - name: Задать код внешнего источника
+    href: set-external-auth-id.md
+  - name: Получить внешний идентификатор пользователя
+    href: get-external-id.md
+  - name: Задать внешний идентификатор пользователя
+    href: set-external-id.md

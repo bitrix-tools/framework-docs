@@ -1,0 +1,11 @@
+title: ApplicationPasswordTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Сгенерировать пароль приложения
+    href: generate-password.md
+  - name: Проверить вид пароля приложения
+    href: is-password.md
+  - name: Найти пароль приложения
+    href: find-password.md

@@ -42,6 +42,12 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [RuleControllerFactory](access/rule/factory/rule-controller-factory/index.md) | `Bitrix\Main\Access\Rule\Factory` | Находит класс правила доступа по строке действия и создает его объект. Служит фабрикой правил по умолчанию в `BaseAccessController` |
 | [AccessibleUser](access/user/accessible-user/index.md) | `Bitrix\Main\Access\User` | Описывает пользователя, право которого проверяет контроллер доступа: возвращает идентификатор, имя, роли, отделы, коды доступа, признак администратора и значения прав |
 | [UserModel](access/user/user-model/index.md) | `Bitrix\Main\Access\User` | Описывает пользователя для проверки прав: отделы, коды доступа, признак администратора, а роли и права задает наследник |
+| [Application](authentication/application/index.md) | `Bitrix\Main\Authentication` | Задает основу приложения для паролей приложений. Наследник перечисляет адреса, которые открываются при входе по такому паролю |
+| [ApplicationManager](authentication/application-manager/index.md) | `Bitrix\Main\Authentication` | Собирает приложения для паролей приложений и проверяет адрес запроса для приложения |
+| [ApplicationPasswordTable](authentication/application-password-table/index.md) | `Bitrix\Main\Authentication` | Хранит пароли приложений через ORM, генерирует пароль и находит пароль по введенному значению |
+| [Context](authentication/context/index.md) | `Bitrix\Main\Authentication` | Хранит способ входа пользователя, приложение, признак второго фактора и внешний источник |
+| [Method](authentication/method/index.md) | `Bitrix\Main\Authentication` | Перечисляет способы входа пользователя |
+| [ShortCode](authentication/short-code/index.md) | `Bitrix\Main\Authentication` | Создает и проверяет шестизначный код для входа по почте |
 | [AbstractCommand](command/abstract-command/index.md) | `Bitrix\Main\Command` | Служит базовым классом команды: проверяет данные, выполняет действие и возвращает результат |
 | [Configuration](config/configuration/index.md) | `Bitrix\Main\Config` | Читает и меняет секции конфигурационных PHP-файлов |
 | [Option](config/option/index.md) | `Bitrix\Main\Config` | Читает и меняет параметры модулей в базе данных |
