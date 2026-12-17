@@ -1,0 +1,19 @@
+title: MapBuilder
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект для сборки строки
+    href: create.md
+  - name: Добавить текст
+    href: add-text.md
+  - name: Добавить число
+    href: add-integer.md
+  - name: Добавить телефон
+    href: add-phone.md
+  - name: Добавить адрес почты
+    href: add-email.md
+  - name: Добавить данные пользователя
+    href: add-user.md
+  - name: Получить строку для индекса
+    href: build.md

@@ -1082,6 +1082,21 @@ items:
         include:
           path: search/content/toc.yaml
           mode: link
+      - name: MapBuilder
+        href: search/map-builder/index.md
+        include:
+          path: search/map-builder/toc.yaml
+          mode: link
+      - name: ResultItem
+        href: search/result-item/index.md
+        include:
+          path: search/result-item/toc.yaml
+          mode: link
+      - name: SearchAction
+        href: search/search-action/index.md
+        include:
+          path: search/search-action/toc.yaml
+          mode: link
   - name: Security
     items:
       - name: Random

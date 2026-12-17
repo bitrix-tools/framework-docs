@@ -198,6 +198,9 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [RoutingConfiguration](routing/routing-configuration/index.md) | `Bitrix\Main\Routing` | Хранит один маршрут или группу маршрутов вместе с настройками |
 | [PublicPageController](routing/controllers/public-page-controller/index.md) | `Bitrix\Main\Routing\Controllers` | Подключает по маршруту файл публичной страницы |
 | [Content](search/content/index.md) | `Bitrix\Main\Search` | Готовит слова и числа для полнотекстового индекса |
+| [MapBuilder](search/map-builder/index.md) | `Bitrix\Main\Search` | Собирает строку для полнотекстового индекса записи из текста, чисел, телефонов, адресов почты и данных пользователей |
+| [ResultItem](search/result-item/index.md) | `Bitrix\Main\Search` | Описывает найденный элемент в ответе действия поиска и отдает его данные в JSON |
+| [SearchAction](search/search-action/index.md) | `Bitrix\Main\Search` | Выполняет поиск по строке как действие контроллера. Найденные элементы возвращает наследник |
 | [Random](security/random/index.md) | `Bitrix\Main\Security` | Генерирует случайные числа, строки и байты |
 | [Signer](security/sign/signer/index.md) | `Bitrix\Main\Security\Sign` | Подписывает строки ключом и проверяет подпись |
 | [TimeSigner](security/sign/time-signer/index.md) | `Bitrix\Main\Security\Sign` | Подписывает строки и ограничивает срок действия подписи |

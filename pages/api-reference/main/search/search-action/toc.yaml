@@ -1,0 +1,9 @@
+title: SearchAction
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Выполнить поиск
+    href: run.md
+  - name: Вернуть найденные элементы
+    href: provide-data.md
