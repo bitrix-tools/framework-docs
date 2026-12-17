@@ -347,6 +347,16 @@ items:
         href: /pages/ui/color-picker.md
       - name: Таблица main.ui.grid
         href: /pages/ui/main-ui-grid.md
+      - name: Таблица ui.data-grid
+        items:
+          - name: Обзор
+            href: /pages/ui/data-grid/index.md
+          - name: Серверный источник данных
+            href: /pages/ui/data-grid/server.md
+          - name: Колонки и ячейки
+            href: /pages/ui/data-grid/cells.md
+          - name: Управление из JavaScript
+            href: /pages/ui/data-grid/js.md
       - name: Фильтр main.ui.filter
         href: /pages/ui/main-ui-filter.md
       - name: Лента событий ui.timeline
