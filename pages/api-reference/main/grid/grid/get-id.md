@@ -9,7 +9,7 @@ description: Метод Grid\Grid::getId возвращает идентифик
 
 {% endnote %}
 
-Метод `Grid::getId` возвращает идентификатор грида. Передайте его в параметр `GRID_ID` компонента `main.ui.grid`, если собираете параметры без `ComponentParams`.
+Метод `Grid::getId` возвращает идентификатор грида. Передайте его в параметр `GRID_ID` компонента `main.ui.grid`, если собираете параметры без [ComponentParams](../component/component-params/index.md).
 
 Сигнатура метода в классе `Bitrix\Main\Grid\Grid`:
 

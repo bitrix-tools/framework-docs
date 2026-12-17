@@ -9,7 +9,7 @@ description: Метод Grid\Grid::prepareColumns возвращает масс�
 
 {% endnote %}
 
-Метод `Grid::prepareColumns` возвращает колонки для параметра `COLUMNS` компонента `main.ui.grid`. Класс `ComponentParams` сам вызывает этот метод.
+Метод `Grid::prepareColumns` возвращает колонки для параметра `COLUMNS` компонента `main.ui.grid`. Класс [ComponentParams](../component/component-params/index.md) сам вызывает этот метод.
 
 Сигнатура метода в классе `Bitrix\Main\Grid\Grid`:
 

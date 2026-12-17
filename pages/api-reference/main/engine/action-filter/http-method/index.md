@@ -121,5 +121,6 @@ foreach ($controller->getErrors() as $error)
 
 - [Base](../base/index.md)
 - [Csrf](../csrf/index.md)
+- [Cors](../cors/index.md)
 - [Controller::configureActions](../../controller/configure-actions.md)
 - [Префильтры и постфильтры](../../../../../framework/pre-post-filters.md)

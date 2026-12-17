@@ -1,0 +1,11 @@
+title: LogFormatter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать форматтер
+    href: construct.md
+  - name: Заменить метки в сообщении
+    href: format.md
+  - name: Получить имя уровня ошибки
+    href: severity-to-string.md

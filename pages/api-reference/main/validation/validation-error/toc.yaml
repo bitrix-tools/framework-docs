@@ -1,0 +1,11 @@
+title: ValidationError
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить валидатор ошибки
+    href: get-failed-validator.md
+  - name: Задать валидатор ошибки
+    href: set-failed-validator.md
+  - name: Добавить часть пути к коду ошибки
+    href: set-code.md

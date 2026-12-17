@@ -145,4 +145,5 @@ critical: Import stopped
 ## Смотрите также
 
 - [LoggerFactory](../logger-factory/index.md)
+- [LogFormatter](../log-formatter/index.md)
 - [Логгеры](../../../../advanced/logger.md)

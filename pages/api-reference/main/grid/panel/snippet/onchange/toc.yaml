@@ -1,0 +1,11 @@
+title: Grid\Panel\Snippet\Onchange
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать список действий
+    href: construct.md
+  - name: Добавить действие
+    href: add-action.md
+  - name: Получить список действий
+    href: to-array.md

@@ -24,7 +24,7 @@ public function __construct(RowAssembler $rowAssembler, DataProvider ...$actions
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | rowAssembler\* | `Bitrix\Main\Grid\Row\RowAssembler` | Задает сборщик строк. Если значения готовить не нужно, передайте `Bitrix\Main\Grid\Row\Assembler\EmptyRowAssembler` |
-| actionsProviders | `Bitrix\Main\Grid\Row\Action\DataProvider` | Задает провайдеры действий отдельными аргументами. Без них у строк нет меню |
+| actionsProviders | [DataProvider](../action/data-provider/index.md) | Задает провайдеры действий отдельными аргументами. Без них у строк нет меню |
 
 ## Особенности
 

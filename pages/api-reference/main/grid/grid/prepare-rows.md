@@ -9,7 +9,7 @@ description: Метод Grid\Grid::prepareRows готовит исходные �
 
 {% endnote %}
 
-Метод `Grid::prepareRows` готовит данные из [setRawRows](set-raw-rows.md) к выводу и возвращает строки для параметра `ROWS` компонента `main.ui.grid`. Класс `ComponentParams` сам вызывает этот метод.
+Метод `Grid::prepareRows` готовит данные из [setRawRows](set-raw-rows.md) к выводу и возвращает строки для параметра `ROWS` компонента `main.ui.grid`. Класс [ComponentParams](../component/component-params/index.md) сам вызывает этот метод.
 
 Сигнатура метода в классе `Bitrix\Main\Grid\Grid`:
 

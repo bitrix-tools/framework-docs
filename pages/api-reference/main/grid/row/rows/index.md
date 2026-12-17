@@ -16,7 +16,7 @@ description: Класс Bitrix\Main\Grid\Row\Rows готовит строки г
 Класс `Rows` превращает исходные данные в строки для компонента `main.ui.grid` и обрабатывает действия строк. Для этого он использует два вида объектов:
 
 - сборщик строк — наследник [RowAssembler](../row-assembler/index.md), который готовит значения колонок к выводу,
-- провайдеры действий — наследники `Bitrix\Main\Grid\Row\Action\DataProvider`, которые возвращают [действия строк](../action/action/index.md).
+- провайдеры действий — наследники [Row\Action\DataProvider](../action/data-provider/index.md), которые возвращают [действия строк](../action/action/index.md).
 
 Создайте объект `Rows` в методе `createRows` своего наследника [Grid](../../grid/index.md). Объект грида сам вызывает методы [prepareRows](prepare-rows.md) и [processRequest](process-request.md). Если не переопределить `createRows`, грид выводит исходные данные без подготовки и без действий.
 

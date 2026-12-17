@@ -29,7 +29,7 @@ public function getControl(array $rawFields): ?array;
 
 Метод возвращает массив с описанием пункта меню или `null`, если пункт для этой строки не нужен. Провайдер пропускает действие, у которого метод вернул `null`.
 
-Класс `BaseAction` возвращает массив с ключом `TEXT` и, если свойства заданы, ключами `DEFAULT`, `ICONCLASS`, `TITLE`, `HREF` и `ONCLICK`.
+Класс [BaseAction](../base-action/index.md) возвращает массив с ключом `TEXT` и, если свойства заданы, ключами `DEFAULT`, `ICONCLASS`, `TITLE`, `HREF` и `ONCLICK`.
 
 ## Примеры
 

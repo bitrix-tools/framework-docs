@@ -1,0 +1,13 @@
+title: Grid\Panel\Panel
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать панель действий
+    href: construct.md
+  - name: Получить действия панели
+    href: get-actions.md
+  - name: Получить элементы управления панели
+    href: get-controls.md
+  - name: Обработать запрос к действию панели
+    href: process-request.md

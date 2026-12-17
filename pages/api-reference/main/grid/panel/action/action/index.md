@@ -17,7 +17,7 @@ description: Интерфейс Bitrix\Main\Grid\Panel\Action\Action описы�
 
 Ядро реализует интерфейс в абстрактных классах `EditAction`, `RemoveAction`, `GroupAction` и в классе `ForAllCheckboxAction`. Для своего действия наследуйте подходящий абстрактный класс или реализуйте интерфейс.
 
-Метод `prepareActions` наследника `Bitrix\Main\Grid\Panel\Action\DataProvider` возвращает действия панели. Метод `prepareControls` провайдера собирает элементы управления из `getControl`. Панель `Bitrix\Main\Grid\Panel\Panel` находит действие по идентификатору из запроса и вызывает `processRequest`. Если действия с таким идентификатором нет, панель вызывает действие с идентификатором `GroupAction::getId()`.
+Метод `prepareActions` наследника [DataProvider](../data-provider/index.md) возвращает действия панели. Метод `prepareControls` провайдера собирает элементы управления из `getControl`. Панель [Panel](../../panel/index.md) находит действие по идентификатору из запроса и вызывает `processRequest`. Если действия с таким идентификатором нет, панель вызывает действие с идентификатором `GroupAction::getId()`.
 
 Подробнее о гриде — в разделе «Использовать серверный слой Grid» статьи [Грид main.ui.grid](../../../../../../ui/main-ui-grid.md).
 

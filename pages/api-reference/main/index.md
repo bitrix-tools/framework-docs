@@ -80,9 +80,11 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Logger](diag/logger/index.md) | `Bitrix\Main\Diag` | Служит базовым классом логгеров PSR-3: уровень, форматирование и запись сообщений |
 | [LoggerFactory](diag/logger-factory/index.md) | `Bitrix\Main\Diag` | Создает логгер по идентификатору из настроек `.settings.php` или логгер по умолчанию |
 | [FileLogger](diag/file-logger/index.md) | `Bitrix\Main\Diag` | Пишет сообщения логгера в файл и ограничивает его размер |
+| [LogFormatter](diag/log-formatter/index.md) | `Bitrix\Main\Diag` | Подставляет значения из контекста в метки сообщения логгера и превращает дату, исключение и стек вызовов в текст |
 | [Base](engine/action-filter/base/index.md) | `Bitrix\Main\Engine\ActionFilter` | Задает общие методы фильтров, которые выполняются до и после действия контроллера |
 | [Csrf](engine/action-filter/csrf/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет CSRF-токен перед AJAX-действием контроллера |
 | [HttpMethod](engine/action-filter/http-method/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет HTTP-метод запроса перед действием контроллера |
+| [Cors](engine/action-filter/cors/index.md) | `Bitrix\Main\Engine\ActionFilter` | Добавляет в ответ действия заголовки CORS для запросов со страниц другого сайта |
 | [ExactParameter](engine/auto-wire/exact-parameter/index.md) | `Bitrix\Main\Engine\AutoWire` | Создает объект для аргумента действия контроллера с заданным классом и именем |
 | [Parameter](engine/auto-wire/parameter/index.md) | `Bitrix\Main\Engine\AutoWire` | Создает объект для аргумента действия контроллера с заданным классом |
 | [Controllerable](engine/contract/controllerable/index.md) | `Bitrix\Main\Engine\Contract` | Описывает класс с AJAX-действиями и настройками фильтров |
@@ -119,12 +121,19 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [UserDataProvider](filter/user-data-provider/index.md) | `Bitrix\Main\Filter` | Описывает поля фильтра списка пользователей и скрывает часть полей по правам и настройкам портала |
 | [Grid](grid/grid/index.md) | `Bitrix\Main\Grid` | Служит базовым классом грида и объединяет колонки, строки, фильтр, навигацию и панель действий |
 | [Settings](grid/settings/index.md) | `Bitrix\Main\Grid` | Хранит идентификатор грида и режим вывода — HTML или Excel |
+| [Context](grid/context/index.md) | `Bitrix\Main\Grid` | Проверяет, отправил ли текущий запрос грид `main.ui.grid`, и определяет запрошенное действие |
 | [Action](grid/action/action/index.md) | `Bitrix\Main\Grid\Action` | Описывает действие самого грида и обработку запроса к нему |
 | [Columns](grid/column/columns/index.md) | `Bitrix\Main\Grid\Column` | Хранит колонки грида и собирает список полей для выборки ORM |
 | [DataProvider](grid/column/data-provider/index.md) | `Bitrix\Main\Grid\Column` | Служит базовым классом провайдера колонок, который описывает колонки грида |
+| [ComponentParams](grid/component/component-params/index.md) | `Bitrix\Main\Grid\Component` | Собирает из объекта грида параметры для компонента `main.ui.grid` |
+| [Panel](grid/panel/panel/index.md) | `Bitrix\Main\Grid\Panel` | Собирает действия панели от провайдеров, готовит элементы управления и обрабатывает запрос к действию |
 | [Action](grid/panel/action/action/index.md) | `Bitrix\Main\Grid\Panel\Action` | Описывает действие панели грида для выбранных строк |
+| [DataProvider](grid/panel/action/data-provider/index.md) | `Bitrix\Main\Grid\Panel\Action` | Служит базовым классом провайдера групповых действий панели грида |
 | [Snippet](grid/panel/snippet/index.md) | `Bitrix\Main\Grid\Panel` | Строит описания стандартных кнопок и действий панели грида |
+| [Onchange](grid/panel/snippet/onchange/index.md) | `Bitrix\Main\Grid\Panel\Snippet` | Собирает действия для ключа `ONCHANGE` элемента панели и дополняет подтверждения текстами по умолчанию |
 | [Action](grid/row/action/action/index.md) | `Bitrix\Main\Grid\Row\Action` | Описывает действие из контекстного меню строки грида |
+| [BaseAction](grid/row/action/base-action/index.md) | `Bitrix\Main\Grid\Row\Action` | Служит базовым классом действия строки, которое строит пункт меню из своих свойств |
+| [DataProvider](grid/row/action/data-provider/index.md) | `Bitrix\Main\Grid\Row\Action` | Служит базовым классом провайдера действий строк, который собирает меню строки |
 | [Rows](grid/row/rows/index.md) | `Bitrix\Main\Grid\Row` | Готовит строки грида к выводу и обрабатывает запросы к действиям строк |
 | [RowAssembler](grid/row/row-assembler/index.md) | `Bitrix\Main\Grid\Row` | Служит базовым классом сборщика строк, который готовит значения всех колонок |
 | [FieldAssembler](grid/row/field-assembler/index.md) | `Bitrix\Main\Grid\Row` | Служит базовым классом сборщика колонок, который задает вид значений |
@@ -227,6 +236,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Router](url-preview/router/index.md) | `Bitrix\Main\UrlPreview` | Регистрирует обработчики предпросмотра внутренних ссылок и находит обработчик по адресу |
 | [BaseType](user-field/types/base-type/index.md) | `Bitrix\Main\UserField\Types` | Служит базовым классом типа пользовательского поля |
 | [ValidationService](validation/validation-service/index.md) | `Bitrix\Main\Validation` | Проверяет объекты и параметры функций по атрибутам валидации |
+| [ValidationError](validation/validation-error/index.md) | `Bitrix\Main\Validation` | Хранит ошибку проверки данных: сообщение, код с путем к свойству и валидатор |
 | [Cookie](web/cookie/index.md) | `Bitrix\Main\Web` | Описывает cookie ответа сайта: добавляет префикс к имени, берет домен из списка доменов сайтов, передает cookie на другие сайты |
 | [Document](web/dom/document/index.md) | `Bitrix\Main\Web\DOM` | Разбирает HTML в дерево узлов, ищет и меняет элементы, собирает HTML обратно |
 | [StyleInliner](web/dom/style-inliner/index.md) | `Bitrix\Main\Web\DOM` | Переносит правила CSS в атрибуты `style` элементов, например для HTML писем |

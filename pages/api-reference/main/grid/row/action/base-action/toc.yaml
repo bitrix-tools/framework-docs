@@ -1,0 +1,7 @@
+title: Grid\Row\Action\BaseAction
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Собрать пункт меню строки
+    href: get-control.md

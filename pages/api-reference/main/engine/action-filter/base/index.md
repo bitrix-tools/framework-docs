@@ -56,6 +56,7 @@ description: Абстрактный класс Bitrix\Main\Engine\ActionFilter\B
 ## Смотрите также
 
 - [Csrf](../csrf/index.md)
+- [Cors](../cors/index.md)
 - [Controllerable](../../contract/controllerable/index.md)
 - [EventResult](../../../event-result/index.md)
 - [Префильтры и постфильтры](../../../../../framework/pre-post-filters.md)

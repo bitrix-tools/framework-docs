@@ -402,6 +402,11 @@ items:
         include:
           path: diag/file-logger/toc.yaml
           mode: link
+      - name: LogFormatter
+        href: diag/log-formatter/index.md
+        include:
+          path: diag/log-formatter/toc.yaml
+          mode: link
   - name: Engine
     items:
       - name: ActionFilter
@@ -420,6 +425,11 @@ items:
             href: engine/action-filter/http-method/index.md
             include:
               path: engine/action-filter/http-method/toc.yaml
+              mode: link
+          - name: Cors
+            href: engine/action-filter/cors/index.md
+            include:
+              path: engine/action-filter/cors/toc.yaml
               mode: link
       - name: AutoWire
         items:
@@ -621,6 +631,11 @@ items:
         include:
           path: grid/settings/toc.yaml
           mode: link
+      - name: Context
+        href: grid/context/index.md
+        include:
+          path: grid/context/toc.yaml
+          mode: link
       - name: Action
         items:
           - name: Action
@@ -640,8 +655,20 @@ items:
             include:
               path: grid/column/data-provider/toc.yaml
               mode: link
+      - name: Component
+        items:
+          - name: ComponentParams
+            href: grid/component/component-params/index.md
+            include:
+              path: grid/component/component-params/toc.yaml
+              mode: link
       - name: Panel
         items:
+          - name: Panel
+            href: grid/panel/panel/index.md
+            include:
+              path: grid/panel/panel/toc.yaml
+              mode: link
           - name: Action
             items:
               - name: Action
@@ -649,11 +676,23 @@ items:
                 include:
                   path: grid/panel/action/action/toc.yaml
                   mode: link
+              - name: DataProvider
+                href: grid/panel/action/data-provider/index.md
+                include:
+                  path: grid/panel/action/data-provider/toc.yaml
+                  mode: link
           - name: Snippet
             href: grid/panel/snippet/index.md
             include:
               path: grid/panel/snippet/toc.yaml
               mode: link
+          - name: Snippet
+            items:
+              - name: Onchange
+                href: grid/panel/snippet/onchange/index.md
+                include:
+                  path: grid/panel/snippet/onchange/toc.yaml
+                  mode: link
       - name: Row
         items:
           - name: Action
@@ -662,6 +701,16 @@ items:
                 href: grid/row/action/action/index.md
                 include:
                   path: grid/row/action/action/toc.yaml
+                  mode: link
+              - name: BaseAction
+                href: grid/row/action/base-action/index.md
+                include:
+                  path: grid/row/action/base-action/toc.yaml
+                  mode: link
+              - name: DataProvider
+                href: grid/row/action/data-provider/index.md
+                include:
+                  path: grid/row/action/data-provider/toc.yaml
                   mode: link
           - name: Rows
             href: grid/row/rows/index.md
@@ -1252,6 +1301,11 @@ items:
         href: validation/validation-service/index.md
         include:
           path: validation/validation-service/toc.yaml
+          mode: link
+      - name: ValidationError
+        href: validation/validation-error/index.md
+        include:
+          path: validation/validation-error/toc.yaml
           mode: link
   - name: Web
     items:

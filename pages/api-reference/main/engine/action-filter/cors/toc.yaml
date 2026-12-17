@@ -1,0 +1,9 @@
+title: Cors
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Задать разрешенные методы
+    href: set-allowed-methods.md
+  - name: Задать разрешенные заголовки запроса
+    href: set-allowed-headers.md

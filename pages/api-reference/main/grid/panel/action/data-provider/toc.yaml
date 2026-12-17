@@ -1,0 +1,9 @@
+title: Grid\Panel\Action\DataProvider
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить действия провайдера
+    href: prepare-actions.md
+  - name: Получить элементы управления провайдера
+    href: prepare-controls.md

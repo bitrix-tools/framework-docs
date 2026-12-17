@@ -58,7 +58,7 @@ description: Абстрактный класс Bitrix\Main\Grid\Grid объед�
 | Метод | Что возвращает | Если не переопределить |
 | --- | --- | --- |
 | `createRows(): Rows` | [Коллекцию строк](../row/rows/index.md) со сборщиком строк и провайдерами действий | Грид выводит строки без подготовки значений и без действий |
-| `createPanel(): ?Panel` | Панель групповых действий `Bitrix\Main\Grid\Panel\Panel` | `null`, панели нет |
+| `createPanel(): ?Panel` | Панель групповых действий [Panel](../panel/panel/index.md) | `null`, панели нет |
 | `createFilter(): ?Filter` | [Фильтр](../../filter/filter/index.md) грида | `null`, фильтра нет |
 | `createPagination(): ?PageNavigation` | [Постраничную навигацию](../../ui/page-navigation/index.md) | `null`, грид выводит все строки на одной странице |
 | `getDefaultSorting(): array` | Сортировку, которая действует, пока пользователь не выбрал свою. Укажите ее в ключе `sort`, например `['sort' => ['TITLE' => 'ASC']]` | `['ID' => 'ASC']`. В массиве нет ключа `sort`, поэтому запрос остается без сортировки |
@@ -94,7 +94,7 @@ description: Абстрактный класс Bitrix\Main\Grid\Grid объед�
 2. Вызовите [processRequest](process-request.md). Действия могут изменить данные, поэтому выбирайте строки после них.
 3. Если у грида есть навигация, передайте в нее количество записей методом [setRecordCount](../../ui/page-navigation/set-record-count.md).
 4. Выберите данные с параметрами [getOrmParams](get-orm-params.md) и передайте их в [setRawRows](set-raw-rows.md).
-5. Подключите компонент `main.ui.grid` с параметрами из `ComponentParams::get`.
+5. Подключите компонент `main.ui.grid` с параметрами из [ComponentParams::get](../component/component-params/get.md).
 
 **Пример.** Код страницы выполняет все шаги. Класс `DemoUnitTable` — ORM-класс с данными грида:
 

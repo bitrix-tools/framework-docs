@@ -1,0 +1,11 @@
+title: Grid\Component\ComponentParams
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект параметров
+    href: construct.md
+  - name: Получить параметры компонента для грида
+    href: get.md
+  - name: Получить параметры компонента
+    href: get-params.md

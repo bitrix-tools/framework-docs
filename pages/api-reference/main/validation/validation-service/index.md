@@ -126,6 +126,7 @@ unit.code — Укажите код
 ## Смотрите также
 
 - [Валидация](../../../../framework/validation.md)
+- [ValidationError](../validation-error/index.md)
 - [ServiceLocator](../../di/service-locator/index.md)
 - [AbstractCommand](../../command/abstract-command/index.md)
 - [Result](../../result/index.md)
