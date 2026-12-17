@@ -1,0 +1,19 @@
+title: DataProvider
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить настройки
+    href: get-settings.md
+  - name: Получить идентификатор фильтра
+    href: get-id.md
+  - name: Собрать поля фильтра
+    href: prepare-fields.md
+  - name: Дополнительные данные поля
+    href: prepare-field-data.md
+  - name: HTML поля
+    href: prepare-field-html.md
+  - name: Подготовить условие поля
+    href: prepare-list-filter-param.md
+  - name: Подготовить значения фильтра
+    href: prepare-filter-value.md

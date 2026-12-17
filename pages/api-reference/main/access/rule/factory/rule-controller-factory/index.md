@@ -19,7 +19,7 @@ description: Класс Bitrix\Main\Access\Rule\Factory\RuleControllerFactory �
 
 Модули наследуют фабрику, чтобы искать правила по-другому, например подставлять общее правило, если для действия нет своего класса. Обычно контроллер модуля присваивает свою фабрику свойству `$ruleFactory` в конструкторе после вызова `parent::__construct($userId)`.
 
-Класс реализует интерфейс `Bitrix\Main\Access\Rule\RuleFactory`. Интерфейс объявляет один метод — `createFromAction`.
+Класс реализует интерфейс [RuleFactory](../../rule-factory/index.md). Интерфейс объявляет один метод — `createFromAction`.
 
 ## Методы класса
 

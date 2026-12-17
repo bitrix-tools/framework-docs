@@ -1,0 +1,7 @@
+title: Factory
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать фильтр объекта
+    href: create-entity-filter.md

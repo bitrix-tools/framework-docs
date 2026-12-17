@@ -1,0 +1,11 @@
+title: EntityUFDataProvider
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать провайдер
+    href: construct.md
+  - name: Получить идентификатор объекта
+    href: get-user-field-entity-id.md
+  - name: Получить исключенные поля
+    href: get-uf-reserved.md

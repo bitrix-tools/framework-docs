@@ -20,6 +20,13 @@ title: Что нового
 
 ### 2026
 
+#### 17 декабря
+
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 30 классов модуля main. Access — DataManager, Event, EventResult, AbstractAccessFilter, AccessFilter, FilterFactory, PermissionDictionary, AccessiblePermissionDictionary, AccessibleRoleDictionary, RuleFactory, RuleInterface, UserSubordinate. Filter — DataProvider, EntitySettings, EntityUFDataProvider, Factory, Field, Range, Settings, TabletDataProvider, UserDataProvider, Component\ComponentParams. File — Image, Image\Color, Image\ImageWatermark, Image\Info, Image\Mask, Image\Rectangle, Image\TextWatermark, Image\Watermark.
+- Обновили статью [Работа с изображениями](./pages/advanced/images.md) — уточнили, что возвращают методы обработки: `autoRotate` возвращает `false` и тогда, когда ориентацию исправлять не нужно, а `getDimensions()` возвращает объект `Rectangle`. Добавили ссылки на справочник API.
+- Обновили статьи [Многосайтовость](./pages/advanced/multisite.md), [Хлебные крошки](./pages/cms-basics/breadcrumbs.md), [Работа со стилями](./pages/cms-basics/styles.md), [Создание контроллера](./pages/get-started/create-controller.md) и [Базовые настройки каталога](./pages/modules/catalog/catalog-settings.md) — уточнили параметры, значения по умолчанию и ограничения.
+- Обновили статью [Кассы и чеки](./pages/modules/sale/cashbox-checks.md#check-status-polling) — описали, как настроить опрос состояния чека в собственной кассе методами `getCheckStatusPollFilter()` и `isCheckStatusAgentMode()` и как вернуть промежуточный ответ, чтобы чек не перешел в ошибку. Добавили расписание опроса чеков ЮKassa.
+
 #### 16 декабря
 
 - Добавили в [справочник API](./pages/api-reference/main/index.md) 16 классов модуля main. PhoneNumber — Parser, PhoneNumber, Formatter. Service\GeoIp — Manager, Base, Result, Data, ProvidingData, HandlerTable. Provider — PagerInterface.  Authentication — Application, ApplicationManager, ApplicationPasswordTable, Context, Method, ShortCode.

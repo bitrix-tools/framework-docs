@@ -34,7 +34,7 @@ public function batchCheck(array $request, AccessibleItem $item): array
 
 | Исключение | Когда возникает |
 | --- | --- |
-| `Bitrix\Main\Access\Exception\UnknownActionException` | Фабрика правил не нашла правило для одной из строк действия. [Фабрика по умолчанию](../rule/factory/rule-controller-factory/create-from-action.md) не находит правило, если класса нет или он не реализует интерфейс `Bitrix\Main\Access\Rule\RuleInterface`. Метод прерывает проверку и не возвращает ответы по уже проверенным действиям |
+| `Bitrix\Main\Access\Exception\UnknownActionException` | Фабрика правил не нашла правило для одной из строк действия. [Фабрика по умолчанию](../rule/factory/rule-controller-factory/create-from-action.md) не находит правило, если класса нет или он не реализует интерфейс [RuleInterface](../rule/rule-interface/index.md). Метод прерывает проверку и не возвращает ответы по уже проверенным действиям |
 
 ## Особенности
 

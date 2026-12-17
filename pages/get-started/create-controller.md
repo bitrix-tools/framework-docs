@@ -1,6 +1,6 @@
 ---
 title: Создание контроллера
-description: 'Создание контроллера. Пошаговое руководство по началу работы с Bitrix: установка, структура проектов и базовые принципы.'
+description: 'Создание контроллера в Bitrix Framework: пространство имен и defaultNamespace, вызов действия через BX.ajax.runAction, автоваринг аргументов и формат ответа.'
 ---
 
 Контроллер в Bitrix Framework — это PHP-класс, который обрабатывает AJAX-запросы от браузера. Он получает данные, выполняет бизнес-логику и формирует ответ.
@@ -25,15 +25,17 @@ description: 'Создание контроллера. Пошаговое рук
 
 ## Как работает вызов контроллера
 
-Bitrix Framework связывает JavaScript-вызов и PHP-метод по имени — без дополнительной настройки. Это работает, когда соблюдаете три правила:
+Bitrix Framework связывает JavaScript-вызов и PHP-метод по имени действия. Имя действия строится по шаблону `vendor:module.ControllerName.actionName`, например `my:module.User.like`.
 
--  размещаете контроллер в папке `/lib/Controller/` модуля,
+Система обрабатывает вызов в три шага:
 
--  объявляете класс в правильном пространстве имен,
+-  по символьному коду модуля `my.module` автозагрузка строит пространство имен `My\Module` и регистрирует папку `lib/` модуля,
 
--  вызываете действие контроллера по шаблону `vendor:module.ControllerName.actionName`.
+-  класс контроллера ищет по пространству имен `defaultNamespace` из секции `controllers` файла `.settings.php`,
 
-В примере модуль называется `my.module`. Bitrix Framework преобразует его имя в пространство имен. Первая часть `my` становится `My`, вторая `module` — `Module`, итого: `My\Module`.
+-  имя класса в вызове сверяет с именем файла с учетом регистра.
+
+В примере модуль называется `my.module`. Первая часть `my` становится `My`, вторая `module` — `Module`, итого: `My\Module`.
 
 Создайте файл контроллера, например, `/lib/Controller/User.php` со следующим содержимым:
 
@@ -52,7 +54,7 @@ class User extends \Bitrix\Main\Engine\Controller
 Теперь можно вызвать метод из JavaScript:
 
 ```javascript
-BX.ajax.runAction('my:module.User.like', { /* данные */ });
+BX.ajax.runAction('my:module.User.like', { data: { /* параметры действия */ } });
 ```
 
 Система разбирает имя действия по частям:
@@ -65,11 +67,11 @@ BX.ajax.runAction('my:module.User.like', { /* данные */ });
 
 -  `like` — имя метода `likeAction()` без суффикса `Action`.
 
-В результате система находит класс `\My\Module\Controller\User` и запускает метод `likeAction()`.
+В результате система собирает класс из `defaultNamespace` и имени части вызова: `\My\Module\Controller\User`. Затем запускает метод `likeAction()`.
 
 Сохраняйте регистр `Controller/User.php` в пути и `User` в AJAX-вызове. Это нужно для автозагрузки на файловых системах с учетом регистра. Подробнее о соответствии пространства имен и пути читайте в статье [Автозагрузка классов](./../framework/autoloading.md).
 
-Сопоставление работает, если в файле модуля `.settings.php` указан параметр `defaultNamespace`. Без этого Bitrix Framework не найдет класс и вернет ошибку.
+Сопоставление работает, если в файле модуля `.settings.php` указан параметр `defaultNamespace`. Без секции `controllers` Bitrix Framework не найдет модуль контроллеров и вернет ошибку, без `defaultNamespace` — не найдет класс.
 
 {% note tip "" %}
 
@@ -85,7 +87,7 @@ BX.ajax.runAction('my:module.User.like', { /* данные */ });
 
 -  `/lib/Controller/User.php` — для описания контроллера.
 
-Ниже приведена полная структура модуля после добавления контроллера. Регистр каталогов [`Controller`](../api-reference/main/engine/controller/index.md) и `Services` соответствует частям пространств имен `My\Module\Controller` и `My\Module\Services`.
+Ниже приведена полная структура модуля после добавления контроллера. Регистр каталогов `Controller` и `Services` соответствует частям пространств имен `My\Module\Controller` и `My\Module\Services`.
 
 ```
 /local/modules/my.module/
@@ -96,6 +98,9 @@ BX.ajax.runAction('my:module.User.like', { /* данные */ });
 │   │           ├── .description.php
 │   │           ├── .parameters.php
 │   │           ├── class.php
+│   │           ├── lang/
+│   │           │   └── ru/
+│   │           │       └── class.php   // Фразы класса компонента
 │   │           ├── templates/
 │   │           │   └── .default/
 │   │           │       ├── template.php
@@ -212,6 +217,8 @@ class LikeService
 }
 ```
 
+Срок хранения задан в `setLikedUsersIds()`. Если на сайте включена настройка `ask_to_store_cookies` и посетитель не дал согласие на постоянные cookie, ядро записывает cookie как сессионную и удаляет ее при закрытии браузера.
+
 ## Контроллер обработки лайков
 
 В файле `/lib/Controller/User.php` опишите контроллер `User`, который управляет действиями для обработки лайков.
@@ -223,6 +230,10 @@ class LikeService
 -  `getDefaultPreFilters` — определяет стандартные фильтры для всех действий,
 
 -  `likeAction` — обрабатывает действие лайка пользователя.
+
+Аргументы `likeAction()` система заполняет сама. Скалярный параметр `int $likedUserId` она берет из данных запроса по имени параметра, поэтому ключ в `data` вызова `runAction` должен называться так же. Параметр-объект `LikeService $service` создается автоматически: по типу класса ядро получает объект через `ServiceLocator`. Если значение скалярного параметра не найдено, система возвращает ошибку. Подробнее об этом — в разделе [Автоваринг](./../framework/controllers.md#autowiring).
+
+Фильтры из `getDefaultPreFilters()` согласованы с поведением `BX.ajax.runAction`: библиотека отправляет POST-запрос и передает CSRF-токен в заголовке `X-Bitrix-Csrf-Token`. Поэтому `likeAction()` работает без дополнительных настроек вызова.
 
 ```php
 <?php
@@ -294,17 +305,49 @@ class User extends Controller
 }
 ```
 
+### Формат ответа
+
+Массив, который вернул `likeAction()`, ядро кладет в поле `data` JSON-ответа:
+
+```json
+{
+    "status": "success",
+    "data": {
+        "liked": true
+    },
+    "errors": []
+}
+```
+
+Поэтому в JavaScript состояние лайка читают как `response.data.liked`. Если действие добавило ошибку через `addError()`, ответ получает статус `error`, а описание ошибки попадает в массив `errors`.
+
+### Если лайк не ставится
+
+Ошибку контроллера JavaScript получает в `.catch()`. Возможные причины:
+
+-  посетитель не авторизован — сработал фильтр `Authentication`,
+
+-  CSRF-токен не прошел проверку даже после повторной попытки — сработал фильтр `Csrf` с кодом ошибки `invalid_csrf`, а устаревший токен `runAction` обновляет сам и один раз повторяет запрос,
+
+-  `likedUserId` меньше единицы — действие вернуло ошибку «Неверный ID пользователя»,
+
+-  модуль `my.module` не установлен или в его `.settings.php` нет секции `controllers` — ядро не нашло модуль контроллеров,
+
+-  в `.settings.php` нет `defaultNamespace` или он не совпадает с пространством имен класса — ядро не нашло класс контроллера,
+
+-  регистр имени класса в вызове не совпадает с именем файла — на файловых системах с учетом регистра класс не загрузился.
+
+Во всех случаях ответ приходит со статусом `error`, и промис `runAction` переходит в состояние отклонения.
+
 ## Интеграция с компонентом
 
 Компонент `my:user.card` был создан [ранее](./create-component.md). Чтобы показывать информацию о лайках, внесите изменения в файлы компонента.
 
-Пути ниже указаны относительно папки модуля `/local/modules/my.module/`. Если модуль уже установлен, после правок обновите рабочую копию компонента по инструкции [Как разместить компонент на сайте](#как-разместить-компонент-на-сайте).
+Пути ниже указаны относительно папки модуля `/local/modules/my.module/`. Если модуль уже установлен, после правок обновите рабочую копию компонента по инструкции [Как разместить компонент на сайте](#kak-razmestit-komponent-na-sajte).
 
 ### Шаблон template.php
 
-В файле `/install/components/my/user.card/templates/.default/template.php` добавьте блок лайка с текстом Нравится.
-
-В файле `/install/components/my/user.card/templates/.default/lang/ru/template.php` добавьте к существующему переводу подписи email языковую фразу для текста лайка:
+Сначала добавьте языковую фразу. В файле `/install/components/my/user.card/templates/.default/lang/ru/template.php` к существующему переводу подписи email добавьте текст лайка:
 
 ```php
 <?php
@@ -313,9 +356,15 @@ $MESS['USER_CARD_EMAIL_LABEL'] = 'E-mail:';
 $MESS['USER_CARD_LIKE_BUTTON'] = 'Нравится';
 ```
 
--  Атрибут `data-user-id` хранит идентификатор пользователя, карточку которого лайкают. Он нужен JavaScript.
+В файле `/install/components/my/user.card/templates/.default/template.php` добавьте блок лайка. В нем:
 
--  Класс `my-user-card__like-text--liked` определяет внешний вид активного лайка.
+-  `js-my-user-card-like` — класс, по которому `script.js` находит элемент и вешает обработчик клика,
+
+-  `data-user-id` — идентификатор пользователя, карточку которого лайкают, значение нужно JavaScript,
+
+-  условие `$arResult['IS_AUTHORIZED']` — блок лайка видят только авторизованные пользователи,
+
+-  `$arResult['HAS_LIKE']` добавляет класс `my-user-card__like-text--liked`, поэтому активный лайк отличается по внешнему виду.
 
 ```php
 <?php
@@ -401,18 +450,16 @@ BX.ready(() => {
                 }
             ).then((response) => {
                 // Успешный ответ: обновляем внешний вид
-                if (response.status === 'success')
+                if (response.data.liked)
                 {
-                    if (response.data.liked)
-                    {
-                        element.classList.add('my-user-card__like-text--liked');
-                    }
-                    else
-                    {
-                        element.classList.remove('my-user-card__like-text--liked');
-                    }
+                    element.classList.add('my-user-card__like-text--liked');
+                }
+                else
+                {
+                    element.classList.remove('my-user-card__like-text--liked');
                 }
             }).catch((response) => {
+                // Ошибка: ответ со статусом error
                 console.error('Error:', response.errors);
             });
         });
@@ -420,9 +467,11 @@ BX.ready(() => {
 });
 ```
 
+Промис `runAction` переходит в `.then()` только при статусе `success`, поэтому проверять статус внутри обработчика не нужно. Ответ со статусом `error` попадает в `.catch()`.
+
 ### Стили style.css
 
-В файл `/install/components/my/user.card/templates/.default/style.css` добавьте стили для текста лайка .
+В файл `/install/components/my/user.card/templates/.default/style.css` добавьте стили для текста лайка.
 
 ```css
 .my-user-card {
@@ -478,7 +527,9 @@ BX.ready(() => {
 
 ### Класс компонента class.php
 
-Внесите изменения в основной класс компонента `/install/components/my/user.card/class.php`:
+Внесите изменения в основной класс компонента `/install/components/my/user.card/class.php` из статьи [Создание компонента](./create-component.md):
+
+-  в начале `executeComponent()` подключите модуль вызовом `Loader::includeModule('my.module')`. Если модуль не установлен, выведите ошибку `USER_CARD_MODULE_NOT_INSTALLED` и завершите метод. Без подключения модуля пространство имен `My\Module` не зарегистрировано и класс `LikeService` не загрузится,
 
 -  подключите [`ServiceLocator`](../api-reference/main/di/service-locator/index.md) и `LikeService`,
 
@@ -488,24 +539,37 @@ BX.ready(() => {
 
 -  в дополнительный идентификатор кеша добавьте признак авторизации и cookie с лайками,
 
--  добавьте метод `isUserLiked()`, который проверяет лайк через `LikeService`.
+-  добавьте метод `isUserLiked()`, который проверяет лайк через `LikeService`,
+
+-  в языковой файл `/install/components/my/user.card/lang/ru/class.php` добавьте фразу `USER_CARD_MODULE_NOT_INSTALLED`, а ключ `USER_CARD_NOT_FOUND` переименуйте в `USER_CARD_USER_NOT_FOUND`.
+
+Вызов `Extension::load('main.core')` до `startResultCache()`, время кеширования `CACHE_TIME` по умолчанию и тексты ошибок через `Loc::getMessage()` уже есть в компоненте, их сохраните.
 
 Персональные данные должны влиять на идентификатор кеша. Иначе в кеш попадут состояние лайка и признак авторизации первого посетителя, а остальные посетители увидят тот же результат.
 
-Класс `LikeService` не нужно регистрировать в настройках сервисов. В метод `get()` передается полное имя существующего класса, поэтому Service Locator создает его объект в режиме Autowire. Объект повторно используется только в рамках текущего HTTP-запроса. Состояние лайков между запросами сохраняет cookie, а не Service Locator.
+JS-ядро подключайте до `startResultCache()`. При выводе из кеша шаблон не выполняется, поэтому вызов из шаблона оставит страницу без `main.core` и `BX.ajax.runAction` не сработает. Так же это сделано в компоненте из статьи [Создание компонента](./create-component.md).
+
+Без значения `CACHE_TIME` по умолчанию время кеша равно нулю, и `startResultCache()` не кеширует результат, хотя комментарий в коде обещает кеширование.
+
+Класс `LikeService` не нужно регистрировать в настройках сервисов. В метод `get()` передается полное имя существующего класса, поэтому Service Locator создает его объект в режиме Autowire и при следующем вызове возвращает уже созданный. Состояние лайков между запросами сохраняет cookie, а не Service Locator.
 
 ```php
 <?php
-use Bitrix\Main\Context;
-use Bitrix\Main\DI\ServiceLocator;
-use Bitrix\Main\Loader;
-use Bitrix\Main\UserTable;
-use My\Module\Services\LikeService;
 
 if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
 {
     die();
 }
+
+use Bitrix\Main\Context;
+use Bitrix\Main\DI\ServiceLocator;
+use Bitrix\Main\Loader;
+use Bitrix\Main\Localization\Loc;
+use Bitrix\Main\UI\Extension;
+use Bitrix\Main\UserTable;
+use My\Module\Services\LikeService;
+
+Loc::loadMessages(__FILE__);
 
 class UserCardComponent extends CBitrixComponent
 {
@@ -520,6 +584,7 @@ class UserCardComponent extends CBitrixComponent
     {
         $arParams['USER_ID'] ??= 0;
         $arParams['SHOW_EMAIL'] ??= 'Y';
+        $arParams['CACHE_TIME'] ??= 3600;
 
         return $arParams;
     }
@@ -534,9 +599,12 @@ class UserCardComponent extends CBitrixComponent
         /** @global CUser $USER */
         global $USER;
 
+        // JS-ядро нужно подключить шаблону, в том числе при выводе из кеша
+        Extension::load('main.core');
+
         if (!Loader::includeModule('my.module'))
         {
-            ShowError('Модуль my.module не установлен');
+            ShowError(Loc::getMessage('USER_CARD_MODULE_NOT_INSTALLED'));
 
             return;
         }
@@ -557,7 +625,7 @@ class UserCardComponent extends CBitrixComponent
             if (empty($this->arResult))
             {
                 $this->abortResultCache();
-                ShowError('Пользователь не найден');
+                ShowError(Loc::getMessage('USER_CARD_USER_NOT_FOUND'));
 
                 return;
             }
@@ -630,15 +698,17 @@ class UserCardComponent extends CBitrixComponent
 }
 ```
 
+Фразы `USER_CARD_MODULE_NOT_INSTALLED` и `USER_CARD_USER_NOT_FOUND` добавьте в языковой файл `/install/components/my/user.card/lang/ru/class.php`. Перевод подписи email и текста лайка лежит в языковом файле шаблона.
+
 ## Настройка .settings.php
 
-Файл `/local/modules/my.module/.settings.php` обязателен для работы контроллеров. Добавьте регистрацию контроллера. В результате становится возможен вызов `my:module.User.like`.
+Файл `/local/modules/my.module/.settings.php` обязателен для работы контроллеров. Секция `controllers` уже создана в статье [Создание модуля](./create-module.md). Проверьте, что в файле есть настройка контроллера: без нее вызов `my:module.User.like` не работает.
 
 -  `defaultNamespace` должен соответствовать пространству имен контроллера.
 
 -  Двойные обратные слеши `\\` — экранирование в PHP-строках.
 
--  `readonly: true` запрещает изменение настроек через интерфейс.
+-  `readonly: true` защищает секцию от изменения через API — класс [`Configuration`](./../framework/settings.md#readonly).
 
 ```php
 <?php
@@ -654,11 +724,11 @@ return [
 
 ## Архив модуля с контроллером
 
-Готовый модуль с контроллером можно [скачать в архиве](https://dev.1c-bitrix.ru//docs/chm_files/my.module.v2.zip). Для работы распакуйте архив в папку `/local/modules/`.
+Готовый модуль с контроллером можно [скачать в архиве](https://dev.1c-bitrix.ru/docs/chm_files/my.module.v3.zip). Для работы распакуйте архив в папку `/local/modules/`. После распаковки в ней появится папка `my.module`, как на рисунке.
 
-![](./_images/create-controller.png){width=700px height=409px}
+![Папка my.module в файловом менеджере /local/modules](./_images/create-controller.png){width=700px height=409px}
 
-### Как разместить компонент на сайте
+### Как разместить компонент на сайте {#kak-razmestit-komponent-na-sajte}
 
 1. В административном разделе откройте страницу *Marketplace > Установленные решения*.
 
@@ -670,4 +740,12 @@ return [
 
 После настройки компонента авторизованные пользователи увидят текст «Нравится» в карточке. Изначально текст будет серым, но, если поставить лайк, цвет изменится на синий.
 
-![](./_images/create-controller-3.png){width=548px height=424px}
+![Две карточки пользователя: без лайка и с активным лайком](./_images/create-controller-3.png){width=548px height=424px}
+
+## Что дальше
+
+-  [Контроллеры](./../framework/controllers.md) — фильтры, рендеринг и другие возможности контроллеров,
+
+-  [Валидация](./../framework/validation.md) — правила проверки входных параметров действия,
+
+-  [Автозагрузка классов](./../framework/autoloading.md) — как пространство имен связано с папками модуля.

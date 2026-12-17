@@ -48,15 +48,15 @@ description: Абстрактный класс Bitrix\Main\Access\BaseAccessCont
 
 ### Правила
 
-Правило — класс, который отвечает на вопрос о праве для одного действия. Класс правила реализует интерфейс `Bitrix\Main\Access\Rule\RuleInterface`, обычно наследует [AbstractRule](../rule/abstract-rule/index.md) и реализует метод `execute(?AccessibleItem $item = null, $params = null): bool`.
+Правило — класс, который отвечает на вопрос о праве для одного действия. Класс правила реализует интерфейс [RuleInterface](../rule/rule-interface/index.md), обычно наследует [AbstractRule](../rule/abstract-rule/index.md) и реализует метод `execute(?AccessibleItem $item = null, $params = null): bool`.
 
-[Фабрика правил по умолчанию](../rule/factory/rule-controller-factory/index.md) строит имя класса из строки действия и ищет его в пространстве имен `<пространство имен класса контроллера>\Rule`. Для контроллера `Demo\Access\DocumentAccessController` и действия `document_edit` фабрика ищет класс `Demo\Access\Rule\DocumentEditRule`. Если класса нет или он не реализует `RuleInterface`, фабрика возвращает `null`, и методы проверки выбрасывают исключение `Bitrix\Main\Access\Exception\UnknownActionException`.
+[Фабрика правил по умолчанию](../rule/factory/rule-controller-factory/index.md) строит имя класса из строки действия и ищет его в пространстве имен `<пространство имен класса контроллера>\Rule`. Для контроллера `Demo\Access\DocumentAccessController` и действия `document_edit` фабрика ищет класс `Demo\Access\Rule\DocumentEditRule`. Если класса нет или он не реализует [RuleInterface](../rule/rule-interface/index.md), фабрика возвращает `null`, и методы проверки выбрасывают исключение `Bitrix\Main\Access\Exception\UnknownActionException`.
 
 ### Фильтры
 
-Фильтр строит условие выборки, в которую попадают только доступные пользователю записи. Класс фильтра реализует интерфейс `Bitrix\Main\Access\Filter\AccessFilter`, обычно наследует `Bitrix\Main\Access\Filter\AbstractAccessFilter`. Фабрика фильтров ищет класс так же, как фабрика правил, но с суффиксом `Filter` в пространстве имен `<пространство имен контроллера>\Filter`. Метод [getEntityFilter](get-entity-filter.md) возвращает фильтр.
+Фильтр строит условие выборки, в которую попадают только доступные пользователю записи. Класс фильтра реализует интерфейс [AccessFilter](../filter/access-filter/index.md), обычно наследует [AbstractAccessFilter](../filter/abstract-access-filter/index.md). Фабрика фильтров ищет класс так же, как фабрика правил, но с суффиксом `Filter` в пространстве имен `<пространство имен контроллера>\Filter`. Метод [getEntityFilter](get-entity-filter.md) возвращает фильтр.
 
-Контроллер хранит фабрики в защищенных свойствах `$ruleFactory` и `$filterFactory`. Чтобы искать правила и фильтры по-другому, присвойте свойствам свои фабрики в конструкторе наследника после вызова `parent::__construct($userId)`. Фабрика правил реализует интерфейс `Bitrix\Main\Access\Rule\RuleFactory`, фабрика фильтров — `Bitrix\Main\Access\Filter\FilterFactory`.
+Контроллер хранит фабрики в защищенных свойствах `$ruleFactory` и `$filterFactory`. Чтобы искать правила и фильтры по-другому, присвойте свойствам свои фабрики в конструкторе наследника после вызова `parent::__construct($userId)`. Фабрика правил реализует интерфейс [RuleFactory](../rule/rule-factory/index.md), фабрика фильтров — [FilterFactory](../filter/filter-factory/index.md).
 
 **Пример.** Код объявляет контроллер документов с моделью пользователя, моделью документа и правилом `document_edit`, затем проверяет право двух пользователей изменить документ `10`:
 

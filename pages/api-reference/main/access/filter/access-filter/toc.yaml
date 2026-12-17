@@ -1,0 +1,9 @@
+title: AccessFilter
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Создать фильтр для контроллера
+    href: construct.md
+  - name: Получить фильтр доступных записей
+    href: get-filter.md

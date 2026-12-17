@@ -35,7 +35,7 @@ public function checkByItemId(string $action, ?int $itemId = null, $params = nul
 
 | Исключение | Когда возникает |
 | --- | --- |
-| `Bitrix\Main\Access\Exception\UnknownActionException` | Фабрика правил не нашла правило для строки действия. [Фабрика по умолчанию](../rule/factory/rule-controller-factory/create-from-action.md) не находит правило, если класса нет или он не реализует интерфейс `Bitrix\Main\Access\Rule\RuleInterface` |
+| `Bitrix\Main\Access\Exception\UnknownActionException` | Фабрика правил не нашла правило для строки действия. [Фабрика по умолчанию](../rule/factory/rule-controller-factory/create-from-action.md) не находит правило, если класса нет или он не реализует интерфейс [RuleInterface](../rule/rule-interface/index.md) |
 
 ## Особенности
 

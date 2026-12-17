@@ -1,0 +1,13 @@
+title: AccessiblePermissionDictionary
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить тип права
+    href: get-type.md
+  - name: Получить название права
+    href: get-title.md
+  - name: Получить список прав
+    href: get-list.md
+  - name: Получить путь предков права
+    href: get-parents-path.md

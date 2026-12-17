@@ -1,0 +1,11 @@
+title: EntitySettings
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить тип объекта
+    href: get-entity-type-name.md
+  - name: Получить идентификатор пользовательских полей
+    href: get-user-field-entity-id.md
+  - name: Проверить флаг
+    href: check-flag.md

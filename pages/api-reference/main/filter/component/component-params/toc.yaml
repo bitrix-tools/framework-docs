@@ -1,0 +1,11 @@
+title: ComponentParams
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект параметров
+    href: construct.md
+  - name: Получить параметры по фильтру
+    href: get.md
+  - name: Получить параметры объекта
+    href: get-params.md

@@ -1,0 +1,29 @@
+title: TextWatermark
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить текст надписи
+    href: get-text.md
+  - name: Получить текст в UTF-8
+    href: get-utf-text.md
+  - name: Записать текст надписи
+    href: set-text.md
+  - name: Получить ширину надписи
+    href: get-width.md
+  - name: Записать ширину надписи
+    href: set-width.md
+  - name: Получить файл шрифта
+    href: get-font.md
+  - name: Записать файл шрифта
+    href: set-font.md
+  - name: Получить цвет текста
+    href: get-color.md
+  - name: Записать цвет текста
+    href: set-color.md
+  - name: Проверить знак охраны прав
+    href: is-copyright.md
+  - name: Включить знак охраны прав
+    href: set-copyright.md
+  - name: Рассчитать размер шрифта
+    href: get-font-size.md

@@ -17,7 +17,7 @@ description: Абстрактный класс Bitrix\Main\Access\Role\RoleDicti
 
 Наследник [RoleUtil](../role-util/index.md) задает класс словаря методом `getRoleDictionaryClass`, как описано в разделе [Как написать наследника](../role-util/index.md#extend). Словарь использует метод [updateTitle](../role-util/update-title.md).
 
-Класс реализует интерфейс `Bitrix\Main\Access\Role\AccessibleRoleDictionary`. Интерфейс объявляет один метод — `getRoleName`.
+Класс реализует интерфейс [AccessibleRoleDictionary](../accessible-role-dictionary/index.md). Интерфейс объявляет один метод — `getRoleName`.
 
 ## Методы класса
 
@@ -42,7 +42,7 @@ description: Абстрактный класс Bitrix\Main\Access\Role\RoleDicti
 | `Bitrix\Bizproc\Internal\Access\Role\RoleDictionary` | `bizproc` | — |
 | `Bitrix\BIConnector\Access\Role\RoleDictionary` | `biconnector` | — |
 
-Класс `Bitrix\Note\Internal\Access\Role\RoleDictionary` модуля `note` не наследует `RoleDictionary` и не реализует интерфейс `AccessibleRoleDictionary`. Наследник `RoleUtil` модуля `note` все равно возвращает его из метода `getRoleDictionaryClass`, потому что метод `updateTitle` вызывает у словаря только `getRoleName`. Версия `getRoleName` модуля `note` возвращает `null`, если для кода нет фразы.
+Класс `Bitrix\Note\Internal\Access\Role\RoleDictionary` модуля `note` не наследует `RoleDictionary` и не реализует интерфейс [AccessibleRoleDictionary](../accessible-role-dictionary/index.md). Наследник `RoleUtil` модуля `note` все равно возвращает его из метода `getRoleDictionaryClass`, потому что метод `updateTitle` вызывает у словаря только `getRoleName`. Версия `getRoleName` модуля `note` возвращает `null`, если для кода нет фразы.
 
 Наследник `RoleUtil` модуля `sender` использует как словарь сам базовый класс `RoleDictionary`. Модуль `sender` сохраняет системные роли с уже переведенными названиями, поэтому `getRoleName` возвращает их без изменений.
 

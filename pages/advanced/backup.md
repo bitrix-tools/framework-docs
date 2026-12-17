@@ -476,7 +476,7 @@ $ tar -xzvf upload.tar.gz -C /home/bitrix/www
 
 -  *Загрузить с локального диска* — загрузите архив с компьютера.
 
-   ![](./_images/backup-11.png){width=691px height=421px}
+   ![](./_images/backup-11.png){width=704px height=429px}
 
 {% note info "" %}
 

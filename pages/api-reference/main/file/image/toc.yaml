@@ -1,0 +1,47 @@
+title: Image
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект изображения
+    href: construct.md
+  - name: Подменить движок обработки
+    href: set-engine.md
+  - name: Получить данные EXIF
+    href: get-exif-data.md
+  - name: Получить сведения о файле
+    href: get-info.md
+  - name: Загрузить изображение
+    href: load.md
+  - name: Повернуть изображение
+    href: rotate.md
+  - name: Отразить по вертикали
+    href: flip-vertical.md
+  - name: Отразить по горизонтали
+    href: flip-horizontal.md
+  - name: Развернуть по ориентации EXIF
+    href: auto-rotate.md
+  - name: Записать ориентацию
+    href: set-orientation.md
+  - name: Масштабировать изображение
+    href: resize.md
+  - name: Размыть изображение
+    href: blur.md
+  - name: Применить матрицу свертки
+    href: filter.md
+  - name: Нарисовать водяной знак
+    href: draw-watermark.md
+  - name: Сохранить изображение
+    href: save.md
+  - name: Сохранить в другой файл
+    href: save-as.md
+  - name: Получить ширину
+    href: get-width.md
+  - name: Получить высоту
+    href: get-height.md
+  - name: Получить размеры
+    href: get-dimensions.md
+  - name: Проверить превышение размеров
+    href: exceeds-max-size.md
+  - name: Освободить ресурсы
+    href: clear.md

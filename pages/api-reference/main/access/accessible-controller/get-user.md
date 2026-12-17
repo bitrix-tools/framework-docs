@@ -9,7 +9,7 @@ description: Метод AccessibleController::getUser возвращает мо�
 
 {% endnote %}
 
-Метод `AccessibleController::getUser` возвращает модель пользователя, для которого создан контроллер доступа. Базовые классы правил и фильтров [AbstractRule](../rule/abstract-rule/index.md) и `Bitrix\Main\Access\Filter\AbstractAccessFilter` вызывают метод в конструкторе и сохраняют модель в свойстве `$user`.
+Метод `AccessibleController::getUser` возвращает модель пользователя, для которого создан контроллер доступа. Базовые классы правил и фильтров [AbstractRule](../rule/abstract-rule/index.md) и [AbstractAccessFilter](../filter/abstract-access-filter/index.md) вызывают метод в конструкторе и сохраняют модель в свойстве `$user`.
 
 Сигнатура метода в интерфейсе `Bitrix\Main\Access\AccessibleController`:
 

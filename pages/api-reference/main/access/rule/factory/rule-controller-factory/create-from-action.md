@@ -28,7 +28,7 @@ public function createFromAction(string $action, AccessibleController $controlle
 
 ## Возвращаемое значение
 
-Метод возвращает объект класса правила, который реализует интерфейс `Bitrix\Main\Access\Rule\RuleInterface`. Если класса нет или он не реализует `RuleInterface`, метод возвращает `null`. Метод `BaseAccessController::check` в этом случае выбрасывает исключение `Bitrix\Main\Access\Exception\UnknownActionException`.
+Метод возвращает объект класса правила, который реализует интерфейс [RuleInterface](../../rule-interface/index.md). Если класса нет или он не реализует [RuleInterface](../../rule-interface/index.md), метод возвращает `null`. Метод `BaseAccessController::check` в этом случае выбрасывает исключение `Bitrix\Main\Access\Exception\UnknownActionException`.
 
 ## Особенности
 

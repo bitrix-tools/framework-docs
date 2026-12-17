@@ -1,0 +1,21 @@
+title: Mask
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать матрицу
+    href: construct.md
+  - name: Получить матрицу строками
+    href: get-value.md
+  - name: Получить матрицу массивом
+    href: get-vector.md
+  - name: Построить матрицу резкости
+    href: create-sharpen.md
+  - name: Записать строку матрицы
+    href: offset-set.md
+  - name: Проверить строку матрицы
+    href: offset-exists.md
+  - name: Прочитать строку матрицы
+    href: offset-get.md
+  - name: Удалить строку матрицы
+    href: offset-unset.md

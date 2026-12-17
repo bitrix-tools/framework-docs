@@ -1,0 +1,27 @@
+title: Rectangle
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать прямоугольник
+    href: construct.md
+  - name: Получить ширину
+    href: get-width.md
+  - name: Записать ширину
+    href: set-width.md
+  - name: Получить высоту
+    href: get-height.md
+  - name: Записать высоту
+    href: set-height.md
+  - name: Получить смещение по горизонтали
+    href: get-x.md
+  - name: Записать смещение по горизонтали
+    href: set-x.md
+  - name: Получить смещение по вертикали
+    href: get-y.md
+  - name: Записать смещение по вертикали
+    href: set-y.md
+  - name: Рассчитать рамку
+    href: resize.md
+  - name: Умножить размеры на коэффициент
+    href: scale.md

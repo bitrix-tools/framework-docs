@@ -104,12 +104,12 @@ false
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\Access\Entity\DataManager`, а тот — [Bitrix\Main\ORM\Data\DataManager](../../../orm/data/data-manager/index.md).
+Класс наследует [Bitrix\Main\Access\Entity\DataManager](../../entity/data-manager/index.md), а тот — [Bitrix\Main\ORM\Data\DataManager](../../../orm/data/data-manager/index.md).
 
 ### Унаследованные методы
 
 - Методы выборки [getList](../../../orm/data/data-manager/get-list.md), [getById](../../../orm/data/data-manager/get-by-id.md), [getRow](../../../orm/data/data-manager/get-row.md), [query](../../../orm/data/data-manager/query.md) и методы записи [add](../../../orm/data/data-manager/add.md), [update](../../../orm/data/data-manager/update.md), [delete](../../../orm/data/data-manager/delete.md) работают как в классе [DataManager](../../../orm/data/data-manager/index.md).
-- Метод `deleteList` класса `Bitrix\Main\Access\Entity\DataManager` удаляет записи по фильтру ORM одним запросом `DELETE`. Метод не отправляет события ORM.
+- Метод `deleteList` класса [Bitrix\Main\Access\Entity\DataManager](../../entity/data-manager/index.md) удаляет записи по фильтру ORM одним запросом `DELETE`. Метод не отправляет события ORM.
 
 ## Смотрите также
 

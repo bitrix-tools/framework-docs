@@ -18,7 +18,7 @@ description: Класс Bitrix\Main\Filter\Filter собирает поля фи
 - собирает описание полей для параметров компонента — `FILTER_ID` из [getID](get-id.md) и `FILTER` из [getFieldArrays](get-field-arrays.md),
 - превращает значения, которые пользователь выбрал в фильтре, в массив для `getList` методом [getValue](get-value.md).
 
-Провайдер данных — наследник абстрактного класса `Bitrix\Main\Filter\DataProvider` — описывает поля фильтра. Провайдер возвращает поля объектами `Bitrix\Main\Filter\Field` и может переписать условия под свою выборку. Провайдер `Bitrix\Main\Filter\UserDataProvider` описывает поля пользователя. Класс `Bitrix\Main\Filter\EntityDataProvider` — базовый для провайдеров, которые берут названия полей из языковых файлов.
+Провайдер данных — наследник абстрактного класса [DataProvider](../data-provider/index.md) — описывает поля фильтра. Провайдер возвращает поля объектами [Field](../field/index.md) и может переписать условия под свою выборку. Провайдер [UserDataProvider](../user-data-provider/index.md) описывает поля пользователя. Класс `Bitrix\Main\Filter\EntityDataProvider` — базовый для провайдеров, которые берут названия полей из языковых файлов.
 
 Класс [UI\Filter\Options](../../ui/filter/options/index.md) читает и сохраняет настройки фильтра пользователя. Метод `getValue` без аргумента берет значения через него. Если страница не строит провайдер данных, значения фильтра читают напрямую через `Options`.
 
@@ -28,17 +28,17 @@ description: Класс Bitrix\Main\Filter\Filter собирает поля фи
 
 Фильтр создают конструктором [__construct](construct.md) с основным провайдером и, при необходимости, списком дополнительных. Компонент `catalog.store.admin_list` передает только основной провайдер, список элементов модуля RPA — основной провайдер и провайдер пользовательских полей.
 
-Статический метод `Bitrix\Main\Filter\Factory::createEntityFilter` создает фильтр по типу объекта. Фабрики для типов объектов возвращают обработчики события `OnBuildFilterFactoryMethods` в параметре `callbacks`. Модуль `main` регистрирует фабрику для типа `USER`, она создает фильтр с провайдерами `UserDataProvider` и `UserUFDataProvider`. Для типа без фабрики метод выбрасывает `Bitrix\Main\NotSupportedException`.
+Статический метод [Factory::createEntityFilter](../factory/create-entity-filter.md) создает фильтр по типу объекта. Фабрики для типов объектов возвращают обработчики события `OnBuildFilterFactoryMethods` в параметре `callbacks`. Модуль `main` регистрирует фабрику для типа `USER`, она создает фильтр с провайдерами [UserDataProvider](../user-data-provider/index.md) и `UserUFDataProvider`. Для типа без фабрики метод выбрасывает `Bitrix\Main\NotSupportedException`.
 
 Грид [Grid](../../grid/grid/index.md) получает фильтр из защищенного метода `createFilter` и в методе `getOrmFilter` вызывает [getValue](get-value.md). Действия панели получают фильтр грида в методе [processRequest](../../grid/panel/action/action/process-request.md).
 
 ### Свой провайдер данных {#data-provider}
 
-Провайдер наследует `DataProvider` и реализует три абстрактных метода:
+Провайдер наследует [DataProvider](../data-provider/index.md) и реализует три абстрактных метода:
 
 - `getSettings()` — возвращает объект `Bitrix\Main\Filter\Settings`. Конструктор настроек принимает массив с ключом `ID` и выбрасывает `Bitrix\Main\ArgumentException`, если ключа нет или он пустой,
-- `prepareFields()` — возвращает массив полей `Field` с идентификаторами полей в ключах. Защищенный метод `createField($fieldID, $params)` создает поле,
-- `prepareFieldData($fieldID)` — возвращает дополнительные данные поля, например варианты списка, или `null`. Его вызывает поле с параметром `partial`, когда собирает свой массив в `Field::toArray`, например при вызове [getFieldArrays](get-field-arrays.md).
+- `prepareFields()` — возвращает массив полей [Field](../field/index.md) с идентификаторами полей в ключах. Защищенный метод `createField($fieldID, $params)` создает поле,
+- `prepareFieldData($fieldID)` — возвращает дополнительные данные поля, например варианты списка, или `null`. Его вызывает поле с параметром `partial`, когда собирает свой массив в [Field::toArray](../field/to-array.md), например при вызове [getFieldArrays](get-field-arrays.md).
 
 Провайдер может переопределить методы, которые фильтр вызывает при подготовке значений:
 

@@ -33,7 +33,7 @@ description: Абстрактный класс Bitrix\Main\Access\Permission\Acc
 | `PERMISSION_ID` | `StringField` | Идентификатор права, например `1` или `1.2`. Уровни дерева разделяет точка — константа `PermissionDictionary::DELIMITER`. Обязательное поле |
 | `VALUE` | `IntegerField` | Значение права. Константа `PermissionDictionary::VALUE_YES` (`1`) — разрешено, `PermissionDictionary::VALUE_NO` (`0`) — запрещено. Обязательное поле |
 
-Константы объявлены в классе `Bitrix\Main\Access\Permission\PermissionDictionary`.
+Константы объявлены в классе [Bitrix\Main\Access\Permission\PermissionDictionary](../permission-dictionary/index.md).
 
 Наследник может переопределить метод `getMap` и задать свой набор полей. Базовые защищенные методы `validateRow` и `updateChildPermission` ищут записи по полю `ROLE_ID`:
 
@@ -132,12 +132,12 @@ false
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\Access\Entity\DataManager`, а тот — [Bitrix\Main\ORM\Data\DataManager](../../../orm/data/data-manager/index.md).
+Класс наследует [Bitrix\Main\Access\Entity\DataManager](../../entity/data-manager/index.md), а тот — [Bitrix\Main\ORM\Data\DataManager](../../../orm/data/data-manager/index.md).
 
 ### Унаследованные методы
 
 - Методы выборки `getList`, `getById`, `getRow`, `query` и методы записи [add](../../../orm/data/data-manager/add.md), [update](../../../orm/data/data-manager/update.md), `delete` работают как в классе [DataManager](../../../orm/data/data-manager/index.md). Методы `add` и `update` вызывают [checkFields](check-fields.md) и обработчики `onAfterAdd` и `onAfterUpdate`, которые запрещают дочерние права.
-- Метод `deleteList` класса `Bitrix\Main\Access\Entity\DataManager` удаляет записи по фильтру ORM одним запросом `DELETE`. Метод не отправляет события ORM.
+- Метод `deleteList` класса [Bitrix\Main\Access\Entity\DataManager](../../entity/data-manager/index.md) удаляет записи по фильтру ORM одним запросом `DELETE`. Метод не отправляет события ORM.
 
 Если наследник переопределяет `onAfterAdd` или `onAfterUpdate`, вызовите в нем родительский метод. Иначе класс перестанет запрещать дочерние права.
 

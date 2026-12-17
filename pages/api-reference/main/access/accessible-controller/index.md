@@ -15,7 +15,7 @@ description: Интерфейс Bitrix\Main\Access\AccessibleController опис
 
 Интерфейс `AccessibleController` описывает контроллер доступа — класс, который определяет, может ли пользователь выполнить действие с объектом, например прочитать или изменить документ. Контроллер создают для одного пользователя, у каждой подсистемы прав свой контроллер.
 
-Интерфейс задает тип контроллера в системе прав. Контроллер принимают конструкторы [AbstractRule](../rule/abstract-rule/index.md) и `Bitrix\Main\Access\Filter\AbstractAccessFilter`, а также методы [createFromAction](../rule/factory/rule-controller-factory/create-from-action.md) фабрик `Bitrix\Main\Access\Rule\RuleFactory` и `Bitrix\Main\Access\Filter\FilterFactory`. Если ваш код принимает контроллер, указывайте в типе параметра интерфейс, а не конкретный класс.
+Интерфейс задает тип контроллера в системе прав. Контроллер принимают конструкторы [AbstractRule](../rule/abstract-rule/index.md) и [AbstractAccessFilter](../filter/abstract-access-filter/index.md), а также методы [createFromAction](../rule/factory/rule-controller-factory/create-from-action.md) фабрик [RuleFactory](../rule/rule-factory/index.md) и [FilterFactory](../filter/filter-factory/index.md). Если ваш код принимает контроллер, указывайте в типе параметра интерфейс, а не конкретный класс.
 
 Свой контроллер пишут наследником абстрактного класса [BaseAccessController](../base-access-controller/index.md). Он реализует все методы интерфейса и находит правила и фильтры по строке действия. Так устроены, например, контроллеры модулей `tasks`, `catalog` и контроллер пользовательских полей `Bitrix\Main\UserField\Access\UserFieldAccessController` в модуле `main`.
 

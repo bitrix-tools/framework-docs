@@ -1,0 +1,7 @@
+title: DataManager
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Удалить записи по фильтру
+    href: delete-list.md

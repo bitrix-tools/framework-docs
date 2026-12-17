@@ -38,7 +38,7 @@ public function updatePermissions(array $permissions)
 
 ## Особенности
 
-- Метод проверяет методом `PermissionDictionary::recursiveValidatePermission` только первое право в массиве. Если его значение не равно `0`, родительские права должны быть в массиве со значением, отличным от `0`. Остальные права метод не проверяет.
+- Метод проверяет методом [PermissionDictionary::recursiveValidatePermission](../../permission/permission-dictionary/recursive-validate-permission.md) только первое право в массиве. Если его значение не равно `0`, родительские права должны быть в массиве со значением, отличным от `0`. Остальные права метод не проверяет.
 - Пустой массив удаляет все права роли.
 - Метод приводит значения к целому числу, кроме `null`, и обрезает пробелы по краям идентификаторов. Проверка набора идет до обрезки.
 - Метод пишет в таблицу напрямую, поэтому проверка [AccessPermissionTable::checkFields](../../permission/access-permission-table/check-fields.md) не выполняется и дочерние права автоматически не запрещаются.

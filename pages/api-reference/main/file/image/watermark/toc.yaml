@@ -1,0 +1,25 @@
+title: Watermark
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать водяной знак
+    href: construct.md
+  - name: Записать выравнивание
+    href: set-alignment.md
+  - name: Получить выравнивание по горизонтали
+    href: get-horizontal-alignment.md
+  - name: Получить выравнивание по вертикали
+    href: get-vertical-alignment.md
+  - name: Записать размер
+    href: set-size.md
+  - name: Получить коэффициент
+    href: get-ratio.md
+  - name: Записать коэффициент
+    href: set-ratio.md
+  - name: Получить отступ
+    href: get-padding.md
+  - name: Записать отступ
+    href: set-padding.md
+  - name: Рассчитать положение
+    href: align-position.md

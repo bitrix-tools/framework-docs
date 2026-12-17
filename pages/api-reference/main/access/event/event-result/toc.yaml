@@ -1,0 +1,11 @@
+title: EventResult
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Разрешить доступ
+    href: allow-access.md
+  - name: Запретить доступ
+    href: forbid-access.md
+  - name: Получить решение о доступе
+    href: is-access.md

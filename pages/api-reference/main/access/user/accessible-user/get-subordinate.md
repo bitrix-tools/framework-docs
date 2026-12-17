@@ -27,7 +27,7 @@ public function getSubordinate(int $userId): int;
 
 ## Возвращаемое значение
 
-Метод возвращает тип связи целым числом. Реализация [UserModel::getSubordinate](../user-model/get-subordinate.md) возвращает значение одной из констант `RELATION_*` класса `Bitrix\Main\Access\User\UserSubordinate`. Значения констант, условия каждой связи и порядок проверки — на странице [UserModel::getSubordinate](../user-model/get-subordinate.md).
+Метод возвращает тип связи целым числом. Реализация [UserModel::getSubordinate](../user-model/get-subordinate.md) возвращает значение одной из констант `RELATION_*` класса [Bitrix\Main\Access\User\UserSubordinate](../user-subordinate/index.md). Значения констант, условия каждой связи и порядок проверки — на странице [UserModel::getSubordinate](../user-model/get-subordinate.md).
 
 ## Примеры
 

@@ -1,0 +1,29 @@
+title: Color
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Конструктор цвета
+    href: construct.md
+  - name: Создать цвет из записи hex
+    href: create-from-hex.md
+  - name: Получить запись hex
+    href: to-hex.md
+  - name: Получить запись rgba
+    href: to-rgba.md
+  - name: Получить красный канал
+    href: get-red.md
+  - name: Записать красный канал
+    href: set-red.md
+  - name: Получить зеленый канал
+    href: get-green.md
+  - name: Записать зеленый канал
+    href: set-green.md
+  - name: Получить синий канал
+    href: get-blue.md
+  - name: Записать синий канал
+    href: set-blue.md
+  - name: Получить прозрачность
+    href: get-alpha.md
+  - name: Записать прозрачность
+    href: set-alpha.md

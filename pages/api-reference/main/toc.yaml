@@ -135,12 +135,58 @@ items:
         include:
           path: access/base-access-controller/toc.yaml
           mode: link
+      - name: Entity
+        items:
+          - name: DataManager
+            href: access/entity/data-manager/index.md
+            include:
+              path: access/entity/data-manager/toc.yaml
+              mode: link
+      - name: Event
+        items:
+          - name: Event
+            href: access/event/event/index.md
+            include:
+              path: access/event/event/toc.yaml
+              mode: link
+          - name: EventResult
+            href: access/event/event-result/index.md
+            include:
+              path: access/event/event-result/toc.yaml
+              mode: link
+      - name: Filter
+        items:
+          - name: AbstractAccessFilter
+            href: access/filter/abstract-access-filter/index.md
+            include:
+              path: access/filter/abstract-access-filter/toc.yaml
+              mode: link
+          - name: AccessFilter
+            href: access/filter/access-filter/index.md
+            include:
+              path: access/filter/access-filter/toc.yaml
+              mode: link
+          - name: FilterFactory
+            href: access/filter/filter-factory/index.md
+            include:
+              path: access/filter/filter-factory/toc.yaml
+              mode: link
       - name: Permission
         items:
           - name: AccessPermissionTable
             href: access/permission/access-permission-table/index.md
             include:
               path: access/permission/access-permission-table/toc.yaml
+              mode: link
+          - name: AccessiblePermissionDictionary
+            href: access/permission/accessible-permission-dictionary/index.md
+            include:
+              path: access/permission/accessible-permission-dictionary/toc.yaml
+              mode: link
+          - name: PermissionDictionary
+            href: access/permission/permission-dictionary/index.md
+            include:
+              path: access/permission/permission-dictionary/toc.yaml
               mode: link
       - name: Role
         items:
@@ -153,6 +199,11 @@ items:
             href: access/role/access-role-table/index.md
             include:
               path: access/role/access-role-table/toc.yaml
+              mode: link
+          - name: AccessibleRoleDictionary
+            href: access/role/accessible-role-dictionary/index.md
+            include:
+              path: access/role/accessible-role-dictionary/toc.yaml
               mode: link
           - name: RoleDictionary
             href: access/role/role-dictionary/index.md
@@ -170,6 +221,16 @@ items:
             href: access/rule/abstract-rule/index.md
             include:
               path: access/rule/abstract-rule/toc.yaml
+              mode: link
+          - name: RuleFactory
+            href: access/rule/rule-factory/index.md
+            include:
+              path: access/rule/rule-factory/toc.yaml
+              mode: link
+          - name: RuleInterface
+            href: access/rule/rule-interface/index.md
+            include:
+              path: access/rule/rule-interface/toc.yaml
               mode: link
           - name: Factory
             items:
@@ -189,6 +250,11 @@ items:
             href: access/user/user-model/index.md
             include:
               path: access/user/user-model/toc.yaml
+              mode: link
+          - name: UserSubordinate
+            href: access/user/user-subordinate/index.md
+            include:
+              path: access/user/user-subordinate/toc.yaml
               mode: link
   - name: Authentication
     items:
@@ -440,12 +506,108 @@ items:
         include:
           path: entity/entity-interface/toc.yaml
           mode: link
+  - name: File
+    items:
+      - name: Image
+        href: file/image/index.md
+        include:
+          path: file/image/toc.yaml
+          mode: link
+      - name: Image
+        items:
+          - name: Color
+            href: file/image/color/index.md
+            include:
+              path: file/image/color/toc.yaml
+              mode: link
+          - name: ImageWatermark
+            href: file/image/image-watermark/index.md
+            include:
+              path: file/image/image-watermark/toc.yaml
+              mode: link
+          - name: Info
+            href: file/image/info/index.md
+            include:
+              path: file/image/info/toc.yaml
+              mode: link
+          - name: Mask
+            href: file/image/mask/index.md
+            include:
+              path: file/image/mask/toc.yaml
+              mode: link
+          - name: Rectangle
+            href: file/image/rectangle/index.md
+            include:
+              path: file/image/rectangle/toc.yaml
+              mode: link
+          - name: TextWatermark
+            href: file/image/text-watermark/index.md
+            include:
+              path: file/image/text-watermark/toc.yaml
+              mode: link
+          - name: Watermark
+            href: file/image/watermark/index.md
+            include:
+              path: file/image/watermark/toc.yaml
+              mode: link
   - name: Filter
     items:
+      - name: Component
+        items:
+          - name: ComponentParams
+            href: filter/component/component-params/index.md
+            include:
+              path: filter/component/component-params/toc.yaml
+              mode: link
+      - name: DataProvider
+        href: filter/data-provider/index.md
+        include:
+          path: filter/data-provider/toc.yaml
+          mode: link
+      - name: EntitySettings
+        href: filter/entity-settings/index.md
+        include:
+          path: filter/entity-settings/toc.yaml
+          mode: link
+      - name: EntityUFDataProvider
+        href: filter/entity-uf-data-provider/index.md
+        include:
+          path: filter/entity-uf-data-provider/toc.yaml
+          mode: link
+      - name: Factory
+        href: filter/factory/index.md
+        include:
+          path: filter/factory/toc.yaml
+          mode: link
+      - name: Field
+        href: filter/field/index.md
+        include:
+          path: filter/field/toc.yaml
+          mode: link
       - name: Filter
         href: filter/filter/index.md
         include:
           path: filter/filter/toc.yaml
+          mode: link
+      - name: Range
+        href: filter/range/index.md
+        include:
+          path: filter/range/toc.yaml
+          mode: link
+      - name: Settings
+        href: filter/settings/index.md
+        include:
+          path: filter/settings/toc.yaml
+          mode: link
+      - name: TabletDataProvider
+        href: filter/tablet-data-provider/index.md
+        include:
+          path: filter/tablet-data-provider/toc.yaml
+          mode: link
+      - name: UserDataProvider
+        href: filter/user-data-provider/index.md
+        include:
+          path: filter/user-data-provider/toc.yaml
           mode: link
   - name: Grid
     items:

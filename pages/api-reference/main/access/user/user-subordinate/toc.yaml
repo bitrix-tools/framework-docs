@@ -1,0 +1,13 @@
+title: UserSubordinate
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект проверки связи
+    href: construct.md
+  - name: Определить связь с другим пользователем
+    href: get-subordinate.md
+  - name: Получить отделы пользователя
+    href: get-departments-by-user-id.md
+  - name: Получить вышестоящие отделы
+    href: get-parent-departments.md

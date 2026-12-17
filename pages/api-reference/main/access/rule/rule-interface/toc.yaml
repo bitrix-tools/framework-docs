@@ -1,0 +1,9 @@
+title: RuleInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Создать правило для контроллера
+    href: construct.md
+  - name: Проверить действие
+    href: execute.md

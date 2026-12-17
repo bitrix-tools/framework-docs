@@ -1,0 +1,21 @@
+- name: UserDataProvider
+  href: index.md
+  items:
+    - name: Обзор класса
+      href: index.md
+    - name: Создать провайдер полей списка сотрудников
+      href: construct.md
+    - name: Проверить экстранет-сайт
+      href: extranet-site.md
+    - name: Проверить доступность поля уволенных
+      href: get-fired-availability.md
+    - name: Проверить доступность поля экстранет-пользователей
+      href: get-extranet-availability.md
+    - name: Проверить доступность поля приглашенных
+      href: get-invited-availability.md
+    - name: Проверить доступность поля интеграторов
+      href: get-integrator-availability.md
+    - name: Проверить доступность поля администраторов
+      href: get-admin-availability.md
+    - name: Проверить доступность поля посетителей
+      href: get-visitor-availability.md

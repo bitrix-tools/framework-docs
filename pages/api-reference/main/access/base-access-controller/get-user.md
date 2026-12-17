@@ -9,7 +9,7 @@ description: Метод BaseAccessController::getUser возвращает мо�
 
 {% endnote %}
 
-Метод `BaseAccessController::getUser` возвращает модель пользователя, для которого создан контроллер доступа. Базовые классы правил и фильтров `Bitrix\Main\Access\Rule\AbstractRule` и `Bitrix\Main\Access\Filter\AbstractAccessFilter` получают модель этим методом в конструкторе.
+Метод `BaseAccessController::getUser` возвращает модель пользователя, для которого создан контроллер доступа. Базовые классы правил и фильтров `Bitrix\Main\Access\Rule\AbstractRule` и [AbstractAccessFilter](../filter/abstract-access-filter/index.md) получают модель этим методом в конструкторе.
 
 Сигнатура метода в классе `Bitrix\Main\Access\BaseAccessController`:
 

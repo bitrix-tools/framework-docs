@@ -34,7 +34,7 @@ description: Интерфейс Bitrix\Main\Access\AccessibleItem описыва
 abstract protected function loadItem(?int $itemId = null): ?AccessibleItem;
 ```
 
-Контроллер ищет класс правила по имени действия: для действия `document_view` и контроллера из пространства имен `Demo\Access` это класс `Demo\Access\Rule\DocumentViewRule`. Если класса нет или он не реализует интерфейс `Bitrix\Main\Access\Rule\RuleInterface`, метод `check` бросает исключение `Bitrix\Main\Access\Exception\UnknownActionException`.
+Контроллер ищет класс правила по имени действия: для действия `document_view` и контроллера из пространства имен `Demo\Access` это класс `Demo\Access\Rule\DocumentViewRule`. Если класса нет или он не реализует интерфейс [RuleInterface](../rule/rule-interface/index.md), метод `check` бросает исключение `Bitrix\Main\Access\Exception\UnknownActionException`.
 
 **Пример.** Код объявляет объект документа, модель пользователя, контроллер и правило просмотра. Правило разрешает просмотр документов из списка открытых и администратору. Код проверяет права неавторизованного посетителя на два документа:
 

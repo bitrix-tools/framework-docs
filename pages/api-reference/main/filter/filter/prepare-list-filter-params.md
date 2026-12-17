@@ -33,7 +33,7 @@ public function prepareListFilterParams(array &$filter)
 
 - Метод вызывает только основной провайдер. Дополнительные провайдеры условия не получают.
 - Метод перебирает ключи исходного массива и не передает провайдеру ключи, которые тот добавил во время обхода.
-- В базовом классе `DataProvider` метод `prepareListFilterParam` ничего не меняет.
+- В базовом классе [DataProvider](../data-provider/index.md) метод [prepareListFilterParam](../data-provider/prepare-list-filter-param.md) ничего не меняет.
 
 ## Примеры
 

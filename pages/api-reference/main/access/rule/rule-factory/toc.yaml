@@ -1,0 +1,7 @@
+title: RuleFactory
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Создать правило доступа по действию
+    href: create-from-action.md

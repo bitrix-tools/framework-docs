@@ -25,7 +25,7 @@ function __construct($ID, DataProvider $entityDataProvider, ?array $extraDataPro
 | --- | --- | --- |
 | ID\* | `string` | Задает идентификатор фильтра. Совпадает с параметром `FILTER_ID` компонента `main.ui.filter` |
 | entityDataProvider\* | `Bitrix\Main\Filter\DataProvider` | Задает основной провайдер данных |
-| extraDataProviders | `array`, `null` | Задает массив дополнительных провайдеров `DataProvider`. Конструктор пропускает элементы другого типа без ошибки. По умолчанию — `null` |
+| extraDataProviders | `array`, `null` | Задает массив дополнительных провайдеров [DataProvider](../data-provider/index.md). Конструктор пропускает элементы другого типа без ошибки. По умолчанию — `null` |
 | params | `array`, `null` | Задает дополнительные параметры. Конструктор сохраняет массив в защищенное свойство `$params`, сам класс `Filter` его не читает. По умолчанию — `null`, конструктор заменяет его пустым массивом |
 
 Тип `ID` в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.

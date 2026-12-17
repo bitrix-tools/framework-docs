@@ -1,0 +1,29 @@
+title: Info
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить ширину
+    href: get-width.md
+  - name: Записать ширину
+    href: set-width.md
+  - name: Получить высоту
+    href: get-height.md
+  - name: Записать высоту
+    href: set-height.md
+  - name: Получить формат
+    href: get-format.md
+  - name: Записать формат
+    href: set-format.md
+  - name: Получить MIME-тип
+    href: get-mime.md
+  - name: Записать MIME-тип
+    href: set-mime.md
+  - name: Получить атрибуты для тега img
+    href: get-attributes.md
+  - name: Поменять стороны местами
+    href: swap-sides.md
+  - name: Проверить поддержку формата
+    href: is-supported.md
+  - name: Получить размеры прямоугольником
+    href: to-rectangle.md

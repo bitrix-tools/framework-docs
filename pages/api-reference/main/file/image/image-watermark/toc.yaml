@@ -1,0 +1,17 @@
+title: ImageWatermark
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить режим наложения
+    href: get-mode.md
+  - name: Записать режим наложения
+    href: set-mode.md
+  - name: Получить прозрачность
+    href: get-alpha.md
+  - name: Записать прозрачность
+    href: set-alpha.md
+  - name: Получить файл знака
+    href: get-image-file.md
+  - name: Записать файл знака
+    href: set-image-file.md

@@ -15,7 +15,7 @@ description: Интерфейс Bitrix\Main\Access\User\AccessibleUser опис�
 
 Интерфейс `AccessibleUser` описывает пользователя, право которого проверяет [контроллер доступа](../../accessible-controller/index.md). Контроллер возвращает объект с этим интерфейсом методом [getUser](../../accessible-controller/get-user.md), а правила и фильтры доступа читают из него данные пользователя через защищенное свойство `$user`. Объект создает защищенный метод контроллера `loadUser`.
 
-Интерфейс задает тип пользователя в системе прав: в сигнатурах методов `getUser` и `loadUser` класса [BaseAccessController](../../base-access-controller/index.md), в свойстве `$user` класса `Bitrix\Main\Access\Filter\AbstractAccessFilter` и в описании свойства `$user` класса [AbstractRule](../../rule/abstract-rule/index.md). Если ваш код принимает пользователя от контроллера, указывайте в типе параметра интерфейс, а не конкретную модель.
+Интерфейс задает тип пользователя в системе прав: в сигнатурах методов `getUser` и `loadUser` класса [BaseAccessController](../../base-access-controller/index.md), в свойстве `$user` класса [AbstractAccessFilter](../../filter/abstract-access-filter/index.md) и в описании свойства `$user` класса [AbstractRule](../../rule/abstract-rule/index.md). Если ваш код принимает пользователя от контроллера, указывайте в типе параметра интерфейс, а не конкретную модель.
 
 Свою модель пользователя обычно пишут наследником абстрактного класса [UserModel](../user-model/index.md). Он реализует все методы интерфейса, кроме [getRoles](get-roles.md) и [getPermission](get-permission.md). Так устроены модели модулей `tasks`, `sender`, `catalog`, `humanresources` и модель пользовательских полей модуля `main`.
 

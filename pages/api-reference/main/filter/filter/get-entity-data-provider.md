@@ -19,7 +19,7 @@ public function getEntityDataProvider()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Filter\DataProvider`. Через него получают настройки провайдера методом `getSettings` и идентификатор методом `getID`.
+Метод возвращает объект [DataProvider](../data-provider/index.md). Через него получают настройки провайдера методом `getSettings` и идентификатор методом `getID`.
 
 ## Примеры
 

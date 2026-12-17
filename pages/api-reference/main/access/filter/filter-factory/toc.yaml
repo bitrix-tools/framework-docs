@@ -1,0 +1,7 @@
+title: FilterFactory
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Создать фильтр доступа по действию
+    href: create-from-action.md

@@ -1,0 +1,9 @@
+title: Settings
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать настройки
+    href: construct.md
+  - name: Получить идентификатор
+    href: get-id.md

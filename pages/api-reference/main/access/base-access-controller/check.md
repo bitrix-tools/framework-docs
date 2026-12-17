@@ -35,7 +35,7 @@ public function check(string $action, ?AccessibleItem $item = null, $params = nu
 
 | Исключение | Когда возникает |
 | --- | --- |
-| `Bitrix\Main\Access\Exception\UnknownActionException` | Фабрика правил не нашла правило для строки действия. [Фабрика по умолчанию](../rule/factory/rule-controller-factory/create-from-action.md) не находит правило, если класса нет или он не реализует интерфейс `Bitrix\Main\Access\Rule\RuleInterface`. Метод выбрасывает исключение раньше, чем отправляет события |
+| `Bitrix\Main\Access\Exception\UnknownActionException` | Фабрика правил не нашла правило для строки действия. [Фабрика по умолчанию](../rule/factory/rule-controller-factory/create-from-action.md) не находит правило, если класса нет или он не реализует интерфейс [RuleInterface](../rule/rule-interface/index.md). Метод выбрасывает исключение раньше, чем отправляет события |
 
 ## Особенности
 
@@ -48,7 +48,7 @@ public function check(string $action, ?AccessibleItem $item = null, $params = nu
 
 ### Параметры событий
 
-Вместо идентификатора модуля события несут полное имя класса контроллера, у которого вызван метод. Поэтому при подписке методом `EventManager::addEventHandler` первым аргументом передают имя класса контроллера, например `DocumentAccessController::class`. Обработчик получает объект `Bitrix\Main\Access\Event\Event` с параметрами:
+Вместо идентификатора модуля события несут полное имя класса контроллера, у которого вызван метод. Поэтому при подписке методом `EventManager::addEventHandler` первым аргументом передают имя класса контроллера, например `DocumentAccessController::class`. Обработчик получает объект [Bitrix\Main\Access\Event\Event](../event/event/index.md) с параметрами:
 
 - `user` — модель пользователя контроллера,
 - `item` — модель объекта из аргумента `item`,
@@ -56,11 +56,11 @@ public function check(string $action, ?AccessibleItem $item = null, $params = nu
 - `params` — данные из аргумента `params`,
 - `isAccess` — `null` в событии `onBeforeCheck`, ответ правила в событии `onAfterCheck`.
 
-Чтобы разрешить или запретить действие, обработчик возвращает объект `Bitrix\Main\Access\Event\EventResult` с типом `EventResult::SUCCESS`, у которого вызван `allowAccess()` или `forbidAccess()`.
+Чтобы разрешить или запретить действие, обработчик возвращает объект [Bitrix\Main\Access\Event\EventResult](../event/event-result/index.md) с типом `EventResult::SUCCESS`, у которого вызван `allowAccess()` или `forbidAccess()`.
 
 ### Как метод учитывает ответы обработчиков
 
-Метод берет только ответы класса `Bitrix\Main\Access\Event\EventResult` с типом `EventResult::SUCCESS`, у которых вызван `allowAccess()` или `forbidAccess()`. Остальные ответы метод пропускает. Если подходящих ответов несколько, метод разрешает действие, только если его разрешили все обработчики. Если подходящих ответов нет, метод возвращает ответ правила.
+Метод берет только ответы класса [Bitrix\Main\Access\Event\EventResult](../event/event-result/index.md) с типом `EventResult::SUCCESS`, у которых вызван `allowAccess()` или `forbidAccess()`. Остальные ответы метод пропускает. Если подходящих ответов несколько, метод разрешает действие, только если его разрешили все обработчики. Если подходящих ответов нет, метод возвращает ответ правила.
 
 ## Примеры
 

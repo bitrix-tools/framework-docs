@@ -33,15 +33,27 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [AccessibleController](access/accessible-controller/index.md) | `Bitrix\Main\Access` | Описывает контроллер доступа. Проверяет право пользователя на действие с объектом, возвращает модель пользователя и фильтр доступных записей |
 | [AccessibleItem](access/accessible-item/index.md) | `Bitrix\Main\Access` | Описывает объект, доступ к которому проверяет контроллер доступа: создает объект по идентификатору и возвращает идентификатор |
 | [BaseAccessController](access/base-access-controller/index.md) | `Bitrix\Main\Access` | Проверяет право пользователя на действие с объектом через классы правил и строит фильтр доступных записей. Свой контроллер доступа пишут наследником |
+| [DataManager](access/entity/data-manager/index.md) | `Bitrix\Main\Access\Entity` | Задает основу ORM-классов подсистемы прав. Добавляет метод `deleteList`, который удаляет записи по фильтру одним запросом `DELETE` без событий ORM |
+| [Event](access/event/event/index.md) | `Bitrix\Main\Access\Event` | Событие проверки прав, которое контроллер доступа отправляет до и после проверки правила. Собирает решения обработчиков: один запрет отменяет разрешения остальных |
+| [EventResult](access/event/event-result/index.md) | `Bitrix\Main\Access\Event` | Хранит решение обработчика события проверки прав — разрешить или запретить доступ. Учитывается при проверке в `BaseAccessController::check` |
+| [AbstractAccessFilter](access/filter/abstract-access-filter/index.md) | `Bitrix\Main\Access\Filter` | Задает основу фильтра доступа: реализует `AccessFilter`, хранит контроллер и модель пользователя. Наследник реализует только `getFilter` |
+| [AccessFilter](access/filter/access-filter/index.md) | `Bitrix\Main\Access\Filter` | Описывает фильтр выборки по правам доступа: реализация превращает права пользователя в условия фильтра ORM |
+| [FilterFactory](access/filter/filter-factory/index.md) | `Bitrix\Main\Access\Filter` | Объявляет фабрику фильтров доступа: по действию и контроллеру прав создает фильтр или возвращает `null`. Фабрика по умолчанию в `BaseAccessController` — `FilterControllerFactory` |
 | [AccessPermissionTable](access/permission/access-permission-table/index.md) | `Bitrix\Main\Access\Permission` | Задает основу ORM-класса прав ролей. Не дает разрешить право при запрещенном родителе и запрещает дочерние права при запрете родителя |
+| [AccessiblePermissionDictionary](access/permission/accessible-permission-dictionary/index.md) | `Bitrix\Main\Access\Permission` | Описывает словарь прав модуля: тип, название, список прав и путь предков права. Основа реализации — `PermissionDictionary` |
+| [PermissionDictionary](access/permission/permission-dictionary/index.md) | `Bitrix\Main\Access\Permission` | Задает основу словаря прав модуля. Наследник объявляет права константами, а методы класса отдают описание, название, тип, список прав и путь предков |
 | [AccessRoleRelationTable](access/role/access-role-relation-table/index.md) | `Bitrix\Main\Access\Role` | Задает основу ORM-класса связей ролей. Связывает роль с кодом доступа пользователя, отдела или группы |
 | [AccessRoleTable](access/role/access-role-table/index.md) | `Bitrix\Main\Access\Role` | Задает основу ORM-класса ролей. Хранит идентификатор и название роли |
+| [AccessibleRoleDictionary](access/role/accessible-role-dictionary/index.md) | `Bitrix\Main\Access\Role` | Описывает словарь ролей модуля: возвращает название роли по ее коду. Основа реализации — `RoleDictionary` |
 | [RoleDictionary](access/role/role-dictionary/index.md) | `Bitrix\Main\Access\Role` | Задает основу словаря ролей модуля. Переводит код системной роли в название на языке интерфейса |
 | [RoleUtil](access/role/role-util/index.md) | `Bitrix\Main\Access\Role` | Управляет ролями подсистемы прав модуля. Создает и удаляет роли, назначает их кодам доступа и сохраняет права роли |
 | [AbstractRule](access/rule/abstract-rule/index.md) | `Bitrix\Main\Access\Rule` | Задает основу правила, которое решает, разрешено ли пользователю одно действие с объектом. Свое правило пишут наследником, по одному классу на действие |
+| [RuleFactory](access/rule/rule-factory/index.md) | `Bitrix\Main\Access\Rule` | Объявляет фабрику правил доступа: по действию и контроллеру прав создает правило или возвращает `null`. Фабрика по умолчанию в `BaseAccessController` — `RuleControllerFactory` |
+| [RuleInterface](access/rule/rule-interface/index.md) | `Bitrix\Main\Access\Rule` | Описывает правило доступа: конструктор получает контроллер прав, метод `execute` решает, разрешено ли действие с объектом |
 | [RuleControllerFactory](access/rule/factory/rule-controller-factory/index.md) | `Bitrix\Main\Access\Rule\Factory` | Находит класс правила доступа по строке действия и создает его объект. Служит фабрикой правил по умолчанию в `BaseAccessController` |
 | [AccessibleUser](access/user/accessible-user/index.md) | `Bitrix\Main\Access\User` | Описывает пользователя, право которого проверяет контроллер доступа: возвращает идентификатор, имя, роли, отделы, коды доступа, признак администратора и значения прав |
 | [UserModel](access/user/user-model/index.md) | `Bitrix\Main\Access\User` | Описывает пользователя для проверки прав: отделы, коды доступа, признак администратора, а роли и права задает наследник |
+| [UserSubordinate](access/user/user-subordinate/index.md) | `Bitrix\Main\Access\User` | Определяет связь двух пользователей по структуре компании: тот же пользователь, коллега по отделу, подчиненный или руководитель. Нужен модуль `intranet` |
 | [Application](authentication/application/index.md) | `Bitrix\Main\Authentication` | Задает основу приложения для паролей приложений. Наследник перечисляет адреса, которые открываются при входе по такому паролю |
 | [ApplicationManager](authentication/application-manager/index.md) | `Bitrix\Main\Authentication` | Собирает приложения для паролей приложений и проверяет адрес запроса для приложения |
 | [ApplicationPasswordTable](authentication/application-password-table/index.md) | `Bitrix\Main\Authentication` | Хранит пароли приложений через ORM, генерирует пароль и находит пароль по введенному значению |
@@ -86,7 +98,25 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [UrlManager](engine/url-manager/index.md) | `Bitrix\Main\Engine` | Строит адреса действий контроллеров и компонентов |
 | [EntityCollection](entity/entity-collection/index.md) | `Bitrix\Main\Entity` | Хранит набор объектов одного класса, ищет, отбирает и преобразует их |
 | [EntityInterface](entity/entity-interface/index.md) | `Bitrix\Main\Entity` | Описывает объект с идентификатором для коллекции `EntityCollection` |
+| [Image](file/image/index.md) | `Bitrix\Main\File` | Обрабатывает изображение: читает размеры и формат, поворачивает, масштабирует, накладывает фильтр и водяной знак, сохраняет файл. Работу выполняет движок GD или Imagick |
+| [Color](file/image/color/index.md) | `Bitrix\Main\File\Image` | Хранит цвет RGBA для фона поворота и текстового водяного знака. Создает цвет из шестнадцатеричной записи и переводит его в `#rrggbb` и `rgba()` |
+| [ImageWatermark](file/image/image-watermark/index.md) | `Bitrix\Main\File\Image` | Описывает водяной знак-картинку: файл знака, режим наложения и прозрачность |
+| [Info](file/image/info/index.md) | `Bitrix\Main\File\Image` | Хранит сведения об изображении: ширину, высоту, формат и MIME-тип. Объект возвращает `Image::getInfo` |
+| [Mask](file/image/mask/index.md) | `Bitrix\Main\File\Image` | Хранит матрицу свертки 3×3 для `Image::filter`. Метод `createSharpen` строит матрицу повышения резкости |
+| [Rectangle](file/image/rectangle/index.md) | `Bitrix\Main\File\Image` | Хранит размеры и смещение области изображения. Метод `resize` рассчитывает размеры для масштабирования и обрезки |
+| [TextWatermark](file/image/text-watermark/index.md) | `Bitrix\Main\File\Image` | Описывает текстовый водяной знак: текст, файл шрифта TrueType, цвет и ширину надписи |
+| [Watermark](file/image/watermark/index.md) | `Bitrix\Main\File\Image` | Задает основу водяного знака: выравнивание, отступ, размер и коэффициент. Рисуются наследники `TextWatermark` и `ImageWatermark` |
+| [ComponentParams](filter/component/component-params/index.md) | `Bitrix\Main\Filter\Component` | Собирает параметры компонента `main.ui.filter` из объекта `Filter`. Переданные параметры перекрывают значения по умолчанию |
+| [DataProvider](filter/data-provider/index.md) | `Bitrix\Main\Filter` | Задает основу провайдера данных фильтра: наследник описывает поля, их варианты и подготовку значений для выборки |
+| [EntitySettings](filter/entity-settings/index.md) | `Bitrix\Main\Filter` | Задает основу настроек фильтра для типа объекта: флаги, тип объекта и идентификатор пользовательских полей |
+| [EntityUFDataProvider](filter/entity-uf-data-provider/index.md) | `Bitrix\Main\Filter` | Добавляет в фильтр пользовательские поля объекта и превращает их типы в типы полей фильтра |
+| [Factory](filter/factory/index.md) | `Bitrix\Main\Filter` | Создает фильтр по типу объекта через обработчики события `OnBuildFilterFactoryMethods` |
+| [Field](filter/field/index.md) | `Bitrix\Main\Filter` | Описывает одно поле фильтра: идентификатор, название, тип и данные. Метод `toArray` превращает поле в массив для `main.ui.filter` |
 | [Filter](filter/filter/index.md) | `Bitrix\Main\Filter` | Собирает поля фильтра из провайдеров данных и читает значения фильтра пользователя |
+| [Range](filter/range/index.md) | `Bitrix\Main\Filter` | Превращает значения полей диапазона `_from` и `_to` в условия фильтра с операторами сравнения |
+| [Settings](filter/settings/index.md) | `Bitrix\Main\Filter` | Хранит идентификатор фильтра для провайдера данных |
+| [TabletDataProvider](filter/tablet-data-provider/index.md) | `Bitrix\Main\Filter` | Строит поля фильтра по скалярным полям ORM-класса и сам подбирает тип поля |
+| [UserDataProvider](filter/user-data-provider/index.md) | `Bitrix\Main\Filter` | Описывает поля фильтра списка пользователей и скрывает часть полей по правам и настройкам портала |
 | [Grid](grid/grid/index.md) | `Bitrix\Main\Grid` | Служит базовым классом грида и объединяет колонки, строки, фильтр, навигацию и панель действий |
 | [Settings](grid/settings/index.md) | `Bitrix\Main\Grid` | Хранит идентификатор грида и режим вывода — HTML или Excel |
 | [Action](grid/action/action/index.md) | `Bitrix\Main\Grid\Action` | Описывает действие самого грида и обработку запроса к нему |

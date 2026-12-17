@@ -27,9 +27,16 @@ description: Класс Bitrix\Main\Web\Json кодирует данные в JS
 
 ## Константы
 
-| Константа | Значение | Описание |
-| --- | --- | --- |
-| `DEFAULT_OPTIONS` | `JSON_HEX_TAG \| JSON_HEX_AMP \| JSON_HEX_APOS \| JSON_HEX_QUOT \| JSON_UNESCAPED_UNICODE \| JSON_INVALID_UTF8_SUBSTITUTE` | Флаги [encode](encode.md) по умолчанию |
+`DEFAULT_OPTIONS` — флаги метода [encode](encode.md) по умолчанию. Значение константы:
+
+```php
+JSON_HEX_TAG
+| JSON_HEX_AMP
+| JSON_HEX_APOS
+| JSON_HEX_QUOT
+| JSON_UNESCAPED_UNICODE
+| JSON_INVALID_UTF8_SUBSTITUTE
+```
 
 ## Смотрите также
 
