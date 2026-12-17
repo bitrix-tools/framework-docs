@@ -26,6 +26,9 @@ title: Что нового
 - Обновили статью [Работа с изображениями](./pages/advanced/images.md) — уточнили, что возвращают методы обработки: `autoRotate` возвращает `false` и тогда, когда ориентацию исправлять не нужно, а `getDimensions()` возвращает объект `Rectangle`. Добавили ссылки на справочник API.
 - Обновили статьи [Многосайтовость](./pages/advanced/multisite.md), [Хлебные крошки](./pages/cms-basics/breadcrumbs.md), [Работа со стилями](./pages/cms-basics/styles.md), [Создание контроллера](./pages/get-started/create-controller.md) и [Базовые настройки каталога](./pages/modules/catalog/catalog-settings.md) — уточнили параметры, значения по умолчанию и ограничения.
 - Обновили статью [Кассы и чеки](./pages/modules/sale/cashbox-checks.md#check-status-polling) — описали, как настроить опрос состояния чека в собственной кассе методами `getCheckStatusPollFilter()` и `isCheckStatusAgentMode()` и как вернуть промежуточный ответ, чтобы чек не перешел в ошибку. Добавили расписание опроса чеков ЮKassa.
+- Обновили статью [Контентный слайдер ui.sidepanel.layout](./pages/ui/ui-sidepanel-layout.md#air-buttons) — кнопки панели внизу слайдера теперь выводятся в оформлении Air Design.
+- Обновили статью [Менеджер уведомлений](./pages/ui/notification-manager.md#desktop) — описали метод `Notifier.notifyViaDesktopProvider()`, который показывает системное уведомление в десктопном приложении Битрикс24 на macOS, Windows и Linux, и метод `Notifier.unsubscribe()`.
+- Обновили статью [Форма обратной связи ui.feedback.form](./pages/ui/ui-feedback-form.md#business) — описали параметр `preserveBusiness` метода `Form.open()`, который передает в форму свою сферу бизнеса вместо значения из настроек.
 
 #### 16 декабря
 
