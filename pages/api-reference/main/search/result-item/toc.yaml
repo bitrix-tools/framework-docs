@@ -1,0 +1,57 @@
+title: ResultItem
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать элемент результата поиска
+    href: construct.md
+  - name: Получить идентификатор
+    href: get-id.md
+  - name: Задать идентификатор
+    href: set-id.md
+  - name: Получить тип
+    href: get-type.md
+  - name: Задать тип
+    href: set-type.md
+  - name: Получить название
+    href: get-title.md
+  - name: Задать название
+    href: set-title.md
+  - name: Получить ссылку на просмотр
+    href: get-show-link.md
+  - name: Задать ссылку на просмотр
+    href: set-show-link.md
+  - name: Получить модуль
+    href: get-module.md
+  - name: Задать модуль
+    href: set-module.md
+  - name: Получить подзаголовок
+    href: get-sub-title.md
+  - name: Задать подзаголовок
+    href: set-sub-title.md
+  - name: Получить список действий
+    href: get-actions.md
+  - name: Получить ссылки
+    href: get-links.md
+  - name: Заменить ссылки
+    href: set-links.md
+  - name: Добавить ссылку
+    href: add-link.md
+  - name: Получить атрибуты
+    href: get-attributes.md
+  - name: Заменить атрибуты
+    href: set-attributes.md
+  - name: Задать атрибут
+    href: set-attribute.md
+  - name: Удалить атрибут
+    href: unset-attribute.md
+  - name: Получить данные для JSON
+    href: json-serialize.md
+  - name: Проверить ключ данных
+    href: offset-exists.md
+  - name: Получить значение по ключу данных
+    href: offset-get.md
+  - name: Записать значение как в массив
+    href: offset-set.md
+  - name: Удалить значение как из массива
+    href: offset-unset.md
