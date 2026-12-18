@@ -1,0 +1,11 @@
+title: Event
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Записать событие в очередь
+    href: send.md
+  - name: Отправить письма сразу
+    href: send-immediate.md
+  - name: Отправить письма по шаблонам события
+    href: handle-event.md

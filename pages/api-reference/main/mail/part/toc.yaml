@@ -1,0 +1,31 @@
+title: Part
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать часть письма
+    href: construct.md
+  - name: Получить перевод строки
+    href: get-eol.md
+  - name: Задать перевод строки
+    href: set-eol.md
+  - name: Добавить заголовок
+    href: add-header.md
+  - name: Заменить заголовки
+    href: set-headers.md
+  - name: Получить заголовки
+    href: get-headers.md
+  - name: Получить заголовок по имени
+    href: get-header.md
+  - name: Задать тело части
+    href: set-body.md
+  - name: Получить тело части
+    href: get-body.md
+  - name: Собрать тело с кодированием
+    href: to-string-body.md
+  - name: Собрать заголовки строкой
+    href: to-string-headers.md
+  - name: Собрать часть целиком
+    href: to-string.md
+  - name: Привести часть к строке
+    href: to-string-magic.md

@@ -1,0 +1,55 @@
+title: EventMessageThemeCompiler
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект с телом письма
+    href: construct.md
+  - name: Создать текущий объект
+    href: create-instance.md
+  - name: Получить текущий объект
+    href: get-instance.md
+  - name: Сбросить текущий объект
+    href: unset-instance.md
+  - name: Задать шаблон сайта
+    href: set-site-template-id.md
+  - name: Получить шаблон сайта
+    href: get-site-template-id.md
+  - name: Задать язык письма
+    href: set-language-id.md
+  - name: Получить язык письма
+    href: get-language-id.md
+  - name: Задать сайт
+    href: set-site-id.md
+  - name: Получить сайт
+    href: get-site-id.md
+  - name: Получить готовое тело письма
+    href: get-result.md
+  - name: Задать параметры шаблона
+    href: set-params.md
+  - name: Задать пролог темы
+    href: set-theme-prolog.md
+  - name: Получить пролог темы
+    href: get-theme-prolog.md
+  - name: Задать эпилог темы
+    href: set-theme-epilog.md
+  - name: Получить эпилог темы
+    href: get-theme-epilog.md
+  - name: Добавить файл стилей
+    href: set-style.md
+  - name: Добавить список файлов стилей
+    href: set-style-array.md
+  - name: Получить список файлов стилей
+    href: get-styles.md
+  - name: Получить стили строкой
+    href: get-styles-string.md
+  - name: Получить метку для стилей
+    href: show-styles.md
+  - name: Подключить языковой файл темы
+    href: include-theme-lang.md
+  - name: Выполнить тему и тело письма
+    href: execute.md
+  - name: Подключить компонент письма
+    href: include-component.md
+  - name: Прервать сборку письма
+    href: stop.md

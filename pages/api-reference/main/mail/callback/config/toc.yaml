@@ -1,0 +1,31 @@
+title: Config
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор модуля
+    href: get-module-id.md
+  - name: Задать идентификатор модуля
+    href: set-module-id.md
+  - name: Получить тип объекта
+    href: get-entity-type.md
+  - name: Задать тип объекта
+    href: set-entity-type.md
+  - name: Получить идентификатор объекта
+    href: get-entity-id.md
+  - name: Задать идентификатор объекта
+    href: set-entity-id.md
+  - name: Записать хост обратного вызова
+    href: set-host.md
+  - name: Получить хост обратного вызова
+    href: get-host.md
+  - name: Получить идентификатор обратного вызова
+    href: get-id.md
+  - name: Получить подпись
+    href: get-signature.md
+  - name: Проверить подпись
+    href: verify-signature.md
+  - name: Сформировать идентификатор
+    href: generate-id.md
+  - name: Разобрать идентификатор
+    href: unpack-id.md

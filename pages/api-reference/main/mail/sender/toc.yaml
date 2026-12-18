@@ -1,0 +1,61 @@
+title: Sender
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать отправителя
+    href: add.md
+  - name: Обновить отправителя
+    href: update-sender.md
+  - name: Проверить подключение к SMTP-серверу
+    href: check-email.md
+  - name: Подтвердить отправителей
+    href: confirm.md
+  - name: Удалить отправителя почтового ящика
+    href: delete-sender-by-mailbox-id.md
+  - name: Удалить отправителей
+    href: delete.md
+  - name: Сбросить кеш адреса
+    href: clear-custom-smtp-cache.md
+  - name: Сбросить кеш записи отправителя
+    href: clear-sender-cache.md
+  - name: Сбросить кеш выбора по идентичности
+    href: clear-identity-sender-cache.md
+  - name: Получить отправителя по идентификатору
+    href: get-by-id.md
+  - name: Получить отправителей связанного объекта
+    href: get-by-parent-id.md
+  - name: Получить отправителей по адресу
+    href: get-by-email.md
+  - name: Получить идентичность отправителя владельца
+    href: resolve-identity-for-owner.md
+  - name: Получить SMTP-настройки отправителя
+    href: get-custom-smtp.md
+  - name: Определить запись отправителя
+    href: resolve-sender-id.md
+  - name: Получить лимит писем
+    href: get-email-limit.md
+  - name: Задать лимит записи
+    href: set-sender-limit.md
+  - name: Задать лимит адреса
+    href: set-email-limit.md
+  - name: Снять лимит адреса
+    href: remove-email-limit.md
+  - name: Подставить SMTP-настройки при отправке
+    href: apply-custom-smtp.md
+  - name: Получить отправителей пользователя
+    href: prepare-user-mailboxes.md
+  - name: Получить отправителей с подписями
+    href: prepare-user-mailboxes-with-signatures.md
+  - name: Проверить SMTP-настройки
+    href: prepare-smtp-config-for-sender.md
+  - name: Проверить отправителя пользователя
+    href: has-user-sender-with-email.md
+  - name: Проверить право на изменение
+    href: can-edit-sender.md
+  - name: Получить публичного отправителя по адресу
+    href: get-public-smtp-sender-by-email.md
+  - name: Проверить доступного SMTP-отправителя
+    href: has-user-available-smtp-sender-by-email.md
+  - name: Проверить имя отправителя
+    href: check-sender-name-characters.md

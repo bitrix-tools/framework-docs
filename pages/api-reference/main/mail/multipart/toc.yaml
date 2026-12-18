@@ -1,0 +1,17 @@
+title: Multipart
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать составную часть письма
+    href: construct.md
+  - name: Задать перевод строки
+    href: set-eol.md
+  - name: Задать тип содержимого
+    href: set-content-type.md
+  - name: Добавить часть
+    href: add-part.md
+  - name: Получить заголовки части
+    href: to-string-headers.md
+  - name: Получить тело части
+    href: to-string-body.md

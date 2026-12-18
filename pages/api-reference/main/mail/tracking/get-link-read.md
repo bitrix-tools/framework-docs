@@ -1,0 +1,65 @@
+---
+title: Построить адрес прочтения Tracking::getLinkRead
+description: Метод Tracking::getLinkRead строит адрес служебной страницы прочтения с тегом письма. По этому адресу письмо сообщает о прочтении.
+---
+
+{% note info "" %}
+
+**Модуль:** `main` — подключать отдельно не нужно
+
+{% endnote %}
+
+Метод `Tracking::getLinkRead` строит адрес, при открытии которого письмо сообщает о прочтении. Адрес ведет на служебную страницу с неподписанным тегом в параметре `tag`.
+
+Сигнатура метода в классе `Bitrix\Main\Mail\Tracking`:
+
+```php
+public static function getLinkRead($moduleId, $fields, $urlPage = null)
+```
+
+## Параметры
+
+{% include [Сноска об обязательных параметрах](../../../_includes/required.md) %}
+
+| Параметр | Тип | Описание |
+| --- | --- | --- |
+| moduleId\* | `string` | Идентификатор модуля, который отправил письмо |
+| fields\* | `array` | Поля получателя для тега |
+| urlPage | `string` | Адрес своей страницы прочтения. По умолчанию — `null`, тогда метод берет служебную страницу `/bitrix/tools/track_mail_read.php` |
+
+## Возвращаемое значение
+
+Строка адреса с параметром `tag`.
+
+## Особенности
+
+Без параметра `urlPage` метод строит адрес от корня `/bitrix` и добавляет `/tools/track_mail_read.php`. Корень метод получает из настроек сайта.
+
+Параметр `tag` метод добавляет через `?`, а если в адресе страницы уже есть `?`, то через `&`. Значение тега кодируется функцией `urlencode`.
+
+## Примеры
+
+**Пример.** Код строит адрес прочтения для служебной страницы и для своей страницы:
+
+```php
+<?php
+use Bitrix\Main\Mail\Tracking;
+
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
+
+echo Tracking::getLinkRead('sender', ['RECIPIENT_ID' => 42]) . PHP_EOL;
+echo Tracking::getLinkRead('sender', ['RECIPIENT_ID' => 42], 'https://example.ru/mail/read.php') . PHP_EOL;
+```
+
+Код выведет:
+
+```text
+/bitrix/tools/track_mail_read.php?tag=sender.eyJSRUNJUElFTlRfSUQiOjQyfQ%3D%3D
+https://example.ru/mail/read.php?tag=sender.eyJSRUNJUElFTlRfSUQiOjQyfQ%3D%3D
+```
+
+## Смотрите также
+
+- [readFromRequest](read-from-request.md)
+- [getLinkClick](get-link-click.md)
+- [getTag](get-tag.md)

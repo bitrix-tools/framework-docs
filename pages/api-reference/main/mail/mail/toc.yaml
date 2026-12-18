@@ -1,0 +1,67 @@
+title: Mail
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать письмо
+    href: construct.md
+  - name: Создать письмо статическим методом
+    href: create-instance.md
+  - name: Отправить письмо
+    href: send.md
+  - name: Отправить письмо с результатом
+    href: send-result.md
+  - name: Проверить, можно ли отправить письмо
+    href: can-send.md
+  - name: Прочитать настройки письма
+    href: init-settings.md
+  - name: Задать параметры отправки
+    href: set-additional-parameters.md
+  - name: Собрать тело письма
+    href: set-body.md
+  - name: Проверить вложения
+    href: has-attachment.md
+  - name: Проверить картинки во вложениях
+    href: has-image-attachment.md
+  - name: Добавить вложения в письмо
+    href: set-attachment.md
+  - name: Задать заголовки
+    href: set-headers.md
+  - name: Задать тему
+    href: set-subject.md
+  - name: Задать получателя
+    href: set-to.md
+  - name: Получить тело письма
+    href: get-body.md
+  - name: Получить заголовки
+    href: get-headers.md
+  - name: Получить идентификатор письма
+    href: get-message-id.md
+  - name: Получить тему
+    href: get-subject.md
+  - name: Получить получателя
+    href: get-to.md
+  - name: Получить параметры отправки
+    href: get-additional-parameters.md
+  - name: Получить контекст отправки
+    href: get-context.md
+  - name: Вывести письмо целиком
+    href: dump.md
+  - name: Проверить байты вне ASCII
+    href: is-8-bit.md
+  - name: Кодировать заголовок
+    href: encode-mime-string.md
+  - name: Кодировать тему
+    href: encode-subject.md
+  - name: Кодировать адрес в заголовке
+    href: encode-header-from.md
+  - name: Получить перевод строки
+    href: get-mail-eol.md
+  - name: Дополнить адреса картинок
+    href: replace-images.md
+  - name: Дополнить адреса ссылок
+    href: replace-hrefs.md
+  - name: Оборачивать ссылку отслеживанием
+    href: track-click.md
+  - name: Перевести домен в Punycode
+    href: to-punycode.md

@@ -925,6 +925,82 @@ items:
         include:
           path: localization/language-table/toc.yaml
           mode: link
+  - name: Mail
+    items:
+      - name: Address
+        href: mail/address/index.md
+        include:
+          path: mail/address/toc.yaml
+          mode: link
+      - name: Callback
+        items:
+          - name: Config
+            href: mail/callback/config/index.md
+            include:
+              path: mail/callback/config/toc.yaml
+              mode: link
+          - name: Result
+            href: mail/callback/result/index.md
+            include:
+              path: mail/callback/result/toc.yaml
+              mode: link
+      - name: Context
+        href: mail/context/index.md
+        include:
+          path: mail/context/toc.yaml
+          mode: link
+      - name: Converter
+        href: mail/converter/index.md
+        include:
+          path: mail/converter/toc.yaml
+          mode: link
+      - name: Event
+        href: mail/event/index.md
+        include:
+          path: mail/event/toc.yaml
+          mode: link
+      - name: EventMessageCompiler
+        href: mail/event-message-compiler/index.md
+        include:
+          path: mail/event-message-compiler/toc.yaml
+          mode: link
+      - name: EventMessageThemeCompiler
+        href: mail/event-message-theme-compiler/index.md
+        include:
+          path: mail/event-message-theme-compiler/toc.yaml
+          mode: link
+      - name: Mail
+        href: mail/mail/index.md
+        include:
+          path: mail/mail/toc.yaml
+          mode: link
+      - name: Multipart
+        href: mail/multipart/index.md
+        include:
+          path: mail/multipart/toc.yaml
+          mode: link
+      - name: Part
+        href: mail/part/index.md
+        include:
+          path: mail/part/toc.yaml
+          mode: link
+      - name: Sender
+        href: mail/sender/index.md
+        include:
+          path: mail/sender/toc.yaml
+          mode: link
+      - name: Smtp
+        items:
+          - name: Config
+            href: mail/smtp/config/index.md
+            include:
+              path: mail/smtp/config/toc.yaml
+              mode: link
+      - name: Tracking
+        href: mail/tracking/index.md
+        include:
+          path: mail/tracking/toc.yaml
+          mode: link
   - name: Messenger
     items:
       - name: Entity

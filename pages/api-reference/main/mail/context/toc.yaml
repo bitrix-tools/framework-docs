@@ -1,0 +1,39 @@
+title: Context
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать контекст
+    href: construct.md
+  - name: Задать категорию письма
+    href: set-category.md
+  - name: Получить категорию письма
+    href: get-category.md
+  - name: Задать SMTP-конфигурацию
+    href: set-smtp.md
+  - name: Получить SMTP-конфигурацию
+    href: get-smtp.md
+  - name: Задать приоритет сообщения
+    href: set-priority.md
+  - name: Получить приоритет сообщения
+    href: get-priority.md
+  - name: Задать конфигурацию обратного вызова
+    href: set-callback.md
+  - name: Получить конфигурацию обратного вызова
+    href: get-callback.md
+  - name: Получить режим постоянного соединения
+    href: get-keep-alive.md
+  - name: Задать режим постоянного соединения
+    href: set-keep-alive.md
+  - name: Задать отправителя письма
+    href: set-sender-identity.md
+  - name: Получить отправителя письма
+    href: get-sender-identity.md
+  - name: Задать автоматический выбор SMTP
+    href: set-automatic-custom-smtp-enabled.md
+  - name: Получить настройку автоматического выбора SMTP
+    href: get-automatic-custom-smtp-enabled.md
+  - name: Записать ошибку отправки
+    href: set-sending-error.md
+  - name: Получить ошибку отправки
+    href: get-sending-error.md

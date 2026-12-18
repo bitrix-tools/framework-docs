@@ -1,0 +1,31 @@
+title: Address
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить строку адреса
+    href: is-valid.md
+  - name: Проверить домен почты Google
+    href: is-gmail.md
+  - name: Создать объект адреса
+    href: construct.md
+  - name: Включить проверку домена в Punycode
+    href: set-checking-punycode.md
+  - name: Получить адрес для заголовка письма
+    href: get-encoded.md
+  - name: Получить адрес строкой
+    href: get.md
+  - name: Разобрать строку адреса
+    href: set.md
+  - name: Получить имя
+    href: get-name.md
+  - name: Записать имя
+    href: set-name.md
+  - name: Получить почтовый адрес
+    href: get-email.md
+  - name: Привести адрес к нижнему регистру
+    href: normalize-email.md
+  - name: Записать почтовый адрес
+    href: set-email.md
+  - name: Проверить объект адреса
+    href: validate.md

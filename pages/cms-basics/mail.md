@@ -426,7 +426,7 @@ define('BX_CRONTAB_SUPPORT', false);
 
 {% note info "" %}
 
-Тип события не работает самостоятельно. Разработчик добавляет вызов события методом `\Bitrix\Main\Mail\Event::send()` или методом классического API `CEvent::Send()` в нужный участок кода. Подробности читайте в подразделе [Вызвать почтовое событие](#send-event).
+Тип события не работает самостоятельно. Разработчик добавляет вызов события методом [`\Bitrix\Main\Mail\Event::send()`](../api-reference/main/mail/event/send.md) или методом классического API `CEvent::Send()` в нужный участок кода. Подробности читайте в подразделе [Вызвать почтовое событие](#send-event).
 
 {% endnote %}
 
@@ -556,7 +556,7 @@ define('BX_CRONTAB_SUPPORT', false);
 
 При размещении компонентов в шаблонах учитывайте технические особенности.
 
--  Компоненты подключают с помощью метода `EventMessageThemeCompiler::includeComponent()`, а не `CMain::IncludeComponent()`. Метод статический. Его пять аргументов совпадают с первыми пятью аргументами `CMain::IncludeComponent()`: `$componentName`, `$componentTemplate`, `$arParams`, `$parentComponent`, `$arFunctionParams`. Шестого аргумента `$returnResult` у него нет.
+-  Компоненты подключают с помощью метода [`EventMessageThemeCompiler::includeComponent()`](../api-reference/main/mail/event-message-theme-compiler/include-component.md), а не `CMain::IncludeComponent()`. Метод статический. Его пять аргументов совпадают с первыми пятью аргументами `CMain::IncludeComponent()`: `$componentName`, `$componentTemplate`, `$arParams`, `$parentComponent`, `$arFunctionParams`. Шестого аргумента `$returnResult` у него нет.
 
 -  В редакторе отображаются компоненты, у которых в файле `.description.php` указан тип `'TYPE' => 'mail'`.
 
@@ -928,7 +928,7 @@ $eventId = CEvent::Send('NEW_USER', 's1', [
 
 #### Отправить письмо без очереди {#send-immediate}
 
-Метод `\Bitrix\Main\Mail\Event::sendImmediate()` формирует и отправляет письма в текущем запросе. Событие в очередь не записывается. Метод принимает тот же массив параметров, что и `Event::send()`. Необязательные второй и третий аргументы — объект отправителя `\Bitrix\Main\Mail\Sender\Identity` и контекст письма `\Bitrix\Main\Mail\Context`. Они действуют только в этом вызове.
+Метод [`\Bitrix\Main\Mail\Event::sendImmediate()`](../api-reference/main/mail/event/send-immediate.md) формирует и отправляет письма в текущем запросе. Событие в очередь не записывается. Метод принимает тот же массив параметров, что и `Event::send()`. Необязательные второй и третий аргументы — объект отправителя `\Bitrix\Main\Mail\Sender\Identity` и контекст письма [`\Bitrix\Main\Mail\Context`](../api-reference/main/mail/context/index.md). Они действуют только в этом вызове.
 
 Метод возвращает строку со статусом отправки. Значения совпадают с полем `SUCCESS_EXEC` и константами класса `Event`:
 
@@ -1063,11 +1063,11 @@ EventManager::getInstance()->addEventHandler(
 
 ### Получить отправителей с подписями {#senders-with-signatures}
 
-Метод `Bitrix\Main\Mail\Sender::prepareUserMailboxesWithSignatures($userId)` возвращает адреса, от имени которых пользователь может отправлять письма, и подписи для этих адресов. Если `$userId` не передан, метод берет текущего пользователя. Метод доступен с версии `main` 26.1000.0. Его используют формы отправки писем, например в CRM.
+Метод [`Bitrix\Main\Mail\Sender::prepareUserMailboxesWithSignatures($userId)`](../api-reference/main/mail/sender/prepare-user-mailboxes-with-signatures.md) возвращает адреса, от имени которых пользователь может отправлять письма, и подписи для этих адресов. Если `$userId` не передан, метод берет текущего пользователя. Метод доступен с версии `main` 26.1000.0. Его используют формы отправки писем, например в CRM.
 
 Метод возвращает массив с ключами:
 
--  `senders` — список отправителей, тот же, что возвращает `Sender::prepareUserMailboxes()`. Ключ отправителя — значение его поля `formated`, например `Иван Петров <ivan@example.ru>`,
+-  `senders` — список отправителей, тот же, что возвращает [`Sender::prepareUserMailboxes()`](../api-reference/main/mail/sender/prepare-user-mailboxes.md). Ключ отправителя — значение его поля `formated`, например `Иван Петров <ivan@example.ru>`,
 
 -  `signatures` — список подписей. Каждая подпись — массив с ключами `id` и `signature`, а также другими ключами, которые вернул обработчик события,
 

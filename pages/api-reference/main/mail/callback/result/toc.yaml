@@ -1,0 +1,51 @@
+title: Result
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить принадлежность результата модулю
+    href: is-belong-to.md
+  - name: Проверить, что результат новее даты
+    href: is-newest.md
+  - name: Получить идентификатор модуля
+    href: get-module-id.md
+  - name: Задать идентификатор модуля
+    href: set-module-id.md
+  - name: Получить тип объекта
+    href: get-entity-type.md
+  - name: Задать тип объекта
+    href: set-entity-type.md
+  - name: Получить идентификатор объекта
+    href: get-entity-id.md
+  - name: Задать идентификатор объекта
+    href: set-entity-id.md
+  - name: Получить адрес получателя
+    href: get-email.md
+  - name: Задать адрес получателя
+    href: set-email.md
+  - name: Получить время отправки
+    href: get-date-sent.md
+  - name: Задать время отправки
+    href: set-date-sent.md
+  - name: Проверить ошибку доставки
+    href: is-error.md
+  - name: Задать признак ошибки
+    href: set-error.md
+  - name: Проверить постоянную ошибку
+    href: is-permanent-error.md
+  - name: Задать постоянную ошибку
+    href: set-permanent-error.md
+  - name: Проверить допустимость черного списка
+    href: is-blacklistable.md
+  - name: Задать допустимость черного списка
+    href: set-blacklistable.md
+  - name: Получить текст сообщения
+    href: get-message.md
+  - name: Задать текст сообщения
+    href: set-message.md
+  - name: Получить описание статуса
+    href: get-description.md
+  - name: Задать описание статуса
+    href: set-description.md
+  - name: Отправить событие о смене статуса
+    href: send-event.md

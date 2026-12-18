@@ -171,6 +171,20 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Loc](localization/loc/index.md) | `Bitrix\Main\Localization` | Загружает фразы языковых файлов и возвращает фразы по коду |
 | [LocalizableMessageInterface](localization/localizable-message-interface/index.md) | `Bitrix\Main\Localization` | Описывает сообщение, которое возвращает текст на заданном языке |
 | [LanguageTable](localization/language-table/index.md) | `Bitrix\Main\Localization` | Читает языки интерфейса через ORM |
+| [Address](mail/address/index.md) | `Bitrix\Main\Mail` | Разбирает адрес почты вида `Имя <email>` или `email`, проверяет его и собирает значение для заголовка письма |
+| [Config](mail/callback/config/index.md) | `Bitrix\Main\Mail\Callback` | Задает обратный адрес письма для уведомлений о доставке и подписывает его идентификатор |
+| [Result](mail/callback/result/index.md) | `Bitrix\Main\Mail\Callback` | Хранит статус доставки письма от сервиса отправки и передает его обработчикам события `OnMailEventMailChangeStatus` |
+| [Config](mail/smtp/config/index.md) | `Bitrix\Main\Mail\Smtp` | Хранит параметры SMTP-сервера для одной отправки письма и проверяет подключение и авторизацию |
+| [Context](mail/context/index.md) | `Bitrix\Main\Mail` | Хранит настройки одной отправки письма: категорию, приоритет, SMTP-конфигурацию, режим соединения, отправителя и ошибку отправки |
+| [Converter](mail/converter/index.md) | `Bitrix\Main\Mail` | Переводит HTML-письмо в текст для текстовой версии письма |
+| [Event](mail/event/index.md) | `Bitrix\Main\Mail` | Записывает почтовые события в очередь и отправляет письма по шаблонам события |
+| [EventMessageCompiler](mail/event-message-compiler/index.md) | `Bitrix\Main\Mail` | Собирает письмо из почтового шаблона и полей события: получателя, тему, заголовки, тело и вложения |
+| [EventMessageThemeCompiler](mail/event-message-theme-compiler/index.md) | `Bitrix\Main\Mail` | Выполняет тело почтового шаблона внутри темы оформления и собирает тело письма из пролога, тела и эпилога |
+| [Mail](mail/mail/index.md) | `Bitrix\Main\Mail` | Собирает письмо из массива параметров и отправляет его функцией `bxmail` |
+| [Multipart](mail/multipart/index.md) | `Bitrix\Main\Mail` | Собирает составную MIME-часть письма из нескольких частей и разделяет их уникальным разделителем |
+| [Part](mail/part/index.md) | `Bitrix\Main\Mail` | Описывает одну MIME-часть письма: заголовки и тело, кодирование и сборку строки части |
+| [Sender](mail/sender/index.md) | `Bitrix\Main\Mail` | Управляет записями отправителей писем: создает и подтверждает отправителя, хранит SMTP-настройки и лимит писем |
+| [Tracking](mail/tracking/index.md) | `Bitrix\Main\Mail` | Строит ссылки прочтения, перехода и отписки и передает события о действиях получателя модулю, который отправил письмо |
 | [AbstractMessage](messenger/entity/abstract-message/index.md) | `Bitrix\Main\Messenger\Entity` | Отправляет сообщение в очередь, служит базовым классом сообщений |
 | [DelayParam](messenger/entity/processing-param/delay-param/index.md) | `Bitrix\Main\Messenger\Entity\ProcessingParam` | Откладывает обработку сообщения очереди на заданное время |
 | [ItemIdParam](messenger/entity/processing-param/item-id-param/index.md) | `Bitrix\Main\Messenger\Entity\ProcessingParam` | Помечает сообщение очереди идентификатором объекта |

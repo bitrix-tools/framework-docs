@@ -1,0 +1,45 @@
+title: Config
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать конфигурацию
+    href: construct.md
+  - name: Задать адрес отправителя
+    href: set-from.md
+  - name: Получить адрес отправителя
+    href: get-from.md
+  - name: Задать хост сервера
+    href: set-host.md
+  - name: Получить хост сервера
+    href: get-host.md
+  - name: Задать порт сервера
+    href: set-port.md
+  - name: Получить порт сервера
+    href: get-port.md
+  - name: Задать протокол подключения
+    href: set-protocol.md
+  - name: Получить протокол подключения
+    href: get-protocol.md
+  - name: Задать логин
+    href: set-login.md
+  - name: Получить логин
+    href: get-login.md
+  - name: Задать пароль
+    href: set-password.md
+  - name: Получить пароль
+    href: get-password.md
+  - name: Задать признак OAuth
+    href: set-is-oauth.md
+  - name: Получить признак OAuth
+    href: get-is-oauth.md
+  - name: Задать данные обновления облачного токена
+    href: set-cloud-oauth-refresh-data.md
+  - name: Получить данные обновления облачного токена
+    href: get-cloud-oauth-refresh-data.md
+  - name: Проверить доступность проверки
+    href: can-check.md
+  - name: Проверить подключение и авторизацию
+    href: check.md
+  - name: Получить результат проверки авторизации
+    href: check-auth-outcome.md

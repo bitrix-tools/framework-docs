@@ -1,0 +1,39 @@
+title: Tracking
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить тег отслеживания
+    href: get-tag.md
+  - name: Разобрать тег отслеживания
+    href: parse-tag.md
+  - name: Подписать тег
+    href: get-signed-tag.md
+  - name: Проверить подпись тега
+    href: parse-signed-tag.md
+  - name: Построить адрес прочтения
+    href: get-link-read.md
+  - name: Построить адрес перехода
+    href: get-link-click.md
+  - name: Построить адрес отписки
+    href: get-link-unsub.md
+  - name: Получить подпись адреса
+    href: get-sign.md
+  - name: Проверить подпись адреса
+    href: validate-sign.md
+  - name: Получить списки подписок
+    href: get-subscription-list.md
+  - name: Включить подписку
+    href: subscribe.md
+  - name: Выключить подписку
+    href: unsubscribe.md
+  - name: Передать событие перехода
+    href: click.md
+  - name: Обработать переход из запроса
+    href: click-from-request.md
+  - name: Обработать прочтение из запроса
+    href: read-from-request.md
+  - name: Передать событие прочтения
+    href: read.md
+  - name: Передать статус отправки
+    href: change-status.md

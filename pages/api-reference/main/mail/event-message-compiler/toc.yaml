@@ -1,0 +1,29 @@
+title: EventMessageCompiler
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект сборки письма
+    href: construct.md
+  - name: Создать объект статическим методом
+    href: create-instance.md
+  - name: Собрать письмо из шаблона
+    href: compile.md
+  - name: Получить тело письма
+    href: get-mail-body.md
+  - name: Получить кодировку письма
+    href: get-mail-charset.md
+  - name: Получить тип содержимого письма
+    href: get-mail-content-type.md
+  - name: Получить вложения письма
+    href: get-mail-attachment.md
+  - name: Получить заголовки письма
+    href: get-mail-headers.md
+  - name: Получить идентификатор письма
+    href: get-mail-id.md
+  - name: Получить тему письма
+    href: get-mail-subject.md
+  - name: Получить получателей письма
+    href: get-mail-to.md
+  - name: Получить все части письма строкой
+    href: to-string.md
