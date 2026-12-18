@@ -11,7 +11,7 @@ description: Метод Uri::getPass возвращает пароль из ад
 
 {% endnote %}
 
-Метод `Uri::getPass` возвращает пароль из адреса вида `https://user:password@example.com/`.
+Метод `Uri::getPass` возвращает пароль из адреса вида `https://user:password@example.ru/`.
 
 Сигнатура метода в классе `Bitrix\Main\Web\Uri`:
 
@@ -33,7 +33,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://api:p%40ss@example.com/');
+$uri = new Uri('https://api:p%40ss@example.ru/');
 
 echo $uri->getPass() . ' ' . rawurldecode($uri->getPass());
 ```

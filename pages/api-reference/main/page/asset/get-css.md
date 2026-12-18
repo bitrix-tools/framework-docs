@@ -54,14 +54,14 @@ use Bitrix\Main\Page\Asset;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $asset = Asset::getInstance();
-$asset->addCss('https://cdn.example.com/units.css');
+$asset->addCss('https://cdn.example.ru/units.css');
 
-preg_match('#<link href="https://cdn.example.com/units.css"[^>]*>#', $asset->getCss(), $match);
+preg_match('#<link href="https://cdn.example.ru/units.css"[^>]*>#', $asset->getCss(), $match);
 
 echo $match[0];
 ```
 
-Код выведет `<link href="https://cdn.example.com/units.css" type="text/css" rel="stylesheet"/>`.
+Код выведет `<link href="https://cdn.example.ru/units.css" type="text/css" rel="stylesheet"/>`.
 
 ## Смотрите также
 

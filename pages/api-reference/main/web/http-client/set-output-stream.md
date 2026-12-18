@@ -51,7 +51,7 @@ $stream = fopen('php://memory', 'w+');
 
 $client = new HttpClient();
 $client->setOutputStream($stream);
-$result = $client->get('https://example.org/');
+$result = $client->get('https://www.bitrix24.ru/');
 
 rewind($stream);
 $body = stream_get_contents($stream);

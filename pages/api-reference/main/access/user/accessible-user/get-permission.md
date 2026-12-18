@@ -33,7 +33,7 @@ public function getPermission(string $permissionId): ?int;
 
 Класс [UserModel](../user-model/index.md) объявляет метод абстрактным, значение права возвращает наследник. Примеры реализаций — на странице [UserModel::getPermission](../user-model/get-permission.md).
 
-Интерфейс `Bitrix\Main\UserField\Access\UserAccessibleInterface` расширяет `AccessibleUser` и добавляет в метод необязательный параметр `int $groupId = 0`. Модель пользовательских полей `Bitrix\Main\UserField\Access\Model\UserModel` называет его `$userFieldId` и передает в нем идентификатор пользовательского поля.
+Интерфейс [Bitrix\Main\UserField\Access\UserAccessibleInterface](../../../user-field/access/user-accessible-interface/index.md) расширяет `AccessibleUser` и добавляет в метод необязательный параметр `int $groupId = 0`. Модель пользовательских полей `Bitrix\Main\UserField\Access\Model\UserModel` называет его `$userFieldId` и передает в нем идентификатор пользовательского поля.
 
 ## Примеры
 

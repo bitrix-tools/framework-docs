@@ -47,7 +47,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $client = new HttpClient();
 $client->setContextOptions(['ssl' => ['verify_peer' => true, 'SNI_enabled' => true]]);
-$client->get('https://example.org/');
+$client->get('https://www.bitrix24.ru/');
 
 echo $client->getStatus();
 ```

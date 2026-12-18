@@ -1,0 +1,23 @@
+title: HtmlBuilder
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект
+    href: construct.md
+  - name: Получить CSS-класс поля
+    href: get-css-class-name.md
+  - name: Обернуть одно значение
+    href: wrap-single-field.md
+  - name: Обернуть результат вывода
+    href: wrap-display-result.md
+  - name: Получить разделитель значений
+    href: get-multiple-values-separator.md
+  - name: Получить кнопку добавления значения
+    href: get-clone-button.md
+  - name: Получить кнопку добавления значения для мобильной формы
+    href: get-mobile-clone-button.md
+  - name: Собрать атрибуты тега
+    href: build-tag-attributes.md
+  - name: Преобразовать адрес в URI
+    href: encode-url.md

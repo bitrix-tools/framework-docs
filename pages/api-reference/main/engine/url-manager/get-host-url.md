@@ -9,7 +9,7 @@ description: Метод UrlManager::getHostUrl возвращает схему, 
 
 {% endnote %}
 
-Метод `UrlManager::getHostUrl` возвращает начало абсолютного адреса — схему, хост и порт, например `https://example.com`. Методы `create*` и [getEndPoint](get-end-point.md) вызывают его, если аргумент `absolute` равен `true`.
+Метод `UrlManager::getHostUrl` возвращает начало абсолютного адреса — схему, хост и порт, например `https://example.ru`. Методы `create*` и [getEndPoint](get-end-point.md) вызывают его, если аргумент `absolute` равен `true`.
 
 Сигнатура метода в классе `Bitrix\Main\Engine\UrlManager`:
 
@@ -39,7 +39,7 @@ use Bitrix\Main\Engine\UrlManager;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $serverName = Option::get('main', 'server_name');
-Option::set('main', 'server_name', 'example.com');
+Option::set('main', 'server_name', 'example.ru');
 
 try
 {
@@ -51,7 +51,7 @@ finally
 }
 ```
 
-Код выведет `http://example.com`, если константа `SITE_SERVER_NAME` пуста и запрос пришел по HTTP на порт `80` или без порта, как при запуске из консоли.
+Код выведет `http://example.ru`, если константа `SITE_SERVER_NAME` пуста и запрос пришел по HTTP на порт `80` или без порта, как при запуске из консоли.
 
 ## Смотрите также
 

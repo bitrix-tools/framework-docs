@@ -45,7 +45,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$request = new Request('GET', new Uri('https://example.com/api/orders/15/'));
+$request = new Request('GET', new Uri('https://example.ru/api/orders/15/'));
 $deleteRequest = $request->withMethod('DELETE');
 
 echo $request->getMethod() . ' ' . $deleteRequest->getMethod();

@@ -42,7 +42,7 @@ use Bitrix\Main\Web\MimeType;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$content = (new HttpClient())->get('https://example.com/logo.png');
+$content = (new HttpClient())->get('https://example.ru/logo.png');
 
 if ($content !== false && MimeType::isImage(MimeType::getByContent($content)))
 {

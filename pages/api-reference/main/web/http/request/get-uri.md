@@ -36,13 +36,13 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$request = new Request('GET', new Uri('https://example.com/catalog/'));
+$request = new Request('GET', new Uri('https://example.ru/catalog/'));
 $uri = $request->getUri();
 
 echo $uri->getHost() . ' ' . $uri->getPath();
 ```
 
-Код выведет `example.com /catalog/`.
+Код выведет `example.ru /catalog/`.
 
 ## Смотрите также
 

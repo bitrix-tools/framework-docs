@@ -29,7 +29,7 @@ abstract public function getPermission(string $permissionId): ?int;
 
 Метод возвращает значение права целым числом или `null`. Что означают значения, решает наследник. Например:
 
-- модель пользовательских полей `Bitrix\Main\UserField\Access\Model\UserModel` добавляет к сигнатуре необязательный параметр `int $userFieldId = 0`. Метод ищет записи таблицы прав `UserFieldPermissionTable` — наследника [AccessPermissionTable](../../permission/access-permission-table/index.md) — по полю `ROLE_ID`, которого в этой таблице нет. Поэтому запрос выбрасывает исключение `Bitrix\Main\SystemException` с текстом `Unknown field definition`,
+- модель пользовательских полей `Bitrix\Main\UserField\Access\Model\UserModel` добавляет к сигнатуре необязательный параметр `int $userFieldId = 0`. Метод ищет записи таблицы прав [UserFieldPermissionTable](../../../user-field/access/permission/user-field-permission-table/index.md) — наследника [AccessPermissionTable](../../permission/access-permission-table/index.md) — по полю `ROLE_ID`, которого в этой таблице нет. Поэтому запрос выбрасывает исключение `Bitrix\Main\SystemException` с текстом `Unknown field definition`,
 - модель модуля `stafftrack` всегда возвращает `0`.
 
 ## Примеры

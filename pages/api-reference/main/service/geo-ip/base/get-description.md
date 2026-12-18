@@ -27,7 +27,7 @@ abstract public function getDescription();
 
 ## Примеры
 
-**Пример.** Код выводит описание обработчика `SypexGeo` без HTML-тегов:
+**Пример.** Код выводит первую строку описания обработчика `SypexGeo` без HTML-тегов:
 
 ```php
 <?php
@@ -39,7 +39,8 @@ $handler = Manager::getHandlerByClassName('\Bitrix\Main\Service\GeoIp\SypexGeo')
 
 if ($handler)
 {
-    echo strip_tags($handler->getDescription());
+    $lines = explode("\n", strip_tags($handler->getDescription()));
+    echo trim($lines[0]);
 }
 ```
 
@@ -47,9 +48,6 @@ if ($handler)
 
 ```text
 Продукт для определения местоположения по IP-адресу. Sypex Geo выдает информацию о местоположении посетителя – страну, регион, город, географические координаты.
-	Сайт: http://sypexgeo.net
-	Без регистрации предоставляется 10 000 запросов в месяц.
-	Информацию по регистрации можно найти на сайте.
 ```
 
 ## Смотрите также

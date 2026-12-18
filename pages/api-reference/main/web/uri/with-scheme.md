@@ -45,13 +45,13 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('http://example.com/units/');
+$uri = new Uri('http://example.ru/units/');
 $secure = $uri->withScheme('https');
 
 echo $uri->getUri() . ' ' . $secure->getUri();
 ```
 
-Код выведет `http://example.com/units/ https://example.com/units/`.
+Код выведет `http://example.ru/units/ https://example.ru/units/`.
 
 ## Смотрите также
 

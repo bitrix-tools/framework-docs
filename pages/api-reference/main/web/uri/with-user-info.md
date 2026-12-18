@@ -44,12 +44,12 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://example.com/feed.xml');
+$uri = new Uri('https://example.ru/feed.xml');
 
 echo $uri->withUserInfo('api', 'secret')->getUri() . ' ' . $uri->getUri();
 ```
 
-Код выведет `https://api:secret@example.com/feed.xml https://example.com/feed.xml`.
+Код выведет `https://api:secret@example.ru/feed.xml https://example.ru/feed.xml`.
 
 ## Смотрите также
 

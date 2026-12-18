@@ -31,7 +31,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-echo (new Uri('https://api:secret@example.com/'))->getUserInfo();
+echo (new Uri('https://api:secret@example.ru/'))->getUserInfo();
 ```
 
 Код выведет `api:secret`.

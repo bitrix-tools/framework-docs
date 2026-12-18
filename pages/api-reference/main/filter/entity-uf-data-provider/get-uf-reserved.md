@@ -33,7 +33,7 @@ public function getUfReserved()
 
 ## Примеры
 
-**Пример.** Наследник исключает поле `UF_COWORK_TAG`. Пример создает два временных поля, выводит состав фильтра и удаляет поля:
+**Пример.** Наследник исключает поле `UF_DEMO_TAG`. Пример создает два временных поля, выводит состав фильтра и удаляет поля:
 
 ```php
 <?php
@@ -47,31 +47,31 @@ final class DemoUnitEntitySettings extends EntitySettings
 {
     public function __construct()
     {
-        parent::__construct(['ID' => 'cowork_demo_filter']);
+        parent::__construct(['ID' => 'demo_unit_filter']);
     }
 
     public function getEntityTypeName()
     {
-        return 'COWORK_DEMO';
+        return 'DEMO_UNIT';
     }
 
     public function getUserFieldEntityID()
     {
-        return 'COWORK_DEMO';
+        return 'DEMO_UNIT';
     }
 }
 
 final class DemoUnitReservedProvider extends EntityUFDataProvider
 {
-    protected $ufReserved = ['UF_COWORK_TAG'];
+    protected $ufReserved = ['UF_DEMO_TAG'];
 }
 
 $entity = new CUserTypeEntity();
 $fieldIds = [];
-foreach (['UF_COWORK_WEIGHT' => 'integer', 'UF_COWORK_TAG' => 'string'] as $name => $type)
+foreach (['UF_DEMO_WEIGHT' => 'integer', 'UF_DEMO_TAG' => 'string'] as $name => $type)
 {
     $fieldIds[] = $entity->Add([
-        'ENTITY_ID' => 'COWORK_DEMO',
+        'ENTITY_ID' => 'DEMO_UNIT',
         'FIELD_NAME' => $name,
         'USER_TYPE_ID' => $type,
         'MANDATORY' => 'N',
@@ -83,7 +83,7 @@ foreach (['UF_COWORK_WEIGHT' => 'integer', 'UF_COWORK_TAG' => 'string'] as $name
 try
 {
     $provider = new DemoUnitReservedProvider(new DemoUnitEntitySettings());
-    $filter = new Filter('cowork_demo_filter', $provider);
+    $filter = new Filter('demo_unit_filter', $provider);
 
     echo 'исключено: ', implode(', ', $provider->getUfReserved()), PHP_EOL;
     echo 'в фильтре: ', implode(', ', array_keys($filter->getFields())), PHP_EOL;
@@ -103,8 +103,8 @@ finally
 Код выведет:
 
 ```text
-исключено: UF_COWORK_TAG
-в фильтре: UF_COWORK_WEIGHT
+исключено: UF_DEMO_TAG
+в фильтре: UF_DEMO_WEIGHT
 ```
 
 ## Смотрите также

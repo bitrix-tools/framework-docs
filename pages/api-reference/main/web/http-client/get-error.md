@@ -49,7 +49,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $client = new HttpClient();
 
-if ($client->get('ftp://example.org/units.csv') === false)
+if ($client->get('ftp://example.ru/units.csv') === false)
 {
     foreach ($client->getError() as $code => $message)
     {

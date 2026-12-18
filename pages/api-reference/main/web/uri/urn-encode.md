@@ -48,10 +48,10 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-echo Uri::urnEncode('https://example.com/docs/файл 1.pdf?lang=ru');
+echo Uri::urnEncode('https://example.ru/docs/файл 1.pdf?lang=ru');
 ```
 
-Код выведет `https://example.com/docs/%D1%84%D0%B0%D0%B9%D0%BB%201.pdf?lang=ru`.
+Код выведет `https://example.ru/docs/%D1%84%D0%B0%D0%B9%D0%BB%201.pdf?lang=ru`.
 
 ## Смотрите также
 

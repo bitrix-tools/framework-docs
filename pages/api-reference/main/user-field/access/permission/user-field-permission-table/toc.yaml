@@ -1,0 +1,11 @@
+title: UserFieldPermissionTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить запись права на поле
+    href: validate-row.md
+  - name: Получить коды доступа к полям
+    href: get-user-fields-access-codes.md
+  - name: Сохранить права поля
+    href: save-entity-configuration.md

@@ -38,8 +38,8 @@ use Bitrix\Main\Web\Uri;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 var_export([
-    (new Uri('https://example.com:8443/'))->getPort(),
-    (new Uri('https://example.com/'))->getPort(),
+    (new Uri('https://example.ru:8443/'))->getPort(),
+    (new Uri('https://example.ru/'))->getPort(),
     (new Uri('/units/'))->getPort(),
 ]);
 ```

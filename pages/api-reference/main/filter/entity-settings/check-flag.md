@@ -45,32 +45,32 @@ use Bitrix\Main\Filter\EntitySettings;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-final class CoworkFlagSettings extends EntitySettings
+final class DemoFlagSettings extends EntitySettings
 {
     const FLAG_COLOR = 1;
     const FLAG_SIZE = 2;
 
     public function getEntityTypeName()
     {
-        return 'COWORK_FLAG';
+        return 'DEMO_FLAG';
     }
 
     public function getUserFieldEntityID()
     {
-        return 'COWORK_FLAG';
+        return 'DEMO_FLAG';
     }
 }
 
-$settings = new CoworkFlagSettings([
-    'ID' => 'cowork_demo',
-    'flags' => CoworkFlagSettings::FLAG_COLOR | CoworkFlagSettings::FLAG_SIZE,
+$settings = new DemoFlagSettings([
+    'ID' => 'demo_unit',
+    'flags' => DemoFlagSettings::FLAG_COLOR | DemoFlagSettings::FLAG_SIZE,
 ]);
 
 var_export([
     'zero' => $settings->checkFlag(0),
-    'color' => $settings->checkFlag(CoworkFlagSettings::FLAG_COLOR),
-    'all' => $settings->checkFlag(CoworkFlagSettings::FLAG_COLOR | CoworkFlagSettings::FLAG_SIZE),
-    'missing' => $settings->checkFlag(CoworkFlagSettings::FLAG_COLOR | 4),
+    'color' => $settings->checkFlag(DemoFlagSettings::FLAG_COLOR),
+    'all' => $settings->checkFlag(DemoFlagSettings::FLAG_COLOR | DemoFlagSettings::FLAG_SIZE),
+    'missing' => $settings->checkFlag(DemoFlagSettings::FLAG_COLOR | 4),
 ]);
 ```
 

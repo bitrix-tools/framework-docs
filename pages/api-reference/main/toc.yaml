@@ -1301,8 +1301,52 @@ items:
         include:
           path: url-preview/router/toc.yaml
           mode: link
+      - name: UrlMetadataTable
+        href: url-preview/url-metadata-table/index.md
+        include:
+          path: url-preview/url-metadata-table/toc.yaml
+          mode: link
+      - name: UrlPreview
+        href: url-preview/url-preview/index.md
+        include:
+          path: url-preview/url-preview/toc.yaml
+          mode: link
   - name: UserField
     items:
+      - name: Dispatcher
+        href: user-field/dispatcher/index.md
+        include:
+          path: user-field/dispatcher/toc.yaml
+          mode: link
+      - name: HtmlBuilder
+        href: user-field/html-builder/index.md
+        include:
+          path: user-field/html-builder/toc.yaml
+          mode: link
+      - name: Renderer
+        href: user-field/renderer/index.md
+        include:
+          path: user-field/renderer/toc.yaml
+          mode: link
+      - name: UserFieldAccess
+        href: user-field/user-field-access/index.md
+        include:
+          path: user-field/user-field-access/toc.yaml
+          mode: link
+      - name: Access
+        items:
+          - name: UserAccessibleInterface
+            href: user-field/access/user-accessible-interface/index.md
+            include:
+              path: user-field/access/user-accessible-interface/toc.yaml
+              mode: link
+          - name: Permission
+            items:
+              - name: UserFieldPermissionTable
+                href: user-field/access/permission/user-field-permission-table/index.md
+                include:
+                  path: user-field/access/permission/user-field-permission-table/toc.yaml
+                  mode: link
       - name: Types
         items:
           - name: BaseType

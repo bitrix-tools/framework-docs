@@ -22,7 +22,7 @@ public function getAuthority(): string
 Метод возвращает строку.
 
 - Метод добавляет учетные данные, если задано имя пользователя.
-- Метод добавляет порт, если он задан и не совпадает со стандартным портом схемы. Стандартные порты — 80 для `http`, 443 для `https` и 21 для `ftp`. Для остальных схем метод добавляет любой заданный порт, например `ws://example.com:8080/` даст `example.com:8080`. До версии 26.1200.0 метод добавлял порт только для схем `http` и `https`.
+- Метод добавляет порт, если он задан и не совпадает со стандартным портом схемы. Стандартные порты — 80 для `http`, 443 для `https` и 21 для `ftp`. Для остальных схем метод добавляет любой заданный порт, например `ws://example.ru:8080/` даст `example.ru:8080`. До версии 26.1200.0 метод добавлял порт только для схем `http` и `https`.
 - Если хоста нет, метод возвращает учетные данные с `@`, например `api@`. Если нет и учетных данных, метод возвращает пустую строку.
 
 ## Примеры
@@ -35,11 +35,11 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-echo (new Uri('https://api@example.com:443/'))->getAuthority() . ' ';
-echo (new Uri('https://example.com:8443/'))->getAuthority();
+echo (new Uri('https://api@example.ru:443/'))->getAuthority() . ' ';
+echo (new Uri('https://example.ru:8443/'))->getAuthority();
 ```
 
-Код выведет `api@example.com example.com:8443`.
+Код выведет `api@example.ru example.ru:8443`.
 
 ## Смотрите также
 

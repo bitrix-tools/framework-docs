@@ -81,7 +81,7 @@ $filter = new \Bitrix\Main\Filter\Filter(
 
 ## Примеры
 
-**Пример.** Провайдер строит поля по пользовательским полям объекта `COWORK_DEMO`. Пример создает временное поле, выводит поля фильтра и удаляет поле:
+**Пример.** Провайдер строит поля по пользовательским полям объекта `DEMO_UNIT`. Пример создает временное поле, выводит поля фильтра и удаляет поле:
 
 ```php
 <?php
@@ -95,24 +95,24 @@ final class DemoUnitEntitySettings extends EntitySettings
 {
     public function __construct()
     {
-        parent::__construct(['ID' => 'cowork_demo_filter']);
+        parent::__construct(['ID' => 'demo_unit_filter']);
     }
 
     public function getEntityTypeName()
     {
-        return 'COWORK_DEMO';
+        return 'DEMO_UNIT';
     }
 
     public function getUserFieldEntityID()
     {
-        return 'COWORK_DEMO';
+        return 'DEMO_UNIT';
     }
 }
 
 $entity = new CUserTypeEntity();
 $fieldId = $entity->Add([
-    'ENTITY_ID' => 'COWORK_DEMO',
-    'FIELD_NAME' => 'UF_COWORK_WEIGHT',
+    'ENTITY_ID' => 'DEMO_UNIT',
+    'FIELD_NAME' => 'UF_DEMO_WEIGHT',
     'USER_TYPE_ID' => 'integer',
     'MANDATORY' => 'N',
     'SHOW_FILTER' => 'S',
@@ -123,7 +123,7 @@ $fieldId = $entity->Add([
 try
 {
     $provider = new EntityUFDataProvider(new DemoUnitEntitySettings());
-    $filter = new Filter('cowork_demo_filter', $provider);
+    $filter = new Filter('demo_unit_filter', $provider);
 
     foreach ($filter->getFields() as $id => $field)
     {
@@ -142,7 +142,7 @@ finally
 Код выведет:
 
 ```text
-UF_COWORK_WEIGHT: number, Вес
+UF_DEMO_WEIGHT: number, Вес
 ```
 
 ## Смотрите также

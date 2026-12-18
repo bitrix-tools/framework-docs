@@ -1,0 +1,23 @@
+title: Renderer
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект
+    href: construct.md
+  - name: Вывести поле
+    href: render.md
+  - name: Получить режим
+    href: get-mode.md
+  - name: Записать режим
+    href: set-mode.md
+  - name: Получить описание поля
+    href: get-user-field.md
+  - name: Заменить описание поля
+    href: set-user-field.md
+  - name: Записать дополнительный параметр
+    href: set-additional-parameter.md
+  - name: Получить дополнительный параметр
+    href: get-additional-parameter.md
+  - name: Заменить дополнительные параметры
+    href: set-additional-parameters.md

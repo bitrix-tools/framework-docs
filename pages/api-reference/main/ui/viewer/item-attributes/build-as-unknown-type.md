@@ -51,7 +51,7 @@ use Bitrix\Main\UI\Viewer\ItemAttributes;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$attributes = ItemAttributes::buildAsUnknownType('https://files.example.com/archive.zip');
+$attributes = ItemAttributes::buildAsUnknownType('https://files.example.ru/archive.zip');
 $attributes->setTitle('archive.zip');
 
 echo $attributes;
@@ -60,7 +60,7 @@ echo $attributes;
 Код выведет:
 
 ```html
-data-viewer="" data-viewer-type="unknown" data-src="https://files.example.com/archive.zip" data-title="archive.zip"
+data-viewer="" data-viewer-type="unknown" data-src="https://files.example.ru/archive.zip" data-title="archive.zip"
 ```
 
 ## Смотрите также

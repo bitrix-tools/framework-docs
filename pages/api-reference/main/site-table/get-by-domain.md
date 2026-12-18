@@ -23,7 +23,7 @@ public static function getByDomain(string $host, string $directory)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| host\* | `string` | Задает домен запроса, например `shop.example.org` |
+| host\* | `string` | Задает домен запроса, например `shop.example.ru` |
 | directory\* | `string` | Задает каталог запрошенной страницы, например `/catalog/` |
 
 ## Возвращаемое значение
@@ -36,7 +36,7 @@ public static function getByDomain(string $host, string $directory)
 
 Метод сравнивает домен и каталог с активными сайтами по шагам. Сначала метод упорядочивает сайты по длине каталога от длинного к короткому, затем ставит сайты с доменами перед сайтами без доменов, затем сортирует по полю `SORT` по возрастанию.
 
-Домен сайта подходит, если домен запроса совпадает с ним или это его поддомен. Например, домен `example.org` подходит для `shop.example.org`. Регистр букв в домене и каталоге не важен.
+Домен сайта подходит, если домен запроса совпадает с ним или это его поддомен. Например, домен `example.ru` подходит для `shop.example.ru`. Регистр букв в домене и каталоге не важен.
 
 В список кандидатов попадают сайты, у которых подошел домен или каталог запроса начинается с каталога сайта. Среди них метод берет первый сайт:
 
@@ -51,7 +51,7 @@ public static function getByDomain(string $host, string $directory)
 
 ## Примеры
 
-**Пример.** Код находит сайт для домена `example.org` и каталога `/catalog/`:
+**Пример.** Код находит сайт для домена `example.ru` и каталога `/catalog/`:
 
 ```php
 <?php
@@ -59,7 +59,7 @@ use Bitrix\Main\SiteTable;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$site = SiteTable::getByDomain('example.org', '/catalog/');
+$site = SiteTable::getByDomain('example.ru', '/catalog/');
 
 if ($site)
 {

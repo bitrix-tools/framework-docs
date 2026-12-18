@@ -37,7 +37,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$request = new Request('GET', new Uri('https://example.com/catalog/?page=2#top'));
+$request = new Request('GET', new Uri('https://example.ru/catalog/?page=2#top'));
 
 echo $request->getRequestTarget();
 ```

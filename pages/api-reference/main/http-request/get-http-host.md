@@ -21,7 +21,7 @@ public function getHttpHost()
 
 ## Возвращаемое значение
 
-Метод возвращает строку с именем хоста. Метод разбирает значение классом `Bitrix\Main\Web\Uri`, отбрасывает порт и переводит имя в нижний регистр. По краям метод обрезает пробелы, табуляции, переводы строк, нулевые байты и точки. Для `HTTP_HOST`, равного `example.org:8080`, метод вернет `example.org`.
+Метод возвращает строку с именем хоста. Метод разбирает значение классом `Bitrix\Main\Web\Uri`, отбрасывает порт и переводит имя в нижний регистр. По краям метод обрезает пробелы, табуляции, переводы строк, нулевые байты и точки. Для `HTTP_HOST`, равного `example.ru:8080`, метод вернет `example.ru`.
 
 Если переменной `HTTP_HOST` нет, например при запуске из консоли, метод возвращает пустую строку.
 
@@ -43,7 +43,7 @@ use Bitrix\Main\Server;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $request = new HttpRequest(
-    new Server(['HTTP_HOST' => 'example.org:8080', 'SERVER_PORT' => '8080']),
+    new Server(['HTTP_HOST' => 'example.ru:8080', 'SERVER_PORT' => '8080']),
     [],
     [],
     [],
@@ -53,7 +53,7 @@ $request = new HttpRequest(
 echo $request->getHttpHost() . ' ' . $request->getServerPort();
 ```
 
-Код выведет `example.org 8080`.
+Код выведет `example.ru 8080`.
 
 ## Смотрите также
 

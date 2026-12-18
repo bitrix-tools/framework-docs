@@ -45,15 +45,15 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-echo (new Uri('/units/?page=2'))->toAbsolute('example.com:443')->getUri() . "\n";
-echo (new Uri('https://shop.example.com/units/'))->toAbsolute('example.com')->getUri();
+echo (new Uri('/units/?page=2'))->toAbsolute('example.ru:443')->getUri() . "\n";
+echo (new Uri('https://shop.example.ru/units/'))->toAbsolute('example.ru')->getUri();
 ```
 
 Код выведет:
 
 ```text
-http://example.com/units/?page=2
-https://shop.example.com/units/
+http://example.ru/units/?page=2
+https://shop.example.ru/units/
 ```
 
 Код запускали не по HTTPS, поэтому первый адрес получил схему `http`.

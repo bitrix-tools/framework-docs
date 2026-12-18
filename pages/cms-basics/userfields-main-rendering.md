@@ -73,7 +73,7 @@ if ($statusField)
 
 -  `GetPublicEdit()` — контрол для формы редактирования,
 
--  `Renderer` — значение в режиме, который задан явно,
+-  [Renderer](../api-reference/main/user-field/renderer/index.md) — значение в режиме, который задан явно,
 
 -  `getPublicText()` — значение без разметки.
 
@@ -134,7 +134,7 @@ if ($userField)
 
 ### Задать режим вывода через Renderer
 
-Класс `Bitrix\Main\UserField\Renderer` выводит поле в режиме, который задан явно. Передайте в конструктор описание поля и режим, а затем вызовите `render()`.
+Класс [Bitrix\Main\UserField\Renderer](../api-reference/main/user-field/renderer/index.md) выводит поле в режиме, который задан явно. Передайте в конструктор описание поля и режим, а затем вызовите `render()`.
 
 ```php
 use Bitrix\Main\UserField\Renderer;
@@ -169,11 +169,11 @@ if ($userField)
 
 После создания объект `Renderer` можно перенастроить. Каждый метод меняет свою часть:
 
--  `setAdditionalParameter()` — значение одного дополнительного параметра, в том числе режима `mode`,
+-  [setAdditionalParameter()](../api-reference/main/user-field/renderer/set-additional-parameter.md) — значение одного дополнительного параметра, в том числе режима `mode`,
 
--  `setAdditionalParameters()` — весь набор дополнительных параметров,
+-  [setAdditionalParameters()](../api-reference/main/user-field/renderer/set-additional-parameters.md) — весь набор дополнительных параметров,
 
--  `setUserField()` — описание поля.
+-  [setUserField()](../api-reference/main/user-field/renderer/set-user-field.md) — описание поля.
 
 Каждый метод возвращает сам объект, поэтому вызовы можно выстроить в цепочку.
 

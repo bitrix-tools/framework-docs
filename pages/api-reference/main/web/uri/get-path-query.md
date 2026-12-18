@@ -33,8 +33,8 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-echo (new Uri('https://example.com/units/list.php?page=2#top'))->getPathQuery() . ' ';
-echo (new Uri('https://example.com?page=2'))->getPathQuery();
+echo (new Uri('https://example.ru/units/list.php?page=2#top'))->getPathQuery() . ' ';
+echo (new Uri('https://example.ru?page=2'))->getPathQuery();
 ```
 
 Код выведет `/units/list.php?page=2 /?page=2`.

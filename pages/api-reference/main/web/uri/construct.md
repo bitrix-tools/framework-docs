@@ -9,7 +9,7 @@ description: Конструктор Uri разбирает строку адре
 
 {% endnote %}
 
-Конструктор `Uri::__construct` разбирает строку адреса на части функцией PHP `parse_url`. Адрес может быть абсолютным, например `https://example.com/units/`, или относительным, например `/units/?page=2`.
+Конструктор `Uri::__construct` разбирает строку адреса на части функцией PHP `parse_url`. Адрес может быть абсолютным, например `https://example.ru/units/`, или относительным, например `/units/?page=2`.
 
 Сигнатура метода в классе `Bitrix\Main\Web\Uri`:
 
@@ -31,7 +31,7 @@ public function __construct($url)
 
 - Конструктор приводит схему и хост к нижнему регистру.
 - Конструктор раскодирует имя пользователя и пароль. Методы [getUser](get-user.md) и [getPass](get-pass.md) кодируют их снова.
-- Класс не поддерживает адреса без схемы вида `//cdn.example.com/a.js`. Конструктор считает такую строку путем `/cdn.example.com/a.js`.
+- Класс не поддерживает адреса без схемы вида `//cdn.example.ru/a.js`. Конструктор считает такую строку путем `/cdn.example.ru/a.js`.
 - Если `parse_url` не может разобрать адрес, например `http:///units`, объект остается пустым, и [getUri](get-uri.md) возвращает пустую строку.
 
 ## Примеры
@@ -44,12 +44,12 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('HTTPS://Example.COM:8443/units/list.php?page=2#top');
+$uri = new Uri('HTTPS://Example.RU:8443/units/list.php?page=2#top');
 
 echo implode(' ', [$uri->getScheme(), $uri->getHost(), $uri->getPort(), $uri->getPath(), $uri->getQuery(), $uri->getFragment()]);
 ```
 
-Код выведет `https example.com 8443 /units/list.php page=2 top`.
+Код выведет `https example.ru 8443 /units/list.php page=2 top`.
 
 ## Смотрите также
 

@@ -47,7 +47,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$base = new Uri('https://example.com/units/list/index.php?a=1');
+$base = new Uri('https://example.ru/units/list/index.php?a=1');
 
 foreach (['item.php', '/root.php', '?b=2'] as $link)
 {
@@ -58,9 +58,9 @@ foreach (['item.php', '/root.php', '?b=2'] as $link)
 Код выведет:
 
 ```text
-https://example.com/units/list/item.php
-https://example.com/root.php
-https://example.com/units/list/index.php?b=2
+https://example.ru/units/list/item.php
+https://example.ru/root.php
+https://example.ru/units/list/index.php?b=2
 ```
 
 ## Смотрите также

@@ -55,7 +55,7 @@ $client->shouldFetchBody(
     }
 );
 
-$html = $client->get('https://example.org/');
+$html = $client->get('https://www.bitrix24.ru/');
 $json = $client->get('https://postman-echo.com/get');
 
 echo strlen($html) . ' ' . (strlen($json) > 0 ? 'json body' : 'empty');

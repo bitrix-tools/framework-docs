@@ -46,7 +46,7 @@ use Bitrix\Main\Filter\UserSettings;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$settings = new UserSettings(['ID' => 'cowork_user_filter']);
+$settings = new UserSettings(['ID' => 'demo_user_filter']);
 
 echo $settings->getEntityTypeName(), ' ', $settings->getUserFieldEntityID();
 ```

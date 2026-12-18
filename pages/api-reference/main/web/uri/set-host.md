@@ -47,13 +47,13 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://example.com/units/?page=2');
-$uri->setHost('Shop.Example.COM');
+$uri = new Uri('https://example.ru/units/?page=2');
+$uri->setHost('Shop.Example.RU');
 
 echo $uri->getUri();
 ```
 
-Код выведет `https://shop.example.com/units/?page=2`.
+Код выведет `https://shop.example.ru/units/?page=2`.
 
 ## Смотрите также
 

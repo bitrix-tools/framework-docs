@@ -36,7 +36,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $client = new HttpClient();
 $client->setHeader('X-Units-Client', 'catalog');
-$client->get('https://example.org/');
+$client->get('https://example.ru/');
 
 echo $client->getRequestHeaders()->toString();
 ```
@@ -45,7 +45,7 @@ echo $client->getRequestHeaders()->toString();
 
 ```text
 X-Units-Client: catalog
-Host: example.org
+Host: example.ru
 Connection: close
 Accept: */*
 Accept-Language: en

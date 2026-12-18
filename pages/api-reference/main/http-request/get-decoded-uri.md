@@ -37,7 +37,7 @@ use Bitrix\Main\Server;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $request = new HttpRequest(
-    new Server(['HTTP_HOST' => 'example.org', 'REQUEST_URI' => '/units/%D0%BA%D0%B3/?name=%D0%BA%D0%B3']),
+    new Server(['HTTP_HOST' => 'example.ru', 'REQUEST_URI' => '/units/%D0%BA%D0%B3/?name=%D0%BA%D0%B3']),
     [],
     [],
     [],

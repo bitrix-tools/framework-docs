@@ -43,12 +43,12 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://example.com/units/');
+$uri = new Uri('https://example.ru/units/');
 
 echo $uri->withPort(8443)->getUri() . ' ' . $uri->withPort(443)->getUri();
 ```
 
-Код выведет `https://example.com:8443/units/ https://example.com/units/`.
+Код выведет `https://example.ru:8443/units/ https://example.ru/units/`.
 
 ## Смотрите также
 

@@ -20,6 +20,11 @@ title: Что нового
 
 ### 2026
 
+#### 18 декабря
+
+- Добавили в [справочник API](./pages/api-reference/main/index.md) 8 классов модуля main. UserField — [Dispatcher](./pages/api-reference/main/user-field/dispatcher/index.md), [HtmlBuilder](./pages/api-reference/main/user-field/html-builder/index.md), [Renderer](./pages/api-reference/main/user-field/renderer/index.md), [UserFieldAccess](./pages/api-reference/main/user-field/user-field-access/index.md), [Access\UserAccessibleInterface](./pages/api-reference/main/user-field/access/user-accessible-interface/index.md), [Access\Permission\UserFieldPermissionTable](./pages/api-reference/main/user-field/access/permission/user-field-permission-table/index.md). UrlPreview — [UrlPreview](./pages/api-reference/main/url-preview/url-preview/index.md), [UrlMetadataTable](./pages/api-reference/main/url-preview/url-metadata-table/index.md).
+- Обновили статьи [HTTP-клиент](./pages/advanced/http-client.md), [Работа с изображениями](./pages/advanced/images.md), [Локализация](./pages/advanced/localization.md), [Работа с почтой](./pages/cms-basics/mail.md) и [Производительность и частые ошибки](./pages/modules/iblocks/performance.md).
+
 #### 17 декабря
 
 - Добавили новый раздел [Таблица ui.data-grid](./pages/ui/data-grid/index.md) — новая таблица, которая заменяет `main.ui.grid`. Описали, как вывести таблицу, написать [серверный источник данных](./pages/ui/data-grid/server.md), настроить [колонки и ячейки](./pages/ui/data-grid/cells.md) и [управлять таблицей из JavaScript](./pages/ui/data-grid/js.md).

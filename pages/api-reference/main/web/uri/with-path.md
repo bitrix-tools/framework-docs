@@ -39,12 +39,12 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://example.com/units/list.php?sort=name');
+$uri = new Uri('https://example.ru/units/list.php?sort=name');
 
 echo $uri->withPath('/units/export.php')->getUri() . ' ' . $uri->getPath();
 ```
 
-Код выведет `https://example.com/units/export.php?sort=name /units/list.php`.
+Код выведет `https://example.ru/units/export.php?sort=name /units/list.php`.
 
 ## Смотрите также
 

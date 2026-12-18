@@ -55,7 +55,7 @@ class UnitsResponseBuilder extends ResponseBuilder
 
 $client = new HttpClient();
 $client->setResponseBuilder(new UnitsResponseBuilder());
-$client->get('https://example.org/');
+$client->get('https://www.bitrix24.ru/');
 
 echo $client->getHeaders()->get('X-Units-Checked');
 ```

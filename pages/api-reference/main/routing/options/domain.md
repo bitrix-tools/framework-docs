@@ -52,10 +52,10 @@ $routes = new RoutingConfigurator();
 $routes->setRouter($router);
 
 $routes
-    ->domain('units.example.com')
+    ->domain('units.example.ru')
     ->get('/units/', static function ()
     {
-        return Context::getCurrent()->getRequest()->getHttpHost() === 'units.example.com' ? 'units' : 'not found';
+        return Context::getCurrent()->getRequest()->getHttpHost() === 'units.example.ru' ? 'units' : 'not found';
     })
 ;
 $router->releaseRoutes();

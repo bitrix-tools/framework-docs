@@ -33,7 +33,7 @@ public function withUri(UriInterface $uri, bool $preserveHost = false): RequestI
 ## Особенности
 
 - Метод не меняет исходный объект. Он возвращает копию запроса с копиями URI и заголовков. Тело копии работает с тем же потоком, что и исходный запрос. Запись в тело копии меняет тело исходного запроса.
-- В заголовок `Host` метод записывает только хост, без порта. Конструктор добавляет нестандартный порт, а `withUri` — нет. Для URI `http://api.example.org:8080/` заголовок будет `api.example.org`. Если порт важен, задайте заголовок сами методом `withHeader`.
+- В заголовок `Host` метод записывает только хост, без порта. Конструктор добавляет нестандартный порт, а `withUri` — нет. Для URI `http://api.example.ru:8080/` заголовок будет `api.example.ru`. Если порт важен, задайте заголовок сами методом `withHeader`.
 - Если в новом URI нет хоста, например `/catalog/`, заголовок `Host` не меняется.
 - Цель, заданная методом [withRequestTarget](with-request-target.md), сохраняется.
 
@@ -48,14 +48,14 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$request = new Request('GET', new Uri('https://example.com/api/'));
-$moved = $request->withUri(new Uri('https://api.example.org/v2/'));
-$kept = $request->withUri(new Uri('https://api.example.org/v2/'), true);
+$request = new Request('GET', new Uri('https://example.ru/api/'));
+$moved = $request->withUri(new Uri('https://api.example.ru/v2/'));
+$kept = $request->withUri(new Uri('https://api.example.ru/v2/'), true);
 
 echo $moved->getHeaderLine('Host') . ' ' . $kept->getHeaderLine('Host');
 ```
 
-Код выведет `api.example.org example.com`.
+Код выведет `api.example.ru example.ru`.
 
 ## Смотрите также
 

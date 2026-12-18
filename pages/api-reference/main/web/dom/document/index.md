@@ -76,7 +76,7 @@ use Bitrix\Main\Web\DOM\Document;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $document = new Document();
-$document->loadHTML('<p><a href="/about/">О нас</a> и <a href="https://example.com/">партнер</a></p>');
+$document->loadHTML('<p><a href="/about/">О нас</a> и <a href="https://example.ru/">партнер</a></p>');
 
 foreach ($document->getElementsByTagName('a') as $link)
 {
@@ -89,7 +89,7 @@ foreach ($document->getElementsByTagName('a') as $link)
 echo $document->saveHTML();
 ```
 
-Код выведет `<p><a href="/about/">О нас</a> и <a href="https://example.com/" rel="nofollow">партнер</a></p>`.
+Код выведет `<p><a href="/about/">О нас</a> и <a href="https://example.ru/" rel="nofollow">партнер</a></p>`.
 
 ## Смотрите также
 

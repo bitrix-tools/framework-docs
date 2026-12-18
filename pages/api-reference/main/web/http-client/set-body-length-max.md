@@ -47,7 +47,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $client = new HttpClient();
 $client->setBodyLengthMax(100);
-$result = $client->get('https://example.org/');
+$result = $client->get('https://example.ru/');
 
 echo var_export($result, true) . ' ' . implode(',', array_keys($client->getError()));
 ```

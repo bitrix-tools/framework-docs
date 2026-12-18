@@ -1,6 +1,6 @@
 ---
 title: HTTP-клиент
-description: 'HTTP-клиент. Продвинутые возможности Bitrix Framework: инструменты, сценарии и практические рекомендации.'
+description: 'HTTP-клиент ядра для запросов к внешним сервисам. Настройка параметров, legacy-методы, стандарт PSR-18, асинхронные запросы, прокси и журналирование.'
 ---
 
 В ядре Bitrix Framework есть встроенный HTTP-клиент, который отправляет запросы к внешним сервисам. Это класс [`\Bitrix\Main\Web\HttpClient`](../api-reference/main/web/http-client/index.md). Он поддерживает два режима работы: упрощенный legacy и стандартный PSR-18.
@@ -11,53 +11,62 @@ description: 'HTTP-клиент. Продвинутые возможности B
 
 ## Задать параметры HTTP-клиента по умолчанию
 
-Задайте значения по умолчанию в файле `/bitrix/.settings.php`, чтобы не передавать параметры при каждом создании клиента.
+Задайте значения по умолчанию в файле `/bitrix/.settings.php`, в разделе `http_client_options`, ключ `value`, чтобы не передавать параметры при каждом создании клиента.
 
-Клиент [`HttpClient`](../api-reference/main/web/http-client/index.md) принимает следующие параметры: таймауты, настройки прокси, обработку редиректов и другие. Эти настройки работают для всех запросов через `HttpClient`. Они применяются к legacy-методам и к PSR-18.
+Клиент [`HttpClient`](../api-reference/main/web/http-client/index.md) принимает следующие параметры. Параметры со знаком `*` действуют только в legacy-методах, остальные — и в legacy-методах, и в PSR-18.
 
-В файл `.settings.php` можно передать те же параметры, что и в конструктор класса `HttpClient`.
+В файл `.settings.php` можно передать те же параметры, что и в конструктор класса `HttpClient`. Параметры, переданные в конструктор, важнее значений из `.settings.php`.
 
-{% note info "" %}
+| Параметр | Тип | Описание |
+|---|---|---|
+| `redirect`* | bool | Переходить по редиректам. По умолчанию `true` |
+| `redirectMax`* | int | Максимальное число переходов по редиректам, по умолчанию `5`. Учитывается, только если задан `redirect` |
+| `waitResponse` | bool | Ожидать тело ответа. Значение `false` закрывает соединение после чтения заголовков. По умолчанию `true` |
+| `socketTimeout` | int | Таймаут установки соединения в секундах. По умолчанию `30` |
+| `streamTimeout` | int | Таймаут ожидания данных в секундах. По умолчанию `60` при `waitResponse => true` и `1` при `waitResponse => false`. Значение `0` отключает таймаут |
+| `compress` | bool | Принимать сжатый ответ. Тело с заголовком `Content-Encoding: gzip` клиент распаковывает независимо от параметра. По умолчанию `false` |
+| `version`* | string | Версия протокола HTTP, `1.0` или `1.1`. По умолчанию `1.1` |
+| `charset` | string | Кодировка тела POST-запроса. Клиент добавляет ее к заголовку `Content-Type`, если заголовок не задан вручную |
+| `useCurl` | bool | Использовать cURL вместо сокетов. Без расширения cURL клиент работает через сокеты. По умолчанию `false` |
+| `curlLogFile` | string | Путь к файлу отладочного лога cURL |
+| `proxyHost` | string | Хост прокси |
+| `proxyPort` | int | Порт прокси, по умолчанию `80` |
+| `proxyUser` | string | Имя пользователя прокси |
+| `proxyPassword` | string | Пароль прокси |
+| `disableSslVerification` | bool | Отключить проверку SSL-сертификата. Отключение срабатывает, только если передано значение `true`. По умолчанию `false` |
+| `privateIp` | bool | Разрешить запросы к частным IP-адресам. По умолчанию `true` |
+| `bodyLengthMax` | int | Максимальный размер тела ответа в байтах. При превышении клиент прерывает чтение с исключением `NetworkException`, legacy-метод возвращает `false`. Значение `0` снимает ограничение |
+| `debugLevel` | int | Уровень детализации отладки, константы `\Bitrix\Main\Web\HttpDebug`. По умолчанию `HttpDebug::DEFAULT`. Действует, только если клиенту передан логгер методом `setLogger()`. Для логгера из настроек уровень задается в замыкании через `$debug->setDebugLevel()`, см. [Настроить журналирование запросов](#logging) |
+| `headers`* | array | Заголовки по умолчанию в формате `имя => значение` |
+| `cookies`* | array | Cookies по умолчанию в формате `имя => значение` |
+| `sendEvents` | bool | Отправлять событие `OnHttpClientBuildRequest`. По умолчанию `true` |
+| `responseBuilder` | `\Bitrix\Main\Web\Http\ResponseBuilderInterface` | Сборщик объекта ответа. По умолчанию `\Bitrix\Main\Web\Http\ResponseBuilder` |
 
-Параметры, которые работают только в legacy-режиме, отмечены `*`.
+Для параметра `debugLevel` используйте константы `\Bitrix\Main\Web\HttpDebug`:
 
-{% endnote %}
+-  `HttpDebug::REQUEST_HEADERS` — заголовки запроса,
 
--  `redirect*` — следовать редиректам. По умолчанию `true`.
+-  `HttpDebug::REQUEST_BODY` — тело запроса,
 
--  `redirectMax*` — максимальное число редиректов. По умолчанию `5`.
+-  `HttpDebug::REQUEST` — заголовки и тело запроса,
 
--  `waitResponse` — ожидать ответ или отключаться сразу после чтения заголовков. По умолчанию `true`.
+-  `HttpDebug::RESPONSE_HEADERS` — заголовки ответа,
 
--  `socketTimeout` — таймаут установки соединения в секундах. По умолчанию `30`.
+-  `HttpDebug::RESPONSE_BODY` — тело ответа,
 
--  `streamTimeout` — таймаут ожидания данных от сервера. Значения по умолчанию:
+-  `HttpDebug::RESPONSE` — заголовки и тело ответа,
 
-   -  `60` — если `waitResponse` установлен в `true`,
+-  `HttpDebug::CONNECT` — установка соединения,
 
-   -  `1` — когда `waitResponse` установлен в `false`.
+-  `HttpDebug::DIAGNOSTICS` — время этапов запроса,
 
--  `compress` — принимать сжатый gzip-ответ. По умолчанию `false`.
+-  `HttpDebug::BACKTRACE` — стек вызовов,
 
--  `version*` — версия HTTP-протокола. Допустимые значения `1.0` или `1.1`. По умолчанию `1.1`.
+-  `HttpDebug::ALL` — все уровни,
 
--  `charset` — кодировка для тела POST- и PUT-запросов.
+-  `HttpDebug::DEFAULT` — уровень по умолчанию, объединяет `BACKTRACE`, `CONNECT`, `REQUEST_HEADERS` и `RESPONSE_HEADERS`.
 
--  `useCurl` — использовать библиотеку cURL вместо сокетов.
-
--  `curlLogFile` — полный путь к файлу лога cURL.
-
--  `proxyHost`, `proxyPort`, `proxyUser`, `proxyPassword` — параметры прокси.
-
--  `disableSslVerification` — отключить проверку SSL-сертификата.
-
--  `privateIp` — разрешить запросы к частным IP-адресам. По умолчанию `true`, поэтому запросы к внутренним ресурсам разрешены. Если URL получен из пользовательского ввода, перед отправкой запроса вызовите `setPrivateIp(false)`, чтобы запретить доступ к частным адресам и снизить риск SSRF-атаки. Подробнее о защите читайте в статье [CSRF и SSRF](../security/csrf-ssrf.md).
-
--  `bodyLengthMax` — ограничить максимальный размер тела ответа. По умолчанию `0` — без ограничений.
-
--  `debugLevel` — уровень детализации отладки. Используйте константы `HttpDebug::*`.
-
--  `headers*`, `cookies*` — заголовки и cookies по умолчанию.
+Параметр `privateIp` по умолчанию разрешает запросы к внутренним ресурсам. Если URL получен из пользовательского ввода, перед отправкой запроса вызовите `setPrivateIp(false)`, чтобы запретить доступ к частным адресам и снизить риск SSRF-атаки. Подробнее о защите читайте в статье [CSRF и SSRF](../security/csrf-ssrf.md).
 
 Пример настройки:
 
@@ -93,7 +102,7 @@ Legacy-режим использует готовые методы: `get()`, `po
 
 Клиент автоматически добавляет недостающие заголовки: `Host`, `Connection: close`, `Accept: */*`, `Accept-Language: en` и другие. Явно указывать их необязательно.
 
-### Выполнить GET-запрос
+### Выполнить GET-запрос {#get-request}
 
 Передайте URL в метод `get()`. Метод вернет тело ответа или `false` при ошибке. После вызова получите статус, заголовки или ошибку.
 
@@ -120,40 +129,47 @@ else
 }
 ```
 
-Клиент автоматически выполняет редирект и распаковывает тело ответа при включенной опции `compress`.
+Клиент сам переходит по заголовку `Location`, пока число переходов не превысит `redirectMax`. При кодах `302` и `303` повторный запрос отправляется методом `GET`. Тело с заголовком `Content-Encoding: gzip` клиент распаковывает независимо от опции `compress`.
+
+Если метод вернул `false`, причину смотрите в `getError()`. Метод возвращает массив вида `код => сообщение`, например `['NETWORK' => '...']`. Код `REDIRECT` означает, что клиент превысил число переходов `redirectMax`, код `PRIVATE_IP` — что адрес указывает на частную сеть, код `URI_PUNICODE` — что домен не удалось преобразовать в Punycode.
+
+Статус последнего ответа возвращает `getStatus()`. Если ответа не было, метод вернет `0`. Заголовки ответа возвращает `getHeaders()`.
 
 ### Скачать файл
 
-Передайте URL файла и абсолютный путь к месту сохранения. По умолчанию используется метод GET.
+Передайте URL файла и абсолютный путь к месту сохранения. По умолчанию используется метод GET. Метод вернет `true` только при коде ответа `2xx`.
 
 ```php
 use Bitrix\Main\Web\HttpClient;
 
 $httpClient = new HttpClient();
 $httpClient->download(
-    'http://www.example.ru/robots.txt',
+    'https://www.1c-bitrix.ru/robots.txt',
     $_SERVER['DOCUMENT_ROOT'].'/upload/my.txt'
 );
 ```
 
-Метод `download()` поддерживает другие HTTP-методы и отправку данных. Например, можно скачать файл по POST-запросу с параметрами.
+Метод `download()` принимает URL, путь к файлу, HTTP-метод и тело запроса. Например, файл можно скачать POST-запросом с параметрами: `$httpClient->download($url, $path, \Bitrix\Main\Web\Http\Method::POST, ['x' => 1]);`
 
 ### Отправить данные формы
 
-Данные формы передайте в виде ассоциативного массива вторым аргументом в метод `post()`. Клиент преобразует массив в строку формата `ключ1=значение1&ключ2=значение2` и установит заголовок `Content-Type: application/x-www-form-urlencoded`.
+Данные формы передайте в виде ассоциативного массива вторым аргументом в метод `post()`. Клиент преобразует массив в строку формата `ключ1=значение1&ключ2=значение2` и установит заголовок `Content-Type: application/x-www-form-urlencoded`. Если задан параметр `charset`, клиент добавит кодировку в этот заголовок. Для других методов заголовок не устанавливается — передайте его через `setHeader()`.
+
+Заголовки из `setHeader()` и cookies из `setCookies()` клиент сохраняет и отправляет во всех следующих запросах этого объекта. Чтобы сбросить заголовки, вызовите `clearHeaders()` или создайте новый клиент.
+
+Метод `post()`, как и `get()`, возвращает тело ответа строкой или `false` при ошибке. Статус и ошибку смотрите через `getStatus()` и `getError()`, как в разделе [Выполнить GET-запрос](#get-request).
 
 ```php
 use Bitrix\Main\Web\HttpClient;
 
 $httpClient = new HttpClient();
-$response = $httpClient->post('http://www.example.ru/form', ['x' => 1, 'y' => 2]);
+$result = $httpClient->post('http://www.example.ru/form', ['x' => 1, 'y' => 2]);
+
+if ($result === false)
+{
+    var_dump($httpClient->getError());
+}
 ```
-
-{% note info "" %}
-
-Заголовки можно задать вручную с помощью метода `setHeader()`.
-
-{% endnote %}
 
 ### Отправить JSON-данные методом POST
 
@@ -164,7 +180,7 @@ use Bitrix\Main\Web\HttpClient;
 
 $httpClient = new HttpClient();
 $httpClient->setHeader('Content-Type', 'application/json');
-$response = $httpClient->post(
+$result = $httpClient->post(
     'http://www.example.ru',
     json_encode(['x' => 1])
 );
@@ -172,7 +188,7 @@ $response = $httpClient->post(
 
 ### Выполнить запрос с авторизацией по cookies
 
-Сначала выполните запрос, чтобы получить cookies. Затем передайте их в следующий запрос. Это полезно при работе с сайтами, требующими сессию.
+Сначала выполните запрос и получите cookies ответа методом `getCookies()->toArray()`. Затем передайте их в следующий запрос методом `setCookies()`. Это полезно при работе с сайтами, требующими сессию.
 
 ```php
 use Bitrix\Main\Web\HttpClient;
@@ -187,7 +203,7 @@ $cookie = $httpClient->getCookies()->toArray();
 
 $httpClient->setHeader('Content-Type', 'application/x-www-form-urlencoded');
 $httpClient->setCookies($cookie);
-$response = $httpClient->post($url2, $post);
+$result = $httpClient->post($url2, $post);
 ```
 
 ### Условное чтение тела ответа
@@ -201,7 +217,6 @@ $response = $httpClient->post($url2, $post);
 ```php
 use Bitrix\Main\Web\HttpClient;
 use Bitrix\Main\Web\Http\Response;
-use Psr\Http\Message\RequestInterface;
 
 $http = new HttpClient();
 
@@ -212,6 +227,8 @@ $http->shouldFetchBody(function (Response $response) {
 $result = $http->get('https://www.1c-bitrix.ru/');
 var_dump($result);
 ```
+
+Callback-функция получает объект ответа `\Bitrix\Main\Web\Http\Response` и исходный запрос. Если функция вернет `false`, клиент закроет соединение после заголовков, а `get()` вернет пустую строку.
 
 ## Стандарт PSR-18
 
@@ -232,7 +249,7 @@ interface ClientInterface
 
 -  [`\Bitrix\Main\Web\Uri`](../api-reference/main/web/uri/index.md) — унифицированный идентификатор ресурса,
 
--  `\Bitrix\Main\Web\Http\Request` — запрос,
+-  [`\Bitrix\Main\Web\Http\Request`](../api-reference/main/web/http/request/index.md) — запрос,
 
 -  `\Bitrix\Main\Web\Http\Response` — ответ,
 
@@ -244,7 +261,7 @@ interface ClientInterface
 
 -  `\Bitrix\Main\Web\Http\NetworkException` — сетевая ошибка, например, таймаут или недоступность хоста.
 
-Эти классы можно использовать для построения запросов любой сложности.
+Эти классы можно использовать для построения запросов любой сложности. Клиент дополняет запрос служебными заголовками так же, как в legacy-режиме, и преобразует кириллический домен в Punycode.
 
 ### Отправить POST-запрос с данными формы
 
@@ -277,7 +294,7 @@ $data = [
     'k2' => 'v2',
 ];
 
-$uri = new Uri('http://demo.local/test.php');
+$uri = new Uri('https://www.example.ru/form');
 
 $body = new Stream('php://temp', 'r+');
 $body->write(http_build_query($data, '', '&'));
@@ -300,15 +317,19 @@ catch (ClientException $e)
 
 ### Отправить файл методом POST
 
-Чтобы отправить файл на сервер, выполните четыре действия.
+Чтобы отправить файл на сервер, выполните пять действий.
 
 1. Откройте файл как ресурс с помощью `fopen()`.
 
-2. Передайте файл в теле запроса. Клиент автоматически оформит запрос в формате `multipart/form-data`. HTML-формы используют этот формат при загрузке файлов.
+2. Соберите тело запроса через `MultipartStream`. Массив данных содержит обычные поля, а для файла — элемент с ключами `resource`, `filename` и необязательным `contentType`.
 
-3. Укажите имя файла. Дополнительно можно задать MIME-тип.
+3. Укажите заголовок `Content-Type: multipart/form-data` и границу из метода `getBoundary()`.
 
-4. Закройте файловый дескриптор после создания потока. Это освобождает системные ресурсы.
+4. Создайте объект запроса и передайте его в `sendRequest()`.
+
+5. Закройте файловый дескриптор. `MultipartStream` читает ресурс при создании, поэтому закрывать файл можно до отправки.
+
+В legacy-режиме формат включается третьим аргументом метода `post()`: `$httpClient->post($url, $data, true)`. Клиент сам добавит заголовок с границей.
 
 ```php
 use Bitrix\Main\Web\HttpClient;
@@ -323,18 +344,19 @@ $http = new HttpClient([
 ]);
 
 // Открываем файл для чтения
-$res = fopen('/home/bitrix/www/photo.jpg', 'r');
+$res = fopen('/home/bitrix/www/upload/photo.jpg', 'r');
 
 $data = [
     'k1' => 'v1',
     'k2' => 'v2',
     'k3' => [
-        'resource' => $res,      // ссылка на открытый файл
-        'filename' => 'pic.jpg', // имя файла, которое увидит сервер
+        'resource' => $res,         // ссылка на открытый файл
+        'filename' => 'pic.jpg',    // имя файла, которое увидит сервер
+        'contentType' => 'image/jpeg',
     ],
 ];
 
-$uri = new Uri('http://demo.local/test.php');
+$uri = new Uri('https://postman-echo.com/post');
 
 // MultipartStream автоматически сформирует тело запроса
 $body = new MultipartStream($data);
@@ -342,7 +364,7 @@ $body = new MultipartStream($data);
 // Указываем Content-Type с boundary, который сгенерировал MultipartStream
 $headers = [
     'User-Agent' => 'bitrix',
-    'Content-type' => 'multipart/form-data; boundary=' . $body->getBoundary(),
+    'Content-Type' => 'multipart/form-data; boundary=' . $body->getBoundary(),
 ];
 
 $request = new Request(Method::POST, $uri, $headers, $body);
@@ -366,13 +388,11 @@ catch (ClientException $e)
 
 ### Обработать редиректы вручную
 
-Когда сервер отвечает кодом `301` или `302`, он указывает новый адрес в заголовке `Location`.
+Когда сервер отвечает кодом `3xx` с заголовком `Location`, он указывает новый адрес. В режиме PSR-18 клиент не переходит по нему: он возвращает ответ с кодом и заголовком `Location`.
 
-В режиме PSR-18 клиент не переходит по новому адресу. Он возвращает исходный ответ от сервера с кодом и заголовком `Location`.
+Чтобы перейти по новому адресу, проверьте наличие заголовка `Location` и отправьте новый запрос с обновленным URI. Повторяйте этот шаг, пока сервер не вернет окончательный ответ. Ограничьте число переходов, чтобы не зациклиться: сервер может возвращать редирект на тот же адрес.
 
-Чтобы перейти по новому адресу, проверьте наличие заголовка `Location` и отправьте новый запрос с обновленным URI. Повторяйте этот шаг, пока сервер не вернет окончательный ответ.
-
-Клиент автоматически преобразует кириллические домены в Punycode.
+Адрес в `Location` бывает относительным. Приведите его к абсолютному виду методом `resolveRelativeUri()`. Метод дополняет объект недостающими частями базового URI и возвращает этот же объект, поэтому вызывайте его на новом объекте `Uri`, созданном из заголовка `Location`.
 
 ```php
 use Bitrix\Main\Web\HttpClient;
@@ -383,25 +403,38 @@ use Bitrix\Main\Web\Http\ClientException;
 
 $http = new HttpClient([
     'compress' => true,
-    'disableSslVerification' => true,
 ]);
 
-$uri = new Uri('http://1с-битрикс.рф/');
+$uri = new Uri('http://1c-bitrix.ru/');
 $request = new Request(Method::GET, $uri);
+
+$redirects = 0;
+$maxRedirects = 5;
 
 try
 {
-    do
+    while (true)
     {
         $response = $http->sendRequest($request);
 
-        if ($response->hasHeader('Location'))
+        if (!$response->hasHeader('Location'))
         {
-            $location = $response->getHeader('Location')[0];
-            $request = $request->withUri(new Uri($location));
+            break;
         }
+
+        if ($redirects >= $maxRedirects)
+        {
+            throw new \RuntimeException('Слишком много редиректов');
+        }
+
+        $location = $response->getHeader('Location')[0];
+        $nextUri = (new Uri($location))->resolveRelativeUri($request->getUri());
+        $request = $request->withUri($nextUri);
+        $redirects++;
     }
-    while ($response->hasHeader('Location'));
+
+    var_dump($response->getStatusCode());
+    var_dump((string)$response->getBody());
 }
 catch (ClientException $e)
 {
@@ -419,7 +452,13 @@ catch (ClientException $e)
 
 Объект `Promise` — это внутренний инструмент Bitrix Framework. Он не связан со стандартами PSR и существует только в контексте [`HttpClient`](../api-reference/main/web/http-client/index.md). Объект поддерживает стандартный интерфейс `\Http\Promise\Promise`.
 
-### Получить ответы без контроля порядка
+Метод `sendAsyncRequest()` сразу выбрасывает исключение `\Bitrix\Main\Web\Http\RequestException`, если запрос не прошел проверку — например, при неподдерживаемой схеме URI или, если задан `privateIp => false`, при адресе в частной сети. Сетевые ошибки приходят позже, при вызове `wait()`:
+
+-  `wait()` на клиенте выбрасывает исключение первого запроса, который завершился ошибкой, и остальные ответы этого вызова уже не вернет.
+
+-  `wait()` на объекте `Promise` выбрасывает исключение только своего запроса, поэтому при обработке по одному `Promise` остальные ответы можно получить.
+
+### Получить ответы без контроля порядка {#async-any-order}
 
 Добавьте все запросы в очередь с помощью `sendAsyncRequest()`. Затем вызовите метод `wait()`. Он выполнит все запросы из очереди и вернет ответы в порядке их получения — самый быстрый ответ окажется первым.
 
@@ -436,7 +475,6 @@ $http = new HttpClient();
 
 $urls = [
     'http://www.example.ru/images/t/top1.jpg',
-    'http://1с-битрикс.рф',
     'https://www.1c-bitrix.ru/',
 ];
 
@@ -461,7 +499,7 @@ catch (ClientException $e)
 
 ### Сохранить порядок запросов с помощью объектов Promise
 
-Чтобы сохранить соответствие между исходным списком URL и результатами, сохраните объекты `Promise` в массив и обработайте их по порядку.
+Чтобы сохранить соответствие между исходным списком URL и результатами, сохраните объекты `Promise` в массив и обработайте их по порядку. Пример продолжает код из раздела [Получить ответы без контроля порядка](#async-any-order): импорты, `$http` и `$urls` определены там.
 
 Каждый вызов `wait()` на объекте `Promise` возвращает ответ того запроса, который создал этот `Promise`. В результате первый URL в списке всегда соответствует первому результату.
 
@@ -493,9 +531,13 @@ foreach ($promises as $promise)
 
 Назначьте callback-функцию, чтобы обработать ответ сразу после его получения. Для этого используйте метод `then()` объекта `Promise`.
 
-Первая callback-функция получает успешный ответ. Вторая callback-функция обрабатывает ошибку. Эту функцию можно не указывать, если обработка ошибок не требуется.
+Первая callback-функция получает успешный ответ. Если она вернет объект `ResponseInterface`, он заменит ответ этого `Promise`.
 
-Callback-функции позволяют строить цепочки обработки без блокирующих вызовов `wait()`.
+Вторая callback-функция получает исключение `\Bitrix\Main\Web\Http\ClientException`. Она должна вернуть его или другое исключение `ClientException` либо выбросить `ClientException`: результат функции станет ошибкой этого `Promise`. Если функция ничего не вернет, следующий вызов `wait()` завершится ошибкой PHP. Вторую функцию можно не указывать, если обработка ошибок не требуется.
+
+Пример продолжает код из раздела [Получить ответы без контроля порядка](#async-any-order).
+
+Метод `then()` возвращает новый объект `Promise`, который не попадает в очередь клиента. Несколько вызовов `then()` на одном объекте добавляют несколько обработчиков. Callback-функции вызываются, когда очередь обрабатывает запросы. Чтобы результат попал в вывод страницы, вызовите `$http->wait()`, как в примере.
 
 ```php
 foreach ($urls as $url)
@@ -507,26 +549,41 @@ foreach ($urls as $url)
         var_dump($promise->getRequest()->getUri()->getHost());
         var_dump($response->getStatusCode());
         return $response;
+    }, function (ClientException $exception) {
+        AddMessage2Log($exception->getMessage());
+        return $exception;
     });
 }
 
-$http->wait();
+try
+{
+    // без вызова результаты callback-функций не попадут в вывод страницы
+    $http->wait();
+}
+catch (ClientException $e)
+{
+    // ошибка уже записана в лог второй callback-функцией
+}
 ```
 
-Если не вызвать `$http->wait()` явно, очередь запросов выполнится в фоновом задании ядра. Это ускоряет отдачу страницы пользователю. Используйте такой подход, когда результаты не нужно показывать — например, при отправке уведомлений. В этом случае замените `var_dump()` на `AddMessage2Log()`.
+Если не вызвать `$http->wait()`, очередь запросов выполнится в фоновом задании ядра после отправки ответа страницы. Это ускоряет отдачу страницы пользователю. Используйте такой подход, когда результаты не нужно показывать — например, при отправке уведомлений. В этом случае пишите результат в лог через `AddMessage2Log()` вместо `var_dump()`.
 
 ## Настроить прокси
 
 Если запросы к внешним сервисам нужно отправлять через прокси-сервер, при создании клиента укажите хост и порт прокси. Для аутентификации добавьте логин и пароль.
 
 ```php
+use Bitrix\Main\Web\HttpClient;
+
 $http = new HttpClient([
     'proxyHost' => '185.135.157.89',
     'proxyPort' => '8080',
+    'proxyUser' => 'user',
+    'proxyPassword' => 'password',
 ]);
 ```
 
-Клиент поддерживает работу через HTTP и HTTPS прокси.
+Способ обращения к прокси зависит от схемы адреса.
 
 Для схемы `http://` клиент делает запрос через прокси с указанием полного URI вида:
 
@@ -544,11 +601,13 @@ CONNECT www.1c-bitrix.ru:443 HTTP/1.1
 
 ## Использовать cURL
 
-По умолчанию клиент работает через PHP-сокеты. С версии PHP 8.0 можно подключить библиотеку cURL. Она работает быстрее, особенно при множественных или асинхронных запросах.
+По умолчанию клиент работает через PHP-сокеты. Если в PHP установлено расширение cURL, включите его параметром `useCurl => true` в конструкторе или в настройках по умолчанию. Без расширения клиент продолжит работу через сокеты, даже если параметр включен.
 
-Включите cURL с помощью параметра `useCurl => true` в конструкторе или в настройках по умолчанию.
+Скорость зависит от окружения и нагрузки. При множественных и асинхронных запросах cURL может работать быстрее сокетов.
 
 ```php
+use Bitrix\Main\Web\HttpClient;
+
 $http = new HttpClient([
     'useCurl' => true,
     'curlLogFile' => '/home/bitrix/www/curl.log',
@@ -563,6 +622,8 @@ $http = new HttpClient([
 
 Событие позволяет настроить параметры клиента и изменить объект запроса. Объекты PSR-7 являются неизменяемыми (`immutable`), поэтому выполняйте изменения через методы `with*`. Они создают новую копию объекта с обновленными данными.
 
+Изменения клиента в обработчике действуют на параметры соединения текущего запроса — прокси, таймауты, проверку SSL — и сохраняются для следующих запросов этого клиента. Заголовки, которые клиент уже добавил по своим параметрам, например `Accept-Encoding`, `Proxy-Authorization` и `Content-Type`, меняйте в объекте запроса через `withHeader()` или `withoutHeader()`.
+
 {% note info "" %}
 
 Событие работает только при включенной опции `sendEvents`. По умолчанию она установлена в `true`.
@@ -573,11 +634,13 @@ $http = new HttpClient([
 
 1. Зарегистрируйте обработчик.
 
-2. Получите текущий клиент и запрос в обработчике.
+2. Получите в обработчике клиент методом `$event->getClient()` и запрос методом `$event->getRequest()`. Обработчик получает объект события `\Bitrix\Main\Web\Http\RequestEvent`.
 
 3. Создайте новый объект запроса с нужными изменениями.
 
-4. Верните его в результате события типа `\Bitrix\Main\Web\Http\RequestEventResult`.
+4. Оберните новый запрос в объект `\Bitrix\Main\Web\Http\RequestEventResult` и передайте его в `$event->addResult()`.
+
+Обработчик регистрируйте при инициализации проекта, например в файле `/bitrix/php_interface/init.php`.
 
 ```php
 \Bitrix\Main\EventManager::getInstance()->addEventHandler(
@@ -589,9 +652,12 @@ $http = new HttpClient([
 function MyOnHttpClientBuildRequest(\Bitrix\Main\Web\Http\RequestEvent $event)
 {
     $client = $event->getClient();
+    // отключить прокси для текущего и следующих запросов этого клиента
     $client->setProxy('');
 
     $request = $event->getRequest();
+    // заголовок авторизации на прокси уже в запросе — уберите его
+    $request = $request->withoutHeader('Proxy-Authorization');
     $request = $request->withHeader('MyHeader', 'MyValue');
 
     $result = new \Bitrix\Main\Web\Http\RequestEventResult($request);
@@ -599,9 +665,13 @@ function MyOnHttpClientBuildRequest(\Bitrix\Main\Web\Http\RequestEvent $event)
 }
 ```
 
-## Настроить журналирование запросов
+## Настроить журналирование запросов {#logging}
 
-Клиент поддерживает стандарт PSR-3. Рекомендуется настраивать логи в файле `.settings.php`.
+Клиент поддерживает стандарт PSR-3 и пишет сообщения в логгер с идентификатором `main.HttpClient`.
+
+Замыкание `constructor` размещайте в файле `/bitrix/.settings_extra.php`. Этот файл не перезаписывается при сохранении настроек через административную панель или API.
+
+Фабрика логгеров передает в замыкание два аргумента: обработчик `\Bitrix\Main\Web\Http\DebugInterface`, который управляет уровнем отладки, и текущий запрос `\Psr\Http\Message\RequestInterface`.
 
 {% note tip "" %}
 
@@ -611,7 +681,7 @@ function MyOnHttpClientBuildRequest(\Bitrix\Main\Web\Http\RequestEvent $event)
 
 ### Записать каждый запрос в отдельный файл
 
-Передайте в конструктор логгера объект запроса. Используйте `spl_object_hash()` для уникального имени файла.
+Используйте уникальный идентификатор в имени файла, например `uniqid()`. Так каждый запрос получит отдельный файл.
 
 ```php
 return [
@@ -620,11 +690,12 @@ return [
             'main.HttpClient' => [
                 'constructor' => function (\Bitrix\Main\Web\Http\DebugInterface $debug, \Psr\Http\Message\RequestInterface $request) {
                     $debug->setDebugLevel(\Bitrix\Main\Web\HttpDebug::ALL);
-                    return new \Bitrix\Main\Diag\FileLogger('/home/bitrix/www/httplog'. spl_object_hash($request) . '.log');
+                    return new \Bitrix\Main\Diag\FileLogger('/home/bitrix/www/httplog_' . uniqid() . '.log');
                 },
                 'level' => \Psr\Log\LogLevel::DEBUG,
             ],
         ],
+        'readonly' => true,
     ],
 ];
 ```

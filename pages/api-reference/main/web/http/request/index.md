@@ -36,7 +36,7 @@ description: Класс Bitrix\Main\Web\Http\Request описывает исхо
 
 | Метод | Особенность реализации |
 | --- | --- |
-| `__construct` | Принимает дополнительно метод HTTP и URI. Конструктор не проверяет метод HTTP и не меняет его регистр. Если в `headers` нет заголовка `Host`, а в URI есть хост, конструктор задает `Host` из хоста URI. Для схем `http` и `https` конструктор добавляет к хосту порт, если он не 80 и не 443 соответственно, например `example.com:8080` |
+| `__construct` | Принимает дополнительно метод HTTP и URI. Конструктор не проверяет метод HTTP и не меняет его регистр. Если в `headers` нет заголовка `Host`, а в URI есть хост, конструктор задает `Host` из хоста URI. Для схем `http` и `https` конструктор добавляет к хосту порт, если он не 80 и не 443 соответственно, например `example.ru:8080` |
 
 Сигнатура конструктора:
 
@@ -69,7 +69,7 @@ $body->write('{"name":"Заказ"}');
 
 $request = new Request(
     Method::POST,
-    new Uri('https://example.com:8443/api/orders/'),
+    new Uri('https://example.ru:8443/api/orders/'),
     ['Content-Type' => 'application/json'],
     $body
 );
@@ -78,7 +78,7 @@ echo $request->getMethod() . ' ' . $request->getRequestTarget() . PHP_EOL;
 echo $request->getHeaderLine('Host');
 ```
 
-Код выведет `POST /api/orders/` и `example.com:8443`. Отправить такой запрос можно методом [HttpClient::sendRequest](../../http-client/send-request.md).
+Код выведет `POST /api/orders/` и `example.ru:8443`. Отправить такой запрос можно методом [HttpClient::sendRequest](../../http-client/send-request.md).
 
 ## Смотрите также
 

@@ -41,10 +41,10 @@ use Bitrix\Main\Page\Asset;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-echo Asset::getAssetPath('/local/js/units.js?1700000000') . ' ' . Asset::getAssetPath('https://cdn.example.com/units.js?v=2');
+echo Asset::getAssetPath('/local/js/units.js?1700000000') . ' ' . Asset::getAssetPath('https://cdn.example.ru/units.js?v=2');
 ```
 
-Код выведет `/local/js/units.js https://cdn.example.com/units.js?v=2`.
+Код выведет `/local/js/units.js https://cdn.example.ru/units.js?v=2`.
 
 ## Смотрите также
 

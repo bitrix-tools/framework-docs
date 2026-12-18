@@ -40,7 +40,7 @@ public static function deleteList(array $filter)
 
 - Метод не отправляет события ORM `OnBeforeDelete`, `OnDelete` и `OnAfterDelete` и не вызывает одноименные обработчики наследника. В теле метода один вызов — `$connection->query`.
 - Метод не очищает кеш выборок класса и не удаляет значения пользовательских полей у удаленных записей.
-- Условие `WHERE` ссылается на таблицу по ее имени, а не по короткому псевдониму: `buildFilterSql` задает псевдоним базовой таблицы равным имени таблицы. Поэтому условие выглядит так: `` `cowork_access_list`.`QTY` < 5 ``.
+- Условие `WHERE` ссылается на таблицу по ее имени, а не по короткому псевдониму: `buildFilterSql` задает псевдоним базовой таблицы равным имени таблицы. Поэтому условие выглядит так: `` `demo_access_list`.`QTY` < 5 ``.
 - Пустой фильтр не удаляет все записи. Для пустого массива `buildFilterSql` возвращает пустую часть `WHERE`, и получается запрос `DELETE FROM <таблица> WHERE` — база данных отклоняет его с `SqlQueryException`.
 - Фильтр по полю связи, например `['=PARENT.CODE' => 'drop']`, тоже завершается `SqlQueryException`: условие ссылается на псевдоним присоединенной таблицы, а запрос `DELETE` ее не присоединяет. Записи при этом остаются на месте.
 
@@ -58,11 +58,11 @@ use Bitrix\Main\ORM\Fields\StringField;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-class CoworkAccessListTable extends DataManager
+class DemoAccessListTable extends DataManager
 {
     public static function getTableName()
     {
-        return 'cowork_access_list';
+        return 'demo_access_list';
     }
 
     public static function getMap()
@@ -75,18 +75,18 @@ class CoworkAccessListTable extends DataManager
     }
 }
 
-CoworkAccessListTable::getEntity()->createDbTable();
+DemoAccessListTable::getEntity()->createDbTable();
 
 try
 {
     foreach (['g' => 1, 'kg' => 4, 'lb' => 12, 'oz' => 30] as $code => $qty)
     {
-        CoworkAccessListTable::add(['CODE' => $code, 'QTY' => $qty]);
+        DemoAccessListTable::add(['CODE' => $code, 'QTY' => $qty]);
     }
 
-    CoworkAccessListTable::deleteList(['<QTY' => 5]);
+    DemoAccessListTable::deleteList(['<QTY' => 5]);
 
-    $rows = CoworkAccessListTable::getList([
+    $rows = DemoAccessListTable::getList([
         'select' => ['CODE'],
         'order' => ['CODE' => 'ASC'],
     ])->fetchAll();
@@ -94,7 +94,7 @@ try
 
     try
     {
-        CoworkAccessListTable::deleteList([]);
+        DemoAccessListTable::deleteList([]);
     }
     catch (SqlQueryException $e)
     {
@@ -103,7 +103,7 @@ try
 }
 finally
 {
-    Application::getConnection()->dropTable(CoworkAccessListTable::getTableName());
+    Application::getConnection()->dropTable(DemoAccessListTable::getTableName());
 }
 ```
 
@@ -129,11 +129,11 @@ use Bitrix\Main\ORM\Query\Join;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-class CoworkListGroupTable extends DataManager
+class DemoListGroupTable extends DataManager
 {
     public static function getTableName()
     {
-        return 'cowork_access_list_group';
+        return 'demo_access_list_group';
     }
 
     public static function getMap()
@@ -145,11 +145,11 @@ class CoworkListGroupTable extends DataManager
     }
 }
 
-class CoworkListItemTable extends AccessDataManager
+class DemoListItemTable extends AccessDataManager
 {
     public static function getTableName()
     {
-        return 'cowork_access_list_item';
+        return 'demo_access_list_item';
     }
 
     public static function getMap()
@@ -157,26 +157,26 @@ class CoworkListItemTable extends AccessDataManager
         return [
             (new IntegerField('ID'))->configurePrimary()->configureAutocomplete(),
             new IntegerField('GROUP_ID'),
-            (new Reference('GROUP', CoworkListGroupTable::class, Join::on('this.GROUP_ID', 'ref.ID'))),
+            (new Reference('GROUP', DemoListGroupTable::class, Join::on('this.GROUP_ID', 'ref.ID'))),
         ];
     }
 }
 
-CoworkListGroupTable::getEntity()->createDbTable();
-CoworkListItemTable::getEntity()->createDbTable();
+DemoListGroupTable::getEntity()->createDbTable();
+DemoListItemTable::getEntity()->createDbTable();
 
 try
 {
-    CoworkListGroupTable::add(['CODE' => 'keep']);
-    CoworkListGroupTable::add(['CODE' => 'drop']);
-    CoworkListItemTable::add(['GROUP_ID' => 1]);
-    CoworkListItemTable::add(['GROUP_ID' => 2]);
+    DemoListGroupTable::add(['CODE' => 'keep']);
+    DemoListGroupTable::add(['CODE' => 'drop']);
+    DemoListItemTable::add(['GROUP_ID' => 1]);
+    DemoListItemTable::add(['GROUP_ID' => 2]);
 
-    echo 'before: ' . CoworkListItemTable::getCount() . "\n";
+    echo 'before: ' . DemoListItemTable::getCount() . "\n";
 
     try
     {
-        CoworkListItemTable::deleteList(['=GROUP.CODE' => 'drop']);
+        DemoListItemTable::deleteList(['=GROUP.CODE' => 'drop']);
         echo "deleted\n";
     }
     catch (SqlQueryException $e)
@@ -184,12 +184,12 @@ try
         echo 'exception: ' . $e->getMessage() . "\n";
     }
 
-    echo 'after: ' . CoworkListItemTable::getCount() . "\n";
+    echo 'after: ' . DemoListItemTable::getCount() . "\n";
 }
 finally
 {
-    Application::getConnection()->dropTable(CoworkListItemTable::getTableName());
-    Application::getConnection()->dropTable(CoworkListGroupTable::getTableName());
+    Application::getConnection()->dropTable(DemoListItemTable::getTableName());
+    Application::getConnection()->dropTable(DemoListGroupTable::getTableName());
 }
 ```
 
@@ -197,7 +197,7 @@ finally
 
 ```text
 before: 2
-exception: Mysql query error: (1054) Unknown column 'cowork_access_list_item_group.CODE' in 'where clause'
+exception: Mysql query error: (1054) Unknown column 'demo_access_list_item_group.CODE' in 'where clause'
 after: 2
 ```
 

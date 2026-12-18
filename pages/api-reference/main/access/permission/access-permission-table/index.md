@@ -52,7 +52,7 @@ description: Абстрактный класс Bitrix\Main\Access\Permission\Acc
 
 | Класс | Модуль | Отличия от базового класса |
 | --- | --- | --- |
-| `Bitrix\Main\UserField\Access\Permission\UserFieldPermissionTable` | `main` | Поля `ENTITY_TYPE_ID`, `USER_FIELD_ID` и `ACCESS_CODE` вместо `ROLE_ID`, свои `validateRow` и `updateChildPermission`, собственные методы `getUserFieldsAccessCodes` и `saveEntityConfiguration` |
+| [Bitrix\Main\UserField\Access\Permission\UserFieldPermissionTable](../../../user-field/access/permission/user-field-permission-table/index.md) | `main` | Поля `ENTITY_TYPE_ID`, `USER_FIELD_ID` и `ACCESS_CODE` вместо `ROLE_ID`, свои [validateRow](../../../user-field/access/permission/user-field-permission-table/validate-row.md) и `updateChildPermission`, собственные методы [getUserFieldsAccessCodes](../../../user-field/access/permission/user-field-permission-table/get-user-fields-access-codes.md) и [saveEntityConfiguration](../../../user-field/access/permission/user-field-permission-table/save-entity-configuration.md) |
 | `Bitrix\Tasks\Access\Permission\TasksPermissionTable` | `tasks` | — |
 | `Bitrix\Tasks\Access\Permission\TasksProjectPermissionTable` | `tasks` | Дополнительное поле `GROUP_ID`, свои `validateRow` и `updateChildPermission` |
 | `Bitrix\Tasks\Access\Permission\TasksTemplatePermissionTable` | `tasks` | Поля `TEMPLATE_ID` и `ACCESS_CODE` вместо `ROLE_ID`, свои `validateRow` и `updateChildPermission` |

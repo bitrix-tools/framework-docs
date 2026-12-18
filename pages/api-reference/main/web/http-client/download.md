@@ -52,7 +52,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 $path = $_SERVER['DOCUMENT_ROOT'] . '/upload/tmp/units/example.html';
 
 $client = new HttpClient();
-$saved = $client->download('https://example.org/', $path);
+$saved = $client->download('https://www.bitrix24.ru/', $path);
 
 echo ($saved && filesize($path) > 0 ? 'saved' : 'not saved');
 

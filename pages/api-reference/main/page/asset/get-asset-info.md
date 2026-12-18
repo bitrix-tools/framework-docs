@@ -51,7 +51,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $asset = Asset::getInstance();
 $asset->startTarget('units', AssetMode::COMPOSITE);
-$asset->addCss('https://cdn.example.com/units.css');
+$asset->addCss('https://cdn.example.ru/units.css');
 $asset->addString('<meta name="unit" content="kg">', false, 'AFTER_JS', AssetMode::COMPOSITE);
 $asset->stopTarget();
 $asset->getCss();

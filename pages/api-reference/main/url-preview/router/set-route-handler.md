@@ -24,7 +24,7 @@ public static function setRouteHandler($route, $handlerModule, $handlerClass, ar
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | route\* | `string` | Задает шаблон адреса. Параметры адреса заключают в символы `#`, например `/units/#unitCode#/` |
-| handlerModule\* | `string` | Задает код модуля обработчика. Перед вызовом обработчика `UrlPreview` подключает этот модуль |
+| handlerModule\* | `string` | Задает код модуля обработчика. Перед вызовом обработчика [UrlPreview](../url-preview/index.md) подключает этот модуль |
 | handlerClass\* | `string` | Задает имя класса обработчика |
 | handlerParameters\* | `array` | Задает параметры для методов обработчика. Метод `dispatch` заменяет значение со знаком `$` в начале, например `'$unitCode'`, значением параметра адреса с таким именем. Ключ `allowSlashes` со значением `Y` разрешает символ `/` в значениях параметров адреса |
 

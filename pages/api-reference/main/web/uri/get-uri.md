@@ -25,9 +25,9 @@ public function getUri()
 
 ## Особенности
 
-Метод не выводит стандартный порт схемы — 80 для `http`, 443 для `https` и 21 для `ftp`. Любой другой заданный порт метод выводит для любой схемы. Например, `ftp://example.com:2121/` останется `ftp://example.com:2121/`, а `ftp://example.com:21/` станет `ftp://example.com/`.
+Метод не выводит стандартный порт схемы — 80 для `http`, 443 для `https` и 21 для `ftp`. Любой другой заданный порт метод выводит для любой схемы. Например, `ftp://example.ru:2121/` останется `ftp://example.ru:2121/`, а `ftp://example.ru:21/` станет `ftp://example.ru/`.
 
-До версии 26.1200.0 метод выводил порт только для схем `http` и `https`. Для других схем порт в строку не попадал, и `ftp://example.com:2121/` становился `ftp://example.com/`.
+До версии 26.1200.0 метод выводил порт только для схем `http` и `https`. Для других схем порт в строку не попадал, и `ftp://example.ru:2121/` становился `ftp://example.ru/`.
 
 ## Примеры
 
@@ -39,13 +39,13 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://example.com:443/units/?page=2#top');
+$uri = new Uri('https://example.ru:443/units/?page=2#top');
 $uri->addParams(['page' => 3]);
 
 echo $uri->getUri();
 ```
 
-Код выведет `https://example.com/units/?page=3#top`.
+Код выведет `https://example.ru/units/?page=3#top`.
 
 ## Смотрите также
 

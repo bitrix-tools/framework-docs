@@ -1,0 +1,45 @@
+title: UrlPreview
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить метаданные по адресу
+    href: get-metadata-by-url.md
+  - name: Показать предпросмотр
+    href: show-view.md
+  - name: Показать форму правки
+    href: show-edit.md
+  - name: Проверить наличие метаданных
+    href: is-url-cached.md
+  - name: Получить метаданные и HTML по адресу
+    href: get-metadata-and-html-by-url.md
+  - name: Получить метаданные и HTML по идентификаторам
+    href: get-metadata-and-html-by-ids.md
+  - name: Получить метаданные по идентификаторам
+    href: get-metadata-by-ids.md
+  - name: Зарезервировать запись для адреса
+    href: reserve-id-for-url.md
+  - name: Разобрать временную запись
+    href: resolve-temporary-metadata.md
+  - name: Построить предпросмотр внутренней страницы
+    href: get-dynamic-preview.md
+  - name: Получить вложение для сообщения
+    href: get-im-attach.md
+  - name: Получить данные богатой ссылки
+    href: get-im-rich.md
+  - name: Проверить доступ к внутренней странице
+    href: check-dynamic-preview-access.md
+  - name: Задать картинку записи
+    href: set-metadata-image.md
+  - name: Проверить предпросмотр
+    href: is-enabled.md
+  - name: Подписать значение
+    href: sign.md
+  - name: Получить текущего пользователя
+    href: get-current-user-id.md
+  - name: Проверить доверенный хост
+    href: is-host-trusted.md
+  - name: Загрузить метаданные видео
+    href: fetch-video-metadata.md
+  - name: Получить адрес рамки проигрывателя
+    href: get-inner-frame-url.md

@@ -1,0 +1,29 @@
+title: UserFieldAccess
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект доступа
+    href: get-instance.md
+  - name: Сменить пользователя
+    href: set-user-id.md
+  - name: Получить пользователя
+    href: get-user-id.md
+  - name: Получить запрещенные типы полей
+    href: get-restricted-types.md
+  - name: Получить запрещенные типы для объекта
+    href: get-restricted-types-for-entity.md
+  - name: Получить настройки нового поля
+    href: get-default-settings.md
+  - name: Проверить фильтр на доступ
+    href: can-read-with-filter.md
+  - name: Подготовить фильтр прав
+    href: prepare-filter.md
+  - name: Проверить чтение поля
+    href: can-read.md
+  - name: Проверить создание поля
+    href: can-add.md
+  - name: Проверить изменение поля
+    href: can-update.md
+  - name: Проверить удаление поля
+    href: can-delete.md

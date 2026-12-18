@@ -47,10 +47,10 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $converter = Converter::getXmlConverter();
 
-echo '<loc>' . $converter->encode('https://example.com/catalog/?unit=kg&page=2') . '</loc>';
+echo '<loc>' . $converter->encode('https://example.ru/catalog/?unit=kg&page=2') . '</loc>';
 ```
 
-Код выведет `<loc>https://example.com/catalog/?unit=kg&amp;page=2</loc>`.
+Код выведет `<loc>https://example.ru/catalog/?unit=kg&amp;page=2</loc>`.
 
 ## Смотрите также
 

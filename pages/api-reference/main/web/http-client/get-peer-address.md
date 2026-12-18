@@ -36,7 +36,7 @@ use Bitrix\Main\Web\HttpClient;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $client = new HttpClient(['privateIp' => false]);
-$client->get('https://example.org/');
+$client->get('https://www.bitrix24.ru/');
 $ip = $client->getPeerAddress();
 
 echo (filter_var($ip, FILTER_VALIDATE_IP) ? 'ip received' : 'no ip');

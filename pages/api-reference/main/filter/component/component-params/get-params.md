@@ -58,12 +58,12 @@ use Bitrix\Main\Filter\Factory;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$filter = Factory::createEntityFilter('USER', ['ID' => 'cowork_users']);
+$filter = Factory::createEntityFilter('USER', ['ID' => 'demo_users']);
 $componentParams = new ComponentParams($filter);
 
 $defaults = $componentParams->getParams();
 $params = $componentParams->getParams([
-    'GRID_ID' => 'cowork_users_grid',
+    'GRID_ID' => 'demo_users_grid',
     'THEME' => 'BORDER',
 ]);
 
@@ -78,8 +78,8 @@ echo 'THEME переданный: ' . $params['THEME'] . PHP_EOL;
 
 ```text
 Ключи: GRID_ID, THEME, FILTER_ID, FILTER, FILTER_PRESETS, ENABLE_LABEL, CONFIG
-FILTER_ID: cowork_users
-GRID_ID: cowork_users_grid
+FILTER_ID: demo_users
+GRID_ID: demo_users_grid
 THEME по умолчанию: LIGHT
 THEME переданный: BORDER
 ```

@@ -52,25 +52,25 @@ use Bitrix\Main\Filter\EntitySettings;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-final class CoworkEntitySettings extends EntitySettings
+final class DemoEntitySettings extends EntitySettings
 {
     public function getEntityTypeName()
     {
-        return 'COWORK_ENTITY';
+        return 'DEMO_ENTITY';
     }
 
     public function getUserFieldEntityID()
     {
-        return 'COWORK_ENTITY';
+        return 'DEMO_ENTITY';
     }
 }
 
-$settings = new CoworkEntitySettings(['ID' => 'cowork_demo']);
+$settings = new DemoEntitySettings(['ID' => 'demo_unit']);
 
 echo $settings->getEntityTypeName();
 ```
 
-Код выведет `COWORK_ENTITY`.
+Код выведет `DEMO_ENTITY`.
 
 ## Смотрите также
 

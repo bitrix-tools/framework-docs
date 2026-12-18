@@ -33,7 +33,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('HTTPS://example.com/units/');
+$uri = new Uri('HTTPS://example.ru/units/');
 
 echo ($uri->getScheme() === 'https' ? 'secure' : 'insecure');
 ```

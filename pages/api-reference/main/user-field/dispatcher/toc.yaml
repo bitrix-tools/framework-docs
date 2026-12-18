@@ -1,0 +1,35 @@
+title: Dispatcher
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить общий объект
+    href: instance.md
+  - name: Создать отдельный объект
+    href: construct.md
+  - name: Задать язык подписей полей
+    href: set-language.md
+  - name: Создать пользовательское поле
+    href: create-field.md
+  - name: Изменить пользовательское поле
+    href: edit-field.md
+  - name: Удалить пользовательское поле
+    href: delete-field.md
+  - name: Добавить поле к проверке значений
+    href: validate-field.md
+  - name: Добавить поле к обработке
+    href: add-field.md
+  - name: Получить результат обработки полей
+    href: get-result.md
+  - name: Задать объект вывода
+    href: set-view.md
+  - name: Получить объект вывода
+    href: get-view.md
+  - name: Получить менеджер подписей
+    href: get-signature-manager.md
+  - name: Задать менеджер подписей
+    href: set-signature-manager.md
+  - name: Получить подпись данных поля
+    href: get-signature.md
+  - name: Получить подпись запроса на изменение поля
+    href: get-create-signature.md

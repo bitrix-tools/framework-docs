@@ -32,7 +32,7 @@ use Bitrix\Main\Web\HttpClient;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $client = new HttpClient();
-$client->get('https://example.org/');
+$client->get('https://www.bitrix24.ru/');
 
 echo strtolower(trim($client->getCharset() ?? 'none', '"'));
 ```

@@ -33,12 +33,12 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://Example.COM:8443/units/');
+$uri = new Uri('https://Example.RU:8443/units/');
 
-echo $uri->getHost() . ' ' . ($uri->getHost() === 'example.com' ? 'own' : 'external');
+echo $uri->getHost() . ' ' . ($uri->getHost() === 'example.ru' ? 'own' : 'external');
 ```
 
-Код выведет `example.com own`.
+Код выведет `example.ru own`.
 
 ## Смотрите также
 

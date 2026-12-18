@@ -46,7 +46,7 @@ use Bitrix\Main\Web\HttpClient;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $client = new HttpClient();
-$headers = $client->head('https://example.org/');
+$headers = $client->head('https://www.bitrix24.ru/');
 
 echo ($headers !== false ? $headers->getContentType() : 'request failed');
 ```

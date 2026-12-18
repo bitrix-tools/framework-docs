@@ -13,7 +13,7 @@ description: Метод BaseType::renderField выводит пользоват�
 
 Остальные методы `render*` подставляют режим сами, а `renderField` берет его из ключа `mode`. Используйте метод, если выводите поле шаблоном со своим именем.
 
-Ядро вызывает метод через `$USER_FIELD_MANAGER->renderField` и через класс `Bitrix\Main\UserField\Renderer`.
+Ядро вызывает метод через `$USER_FIELD_MANAGER->renderField` и через класс [Bitrix\Main\UserField\Renderer](../../renderer/index.md).
 
 Сигнатура метода в классе `Bitrix\Main\UserField\Types\BaseType`:
 

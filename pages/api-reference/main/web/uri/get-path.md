@@ -33,7 +33,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$path = (new Uri('https://example.com/units/list.php?page=2'))->getPath();
+$path = (new Uri('https://example.ru/units/list.php?page=2'))->getPath();
 
 echo $path . ' ' . (str_starts_with($path, '/units/') ? 'units' : 'other');
 ```

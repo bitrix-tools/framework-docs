@@ -32,7 +32,7 @@ public function getUserFieldEntityID()
 
 ## Примеры
 
-**Пример.** Настройки задают идентификатор объекта `COWORK_DEMO`, провайдер возвращает его:
+**Пример.** Настройки задают идентификатор объекта `DEMO_UNIT`, провайдер возвращает его:
 
 ```php
 <?php
@@ -45,17 +45,17 @@ final class DemoUnitEntitySettings extends EntitySettings
 {
     public function __construct()
     {
-        parent::__construct(['ID' => 'cowork_demo_filter']);
+        parent::__construct(['ID' => 'demo_unit_filter']);
     }
 
     public function getEntityTypeName()
     {
-        return 'COWORK_DEMO';
+        return 'DEMO_UNIT';
     }
 
     public function getUserFieldEntityID()
     {
-        return 'COWORK_DEMO';
+        return 'DEMO_UNIT';
     }
 }
 
@@ -67,7 +67,7 @@ echo $provider->getUserFieldEntityID(), PHP_EOL;
 Код выведет:
 
 ```text
-COWORK_DEMO
+DEMO_UNIT
 ```
 
 ## Смотрите также

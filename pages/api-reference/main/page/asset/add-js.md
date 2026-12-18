@@ -51,9 +51,9 @@ use Bitrix\Main\Page\Asset;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $asset = Asset::getInstance();
-$asset->addJs('https://cdn.example.com/units.js?v=2');
+$asset->addJs('https://cdn.example.ru/units.js?v=2');
 
-var_dump(str_contains($asset->getJs(), '<script src="https://cdn.example.com/units.js?v=2"></script>'));
+var_dump(str_contains($asset->getJs(), '<script src="https://cdn.example.ru/units.js?v=2"></script>'));
 ```
 
 Код выведет `bool(true)`.

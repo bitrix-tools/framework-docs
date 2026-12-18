@@ -11,7 +11,7 @@ description: Метод Uri::getUser возвращает имя пользов�
 
 {% endnote %}
 
-Метод `Uri::getUser` возвращает имя пользователя из адреса вида `https://user:password@example.com/`.
+Метод `Uri::getUser` возвращает имя пользователя из адреса вида `https://user:password@example.ru/`.
 
 Сигнатура метода в классе `Bitrix\Main\Web\Uri`:
 
@@ -33,7 +33,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://api%20user:secret@example.com/');
+$uri = new Uri('https://api%20user:secret@example.ru/');
 
 echo $uri->getUser() . ' ' . rawurldecode($uri->getUser());
 ```

@@ -50,7 +50,7 @@ $path = $_SERVER['DOCUMENT_ROOT'] . '/upload/tmp/units/page.html';
 
 $client = new HttpClient();
 
-if ($client->get('https://example.org/') !== false && $client->getContentType() === 'text/html')
+if ($client->get('https://www.bitrix24.ru/') !== false && $client->getContentType() === 'text/html')
 {
     $client->saveFile($path);
     echo (filesize($path) > 0 ? 'saved' : 'empty');

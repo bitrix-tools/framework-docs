@@ -33,7 +33,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://example.com/units/?page=2#top');
+$uri = new Uri('https://example.ru/units/?page=2#top');
 
 echo $uri->getLocator() . "\n" . $uri->getUri();
 ```
@@ -41,8 +41,8 @@ echo $uri->getLocator() . "\n" . $uri->getUri();
 Код выведет:
 
 ```text
-https://example.com/units/?page=2
-https://example.com/units/?page=2#top
+https://example.ru/units/?page=2
+https://example.ru/units/?page=2#top
 ```
 
 ## Смотрите также

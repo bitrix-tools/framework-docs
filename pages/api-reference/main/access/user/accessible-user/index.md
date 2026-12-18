@@ -40,7 +40,7 @@ description: Интерфейс Bitrix\Main\Access\User\AccessibleUser опис�
 | --- | --- | --- |
 | [UserModel](../user-model/index.md) | `main` | Нет. Абстрактный класс: реализует все методы, кроме `getRoles` и `getPermission`, их реализует наследник |
 
-Интерфейс `Bitrix\Main\UserField\Access\UserAccessibleInterface` для пользовательских полей расширяет `AccessibleUser`. Он добавляет в метод `getPermission` необязательный параметр `int $groupId = 0`. Модель пользовательских полей `Bitrix\Main\UserField\Access\Model\UserModel` называет этот параметр `$userFieldId` и передает в нем идентификатор пользовательского поля.
+Интерфейс [Bitrix\Main\UserField\Access\UserAccessibleInterface](../../../user-field/access/user-accessible-interface/index.md) для пользовательских полей расширяет `AccessibleUser`. Он добавляет в метод `getPermission` необязательный параметр `int $groupId = 0`. Модель пользовательских полей `Bitrix\Main\UserField\Access\Model\UserModel` называет этот параметр `$userFieldId` и передает в нем идентификатор пользовательского поля.
 
 ## Как принимать пользователя в своем коде
 

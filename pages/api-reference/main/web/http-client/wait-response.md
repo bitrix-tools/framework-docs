@@ -50,7 +50,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $client = new HttpClient();
 $client->waitResponse(false);
-$result = $client->get('https://example.org/');
+$result = $client->get('https://www.bitrix24.ru/');
 
 var_export([$result, $client->getStatus()]);
 ```

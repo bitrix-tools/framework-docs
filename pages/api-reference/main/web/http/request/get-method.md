@@ -37,7 +37,7 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$request = new Request(Method::POST, new Uri('https://example.com/api/orders/'));
+$request = new Request(Method::POST, new Uri('https://example.ru/api/orders/'));
 
 echo $request->getMethod();
 ```

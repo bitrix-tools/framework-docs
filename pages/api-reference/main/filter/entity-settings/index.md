@@ -53,40 +53,40 @@ use Bitrix\Main\Filter\EntitySettings;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-final class CoworkDemoSettings extends EntitySettings
+final class DemoUnitSettings extends EntitySettings
 {
     const FLAG_COLOR = 1;
     const FLAG_SIZE = 2;
 
     public function getEntityTypeName()
     {
-        return 'COWORK_DEMO';
+        return 'DEMO_UNIT';
     }
 
     public function getUserFieldEntityID()
     {
-        return 'COWORK_DEMO';
+        return 'DEMO_UNIT';
     }
 }
 
-$settings = new CoworkDemoSettings([
-    'ID' => 'cowork_demo',
-    'flags' => CoworkDemoSettings::FLAG_COLOR | CoworkDemoSettings::FLAG_SIZE,
+$settings = new DemoUnitSettings([
+    'ID' => 'demo_unit',
+    'flags' => DemoUnitSettings::FLAG_COLOR | DemoUnitSettings::FLAG_SIZE,
 ]);
 
 echo $settings->getEntityTypeName(), ' ', $settings->getUserFieldEntityID(), PHP_EOL;
 var_export([
     'zero' => $settings->checkFlag(0),
-    'color' => $settings->checkFlag(CoworkDemoSettings::FLAG_COLOR),
-    'all' => $settings->checkFlag(CoworkDemoSettings::FLAG_COLOR | CoworkDemoSettings::FLAG_SIZE),
-    'missing' => $settings->checkFlag(CoworkDemoSettings::FLAG_COLOR | 4),
+    'color' => $settings->checkFlag(DemoUnitSettings::FLAG_COLOR),
+    'all' => $settings->checkFlag(DemoUnitSettings::FLAG_COLOR | DemoUnitSettings::FLAG_SIZE),
+    'missing' => $settings->checkFlag(DemoUnitSettings::FLAG_COLOR | 4),
 ]);
 ```
 
 Код выведет:
 
 ```text
-COWORK_DEMO COWORK_DEMO
+DEMO_UNIT DEMO_UNIT
 array (
   'zero' => true,
   'color' => true,
@@ -104,7 +104,7 @@ use Bitrix\Main\Filter\UserSettings;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $settings = new UserSettings([
-    'ID' => 'cowork_user_filter',
+    'ID' => 'demo_user_filter',
     'WHITE_LIST' => [1, 2],
 ]);
 
@@ -118,7 +118,7 @@ echo $settings->getID(), PHP_EOL;
 ```text
 USER
 USER
-cowork_user_filter
+demo_user_filter
 ```
 
 ## Смотрите также

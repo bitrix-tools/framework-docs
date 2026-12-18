@@ -39,12 +39,12 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://example.com/units/?page=2');
+$uri = new Uri('https://example.ru/units/?page=2');
 
-echo $uri->withHost('Mirror.Example.COM')->getUri();
+echo $uri->withHost('Mirror.Example.RU')->getUri();
 ```
 
-Код выведет `https://mirror.example.com/units/?page=2`.
+Код выведет `https://mirror.example.ru/units/?page=2`.
 
 ## Смотрите также
 

@@ -43,13 +43,13 @@ use Bitrix\Main\Web\Uri;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$uri = new Uri('https://example.com/units/list.php?sort=name');
+$uri = new Uri('https://example.ru/units/list.php?sort=name');
 $uri->setPath('/units/export.php');
 
 echo $uri->getUri();
 ```
 
-Код выведет `https://example.com/units/export.php?sort=name`.
+Код выведет `https://example.ru/units/export.php?sort=name`.
 
 ## Смотрите также
 

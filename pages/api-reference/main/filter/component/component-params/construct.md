@@ -40,14 +40,14 @@ use Bitrix\Main\Filter\Factory;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$filter = Factory::createEntityFilter('USER', ['ID' => 'cowork_users']);
+$filter = Factory::createEntityFilter('USER', ['ID' => 'demo_users']);
 $componentParams = new ComponentParams($filter);
 $params = $componentParams->getParams();
 
 echo $params['FILTER_ID'];
 ```
 
-Код выведет `cowork_users`.
+Код выведет `demo_users`.
 
 ## Смотрите также
 

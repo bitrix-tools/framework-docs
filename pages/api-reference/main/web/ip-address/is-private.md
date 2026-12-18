@@ -46,7 +46,7 @@ use Bitrix\Main\Web\IpAddress;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-foreach (['8.8.8.8', '192.168.1.1', '100.64.0.1', 'example.com'] as $address)
+foreach (['8.8.8.8', '192.168.1.1', '100.64.0.1', 'example.ru'] as $address)
 {
     $ip = new IpAddress($address);
     echo $address . ' ' . var_export($ip->isPrivate(), true) . PHP_EOL;
@@ -59,7 +59,7 @@ foreach (['8.8.8.8', '192.168.1.1', '100.64.0.1', 'example.com'] as $address)
 8.8.8.8 false
 192.168.1.1 true
 100.64.0.1 true
-example.com true
+example.ru true
 ```
 
 В версиях main до 26.1200.0 для `100.64.0.1` код выведет `false`.

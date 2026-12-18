@@ -43,7 +43,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $request = new HttpRequest(
     new Server([
-        'HTTP_HOST' => 'example.org',
+        'HTTP_HOST' => 'example.ru',
         'HTTP_X_UNIT' => 'kg',
         'CONTENT_TYPE' => 'application/json; charset=UTF-8',
         'REQUEST_METHOD' => 'POST',
@@ -65,7 +65,7 @@ echo $request->getHeaders()->getContentType();
 Код выведет:
 
 ```text
-host: example.org
+host: example.ru
 x-unit: kg
 content-type: application/json; charset=UTF-8
 application/json

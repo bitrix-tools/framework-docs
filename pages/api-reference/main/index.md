@@ -237,6 +237,14 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Options](ui/filter/options/index.md) | `Bitrix\Main\UI\Filter` | Читает значения фильтра `main.ui.filter`, хранит пресеты и сохраняет настройки фильтра |
 | [ItemAttributes](ui/viewer/item-attributes/index.md) | `Bitrix\Main\UI\Viewer` | Готовит атрибуты ссылки, которая открывает файл в просмотрщике |
 | [Router](url-preview/router/index.md) | `Bitrix\Main\UrlPreview` | Регистрирует обработчики предпросмотра внутренних ссылок и находит обработчик по адресу |
+| [UrlMetadataTable](url-preview/url-metadata-table/index.md) | `Bitrix\Main\UrlPreview` | Хранит метаданные предпросмотра ссылок и находит запись по адресу |
+| [UrlPreview](url-preview/url-preview/index.md) | `Bitrix\Main\UrlPreview` | Получает метаданные внешних страниц и строит предпросмотр внутренних страниц сайта |
+| [Dispatcher](user-field/dispatcher/index.md) | `Bitrix\Main\UserField` | Обрабатывает запросы интерфейса к пользовательским полям: создает, меняет, удаляет и проверяет поля, возвращает их HTML и ресурсы |
+| [HtmlBuilder](user-field/html-builder/index.md) | `Bitrix\Main\UserField` | Собирает разметку значения поля в шаблонах компонентов `main.field.*`: обертки, разделители, кнопки добавления строки, атрибуты тегов |
+| [Renderer](user-field/renderer/index.md) | `Bitrix\Main\UserField` | Выводит пользовательское поле в режиме, заданном параметром `mode` |
+| [UserFieldAccess](user-field/user-field-access/index.md) | `Bitrix\Main\UserField` | Проверяет, с какими пользовательскими полями работает пользователь, и готовит фильтр по доступным объектам |
+| [UserAccessibleInterface](user-field/access/user-accessible-interface/index.md) | `Bitrix\Main\UserField\Access` | Описывает пользователя, для которого проверяют права на пользовательские поля |
+| [UserFieldPermissionTable](user-field/access/permission/user-field-permission-table/index.md) | `Bitrix\Main\UserField\Access\Permission` | Хранит права на пользовательские поля по кодам доступа |
 | [BaseType](user-field/types/base-type/index.md) | `Bitrix\Main\UserField\Types` | Служит базовым классом типа пользовательского поля |
 | [ValidationService](validation/validation-service/index.md) | `Bitrix\Main\Validation` | Проверяет объекты и параметры функций по атрибутам валидации |
 | [ValidationError](validation/validation-error/index.md) | `Bitrix\Main\Validation` | Хранит ошибку проверки данных: сообщение, код с путем к свойству и валидатор |

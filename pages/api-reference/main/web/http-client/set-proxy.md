@@ -51,7 +51,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $client = new HttpClient(['socketTimeout' => 5]);
 $client->setProxy('proxy.invalid', 3128, 'units', 'secret');
-$result = $client->get('https://example.org/');
+$result = $client->get('https://example.ru/');
 
 echo var_export($result, true) . ' ' . implode(',', array_keys($client->getError()));
 ```

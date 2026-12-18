@@ -48,12 +48,12 @@ use Bitrix\Main\Page\AssetLocation;
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 $asset = Asset::getInstance();
-$asset->addString('<link rel="preconnect" href="https://cdn.example.com">', false, AssetLocation::BEFORE_CSS);
+$asset->addString('<link rel="preconnect" href="https://cdn.example.ru">', false, AssetLocation::BEFORE_CSS);
 
 echo trim($asset->getStrings(AssetLocation::BEFORE_CSS));
 ```
 
-Код выведет `<link rel="preconnect" href="https://cdn.example.com">`.
+Код выведет `<link rel="preconnect" href="https://cdn.example.ru">`.
 
 ## Смотрите также
 
