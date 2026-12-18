@@ -1,0 +1,13 @@
+title: Ini
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить логическое значение директивы
+    href: get-bool.md
+  - name: Получить числовое значение директивы
+    href: get-int.md
+  - name: Перевести размер в число
+    href: unformat-int.md
+  - name: Поднять предел pcre.backtrack_limit
+    href: adjust-pcre-backtrack-limit.md

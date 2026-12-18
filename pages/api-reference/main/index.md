@@ -61,8 +61,13 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Method](authentication/method/index.md) | `Bitrix\Main\Authentication` | Перечисляет способы входа пользователя |
 | [ShortCode](authentication/short-code/index.md) | `Bitrix\Main\Authentication` | Создает и проверяет шестизначный код для входа по почте |
 | [AbstractCommand](command/abstract-command/index.md) | `Bitrix\Main\Command` | Служит базовым классом команды: проверяет данные, выполняет действие и возвращает результат |
+| [CommandInterface](command/command-interface/index.md) | `Bitrix\Main\Command` | Задает контракт команды с одним методом `run`, который выполняет команду и возвращает результат |
 | [Configuration](config/configuration/index.md) | `Bitrix\Main\Config` | Читает и меняет секции конфигурационных PHP-файлов |
+| [Ini](config/ini/index.md) | `Bitrix\Main\Config` | Читает директивы `php.ini` как логическое значение или число и поднимает предел `pcre.backtrack_limit` |
 | [Option](config/option/index.md) | `Bitrix\Main\Config` | Читает и меняет параметры модулей в базе данных |
+| [Culture](context/culture/index.md) | `Bitrix\Main\Context` | Хранит региональные настройки — форматы даты, времени и имени, первый день недели, кодировку и разделители чисел |
+| [Export](controller/export/index.md) | `Bitrix\Main\Controller` | Служит основой контроллера пошаговой выгрузки списка в файл CSV или Excel |
+| [Base](controller/filter/base/index.md) | `Bitrix\Main\Controller\Filter` | Служит основой контроллера, который отдает поля фильтра `main.ui.filter` по запросу |
 | [Cache](data/cache/index.md) | `Bitrix\Main\Data` | Кеширует данные и HTML-вывод в файлах, Redis или Memcache |
 | [TaggedCache](data/tagged-cache/index.md) | `Bitrix\Main\Data` | Помечает кеш тегами и сбрасывает кеш по тегу |
 | [SessionLocalStorage](data/local-storage/session-local-storage/index.md) | `Bitrix\Main\Data\LocalStorage` | Хранит данные текущей сессии под отдельным именем и работает как массив |

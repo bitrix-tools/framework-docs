@@ -1,0 +1,25 @@
+title: Export
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Выполнить следующий шаг выгрузки
+    href: dispatcher-action.md
+  - name: Выгрузить страницы в файл
+    href: export-action.md
+  - name: Загрузить часть файла в облачное хранилище
+    href: upload-action.md
+  - name: Завершить выгрузку
+    href: finish-action.md
+  - name: Удалить устаревшие файлы выгрузки
+    href: purge-action.md
+  - name: Скачать файл выгрузки
+    href: download-action.md
+  - name: Отменить выгрузку
+    href: cancel-action.md
+  - name: Сбросить выгрузку
+    href: clear-action.md
+  - name: Подписать параметры компонента
+    href: sign-export-parameters.md
+  - name: Получить идентификатор контроллера
+    href: get-export-controller-identity.md

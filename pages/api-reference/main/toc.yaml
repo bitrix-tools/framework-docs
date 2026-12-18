@@ -295,6 +295,11 @@ items:
         include:
           path: command/abstract-command/toc.yaml
           mode: link
+      - name: CommandInterface
+        href: command/command-interface/index.md
+        include:
+          path: command/command-interface/toc.yaml
+          mode: link
   - name: Config
     items:
       - name: Configuration
@@ -302,11 +307,37 @@ items:
         include:
           path: config/configuration/toc.yaml
           mode: link
+      - name: Ini
+        href: config/ini/index.md
+        include:
+          path: config/ini/toc.yaml
+          mode: link
       - name: Option
         href: config/option/index.md
         include:
           path: config/option/toc.yaml
           mode: link
+  - name: Context
+    items:
+      - name: Culture
+        href: context/culture/index.md
+        include:
+          path: context/culture/toc.yaml
+          mode: link
+  - name: Controller
+    items:
+      - name: Export
+        href: controller/export/index.md
+        include:
+          path: controller/export/toc.yaml
+          mode: link
+      - name: Filter
+        items:
+          - name: Base
+            href: controller/filter/base/index.md
+            include:
+              path: controller/filter/base/toc.yaml
+              mode: link
   - name: Data
     items:
       - name: Cache
