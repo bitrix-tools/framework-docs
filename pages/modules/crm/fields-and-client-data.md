@@ -292,7 +292,25 @@ if (!$result->isSuccess())
 
 Класс `Bitrix\Crm\Integrity\DuplicateCommunicationCriterion` ищет элементы с тем же телефоном или email по индексу дубликатов. Тот же поиск находит клиента по входящему телефону или email. Операции создания и изменения обновляют этот индекс. Перед поиском класс нормализует значение. Номер телефона класс приводит к цифрам в международном формате без добавочного номера. У email класс убирает пробелы по краям и приводит его к нижнему регистру.
 
-Конструктор принимает тип способа связи и значение. Для типа используйте константы `Bitrix\Crm\CommunicationType::PHONE_NAME` и `CommunicationType::EMAIL_NAME`. Метод `find($entityTypeId, $limit)` возвращает объект `Duplicate` или `null`, если совпадений нет. Чтобы искать сразу среди лидов, контактов и компаний, передайте тип `\CCrmOwnerType::Undefined`. Метод `getEntityIDsByType()` объекта `Duplicate` возвращает ID найденных элементов одного типа.
+Конструктор принимает тип способа связи и значение. Для типа используйте константы `Bitrix\Crm\CommunicationType::PHONE_NAME` и `CommunicationType::EMAIL_NAME`. Метод `find($entityTypeId, $limit)` возвращает объект `Duplicate` или `null`, если совпадений нет. Чтобы искать сразу во всех типах, передайте тип `\CCrmOwnerType::Undefined`. Метод `getEntityIDsByType()` объекта `Duplicate` возвращает ID найденных элементов одного типа.
+
+С версии 26.2100.0 модуля CRM индекс содержит и элементы смарт-процессов, в которых включены телефоны и email. Элемент попадает в индекс при добавлении и изменении, поэтому элементы, созданные до обновления, найдутся после их следующего изменения. Поиск с типом `\CCrmOwnerType::Undefined` вернет и элементы смарт-процессов. Чтобы искать только в нужных типах, перед вызовом `find()` передайте их ID в метод `setAllowedEntityTypeIds()`. Ограничение действует только при поиске с типом `\CCrmOwnerType::Undefined`.
+
+**Пример.** Найдите элементы с телефоном `$phone` только среди лидов, контактов и компаний.
+
+```php
+$criterion = (new \Bitrix\Crm\Integrity\DuplicateCommunicationCriterion(
+    \Bitrix\Crm\CommunicationType::PHONE_NAME,
+    $phone
+))->setAllowedEntityTypeIds([
+    \CCrmOwnerType::Lead,
+    \CCrmOwnerType::Contact,
+    \CCrmOwnerType::Company,
+]);
+$duplicate = $criterion->find(\CCrmOwnerType::Undefined, 20);
+```
+
+Элементы смарт-процессов с тем же телефоном в результат не попадут.
 
 Поиск не учитывает права пользователя. Перед показом совпадений отберите из найденных ID доступные элементы.
 
