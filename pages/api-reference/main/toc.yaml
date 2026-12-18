@@ -407,6 +407,21 @@ items:
         include:
           path: diag/log-formatter/toc.yaml
           mode: link
+      - name: EventLogger
+        href: diag/event-logger/index.md
+        include:
+          path: diag/event-logger/toc.yaml
+          mode: link
+      - name: Debug
+        href: diag/debug/index.md
+        include:
+          path: diag/debug/toc.yaml
+          mode: link
+      - name: ExceptionHandler
+        href: diag/exception-handler/index.md
+        include:
+          path: diag/exception-handler/toc.yaml
+          mode: link
   - name: Engine
     items:
       - name: ActionFilter
@@ -636,6 +651,16 @@ items:
         include:
           path: grid/context/toc.yaml
           mode: link
+      - name: GridRequest
+        href: grid/grid-request/index.md
+        include:
+          path: grid/grid-request/toc.yaml
+          mode: link
+      - name: GridResponse
+        href: grid/grid-response/index.md
+        include:
+          path: grid/grid-response/toc.yaml
+          mode: link
       - name: Action
         items:
           - name: Action
@@ -655,6 +680,18 @@ items:
             include:
               path: grid/column/data-provider/toc.yaml
               mode: link
+          - name: Column
+            href: grid/column/column/index.md
+            include:
+              path: grid/column/column/toc.yaml
+              mode: link
+          - name: Editable
+            items:
+              - name: Config
+                href: grid/column/editable/config/index.md
+                include:
+                  path: grid/column/editable/config/toc.yaml
+                  mode: link
       - name: Component
         items:
           - name: ComponentParams
@@ -681,6 +718,28 @@ items:
                 include:
                   path: grid/panel/action/data-provider/toc.yaml
                   mode: link
+              - name: GroupAction
+                href: grid/panel/action/group-action/index.md
+                include:
+                  path: grid/panel/action/group-action/toc.yaml
+                  mode: link
+              - name: EditAction
+                href: grid/panel/action/edit-action/index.md
+                include:
+                  path: grid/panel/action/edit-action/toc.yaml
+                  mode: link
+              - name: RemoveAction
+                href: grid/panel/action/remove-action/index.md
+                include:
+                  path: grid/panel/action/remove-action/toc.yaml
+                  mode: link
+              - name: Group
+                items:
+                  - name: GroupChildAction
+                    href: grid/panel/action/group/group-child-action/index.md
+                    include:
+                      path: grid/panel/action/group/group-child-action/toc.yaml
+                      mode: link
           - name: Snippet
             href: grid/panel/snippet/index.md
             include:
@@ -692,6 +751,11 @@ items:
                 href: grid/panel/snippet/onchange/index.md
                 include:
                   path: grid/panel/snippet/onchange/toc.yaml
+                  mode: link
+              - name: Button
+                href: grid/panel/snippet/button/index.md
+                include:
+                  path: grid/panel/snippet/button/toc.yaml
                   mode: link
       - name: Row
         items:
@@ -712,6 +776,11 @@ items:
                 include:
                   path: grid/row/action/data-provider/toc.yaml
                   mode: link
+              - name: SeparatorAction
+                href: grid/row/action/separator-action/index.md
+                include:
+                  path: grid/row/action/separator-action/toc.yaml
+                  mode: link
           - name: Rows
             href: grid/row/rows/index.md
             include:
@@ -727,6 +796,50 @@ items:
             include:
               path: grid/row/field-assembler/toc.yaml
               mode: link
+          - name: Assembler
+            items:
+              - name: Field
+                items:
+                  - name: NumberFieldAssembler
+                    href: grid/row/assembler/field/number-field-assembler/index.md
+                    include:
+                      path: grid/row/assembler/field/number-field-assembler/toc.yaml
+                      mode: link
+      - name: Export
+        items:
+          - name: ExcelExporter
+            href: grid/export/excel-exporter/index.md
+            include:
+              path: grid/export/excel-exporter/toc.yaml
+              mode: link
+      - name: Uf
+        items:
+          - name: Base
+            href: grid/uf/base/index.md
+            include:
+              path: grid/uf/base/toc.yaml
+              mode: link
+          - name: User
+            href: grid/uf/user/index.md
+            include:
+              path: grid/uf/user/toc.yaml
+              mode: link
+      - name: UI
+        items:
+          - name: Request
+            items:
+              - name: GridRequestFactory
+                href: grid/ui/request/grid-request-factory/index.md
+                include:
+                  path: grid/ui/request/grid-request-factory/toc.yaml
+                  mode: link
+          - name: Response
+            items:
+              - name: GridResponseFactory
+                href: grid/ui/response/grid-response-factory/index.md
+                include:
+                  path: grid/ui/response/grid-response-factory/toc.yaml
+                  mode: link
       - name: Options
         href: grid/options/index.md
         include:
@@ -1366,6 +1479,13 @@ items:
         include:
           path: validation/validation-error/toc.yaml
           mode: link
+      - name: Group
+        items:
+          - name: ValidationGroup
+            href: validation/group/validation-group/index.md
+            include:
+              path: validation/group/validation-group/toc.yaml
+              mode: link
   - name: Web
     items:
       - name: Cookie

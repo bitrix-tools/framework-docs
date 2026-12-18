@@ -32,7 +32,7 @@ public function processRequest(?HttpRequest $request = null): void
 Метод ищет действие в таком порядке:
 
 1. Действие грида — по параметру `grid_action`. Параметр `grid_id` должен совпадать с идентификатором грида.
-2. Действие панели — по параметру POST `action_button_<grid_id>`. Если такого действия в панели нет, но есть групповое действие `GroupAction`, панель ищет его вложенное действие по параметру POST `controls[group_action]`.
+2. Действие панели — по параметру POST `action_button_<grid_id>`. Если такого действия в панели нет, но есть групповое действие [GroupAction](../panel/action/group-action/index.md), панель ищет его вложенное действие по параметру POST `controls[group_action]`.
 3. Действие строки — по параметру POST `action_button_<grid_id>`.
 
 Если действие вернуло `Result`, поиск заканчивается. Если действие не нашлось или вернуло `null`, метод переходит к следующему шагу.

@@ -1,0 +1,9 @@
+title: Grid\Panel\Action\RemoveAction
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор действия удаления
+    href: get-id.md
+  - name: Получить кнопку удаления
+    href: get-control.md

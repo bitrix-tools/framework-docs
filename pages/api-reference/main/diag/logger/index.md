@@ -90,7 +90,7 @@ Rate -1 is invalid
 | --- | --- | --- |
 | [FileLogger](../file-logger/index.md) | В файл. Когда файл больше `maxSize` байт, логгер копирует его в файл с суффиксом `.old` и очищает | `fileName` — абсолютный путь к файлу, `maxSize` — размер в байтах, по умолчанию 1048576. Значение `0` отключает проверку размера |
 | `Bitrix\Main\Diag\SysLogger` | В системный журнал функцией `syslog` | `prefix`, `flags`, `facility` — аргументы функции `openlog`. По умолчанию — `''`, `LOG_ODELAY`, `LOG_USER` |
-| `Bitrix\Main\Diag\EventLogger` | В журнал событий через `CEventLog::Add` | `module`, `auditType` — модуль и тип события записи, `callback` — функция, которая получает контекст и исходное сообщение и возвращает массив полей для `CEventLog::Add` |
+| [Bitrix\Main\Diag\EventLogger](../event-logger/index.md) | В журнал событий через `CEventLog::Add` | `module`, `auditType` — модуль и тип события записи, `callback` — функция, которая получает контекст и исходное сообщение и возвращает массив полей для `CEventLog::Add` |
 
 Логгер `FileLogger` не добавляет перевод строки в конец сообщения. Добавляйте `\n` в сообщение сами.
 

@@ -1,0 +1,19 @@
+title: Grid\GridRequest
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить HTTP-запрос
+    href: get-http-request.md
+  - name: Получить идентификатор грида
+    href: get-grid-id.md
+  - name: Получить идентификатор действия грида
+    href: get-grid-action-id.md
+  - name: Получить идентификатор действия панели
+    href: get-panel-action-id.md
+  - name: Получить идентификатор действия строки
+    href: get-row-action-id.md
+  - name: Проверить флажок «для всех» действия панели
+    href: is-selected-all-panel-rows.md
+  - name: Проверить флажок «для всех» группового действия
+    href: is-selected-all-panel-group-rows.md

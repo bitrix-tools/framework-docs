@@ -1,0 +1,11 @@
+title: Grid\Panel\Action\GroupAction
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор группового действия
+    href: get-id.md
+  - name: Получить выпадающий список групповых действий
+    href: get-control.md
+  - name: Передать запрос вложенному действию
+    href: process-request.md

@@ -25,7 +25,7 @@ public function processRequest(GridRequest $request, ?Filter $filter): ?GridResp
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| request\* | `Bitrix\Main\Grid\GridRequest` | Задает запрос к гриду. Класс `Bitrix\Main\Grid\UI\GridRequest` реализует этот интерфейс для компонента `main.ui.grid` |
+| request\* | [Bitrix\Main\Grid\GridRequest](../../grid-request/index.md) | Задает запрос к гриду. Класс `Bitrix\Main\Grid\UI\GridRequest` реализует этот интерфейс для компонента `main.ui.grid` |
 | filter\* | [Bitrix\Main\Filter\Filter](../../../filter/filter/index.md), `null` | Задает фильтр грида. Метод передает его в действие без изменений. Если фильтра нет, передайте `null` |
 
 ## Возвращаемое значение

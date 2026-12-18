@@ -17,7 +17,7 @@ description: Абстрактный класс Bitrix\Main\Grid\Row\Action\BaseA
 
 Метод [prepareActions](../data-provider/prepare-actions.md) провайдера действий возвращает объекты действий. Провайдер передают в конструктор коллекции строк [Rows](../../rows/index.md).
 
-Для пункта с вложенным меню подходит абстрактный класс `Bitrix\Main\Grid\Row\Action\MenuAction`, для разделителя — класс `Bitrix\Main\Grid\Row\Action\SeparatorAction`.
+Для пункта с вложенным меню подходит абстрактный класс `Bitrix\Main\Grid\Row\Action\MenuAction`, для разделителя — класс [Bitrix\Main\Grid\Row\Action\SeparatorAction](../separator-action/index.md).
 
 ## Методы класса {#methods}
 

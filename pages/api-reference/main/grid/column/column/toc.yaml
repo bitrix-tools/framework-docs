@@ -1,0 +1,45 @@
+title: Grid\Column\Column
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать колонку
+    href: construct.md
+  - name: Задать идентификатор
+    href: set-id.md
+  - name: Получить идентификатор
+    href: get-id.md
+  - name: Задать тип
+    href: set-type.md
+  - name: Получить тип
+    href: get-type.md
+  - name: Задать название
+    href: set-name.md
+  - name: Получить название
+    href: get-name.md
+  - name: Задать, показывать ли колонку по умолчанию
+    href: set-default.md
+  - name: Проверить, показывается ли колонка по умолчанию
+    href: is-default.md
+  - name: Задать, нужны ли поля колонки в запросе всегда
+    href: set-necessary.md
+  - name: Проверить, нужны ли поля колонки в запросе всегда
+    href: is-necessary.md
+  - name: Задать настройку редактирования
+    href: set-editable.md
+  - name: Получить настройку редактирования
+    href: get-editable.md
+  - name: Проверить, можно ли редактировать колонку
+    href: is-editable.md
+  - name: Отметить колонку как множественную
+    href: set-multiple.md
+  - name: Проверить, отмечена ли колонка как множественная
+    href: is-multiple.md
+  - name: Задать поле сортировки
+    href: set-sort.md
+  - name: Получить поле сортировки
+    href: get-sort.md
+  - name: Задать поля для запроса
+    href: set-select.md
+  - name: Получить поля для запроса
+    href: get-select.md

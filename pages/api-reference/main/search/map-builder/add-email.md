@@ -46,10 +46,12 @@ use Bitrix\Main\Search\MapBuilder;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-echo MapBuilder::create()->addEmail('info@example.com')->build();
+echo MapBuilder::create()->addEmail('info@example.ru')->build();
 ```
 
-Код выведет `vasb rknzcyr pbz vasb@rknzcyr.pbz`.
+Код выведет `vasb rknzcyr vasb@rknzcyr.eh`.
+
+Части `ru` в строке нет, потому что она короче минимальной длины слова. На стенде, где получен вывод, минимальная длина — `3`.
 
 ## Смотрите также
 

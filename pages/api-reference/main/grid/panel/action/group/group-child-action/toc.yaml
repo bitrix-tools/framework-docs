@@ -1,0 +1,13 @@
+title: Grid\Panel\Action\Group\GroupChildAction
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор вложенного действия
+    href: get-id.md
+  - name: Получить подпись вложенного действия
+    href: get-name.md
+  - name: Обработать запрос к вложенному действию
+    href: process-request.md
+  - name: Получить пункт списка групповых действий
+    href: get-dropdown-item.md

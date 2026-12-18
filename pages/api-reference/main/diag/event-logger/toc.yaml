@@ -1,0 +1,7 @@
+title: EventLogger
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать логгер журнала событий
+    href: construct.md

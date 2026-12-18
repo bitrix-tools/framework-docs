@@ -1,0 +1,17 @@
+title: Debug
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Начать замер времени
+    href: start-time-label.md
+  - name: Завершить замер времени
+    href: end-time-label.md
+  - name: Получить результаты замеров
+    href: get-time-labels.md
+  - name: Вывести дамп переменной
+    href: dump.md
+  - name: Записать дамп переменной в файл
+    href: dump-to-file.md
+  - name: Записать значение в файл
+    href: write-to-file.md

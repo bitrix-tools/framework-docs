@@ -23,7 +23,7 @@ description: Абстрактный класс Bitrix\Main\Grid\Row\FieldAssembl
 | --- | --- |
 | `StringFieldAssembler` | Выводит текст и экранирует HTML |
 | `HtmlFieldAssembler` | Выводит значение без экранирования |
-| `NumberFieldAssembler` | Выводит целое или дробное число, может форматировать его по региональным настройкам |
+| [NumberFieldAssembler](../assembler/field/number-field-assembler/index.md) | Выводит целое или дробное число, может форматировать его по региональным настройкам |
 | `UserFieldAssembler` | Выводит имя пользователя по идентификатору |
 | `UfFieldAssembler` | Выводит значения пользовательских полей |
 | `ListFieldAssembler` | Выводит название вместо значения списка. Класс абстрактный, названия возвращает метод `getNames` наследника |

@@ -38,7 +38,7 @@ public function setAllowedHeaders(array $headers): self
 
 ## Примеры
 
-**Пример.** Действие `upload` принимает запрос с заголовками `Content-Type` и `X-Requested-With` со страницы сайта `https://example.com`. Код задает фильтры, выполняет действие и читает заголовки ответа текущего контекста:
+**Пример.** Действие `upload` принимает запрос с заголовками `Content-Type` и `X-Requested-With` со страницы сайта `https://example.ru`. Код задает фильтры, выполняет действие и читает заголовки ответа текущего контекста:
 
 ```php
 <?php
@@ -54,7 +54,7 @@ final class DemoUnitController extends Controller
     public function configureActions()
     {
         $cors =
-            (new Cors('https://example.com', true))
+            (new Cors('https://example.ru', true))
                 ->setAllowedMethods([HttpMethod::METHOD_POST])
                 ->setAllowedHeaders(['Content-Type', 'X-Requested-With'])
         ;
@@ -85,7 +85,7 @@ foreach (['Origin', 'Credentials', 'Methods', 'Headers'] as $name)
 Код выведет:
 
 ```text
-Access-Control-Allow-Origin: https://example.com
+Access-Control-Allow-Origin: https://example.ru
 Access-Control-Allow-Credentials: true
 Access-Control-Allow-Methods: POST
 Access-Control-Allow-Headers: Content-Type,X-Requested-With

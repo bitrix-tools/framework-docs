@@ -1,0 +1,41 @@
+title: ExceptionHandler
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать обработчик ошибок
+    href: construct.md
+  - name: Включить режим отладки
+    href: set-debug-mode.md
+  - name: Включить резерв памяти
+    href: set-overflow-memory-catching.md
+  - name: Задать перехватываемые типы ошибок
+    href: set-handled-errors-types.md
+  - name: Получить отслеживаемые модули
+    href: get-track-modules.md
+  - name: Задать отслеживаемые модули
+    href: set-track-modules.md
+  - name: Задать тип ошибки для assert
+    href: set-assertion-error-type.md
+  - name: Задать реакцию на assert
+    href: set-assertion-throws-exception.md
+  - name: Задать типы ошибок для исключения
+    href: set-exception-errors-types.md
+  - name: Обрабатывать ошибки под оператором @
+    href: set-ignore-silence.md
+  - name: Задать журнал ошибок
+    href: set-handler-log.md
+  - name: Задать вывод сообщения об ошибке
+    href: set-handler-output.md
+  - name: Зарегистрировать обработчик в PHP
+    href: initialize.md
+  - name: Обработать необработанное исключение
+    href: handle-exception.md
+  - name: Обработать ошибку PHP
+    href: handle-error.md
+  - name: Обработать неудачную проверку assert
+    href: handle-assertion.md
+  - name: Обработать фатальную ошибку
+    href: handle-fatal-error.md
+  - name: Записать исключение в журнал
+    href: write-to-log.md

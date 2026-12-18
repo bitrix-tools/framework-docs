@@ -39,7 +39,7 @@ public function setAllowedMethods(array $methods): self
 
 ## Примеры
 
-**Пример.** Действие `upload` принимает запрос `POST` со страницы сайта `https://example.com`. Фильтр `Cors` отправляет браузеру список методов `POST` и `OPTIONS`. Код задает фильтры, выполняет действие методом `GET` и читает заголовок ответа текущего контекста:
+**Пример.** Действие `upload` принимает запрос `POST` со страницы сайта `https://example.ru`. Фильтр `Cors` отправляет браузеру список методов `POST` и `OPTIONS`. Код задает фильтры, выполняет действие методом `GET` и читает заголовок ответа текущего контекста:
 
 ```php
 <?php
@@ -55,7 +55,7 @@ final class DemoUnitController extends Controller
     public function configureActions()
     {
         $cors =
-            (new Cors('https://example.com'))
+            (new Cors('https://example.ru'))
                 ->setAllowedMethods([HttpMethod::METHOD_POST, HttpMethod::METHOD_OPTIONS])
         ;
 

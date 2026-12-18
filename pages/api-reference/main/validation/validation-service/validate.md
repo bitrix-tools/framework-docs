@@ -30,7 +30,7 @@ public function validate(object $object, mixed $group = null): ValidationResult
 - строка с именем группы,
 - элемент перечисления `enum`,
 - объект `Stringable`,
-- объект `Bitrix\Main\Validation\Group\ValidationGroup`.
+- объект [Bitrix\Main\Validation\Group\ValidationGroup](../group/validation-group/index.md).
 
 По умолчанию — `null` ||
 |#

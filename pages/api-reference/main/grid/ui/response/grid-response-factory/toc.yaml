@@ -1,0 +1,7 @@
+title: Grid\UI\Response\GridResponseFactory
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать ответ грида из результата
+    href: create-from-result.md

@@ -1,0 +1,11 @@
+title: ValidationGroup
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать группу проверки
+    href: create.md
+  - name: Проверить, пустая ли группа
+    href: is-null.md
+  - name: Сравнить группы
+    href: is-equals.md

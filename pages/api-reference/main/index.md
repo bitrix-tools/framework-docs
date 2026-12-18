@@ -81,6 +81,9 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [LoggerFactory](diag/logger-factory/index.md) | `Bitrix\Main\Diag` | Создает логгер по идентификатору из настроек `.settings.php` или логгер по умолчанию |
 | [FileLogger](diag/file-logger/index.md) | `Bitrix\Main\Diag` | Пишет сообщения логгера в файл и ограничивает его размер |
 | [LogFormatter](diag/log-formatter/index.md) | `Bitrix\Main\Diag` | Подставляет значения из контекста в метки сообщения логгера и превращает дату, исключение и стек вызовов в текст |
+| [EventLogger](diag/event-logger/index.md) | `Bitrix\Main\Diag` | Пишет сообщения логгера в журнал событий |
+| [Debug](diag/debug/index.md) | `Bitrix\Main\Diag` | Выводит отладочные данные, пишет их в файл и замеряет время выполнения кода |
+| [ExceptionHandler](diag/exception-handler/index.md) | `Bitrix\Main\Diag` | Обрабатывает ошибки и исключения приложения, пишет их в журнал и выводит сообщение |
 | [Base](engine/action-filter/base/index.md) | `Bitrix\Main\Engine\ActionFilter` | Задает общие методы фильтров, которые выполняются до и после действия контроллера |
 | [Csrf](engine/action-filter/csrf/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет CSRF-токен перед AJAX-действием контроллера |
 | [HttpMethod](engine/action-filter/http-method/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет HTTP-метод запроса перед действием контроллера |
@@ -122,21 +125,37 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Grid](grid/grid/index.md) | `Bitrix\Main\Grid` | Служит базовым классом грида и объединяет колонки, строки, фильтр, навигацию и панель действий |
 | [Settings](grid/settings/index.md) | `Bitrix\Main\Grid` | Хранит идентификатор грида и режим вывода — HTML или Excel |
 | [Context](grid/context/index.md) | `Bitrix\Main\Grid` | Проверяет, отправил ли текущий запрос грид `main.ui.grid`, и определяет запрошенное действие |
+| [GridRequest](grid/grid-request/index.md) | `Bitrix\Main\Grid` | Описывает запрос к гриду — идентификатор грида и идентификаторы вызванных действий |
+| [GridResponse](grid/grid-response/index.md) | `Bitrix\Main\Grid` | Описывает ответ грида после обработки действия |
 | [Action](grid/action/action/index.md) | `Bitrix\Main\Grid\Action` | Описывает действие самого грида и обработку запроса к нему |
 | [Columns](grid/column/columns/index.md) | `Bitrix\Main\Grid\Column` | Хранит колонки грида и собирает список полей для выборки ORM |
 | [DataProvider](grid/column/data-provider/index.md) | `Bitrix\Main\Grid\Column` | Служит базовым классом провайдера колонок, который описывает колонки грида |
+| [Column](grid/column/column/index.md) | `Bitrix\Main\Grid\Column` | Описывает колонку грида: идентификатор, тип, название, сортировку и редактирование |
+| [Config](grid/column/editable/config/index.md) | `Bitrix\Main\Grid\Column\Editable` | Описывает поле редактирования колонки грида |
 | [ComponentParams](grid/component/component-params/index.md) | `Bitrix\Main\Grid\Component` | Собирает из объекта грида параметры для компонента `main.ui.grid` |
 | [Panel](grid/panel/panel/index.md) | `Bitrix\Main\Grid\Panel` | Собирает действия панели от провайдеров, готовит элементы управления и обрабатывает запрос к действию |
 | [Action](grid/panel/action/action/index.md) | `Bitrix\Main\Grid\Panel\Action` | Описывает действие панели грида для выбранных строк |
 | [DataProvider](grid/panel/action/data-provider/index.md) | `Bitrix\Main\Grid\Panel\Action` | Служит базовым классом провайдера групповых действий панели грида |
+| [GroupAction](grid/panel/action/group-action/index.md) | `Bitrix\Main\Grid\Panel\Action` | Служит базовым классом действия панели с выпадающим списком вложенных действий |
+| [EditAction](grid/panel/action/edit-action/index.md) | `Bitrix\Main\Grid\Panel\Action` | Служит базовым классом действия «Редактировать» на панели грида |
+| [RemoveAction](grid/panel/action/remove-action/index.md) | `Bitrix\Main\Grid\Panel\Action` | Служит базовым классом действия «Удалить» на панели грида |
+| [GroupChildAction](grid/panel/action/group/group-child-action/index.md) | `Bitrix\Main\Grid\Panel\Action\Group` | Служит базовым классом вложенного действия — пункта выпадающего списка групповых действий |
 | [Snippet](grid/panel/snippet/index.md) | `Bitrix\Main\Grid\Panel` | Строит описания стандартных кнопок и действий панели грида |
 | [Onchange](grid/panel/snippet/onchange/index.md) | `Bitrix\Main\Grid\Panel\Snippet` | Собирает действия для ключа `ONCHANGE` элемента панели и дополняет подтверждения текстами по умолчанию |
+| [Button](grid/panel/snippet/button/index.md) | `Bitrix\Main\Grid\Panel\Snippet` | Собирает описание кнопки для панели групповых действий |
 | [Action](grid/row/action/action/index.md) | `Bitrix\Main\Grid\Row\Action` | Описывает действие из контекстного меню строки грида |
 | [BaseAction](grid/row/action/base-action/index.md) | `Bitrix\Main\Grid\Row\Action` | Служит базовым классом действия строки, которое строит пункт меню из своих свойств |
 | [DataProvider](grid/row/action/data-provider/index.md) | `Bitrix\Main\Grid\Row\Action` | Служит базовым классом провайдера действий строк, который собирает меню строки |
+| [SeparatorAction](grid/row/action/separator-action/index.md) | `Bitrix\Main\Grid\Row\Action` | Добавляет разделитель между пунктами контекстного меню строки |
 | [Rows](grid/row/rows/index.md) | `Bitrix\Main\Grid\Row` | Готовит строки грида к выводу и обрабатывает запросы к действиям строк |
 | [RowAssembler](grid/row/row-assembler/index.md) | `Bitrix\Main\Grid\Row` | Служит базовым классом сборщика строк, который готовит значения всех колонок |
 | [FieldAssembler](grid/row/field-assembler/index.md) | `Bitrix\Main\Grid\Row` | Служит базовым классом сборщика колонок, который задает вид значений |
+| [NumberFieldAssembler](grid/row/assembler/field/number-field-assembler/index.md) | `Bitrix\Main\Grid\Row\Assembler\Field` | Форматирует числовые значения колонок грида |
+| [ExcelExporter](grid/export/excel-exporter/index.md) | `Bitrix\Main\Grid\Export` | Выгружает грид в файл Excel |
+| [Base](grid/uf/base/index.md) | `Bitrix\Main\Grid\Uf` | Добавляет в грид колонки пользовательских полей |
+| [User](grid/uf/user/index.md) | `Bitrix\Main\Grid\Uf` | Добавляет в грид пользователей колонки пользовательских полей |
+| [GridRequestFactory](grid/ui/request/grid-request-factory/index.md) | `Bitrix\Main\Grid\UI\Request` | Создает объект запроса к гриду из HTTP-запроса |
+| [GridResponseFactory](grid/ui/response/grid-response-factory/index.md) | `Bitrix\Main\Grid\UI\Response` | Создает ответ грида из результата действия |
 | [Options](grid/options/index.md) | `Bitrix\Main\Grid` | Читает и сохраняет пользовательские настройки грида — колонки, сортировку и размер страницы |
 | [FileSystemEntry](io/file-system-entry/index.md) | `Bitrix\Main\IO` | Задает общие методы файла и каталога: путь, имя, время изменения, права, удаление и переименование |
 | [FileEntry](io/file-entry/index.md) | `Bitrix\Main\IO` | Задает методы файла: расширение, чтение, запись, размер и права |
@@ -248,6 +267,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [BaseType](user-field/types/base-type/index.md) | `Bitrix\Main\UserField\Types` | Служит базовым классом типа пользовательского поля |
 | [ValidationService](validation/validation-service/index.md) | `Bitrix\Main\Validation` | Проверяет объекты и параметры функций по атрибутам валидации |
 | [ValidationError](validation/validation-error/index.md) | `Bitrix\Main\Validation` | Хранит ошибку проверки данных: сообщение, код с путем к свойству и валидатор |
+| [ValidationGroup](validation/group/validation-group/index.md) | `Bitrix\Main\Validation\Group` | Задает группу правил, по которой сервис выбирает атрибуты проверки |
 | [Cookie](web/cookie/index.md) | `Bitrix\Main\Web` | Описывает cookie ответа сайта: добавляет префикс к имени, берет домен из списка доменов сайтов, передает cookie на другие сайты |
 | [Document](web/dom/document/index.md) | `Bitrix\Main\Web\DOM` | Разбирает HTML в дерево узлов, ищет и меняет элементы, собирает HTML обратно |
 | [StyleInliner](web/dom/style-inliner/index.md) | `Bitrix\Main\Web\DOM` | Переносит правила CSS в атрибуты `style` элементов, например для HTML писем |

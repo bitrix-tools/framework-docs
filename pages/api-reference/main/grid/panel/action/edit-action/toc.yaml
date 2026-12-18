@@ -1,0 +1,9 @@
+title: Grid\Panel\Action\EditAction
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор действия редактирования
+    href: get-id.md
+  - name: Получить кнопку редактирования
+    href: get-control.md

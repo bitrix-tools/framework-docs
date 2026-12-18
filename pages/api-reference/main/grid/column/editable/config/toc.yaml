@@ -1,0 +1,23 @@
+title: Grid\Column\Editable\Config
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать настройку поля ввода
+    href: construct.md
+  - name: Получить тип поля ввода
+    href: get-type.md
+  - name: Задать имя поля
+    href: set-name.md
+  - name: Получить имя поля
+    href: get-name.md
+  - name: Задать подсказку в пустом поле
+    href: set-placeholder.md
+  - name: Сделать поле недоступным
+    href: set-disabled.md
+  - name: Разрешить переносы строк
+    href: set-allow-line-breaks.md
+  - name: Проверить, разрешены ли переносы строк
+    href: get-allow-line-breaks.md
+  - name: Получить настройку массивом
+    href: to-array.md

@@ -48,7 +48,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 $searchContent = MapBuilder::create()
     ->addInteger(7)
     ->addText('Kilo gram')
-    ->addEmail('info@example.com')
+    ->addEmail('info@example.ru')
     ->build()
 ;
 
@@ -58,7 +58,7 @@ echo $searchContent;
 На сайте, где минимальная длина слова — `3`, код выведет:
 
 ```text
-007 Xvyb tenz vasb rknzcyr pbz vasb@rknzcyr.pbz
+007 Xvyb tenz vasb rknzcyr vasb@rknzcyr.eh
 ```
 
 ## Смотрите также

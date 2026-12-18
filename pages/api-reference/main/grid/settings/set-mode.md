@@ -9,7 +9,7 @@ description: Метод Grid\Settings::setMode меняет режим выво�
 
 {% endnote %}
 
-Метод `Settings::setMode` меняет режим вывода грида. Класс `Bitrix\Main\Grid\Export\ExcelExporter` вызывает его с `Settings::MODE_EXCEL`, перед тем как вывести грид в файл.
+Метод `Settings::setMode` меняет режим вывода грида. Класс [Bitrix\Main\Grid\Export\ExcelExporter](../export/excel-exporter/index.md) вызывает его с `Settings::MODE_EXCEL`, перед тем как вывести грид в файл.
 
 Сигнатура метода в классе `Bitrix\Main\Grid\Settings`:
 

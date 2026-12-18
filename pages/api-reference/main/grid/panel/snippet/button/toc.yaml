@@ -1,0 +1,21 @@
+title: Grid\Panel\Snippet\Button
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать кнопку
+    href: construct.md
+  - name: Задать подсказку
+    href: set-title.md
+  - name: Задать идентификатор
+    href: set-id.md
+  - name: Задать имя
+    href: set-name.md
+  - name: Задать CSS-класс
+    href: set-class.md
+  - name: Задать текст
+    href: set-text.md
+  - name: Задать действия
+    href: set-onchange.md
+  - name: Получить описание кнопки
+    href: to-array.md

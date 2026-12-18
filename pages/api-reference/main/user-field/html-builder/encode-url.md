@@ -1,6 +1,6 @@
 ---
 title: Преобразовать адрес в URI HtmlBuilder::encodeUrl
-description: Метод HtmlBuilder::encodeUrl добавляет схему http:// к адресу без схемы, кроме callto:, mailto: и путей от корня, и возвращает URI через Bitrix\Main\Web\Uri::getUri.
+description: "Метод HtmlBuilder::encodeUrl добавляет схему http:// к адресу без схемы, кроме callto:, mailto: и путей от корня, и возвращает URI через Bitrix\Main\Web\Uri::getUri."
 ---
 
 {% note info "" %}

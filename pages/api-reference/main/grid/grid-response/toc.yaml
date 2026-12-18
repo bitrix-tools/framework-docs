@@ -1,0 +1,9 @@
+title: Grid\GridResponse
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Проверить, нужно ли отправлять ответ
+    href: is-sendable.md
+  - name: Отправить ответ
+    href: send.md

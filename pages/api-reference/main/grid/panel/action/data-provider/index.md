@@ -17,7 +17,7 @@ description: Абстрактный класс Bitrix\Main\Grid\Panel\Action\Dat
 
 Каждое действие — объект, который реализует интерфейс [Action](../action/index.md). Метод [prepareControls](prepare-controls.md) собирает из действий элементы управления панели.
 
-Ядро содержит готовые действия в пространстве имен `Bitrix\Main\Grid\Panel\Action`. Класс `ForAllCheckboxAction` добавляет на панель флажок «Для всех». Абстрактные классы `EditAction`, `RemoveAction` и `GroupAction` — основа для действий редактирования, удаления и выпадающего списка групповых действий.
+Ядро содержит готовые действия в пространстве имен `Bitrix\Main\Grid\Panel\Action`. Класс `ForAllCheckboxAction` добавляет на панель флажок «Для всех». Абстрактные классы [EditAction](../edit-action/index.md), [RemoveAction](../remove-action/index.md) и [GroupAction](../group-action/index.md) — основа для действий редактирования, удаления и выпадающего списка групповых действий.
 
 Пример готового провайдера — `Bitrix\Iblock\Grid\Panel\UI\ElementPanelProvider` модуля `iblock`. Он возвращает действия редактирования и удаления, выпадающий список групповых действий и флажок «Для всех».
 

@@ -69,7 +69,7 @@ description: Класс Bitrix\Main\Engine\ActionFilter\Cors добавляет 
 
 | Метод | Особенность реализации |
 | --- | --- |
-| `__construct(?string $origin = null, bool $credentials = false)` | Параметр `origin` задает значение `Access-Control-Allow-Origin`, например `'*'` или `'https://example.com'`. Без аргумента фильтр берет значение из заголовка запроса `Origin`. Если `credentials` равен `true`, фильтр добавляет заголовок `Access-Control-Allow-Credentials` |
+| `__construct(?string $origin = null, bool $credentials = false)` | Параметр `origin` задает значение `Access-Control-Allow-Origin`, например `'*'` или `'https://example.ru'`. Без аргумента фильтр берет значение из заголовка запроса `Origin`. Если `credentials` равен `true`, фильтр добавляет заголовок `Access-Control-Allow-Credentials` |
 | `onBeforeAction` | Добавляет заголовки CORS до действия. Не возвращает результат и не останавливает действие |
 | `onAfterAction` | Добавляет заголовки CORS после действия |
 
@@ -79,7 +79,7 @@ description: Класс Bitrix\Main\Engine\ActionFilter\Cors добавляет 
 
 ## Примеры
 
-**Пример 1.** Публичное действие `list` отдает список единиц измерения странице сайта `https://example.com`. Ключ `prefilters` заменяет набор фильтров по умолчанию, поэтому действие доступно без аутентификации и проверки CSRF-токена. Фильтр `HttpMethod` разрешает только метод `GET`. Код выполняет действие с GET-запросом и читает заголовки ответа текущего контекста:
+**Пример 1.** Публичное действие `list` отдает список единиц измерения странице сайта `https://example.ru`. Ключ `prefilters` заменяет набор фильтров по умолчанию, поэтому действие доступно без аутентификации и проверки CSRF-токена. Фильтр `HttpMethod` разрешает только метод `GET`. Код выполняет действие с GET-запросом и читает заголовки ответа текущего контекста:
 
 ```php
 <?php
@@ -100,7 +100,7 @@ final class DemoUnitController extends Controller
             'list' => [
                 'prefilters' => [
                     new HttpMethod([HttpMethod::METHOD_GET]),
-                    new Cors('https://example.com'),
+                    new Cors('https://example.ru'),
                 ],
             ],
         ];
@@ -129,7 +129,7 @@ echo $headers->get('Access-Control-Allow-Origin') . PHP_EOL;
 var_dump($headers->get('Access-Control-Allow-Credentials'));
 ```
 
-Код выведет `kg, g`, `https://example.com` и `NULL`.
+Код выведет `kg, g`, `https://example.ru` и `NULL`.
 
 Фильтр не добавил заголовок `Access-Control-Allow-Credentials`, потому что конструктор получил `credentials` = `false` по умолчанию.
 
@@ -154,7 +154,7 @@ final class DemoUnitController extends Controller
             'list' => [
                 'prefilters' => [
                     new HttpMethod([HttpMethod::METHOD_GET]),
-                    new Cors('https://example.com'),
+                    new Cors('https://example.ru'),
                 ],
             ],
         ];
@@ -185,7 +185,7 @@ foreach ($controller->getErrors() as $error)
 echo Context::getCurrent()->getResponse()->getHeaders()->get('Access-Control-Allow-Origin');
 ```
 
-Код выведет `NULL`, `invalid_http_method` и `https://example.com`.
+Код выведет `NULL`, `invalid_http_method` и `https://example.ru`.
 
 ## Смотрите также
 

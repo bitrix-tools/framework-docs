@@ -19,7 +19,7 @@ public function getExceptionHandler()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Diag\ExceptionHandler`.
+Метод возвращает объект [Bitrix\Main\Diag\ExceptionHandler](../diag/exception-handler/index.md).
 
 ## Особенности
 
