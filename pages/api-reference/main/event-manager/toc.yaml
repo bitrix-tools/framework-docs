@@ -21,6 +21,8 @@ items:
     href: un-register-event-handler.md
   - name: Сбросить кеш обработчиков
     href: clear-loaded-handlers.md
+  - name: Очистить кеш регистраций
+    href: clear-handler-cache.md
   - name: Найти обработчики события
     href: find-event-handlers.md
   - name: Отправить событие обработчикам

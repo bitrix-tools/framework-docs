@@ -7,6 +7,8 @@ items:
     href: get-instance.md
   - name: Получить сервис
     href: get.md
+  - name: Создать объект
+    href: make.md
   - name: Проверить наличие сервиса
     href: has.md
   - name: Зарегистрировать готовый объект

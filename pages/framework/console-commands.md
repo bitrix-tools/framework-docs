@@ -185,7 +185,7 @@ Bitrix Framework включает готовые команды для разр�
    $ php bitrix.php make:event PostCreated -m my.module -n
    ```
 
--  `make:eventhandler` — генерирует класс обработчика события. Опции `--handler-module` или `-m` и `--event-module` обязательны. Первая задает модуль, в котором создается обработчик, вторая — модуль, который отправляет событие. Без них при `-n` команда завершается ошибкой `Option 'handler-module' is required`. Модуль события подставляется в пространство имен по частям идентификатора, например для `--event-module=my.module` обработчик получит пространство имен `My\Module\Internals\Integration\My\Module\EventHandler`.
+-  `make:eventhandler` — генерирует класс обработчика события. Опции `--handler-module` или `-m` и `--event-module` обязательны. Первая задает модуль, в котором создается обработчик, вторая — модуль, который отправляет событие. Без них при `-n` команда завершается ошибкой `Option 'handler-module' is required`. Модуль события подставляется в пространство имен по частям идентификатора, например для `--event-module=my.module` обработчик получит пространство имен `My\Module\Internals\Integration\My\Module\EventHandler`. С версии 26.1300.0 модуля `main` класс реализует интерфейс `Bitrix\Main\EventHandlerInterface` с нестатическим методом `handle`, подробнее — в статье [События](events.md#handler-interface).
 
    **Пример.** Команда создает обработчик `PostCreatedEventHandler` для события модуля `my.module`:
 

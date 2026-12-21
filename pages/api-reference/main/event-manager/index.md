@@ -62,6 +62,7 @@ description: Класс Bitrix\Main\EventManager добавляет обрабо
 | [registerEventHandlerCompatible](register-event-handler-compatible.md) | Сохраняет обработчик в базе данных, обработчик получает параметры события отдельными аргументами | |
 | [unRegisterEventHandler](un-register-event-handler.md) | Удаляет регистрацию обработчика из базы данных | |
 | [clearLoadedHandlers](clear-loaded-handlers.md) | Сбрасывает кеш обработчиков из базы данных | |
+| [clearHandlerCache](clear-handler-cache.md) | Очищает управляемый кеш регистраций для следующих запросов | 26.1300.0 |
 
 ### Поиск и отправка
 

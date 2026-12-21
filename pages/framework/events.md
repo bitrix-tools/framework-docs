@@ -123,11 +123,16 @@ $ php bitrix.php make:eventhandler TicketClosed --event-module my.helpdesk --han
 ```php
 namespace My\Helpdesk\Internals\Integration\My\Helpdesk\EventHandler;
 
+use Bitrix\Main\Event;
+use Bitrix\Main\EventHandlerInterface;
 use Bitrix\Main\EventResult;
 
-final class TicketClosedEventHandler
+final class TicketClosedEventHandler implements EventHandlerInterface
 {
-    public static function handle(TicketClosedEvent $event): EventResult
+    /**
+     * @param TicketClosedEvent $event
+     */
+    public function handle(Event $event): ?EventResult
     {
         # process
 
@@ -136,9 +141,11 @@ final class TicketClosedEventHandler
 }
 ```
 
+Класс реализует интерфейс `Bitrix\Main\EventHandlerInterface`, метод `handle` у него нестатический. Так команда создает обработчик с версии 26.1300.0 модуля `main`. В более ранних версиях команда создает класс без интерфейса со статическим методом `handle`, который принимает аргумент типа события. Как работает обработчик с интерфейсом, описано в разделе [Обработчик с интерфейсом EventHandlerInterface](#handler-interface).
+
 {% note info "" %}
 
-В сгенерированном коде нет полного пути к классу события. Нужно указать его в аргументах метода `handle` или использовать конструкцию `use`.
+В сгенерированном коде нет полного пути к классу события. Укажите его в аннотации `@param` или используйте конструкцию `use`.
 
 {% endnote %}
 
@@ -147,12 +154,17 @@ final class TicketClosedEventHandler
 ```php
 namespace My\Helpdesk\Internals\Integration\My\Helpdesk\EventHandler;
 
+use Bitrix\Main\Event;
+use Bitrix\Main\EventHandlerInterface;
 use Bitrix\Main\EventResult;
 use My\Helpdesk\Public\Event\TicketClosedEvent;
 
-final class TicketClosedEventHandler
+final class TicketClosedEventHandler implements EventHandlerInterface
 {
-    public static function handle(TicketClosedEvent $event): EventResult
+    /**
+     * @param TicketClosedEvent $event
+     */
+    public function handle(Event $event): ?EventResult
     {
         $ticketId = $event->ticketId;
         $closeReason = $event->closeReason;
@@ -162,6 +174,57 @@ final class TicketClosedEventHandler
         return new EventResult(EventResult::SUCCESS);
     }
 }
+```
+
+Метод `handle` из интерфейса принимает аргумент типа `Bitrix\Main\Event`. Указать в нем тип конкретного события нельзя, PHP завершит работу с ошибкой. Тип события задайте в аннотации `@param` или проверьте через `instanceof`.
+
+### Обработчик с интерфейсом EventHandlerInterface {#handler-interface}
+
+С версии 26.1300.0 модуля `main` класс обработчика может реализовать интерфейс `Bitrix\Main\EventHandlerInterface` с методом `handle(Event $event): ?EventResult`. Если такой обработчик зарегистрирован методом `registerEventHandler`, ядро при каждом вызове события создает новый объект класса методом [ServiceLocator::make](../api-reference/main/di/service-locator/make.md) и вызывает `handle` у объекта. Зависимости конструктора ядро подставляет по типам параметров, как [сервис-локатор](service-locator.md#autowire).
+
+**Пример.** Обработчик получает репозиторий тикетов через конструктор:
+
+```php
+namespace My\Helpdesk\Internals\Integration\My\Helpdesk\EventHandler;
+
+use Bitrix\Main\Event;
+use Bitrix\Main\EventHandlerInterface;
+use Bitrix\Main\EventResult;
+use My\Helpdesk\Repository\TicketRepository;
+
+final class TicketClosedEventHandler implements EventHandlerInterface
+{
+    public function __construct(
+        private readonly TicketRepository $ticketRepository,
+    )
+    {
+    }
+
+    public function handle(Event $event): ?EventResult
+    {
+        $this->ticketRepository->markClosed($event->ticketId);
+
+        return new EventResult(EventResult::SUCCESS);
+    }
+}
+```
+
+Обработчики без интерфейса ядро по-прежнему вызывает статически.
+
+Метод `addEventHandler` не создает объект обработчика. Строка `'Класс::handle'` с нестатическим методом вызовет ошибку `TypeError`. Передайте в `callback` массив с объектом:
+
+```php
+use Bitrix\Main\DI\ServiceLocator;
+use Bitrix\Main\EventManager;
+
+EventManager::getInstance()->addEventHandler(
+    fromModuleId: 'my.helpdesk',
+    eventType: 'TicketClosed',
+    callback: [
+        ServiceLocator::getInstance()->make(TicketClosedEventHandler::class),
+        'handle',
+    ],
+);
 ```
 
 ## Результаты событий {#event-results}

@@ -27,6 +27,8 @@ title: Что нового
 - Обновили статью [JS-ядро main.core и события](./pages/ui/main-core.md) — описали метод `Type.isCorrectDate()`.
 - Обновили статью [Просмотр файлов ui.viewer](./pages/ui/ui-viewer.md) — добавили тип `markdown`, в нем файлы `text/markdown` показываются отформатированными.
 - Обновили в справочнике API [MimeType::normalize](./pages/api-reference/main/web/mime-type/normalize.md) — метод больше не заменяет типы Excel и Word, [Controller::forward](./pages/api-reference/main/engine/controller/forward.md) — контроллер по имени класса создается через Service Locator, [EventManager::clearLoadedHandlers](./pages/api-reference/main/event-manager/clear-loaded-handlers.md) — регистрация обработчика сбрасывает кеш только своего модуля.
+- Обновили статью [События](./pages/framework/events.md#handler-interface) — с версии 26.1300.0 главного модуля команда `make:eventhandler` создает обработчик с интерфейсом `EventHandlerInterface`. Ядро создает объект такого обработчика и подставляет зависимости конструктора. Обновили примеры обработчиков в статьях [Пользовательские соглашения](./pages/advanced/user-consent.md) и [Консольные команды](./pages/framework/console-commands.md).
+- Добавили в справочник API методы [ServiceLocator::make](./pages/api-reference/main/di/service-locator/make.md) и [EventManager::clearHandlerCache](./pages/api-reference/main/event-manager/clear-handler-cache.md).
 
 #### 18 декабря
 

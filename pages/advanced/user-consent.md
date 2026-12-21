@@ -366,7 +366,9 @@ $ php bitrix.php make:eventhandler OnUserConsentProviderList --handler-module=my
 /local/modules/my.module/lib/Internals/Integration/Main/EventHandler/OnUserConsentProviderListEventHandler.php
 ```
 
-В созданном классе метод `handle` принимает аргумент типа `OnUserConsentProviderListEvent`. Такого класса нет, поэтому замените тип на `Bitrix\Main\Event`, как в примере ниже.
+С версии 26.1300.0 модуля `main` команда создает класс с интерфейсом `Bitrix\Main\EventHandlerInterface` и нестатическим методом `handle`, который принимает аргумент типа `Bitrix\Main\Event`.
+
+В более ранних версиях команда создает статический метод `handle` с аргументом типа `OnUserConsentProviderListEvent`. Замените тип на `Bitrix\Main\Event`.
 
 ### Описать источник в обработчике
 
@@ -387,11 +389,12 @@ $ php bitrix.php make:eventhandler OnUserConsentProviderList --handler-module=my
 namespace My\Module\Internals\Integration\Main\EventHandler;
 
 use Bitrix\Main\Event;
+use Bitrix\Main\EventHandlerInterface;
 use Bitrix\Main\EventResult;
 
-final class OnUserConsentProviderListEventHandler
+final class OnUserConsentProviderListEventHandler implements EventHandlerInterface
 {
-    public static function handle(Event $event): EventResult
+    public function handle(Event $event): ?EventResult
     {
         $parameters = [
             [
@@ -424,6 +427,8 @@ final class OnUserConsentProviderListEventHandler
 }
 ```
 
+Пример рассчитан на версию 26.1300.0 модуля `main` и выше. В более ранних версиях уберите интерфейс и сделайте метод `handle` статическим.
+
 ### Зарегистрировать обработчик {#register-handler}
 
 Команда `make:eventhandler` создает только класс. Пока обработчик не зарегистрирован, система не знает об источнике, и в колонке *Источник* выводятся `originId` и код источника.
@@ -442,7 +447,7 @@ final class OnUserConsentProviderListEventHandler
 );
 ```
 
-Для кода проекта без модуля добавьте обработчик в `/local/php_interface/init.php` методом `addEventHandler`. Такой обработчик не хранится в базе данных и добавляется заново при каждом подключении пролога. Способы регистрации описаны в статье [События](../framework/events.md#register-handlers).
+Для кода проекта без модуля добавьте обработчик в `/local/php_interface/init.php` методом `addEventHandler`. Такой обработчик не хранится в базе данных и добавляется заново при каждом подключении пролога. Метод `handle` в примере нестатический, поэтому в `callback` передайте массив с объектом обработчика. Способы регистрации описаны в статье [События](../framework/events.md#register-handlers), про объект обработчика — в разделе [Обработчик с интерфейсом EventHandlerInterface](../framework/events.md#handler-interface).
 
 ## Добавить согласие через API {#add-consent-api}
 

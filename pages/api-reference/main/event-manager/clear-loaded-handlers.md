@@ -53,4 +53,5 @@ echo count($eventManager->findEventHandlers('main', 'OnDemoUnitCreate'));
 
 ## Смотрите также
 
+- [EventManager::clearHandlerCache](clear-handler-cache.md)
 - [EventManager::findEventHandlers](find-event-handlers.md)
