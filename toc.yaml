@@ -345,6 +345,8 @@ items:
         href: /pages/ui/main-ui-select.md
       - name: Диалог выбора цвета color_picker
         href: /pages/ui/color-picker.md
+      - name: Календарь ui.date-picker
+        href: /pages/ui/ui-date-picker.md
       - name: Таблица main.ui.grid
         href: /pages/ui/main-ui-grid.md
       - name: Таблица ui.data-grid

@@ -88,8 +88,8 @@ const column = {
 | `number` | Число | Число | Число | Поле в ячейке |
 | `percent` | Процент текстом или кольцом | Число или объект с `value` и `style` | `Value::percent()` | Поле в ячейке, от 0 до 100 |
 | `money` | Сумма с валютой | Объект с `amount`, `currency`, `text` и необязательным `parts` — частями суммы и знака валюты, список объектов `{ text, currency }`, где `currency: true` отмечает знак валюты | `Value::money()`, `MoneyFormat::toValue()` | Поле в ячейке и меню валют |
-| `date` | Дата | Unix-время в секундах | `Value::date()` | Календарь |
-| `datetime` | Дата и время | Unix-время в секундах | `Value::date()` | Календарь и время |
+| `date` | Дата | Unix-время в секундах | `Value::date()` | [Календарь ui.date-picker](../ui-date-picker.md) |
+| `datetime` | Дата и время | Unix-время в секундах | `Value::date()` | [Календарь ui.date-picker](../ui-date-picker.md) со временем |
 | `boolean` | Флаг | `true` или `false` | `bool` | Флажок в ячейке. Без правки — галочка при `true` |
 | `enum` | Значение списка меткой | Вариант из `options`. Для `multiple` — массив | `Value::enum()` | Список |
 | `user` | Пользователь | Объект с `id`, `name`, `avatar`, `url`, `type`, `position` | `Value::user()` | Диалог выбора пользователя |
