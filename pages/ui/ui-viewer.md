@@ -348,7 +348,8 @@ BX.Catalog.Viewer.Actions.remove = function(item, params) {
 || `video` | Видео `video/mp4`, `video/webm`, `video/ogg`, `video/quicktime`, `video/x-flv` ||
 || `audio` | Аудио `audio/mp3`, `audio/mpeg`, `audio/ogg`, `audio/mp4`, `audio/x-m4a` ||
 || `document` | Файлы `application/pdf` ||
-|| `code` | Текстовые файлы и файлы с кодом: `text/plain`, `text/html`, `text/css`, `text/markdown`, `text/csv`, `application/json`, `application/xml`, `application/x-php`, `text/javascript` и другие текстовые типы. Файл больше `2` Мб открывается как неизвестный ||
+|| `markdown` | Файлы `text/markdown`. Просмотрщик показывает отформатированный текст. Тип доступен с версии 26.1300.0 модуля `main` и 26.1000.0 модуля `ui`. Если версия одного из модулей ниже, такие файлы открываются типом `code`. Файл больше `2` Мб открывается как неизвестный ||
+|| `code` | Текстовые файлы и файлы с кодом, например `text/plain`, `text/html`, `text/css`, `text/csv`, `application/json`, `application/xml`, `application/x-php`, `text/javascript` и другие текстовые типы, а также `text/markdown`, если тип `markdown` недоступен. Файл больше `2` Мб открывается как неизвестный ||
 || `unknown` | Остальные файлы. Просмотрщик показывает заглушку с кнопкой скачивания ||
 |#
 

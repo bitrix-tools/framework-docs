@@ -13,7 +13,7 @@ PostgreSQL поддерживается в лицензии Битрикс24 [Э
 
 ### BitrixVM
 
-BitrixVM версии 9.0.8 и выше включает PostgreSQL 13.x по умолчанию. Обновите PostgreSQL до версии 15.x или 16.x через [меню виртуальной машины](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=37&LESSON_ID=29266).
+BitrixVM версии 9.0.8 и выше включает PostgreSQL 13.x по умолчанию. С версии 26.1300.0 главного модуля система обновлений предупреждает о PostgreSQL ниже 15. Обновите PostgreSQL до версии 15.x или 16.x через [меню виртуальной машины](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=37&LESSON_ID=29266).
 
 ### macOS
 

@@ -160,6 +160,8 @@ Dom.attr(selectedRow, 'aria-selected', 'true');
 
 -  `Type.isElementNode(value)` — возвращает `true` только для узла-элемента, например `div` или `input`. Методы `Dom.addClass()`, `Dom.removeClass()`, `Dom.toggleClass()` и `Dom.hasClass()` проверяют аргумент этим методом.
 
+-  `Type.isCorrectDate(value)` — возвращает `true` для объекта `Date` с корректным временем и `false` для `Invalid Date`, например результата `new Date('abc')`, и для значений другого типа. Метод доступен с версии `main` 26.1300.0.
+
 Класс `Text` преобразует строки и значения.
 
 -  `Text.encode(value)` — заменяет символы `&`, `<`, `>`, `'` и `"` на их HTML-коды, например `&lt;`. Нестроковое значение возвращает без изменений.

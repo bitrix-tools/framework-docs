@@ -1,6 +1,6 @@
 ---
 title: Привести MIME-тип к стандартному виду MimeType::normalize
-description: Метод MimeType::normalize переводит MIME-тип в нижний регистр, отбрасывает атрибуты и заменяет устаревшие варианты типов Excel, Word и JPEG.
+description: Метод MimeType::normalize переводит MIME-тип в нижний регистр, отбрасывает атрибуты и заменяет устаревшие варианты типа JPEG.
 ---
 
 {% note info "" %}
@@ -37,12 +37,9 @@ public static function normalize($contentType)
 
 1. Переводит строку в нижний регистр и удаляет символы `\r`, `\n` и нулевой байт.
 2. Отбрасывает атрибуты после `;` и пробелы по краям.
-3. Заменяет тип на стандартный:
-    - тип, в котором встречается `excel`, — на `application/vnd.ms-excel`,
-    - тип, в котором встречается `word`, но нет `vnd.openxmlformats`, — на `application/msword`,
-    - `image/pjpeg` и `image/jpg` — на `image/jpeg`.
+3. Заменяет `image/pjpeg` и `image/jpg` на `image/jpeg`.
 
-Замена работает по вхождению подстроки. Тип `application/vnd.ms-excel.sheet.macroenabled.12` тоже станет `application/vnd.ms-excel`. Тип файлов `.docx` содержит `vnd.openxmlformats` и не меняется.
+До версии 26.1300.0 модуля `main` метод также заменял тип с `excel` на `application/vnd.ms-excel`, а тип с `word` без `vnd.openxmlformats` на `application/msword`. Теперь такие типы не меняются, например `application/vnd.ms-excel.sheet.macroenabled.12` остается как есть.
 
 Метод не проверяет, что результат — правильный MIME-тип. Для проверки формата используйте [isValid](is-valid.md).
 

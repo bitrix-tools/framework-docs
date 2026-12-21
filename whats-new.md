@@ -20,6 +20,14 @@ title: Что нового
 
 ### 2026
 
+#### 21 декабря
+
+- Обновили статью [Установка дистрибутива](./pages/get-started/install-distr.md#requirements) — с версии 26.1300.0 главного модуля мастер установки требует PHP не ниже 8.4.0, MySQL не ниже 8.4 и PostgreSQL не ниже 15. В статье [Как перейти с MySQL на PostgreSQL](./pages/database/postgresql/migration.md) добавили, что система обновлений предупреждает о PostgreSQL ниже 15.
+- Обновили статью [Боковая панель main.sidepanel](./pages/ui/main-sidepanel.md) — ссылки по правилам теперь по умолчанию открываются в слайдере и в мобильном браузере, параметр `mobileFriendly` со значением `false` это запрещает. В окне шириной до 480 пикселей слайдер занимает всю ширину.
+- Обновили статью [JS-ядро main.core и события](./pages/ui/main-core.md) — описали метод `Type.isCorrectDate()`.
+- Обновили статью [Просмотр файлов ui.viewer](./pages/ui/ui-viewer.md) — добавили тип `markdown`, в нем файлы `text/markdown` показываются отформатированными.
+- Обновили в справочнике API [MimeType::normalize](./pages/api-reference/main/web/mime-type/normalize.md) — метод больше не заменяет типы Excel и Word, [Controller::forward](./pages/api-reference/main/engine/controller/forward.md) — контроллер по имени класса создается через Service Locator, [EventManager::clearLoadedHandlers](./pages/api-reference/main/event-manager/clear-loaded-handlers.md) — регистрация обработчика сбрасывает кеш только своего модуля.
+
 #### 18 декабря
 
 - Добавили в [справочник API](./pages/api-reference/main/index.md) 14 классов модуля main для отправки почты: [Mail](./pages/api-reference/main/mail/mail/index.md), [Event](./pages/api-reference/main/mail/event/index.md), [EventMessageCompiler](./pages/api-reference/main/mail/event-message-compiler/index.md), [EventMessageThemeCompiler](./pages/api-reference/main/mail/event-message-theme-compiler/index.md), [Sender](./pages/api-reference/main/mail/sender/index.md), [Address](./pages/api-reference/main/mail/address/index.md), [Context](./pages/api-reference/main/mail/context/index.md), [Converter](./pages/api-reference/main/mail/converter/index.md), [Callback\Config](./pages/api-reference/main/mail/callback/config/index.md), [Callback\Result](./pages/api-reference/main/mail/callback/result/index.md), [Tracking](./pages/api-reference/main/mail/tracking/index.md), [Part](./pages/api-reference/main/mail/part/index.md), [Multipart](./pages/api-reference/main/mail/multipart/index.md), [Smtp\Config](./pages/api-reference/main/mail/smtp/config/index.md). В статьях Работа с почтой, Уведомления по заказам и Отличия от других фреймворков поставили ссылки на эти классы.

@@ -185,7 +185,7 @@ $ chown -R bitrix:bitrix /home/bitrix/www/
 
 Мастер проверяет настройки окружения для успешной работы продукта. Обязательные требования, без которых установка не продолжится:
 
--  PHP не ниже 8.2.0 с заданным `date.timezone`,
+-  PHP не ниже 8.4.0 с заданным `date.timezone`,
 
 -  поддержка UTF-8: расширение `mbstring`, `default_charset` = `UTF-8`, а `mbstring.internal_encoding` пустой или совпадает с `default_charset`,
 
@@ -198,6 +198,8 @@ $ chown -R bitrix:bitrix /home/bitrix/www/
 -  расширение PHP для базы данных: `mysqli` для MySQL или `pgsql` для PostgreSQL,
 
 -  доступ скриптов сайта на чтение и запись к файлам сайта.
+
+Требование к PHP действует с версии 26.1300.0 главного модуля, раньше мастер требовал PHP 8.2.0.
 
 Проверить сервер до установки можно скриптом `bitrix_server_test.php` — подробнее в разделе [Проверка окружения](./install-env.md#check).
 
@@ -257,9 +259,11 @@ $ chown -R bitrix:bitrix /home/bitrix/www/
 
 На этом шаге мастер проверяет сервер базы данных:
 
--  MySQL — версия не ниже 8.0, `default_storage_engine` = `InnoDB`, `innodb_default_row_format` = `DYNAMIC` и `innodb_large_prefix` = `ON`, если такая переменная есть в версии сервера,
+-  MySQL — версия не ниже 8.4, `default_storage_engine` = `InnoDB`, `innodb_default_row_format` = `DYNAMIC` и `innodb_large_prefix` = `ON`, если такая переменная есть в версии сервера,
 
--  PostgreSQL — версия не ниже 13, `standard_conforming_strings` = `on` и `ac_ignore_maclabel` = `true`, если такая настройка есть в сборке PostgreSQL.
+-  PostgreSQL — версия не ниже 15, `standard_conforming_strings` = `on` и `ac_ignore_maclabel` = `true`, если такая настройка есть в сборке PostgreSQL.
+
+Требования к версиям MySQL и PostgreSQL действуют с версии 26.1300.0 главного модуля, раньше мастер требовал MySQL 8.0 и PostgreSQL 13.
 
 Требования к существующей базе PostgreSQL:
 

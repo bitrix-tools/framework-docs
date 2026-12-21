@@ -33,7 +33,7 @@ public static function getExtensionByMimeType(string $mimeType): ?string
 
 Метод сравнивает строки точно, с учетом регистра. Тип `image/PNG` или тип с атрибутом `text/plain; charset=utf-8` метод не найдет. Чтобы отбросить атрибуты и привести регистр, сначала вызовите [normalize](normalize.md).
 
-После `normalize` метод не найдет типы, которые в списке записаны со смешанным регистром, например `application/vnd.ms-powerpoint.presentation.macroEnabled.12` или `video/MP2T`. Типы, в которых встречается `excel` или `word`, `normalize` заменяет на `application/vnd.ms-excel` и `application/msword`.
+После `normalize` метод не найдет типы, которые в списке записаны со смешанным регистром, например `application/vnd.ms-powerpoint.presentation.macroEnabled.12` или `video/MP2T`.
 
 Если типу соответствуют несколько расширений, метод возвращает первое по порядку в списке. Для `image/jpeg` это `jpg`, для `application/octet-stream` — `bin`.
 
