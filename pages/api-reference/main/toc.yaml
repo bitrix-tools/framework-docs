@@ -63,6 +63,21 @@ items:
     include:
       path: user-access-table/toc.yaml
       mode: link
+  - name: GroupTable
+    href: group-table/index.md
+    include:
+      path: group-table/toc.yaml
+      mode: link
+  - name: TaskTable
+    href: task-table/index.md
+    include:
+      path: task-table/toc.yaml
+      mode: link
+  - name: TaskOperationTable
+    href: task-operation-table/index.md
+    include:
+      path: task-operation-table/toc.yaml
+      mode: link
   - name: UserGroupTable
     href: user-group-table/index.md
     include:
@@ -1399,6 +1414,28 @@ items:
           mode: link
   - name: Security
     items:
+      - name: AsymmetricCipher
+        href: security/asymmetric-cipher/index.md
+        include:
+          path: security/asymmetric-cipher/toc.yaml
+          mode: link
+      - name: Cipher
+        href: security/cipher/index.md
+        include:
+          path: security/cipher/toc.yaml
+          mode: link
+      - name: Mfa
+        items:
+          - name: OtpAlgorithm
+            href: security/mfa/otp-algorithm/index.md
+            include:
+              path: security/mfa/otp-algorithm/toc.yaml
+              mode: link
+      - name: Password
+        href: security/password/index.md
+        include:
+          path: security/password/toc.yaml
+          mode: link
       - name: Random
         href: security/random/index.md
         include:
@@ -1406,10 +1443,20 @@ items:
           mode: link
       - name: Sign
         items:
+          - name: HmacAlgorithm
+            href: security/sign/hmac-algorithm/index.md
+            include:
+              path: security/sign/hmac-algorithm/toc.yaml
+              mode: link
           - name: Signer
             href: security/sign/signer/index.md
             include:
               path: security/sign/signer/toc.yaml
+              mode: link
+          - name: SigningAlgorithm
+            href: security/sign/signing-algorithm/index.md
+            include:
+              path: security/sign/signing-algorithm/toc.yaml
               mode: link
           - name: TimeSigner
             href: security/sign/time-signer/index.md
@@ -1611,6 +1658,13 @@ items:
         include:
           path: url-preview/url-preview/toc.yaml
           mode: link
+  - name: UserConsent
+    items:
+      - name: Agreement
+        href: user-consent/agreement/index.md
+        include:
+          path: user-consent/agreement/toc.yaml
+          mode: link
   - name: UserField
     items:
       - name: Dispatcher
@@ -1753,6 +1807,16 @@ items:
             include:
               path: web/http/request/toc.yaml
               mode: link
+          - name: Response
+            href: web/http/response/index.md
+            include:
+              path: web/http/response/toc.yaml
+              mode: link
+          - name: Stream
+            href: web/http/stream/index.md
+            include:
+              path: web/http/stream/toc.yaml
+              mode: link
       - name: IpAddress
         href: web/ip-address/index.md
         include:
@@ -1790,3 +1854,54 @@ items:
             include:
               path: web/user-agent/device-type/toc.yaml
               mode: link
+          - name: Platform
+            href: web/user-agent/platform/index.md
+            include:
+              path: web/user-agent/platform/toc.yaml
+              mode: link
+      - name: WebPacker
+        items:
+          - name: Builder
+            href: web/web-packer/builder/index.md
+            include:
+              path: web/web-packer/builder/toc.yaml
+              mode: link
+          - name: FileController
+            href: web/web-packer/file-controller/index.md
+            include:
+              path: web/web-packer/file-controller/toc.yaml
+              mode: link
+          - name: Module
+            href: web/web-packer/module/index.md
+            include:
+              path: web/web-packer/module/toc.yaml
+              mode: link
+          - name: Output
+            items:
+              - name: Result
+                href: web/web-packer/output/result/index.md
+                include:
+                  path: web/web-packer/output/result/toc.yaml
+                  mode: link
+          - name: Resource
+            items:
+              - name: Asset
+                href: web/web-packer/resource/asset/index.md
+                include:
+                  path: web/web-packer/resource/asset/toc.yaml
+                  mode: link
+              - name: LangAsset
+                href: web/web-packer/resource/lang-asset/index.md
+                include:
+                  path: web/web-packer/resource/lang-asset/toc.yaml
+                  mode: link
+              - name: Package
+                href: web/web-packer/resource/package/index.md
+                include:
+                  path: web/web-packer/resource/package/toc.yaml
+                  mode: link
+              - name: Profile
+                href: web/web-packer/resource/profile/index.md
+                include:
+                  path: web/web-packer/resource/profile/toc.yaml
+                  mode: link

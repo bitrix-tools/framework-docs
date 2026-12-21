@@ -19,6 +19,9 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [EventResult](event-result/index.md) | `Bitrix\Main` | Хранит тип результата и данные обработчика события |
 | [UserTable](user-table/index.md) | `Bitrix\Main` | Читает данные пользователей через ORM и обновляет поисковый индекс пользователей |
 | [UserAccessTable](user-access-table/index.md) | `Bitrix\Main` | Хранит коды доступа пользователей и проверяет длину кода и идентификатора провайдера |
+| [GroupTable](group-table/index.md) | `Bitrix\Main` | Читает через ORM группы пользователей из таблицы `b_group`: название, активность, символьный код и политику безопасности |
+| [TaskTable](task-table/index.md) | `Bitrix\Main` | Читает уровни доступа — именованные наборы операций с буквой — и проверяет длину их полей |
+| [TaskOperationTable](task-operation-table/index.md) | `Bitrix\Main` | Связывает уровни доступа с операциями и показывает, какие действия разрешает уровень |
 | [UserGroupTable](user-group-table/index.md) | `Bitrix\Main` | Хранит привязки пользователей к группам с датами начала и окончания членства |
 | [UserFieldTable](user-field-table/index.md) | `Bitrix\Main` | Читает описания пользовательских полей и подключает поля к ORM-классам |
 | [HttpResponse](http-response/index.md) | `Bitrix\Main` | Хранит статус, заголовки, cookie и тело HTTP-ответа и отправляет их клиенту |
@@ -253,8 +256,14 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [MapBuilder](search/map-builder/index.md) | `Bitrix\Main\Search` | Собирает строку для полнотекстового индекса записи из текста, чисел, телефонов, адресов почты и данных пользователей |
 | [ResultItem](search/result-item/index.md) | `Bitrix\Main\Search` | Описывает найденный элемент в ответе действия поиска и отдает его данные в JSON |
 | [SearchAction](search/search-action/index.md) | `Bitrix\Main\Search` | Выполняет поиск по строке как действие контроллера. Найденные элементы возвращает наследник |
+| [AsymmetricCipher](security/asymmetric-cipher/index.md) | `Bitrix\Main\Security` | Задает порядок асимметричного шифрования кусками; наследник выбирает функции OpenSSL |
+| [Cipher](security/cipher/index.md) | `Bitrix\Main\Security` | Шифрует и расшифровывает данные симметричным алгоритмом через OpenSSL |
+| [OtpAlgorithm](security/mfa/otp-algorithm/index.md) | `Bitrix\Main\Security\Mfa` | Задает контракт алгоритма одноразовых паролей: проверку кода, синхронизацию и адрес для приложения |
+| [Password](security/password/index.md) | `Bitrix\Main\Security` | Хеширует пароли, сверяет пароль с хешем и определяет устаревший формат хеша |
 | [Random](security/random/index.md) | `Bitrix\Main\Security` | Генерирует случайные числа, строки и байты |
+| [HmacAlgorithm](security/sign/hmac-algorithm/index.md) | `Bitrix\Main\Security\Sign` | Считает подпись строки по схеме HMAC и проверяет ее за постоянное время |
 | [Signer](security/sign/signer/index.md) | `Bitrix\Main\Security\Sign` | Подписывает строки ключом и проверяет подпись |
+| [SigningAlgorithm](security/sign/signing-algorithm/index.md) | `Bitrix\Main\Security\Sign` | Задает контракт алгоритма подписи: вычисление подписи строки и ее проверку |
 | [TimeSigner](security/sign/time-signer/index.md) | `Bitrix\Main\Security\Sign` | Подписывает строки и ограничивает срок действия подписи |
 | [Manager](service/geo-ip/manager/index.md) | `Bitrix\Main\Service\GeoIp` | Возвращает страну, город, координаты и другие геоданные по IP-адресу |
 | [Base](service/geo-ip/base/index.md) | `Bitrix\Main\Service\GeoIp` | Задает методы обработчика геолокации, от него наследуют свой обработчик |
@@ -291,6 +300,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Router](url-preview/router/index.md) | `Bitrix\Main\UrlPreview` | Регистрирует обработчики предпросмотра внутренних ссылок и находит обработчик по адресу |
 | [UrlMetadataTable](url-preview/url-metadata-table/index.md) | `Bitrix\Main\UrlPreview` | Хранит метаданные предпросмотра ссылок и находит запись по адресу |
 | [UrlPreview](url-preview/url-preview/index.md) | `Bitrix\Main\UrlPreview` | Получает метаданные внешних страниц и строит предпросмотр внутренних страниц сайта |
+| [Agreement](user-consent/agreement/index.md) | `Bitrix\Main\UserConsent` | Читает и сохраняет пользовательское соглашение: текст, подпись к флажку и ссылку на внешний текст |
 | [Dispatcher](user-field/dispatcher/index.md) | `Bitrix\Main\UserField` | Обрабатывает запросы интерфейса к пользовательским полям: создает, меняет, удаляет и проверяет поля, возвращает их HTML и ресурсы |
 | [HtmlBuilder](user-field/html-builder/index.md) | `Bitrix\Main\UserField` | Собирает разметку значения поля в шаблонах компонентов `main.field.*`: обертки, разделители, кнопки добавления строки, атрибуты тегов |
 | [Renderer](user-field/renderer/index.md) | `Bitrix\Main\UserField` | Выводит пользовательское поле в режиме, заданном параметром `mode` |
@@ -315,6 +325,8 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [HttpHeaders](web/http-headers/index.md) | `Bitrix\Main\Web` | Хранит HTTP-заголовки и статус, разбирает `Content-Type`, `Content-Disposition` и `Set-Cookie` |
 | [Etag](web/http/etag/index.md) | `Bitrix\Main\Web\Http` | Заключает тег сущности в кавычки для заголовка `ETag` и сравнивает его с заголовком `If-None-Match` |
 | [Request](web/http/request/index.md) | `Bitrix\Main\Web\Http` | Описывает исходящий HTTP-запрос PSR-7 для отправки через `HttpClient` |
+| [Response](web/http/response/index.md) | `Bitrix\Main\Web\Http` | Описывает ответ на исходящий HTTP-запрос по PSR-7: код состояния, текст состояния, заголовки и тело |
+| [Stream](web/http/stream/index.md) | `Bitrix\Main\Web\Http` | Описывает поток PSR-7 поверх ресурса PHP — тело запроса и ответа |
 | [IpAddress](web/ip-address/index.md) | `Bitrix\Main\Web` | Хранит IP-адрес, проверяет, частный ли он и входит ли в подсеть IPv4 |
 | [Json](web/json/index.md) | `Bitrix\Main\Web` | Кодирует, разбирает и проверяет JSON |
 | [JWT](web/jwt/index.md) | `Bitrix\Main\Web` | Создает и проверяет токены JWT, подписывает данные алгоритмами HS\*, RS\* и ES256 |
@@ -322,6 +334,15 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Uri](web/uri/index.md) | `Bitrix\Main\Web` | Разбирает адрес на части, меняет параметры запроса, хост и путь и собирает адрес обратно |
 | [Browser](web/user-agent/browser/index.md) | `Bitrix\Main\Web\UserAgent` | Определяет браузер, платформу и тип устройства по строке User-Agent |
 | [DeviceType](web/user-agent/device-type/index.md) | `Bitrix\Main\Web\UserAgent` | Задает константы типов устройств и возвращает их названия |
+| [Platform](web/user-agent/platform/index.md) | `Bitrix\Main\Web\UserAgent` | Перечисление платформ устройства посетителя: мобильные, настольные и два вида Linux |
+| [Builder](web/web-packer/builder/index.md) | `Bitrix\Main\Web\WebPacker` | Собирает модули с ресурсами в одну строку JS и отдает ее через выбранный вывод |
+| [FileController](web/web-packer/file-controller/index.md) | `Bitrix\Main\Web\WebPacker` | Собирает ресурсы модулей в JS-файл, сохраняет его в `b_file` и выдает код загрузчика |
+| [Module](web/web-packer/module/index.md) | `Bitrix\Main\Web\WebPacker` | Модуль JS-пакета: имя, пакет ресурсов и профиль сборки |
+| [Result](web/web-packer/output/result/index.md) | `Bitrix\Main\Web\WebPacker\Output` | Хранит ID файла и содержимое собранного пакета WebPacker |
+| [Asset](web/web-packer/resource/asset/index.md) | `Bitrix\Main\Web\WebPacker\Resource` | Описывает ресурс пакета: скрипт, стили, верстку или языковой файл |
+| [LangAsset](web/web-packer/resource/lang-asset/index.md) | `Bitrix\Main\Web\WebPacker\Resource` | Поставляет языковые фразы модуля в JS-пакет |
+| [Package](web/web-packer/resource/package/index.md) | `Bitrix\Main\Web\WebPacker\Resource` | Набор ресурсов модуля JS-пакета: скрипты, стили, языковые фразы и верстка |
+| [Profile](web/web-packer/resource/profile/index.md) | `Bitrix\Main\Web\WebPacker\Resource` | Задает свойства, метод вызова и настройки языковых фраз модуля в сборке |
 
 ## Смотрите также
 

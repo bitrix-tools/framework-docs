@@ -1,0 +1,13 @@
+title: Result
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить ID файла сборки
+    href: get-id.md
+  - name: Задать ID файла сборки
+    href: set-id.md
+  - name: Получить содержимое сборки
+    href: get-content.md
+  - name: Задать содержимое сборки
+    href: set-content.md

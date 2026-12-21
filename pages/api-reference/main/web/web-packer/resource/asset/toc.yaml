@@ -1,0 +1,29 @@
+title: Asset
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать ресурс по пути
+    href: create.md
+  - name: Получить список типов
+    href: get-type-list.md
+  - name: Определить тип по пути
+    href: detect-type.md
+  - name: Получить тип ресурса
+    href: get-type.md
+  - name: Получить путь к файлу
+    href: get-path.md
+  - name: Задать путь к файлу
+    href: set-path.md
+  - name: Получить адрес ресурса
+    href: get-uri.md
+  - name: Задать адрес ресурса
+    href: set-uri.md
+  - name: Задать содержимое ресурса
+    href: set-content.md
+  - name: Получить имя файла
+    href: get-name.md
+  - name: Получить содержимое ресурса
+    href: get-content.md
+  - name: Проверить файл ресурса
+    href: is-exists.md

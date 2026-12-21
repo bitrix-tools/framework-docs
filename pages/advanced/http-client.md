@@ -228,7 +228,7 @@ $result = $http->get('https://www.1c-bitrix.ru/');
 var_dump($result);
 ```
 
-Callback-функция получает объект ответа `\Bitrix\Main\Web\Http\Response` и исходный запрос. Если функция вернет `false`, клиент закроет соединение после заголовков, а `get()` вернет пустую строку.
+Callback-функция получает объект ответа [`\Bitrix\Main\Web\Http\Response`](../api-reference/main/web/http/response/index.md) и исходный запрос. Если функция вернет `false`, клиент закроет соединение после заголовков, а `get()` вернет пустую строку.
 
 ## Стандарт PSR-18
 
@@ -251,9 +251,9 @@ interface ClientInterface
 
 -  [`\Bitrix\Main\Web\Http\Request`](../api-reference/main/web/http/request/index.md) — запрос,
 
--  `\Bitrix\Main\Web\Http\Response` — ответ,
+-  [`\Bitrix\Main\Web\Http\Response`](../api-reference/main/web/http/response/index.md) — ответ,
 
--  `\Bitrix\Main\Web\Http\Stream` — тело запроса или ответа,
+-  [`\Bitrix\Main\Web\Http\Stream`](../api-reference/main/web/http/stream/index.md) — тело запроса или ответа,
 
 -  `\Bitrix\Main\Web\Http\ClientException` — общее исключение клиента,
 

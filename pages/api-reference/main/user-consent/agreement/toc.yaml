@@ -1,0 +1,51 @@
+title: Agreement
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить список активных соглашений
+    href: get-active-list.md
+  - name: Получить названия типов соглашения
+    href: get-type-names.md
+  - name: Создать соглашение
+    href: construct.md
+  - name: Загрузить соглашение
+    href: load.md
+  - name: Задать значения подстановки
+    href: set-replace.md
+  - name: Получить ошибки
+    href: get-errors.md
+  - name: Проверить, есть ли ошибки
+    href: has-errors.md
+  - name: Получить идентификатор
+    href: get-id.md
+  - name: Получить данные соглашения
+    href: get-data.md
+  - name: Заменить данные соглашения
+    href: set-data.md
+  - name: Дополнить данные соглашения
+    href: merge-data.md
+  - name: Сохранить соглашение
+    href: save.md
+  - name: Проверить, что соглашение загружено
+    href: is-exist.md
+  - name: Проверить, что соглашение активно
+    href: is-active.md
+  - name: Проверить разметку текста
+    href: is-agreement-text-html.md
+  - name: Получить заголовок
+    href: get-title.md
+  - name: Получить текст
+    href: get-text.md
+  - name: Получить текст разметкой
+    href: get-html.md
+  - name: Получить подпись без отметок ссылки
+    href: get-label-text.md
+  - name: Получить адрес текста
+    href: get-url.md
+  - name: Получить подпись с отметками ссылки
+    href: get-label.md
+  - name: Получить поля соглашения
+    href: get-fields.md
+  - name: Получить значения полей
+    href: get-field-values.md

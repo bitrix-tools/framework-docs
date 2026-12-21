@@ -1,0 +1,11 @@
+title: Password
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Захешировать пароль
+    href: hash.md
+  - name: Сверить пароль с хешем
+    href: equals.md
+  - name: Проверить необходимость перехеширования
+    href: need-rehash.md

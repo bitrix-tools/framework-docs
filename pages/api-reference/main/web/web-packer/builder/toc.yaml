@@ -1,0 +1,27 @@
+title: Builder
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Собрать пакет
+    href: build.md
+  - name: Задать вывод сборки
+    href: set-output.md
+  - name: Получить вывод сборки
+    href: get-output.md
+  - name: Добавить модуль в сборку
+    href: add-module.md
+  - name: Добавить расширение в сборку
+    href: add-extension.md
+  - name: Проверить ядро загрузчика
+    href: has-core-extension.md
+  - name: Задать минификацию
+    href: use-minification.md
+  - name: Получить модули сборки
+    href: get-modules.md
+  - name: Получить модуль по имени
+    href: get-module.md
+  - name: Получить код пакета строкой
+    href: stringify.md
+  - name: Получить адрес сайта
+    href: get-default-site-uri.md

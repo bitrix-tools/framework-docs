@@ -1,0 +1,11 @@
+title: LangAsset
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Включить все языки
+    href: use-all-langs.md
+  - name: Перевести коды в camelCase
+    href: to-camel-case.md
+  - name: Убрать префиксы из кодов
+    href: delete-prefixes.md

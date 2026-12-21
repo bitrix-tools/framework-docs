@@ -9,7 +9,7 @@ description: Метод HttpClient::setResponseBuilder задает объект
 
 {% endnote %}
 
-Метод `HttpClient::setResponseBuilder` задает объект, который создает ответ `Bitrix\Main\Web\Http\Response` из текста заголовков сервера. Метод нужен, чтобы изменить ответ до того, как его получит код, например добавить заголовок или подменить поток тела.
+Метод `HttpClient::setResponseBuilder` задает объект, который создает ответ [Bitrix\Main\Web\Http\Response](../http/response/index.md) из текста заголовков сервера. Метод нужен, чтобы изменить ответ до того, как его получит код, например добавить заголовок или подменить поток тела.
 
 Сигнатура метода в классе `Bitrix\Main\Web\HttpClient`:
 

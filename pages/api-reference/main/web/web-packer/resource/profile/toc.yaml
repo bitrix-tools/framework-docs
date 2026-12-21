@@ -1,0 +1,37 @@
+title: Profile
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать профиль
+    href: construct.md
+  - name: Задать свойство модуля
+    href: set-property.md
+  - name: Получить свойство по коду
+    href: get-property.md
+  - name: Получить все свойства
+    href: get-properties.md
+  - name: Получить метод вызова
+    href: get-call-method.md
+  - name: Получить параметры вызова
+    href: get-call-parameter.md
+  - name: Задать метод вызова
+    href: set-call-method.md
+  - name: Задать параметры вызова
+    href: set-call-parameter.md
+  - name: Включить camelCase для фраз
+    href: use-lang-camel-case.md
+  - name: Включить все языки
+    href: use-all-langs.md
+  - name: Задать префиксы фраз
+    href: delete-lang-prefixes.md
+  - name: Проверить camelCase фраз
+    href: is-lang-camel-case.md
+  - name: Проверить режим всех языков
+    href: is-all-langs.md
+  - name: Получить язык модуля
+    href: get-language.md
+  - name: Задать язык модуля
+    href: set-language.md
+  - name: Получить префиксы фраз
+    href: get-delete-lang-prefixes.md

@@ -1,0 +1,13 @@
+title: Platform
+href: index.md
+items:
+  - name: Обзор перечисления
+    href: index.md
+  - name: Проверить мобильную платформу
+    href: is-mobile.md
+  - name: Проверить настольную платформу
+    href: is-desktop.md
+  - name: Проверить платформу Linux
+    href: is-linux.md
+  - name: Определить платформу по User-Agent
+    href: from-user-agent.md

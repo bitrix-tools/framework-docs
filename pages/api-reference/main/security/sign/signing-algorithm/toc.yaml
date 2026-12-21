@@ -1,0 +1,9 @@
+title: SigningAlgorithm
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить подпись строки
+    href: get-signature.md
+  - name: Проверить подпись строки
+    href: verify.md

@@ -1,0 +1,19 @@
+title: Package
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить порядок типов ресурсов
+    href: get-ordered-type-list.md
+  - name: Создать пакет ресурсов
+    href: construct.md
+  - name: Добавить ресурс
+    href: add-asset.md
+  - name: Получить ресурсы пакета
+    href: get-assets.md
+  - name: Включить загрузку по адресу
+    href: on-demand.md
+  - name: Проверить режим загрузки по адресу
+    href: is-on-demand.md
+  - name: Получить ресурсы массивом
+    href: to-array.md

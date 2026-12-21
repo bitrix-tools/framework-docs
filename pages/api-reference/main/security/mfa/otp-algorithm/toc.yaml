@@ -1,0 +1,27 @@
+title: OtpAlgorithm
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить код
+    href: verify.md
+  - name: Получить параметры синхронизации
+    href: get-sync-parameters.md
+  - name: Проверить требование двух кодов
+    href: is-two-code-required.md
+  - name: Задать секретный ключ
+    href: set-secret.md
+  - name: Получить секретный ключ
+    href: get-secret.md
+  - name: Собрать адрес для приложения
+    href: generate-uri.md
+  - name: Сгенерировать одноразовый пароль
+    href: generate-otp.md
+  - name: Получить хеш-функцию
+    href: get-digest.md
+  - name: Получить число цифр кода
+    href: get-digits.md
+  - name: Получить тип алгоритма
+    href: get-type.md
+  - name: Получить схему адреса
+    href: get-app-scheme.md

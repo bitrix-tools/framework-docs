@@ -1,0 +1,17 @@
+title: TaskTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить валидаторы названия уровня
+    href: validate-name.md
+  - name: Получить валидаторы буквы уровня
+    href: validate-letter.md
+  - name: Получить валидаторы идентификатора модуля
+    href: validate-module-id.md
+  - name: Получить валидаторы признака системного уровня
+    href: validate-sys.md
+  - name: Получить валидаторы описания уровня
+    href: validate-description.md
+  - name: Получить валидаторы привязки уровня
+    href: validate-binding.md

@@ -25,7 +25,7 @@ public function shouldFetchBody(callable $callback)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| callback\* | `callable` | Задает функцию. Функция получает ответ `Bitrix\Main\Web\Http\Response` с заголовками и запрос `Bitrix\Main\Web\Http\Request`. Если функция возвращает `false`, клиент не читает тело |
+| callback\* | `callable` | Задает функцию. Функция получает ответ [Bitrix\Main\Web\Http\Response](../http/response/index.md) с заголовками и запрос [Bitrix\Main\Web\Http\Request](../http/request/index.md). Если функция возвращает `false`, клиент не читает тело |
 
 ## Возвращаемое значение
 

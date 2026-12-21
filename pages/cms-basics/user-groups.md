@@ -189,7 +189,7 @@ description: 'Группы пользователей в Bitrix Framework: си�
 
 -  `CGroup` — создает, изменяет и удаляет группу, задает ее состав и политику безопасности,
 
--  `\Bitrix\Main\GroupTable` и `\Bitrix\Main\UserGroupTable` — выбирают данные групп и записи о принадлежности пользователей к группам,
+-  [`\Bitrix\Main\GroupTable`](../api-reference/main/group-table/index.md) и [`\Bitrix\Main\UserGroupTable`](../api-reference/main/user-group-table/index.md) — выбирают данные групп и записи о принадлежности пользователей к группам,
 
 -  `CUser::getPolicy()` — возвращает политику безопасности, которая действует для пользователя или набора групп.
 

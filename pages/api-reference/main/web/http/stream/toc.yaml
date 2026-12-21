@@ -1,0 +1,37 @@
+title: Stream
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать поток
+    href: construct.md
+  - name: Закрыть поток
+    href: close.md
+  - name: Отсоединить ресурс
+    href: detach.md
+  - name: Получить размер
+    href: get-size.md
+  - name: Получить позицию
+    href: tell.md
+  - name: Проверить конец потока
+    href: eof.md
+  - name: Проверить перемотку
+    href: is-seekable.md
+  - name: Переместить позицию
+    href: seek.md
+  - name: Перемотать в начало
+    href: rewind.md
+  - name: Проверить запись
+    href: is-writable.md
+  - name: Записать данные
+    href: write.md
+  - name: Проверить чтение
+    href: is-readable.md
+  - name: Прочитать фрагмент
+    href: read.md
+  - name: Прочитать остаток
+    href: get-contents.md
+  - name: Получить метаданные
+    href: get-metadata.md
+  - name: Скопировать в ресурс
+    href: copy-to.md

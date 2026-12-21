@@ -1,0 +1,13 @@
+title: Response
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить код состояния
+    href: get-status-code.md
+  - name: Получить копию с другим кодом
+    href: with-status.md
+  - name: Получить текст состояния
+    href: get-reason-phrase.md
+  - name: Привести заголовки после распаковки
+    href: adjust-headers.md

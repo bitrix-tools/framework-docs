@@ -21,7 +21,7 @@ public function __construct(?SigningAlgorithm $algorithm = null)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| algorithm | `Bitrix\Main\Security\Sign\SigningAlgorithm` или `null` | Задает алгоритм подписи. По умолчанию — `null`, тогда `Signer` создает `new HmacAlgorithm()` |
+| algorithm | [`Bitrix\Main\Security\Sign\SigningAlgorithm`](../signing-algorithm/index.md) или `null` | Задает алгоритм подписи. По умолчанию — `null`, тогда `Signer` создает `new HmacAlgorithm()` |
 
 ## Особенности
 

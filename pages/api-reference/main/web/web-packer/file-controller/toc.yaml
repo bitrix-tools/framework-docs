@@ -1,0 +1,11 @@
+title: FileController
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Удалить файл сборки
+    href: delete.md
+  - name: Задать файл для сборки
+    href: configure-file.md
+  - name: Получить загрузчик файла
+    href: get-loader.md

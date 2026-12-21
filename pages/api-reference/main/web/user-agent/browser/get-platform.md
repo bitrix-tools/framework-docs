@@ -23,7 +23,7 @@ public function getPlatform(): ?string
 
 ## Особенности
 
-- Значения не нормализуются. Строки `Windows`, `macOS`, `iOS` и `Android` совпадают со значениями перечисления `Bitrix\Main\Web\UserAgent\Platform`, поэтому их можно привести к нему методом `Platform::tryFrom`. Для `Linux` и значений из `browscap` метод вернет `null`.
+- Значения не нормализуются. Строки `Windows`, `macOS`, `iOS` и `Android` совпадают со значениями перечисления [Platform](../platform/index.md), поэтому их можно привести к нему методом `Platform::tryFrom`. Для `Linux` и значений из `browscap` метод вернет `null`.
 
 ## Примеры
 

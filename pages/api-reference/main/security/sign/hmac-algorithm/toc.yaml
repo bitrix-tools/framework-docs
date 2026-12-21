@@ -1,0 +1,15 @@
+title: HmacAlgorithm
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать алгоритм HMAC
+    href: construct.md
+  - name: Задать хеш-функцию
+    href: set-hash-algorithm.md
+  - name: Получить хеш-функцию
+    href: get-hash-algorithm.md
+  - name: Получить подпись строки
+    href: get-signature.md
+  - name: Проверить подпись строки
+    href: verify.md

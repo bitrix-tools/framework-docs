@@ -1,0 +1,11 @@
+title: Cipher
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект шифра
+    href: construct.md
+  - name: Зашифровать данные
+    href: encrypt.md
+  - name: Расшифровать данные
+    href: decrypt.md

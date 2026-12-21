@@ -1,0 +1,17 @@
+title: Module
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать модуль
+    href: construct.md
+  - name: Получить имя модуля
+    href: get-name.md
+  - name: Задать пакет ресурсов
+    href: set-package.md
+  - name: Получить пакет ресурсов
+    href: get-package.md
+  - name: Задать профиль сборки
+    href: set-profile.md
+  - name: Получить профиль сборки
+    href: get-profile.md

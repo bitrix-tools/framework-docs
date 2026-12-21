@@ -21,13 +21,13 @@ public function __construct(?SigningAlgorithm $algorithm = null)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| algorithm | `Bitrix\Main\Security\Sign\SigningAlgorithm` или `null` | Задает алгоритм подписи. По умолчанию — `null`, тогда конструктор создает `new HmacAlgorithm()` |
+| algorithm | [`Bitrix\Main\Security\Sign\SigningAlgorithm`](../signing-algorithm/index.md) или `null` | Задает алгоритм подписи. По умолчанию — `null`, тогда конструктор создает `new HmacAlgorithm()` |
 
 ## Особенности
 
-- Класс `SigningAlgorithm` абстрактный. Свой алгоритм наследует его и переопределяет метод `getSignature($value, $key)`, иначе `getSignature` выбрасывает `Bitrix\Main\NotImplementedException`. Метод `verify` в `SigningAlgorithm` сравнивает подписи оператором `===`.
+- Класс [SigningAlgorithm](../signing-algorithm/index.md) абстрактный. Свой алгоритм наследует его и переопределяет метод `getSignature($value, $key)`, иначе `getSignature` выбрасывает `Bitrix\Main\NotImplementedException`. Метод `verify` в `SigningAlgorithm` сравнивает подписи оператором `===`.
 - Объект `Signer` переводит подпись от алгоритма в шестнадцатеричную строку функцией `bin2hex`.
-- Хеш-функцию HMAC задает конструктор `HmacAlgorithm`, например `new HmacAlgorithm('sha1')`. Имя должно входить в список функции PHP `hash_algos()`, иначе `HmacAlgorithm` выбрасывает `Bitrix\Main\ArgumentOutOfRangeException`.
+- Хеш-функцию HMAC задает конструктор [HmacAlgorithm](../hmac-algorithm/construct.md), например `new HmacAlgorithm('sha1')`. Имя должно входить в список функции PHP `hash_algos()`, иначе `HmacAlgorithm` выбрасывает `Bitrix\Main\ArgumentOutOfRangeException`.
 - Конструктор не задает ключ. Пока ключ не задан методом [setKey](set-key.md), объект подписывает ключом по умолчанию.
 
 ## Примеры

@@ -27,7 +27,7 @@ public function sendRequest(RequestInterface $request): ResponseInterface
 
 ## Возвращаемое значение
 
-Метод возвращает ответ `Bitrix\Main\Web\Http\Response`. Для ответа с кодом ошибки HTTP, например 404, метод не выбрасывает исключение.
+Метод возвращает ответ [Bitrix\Main\Web\Http\Response](../http/response/index.md). Для ответа с кодом ошибки HTTP, например 404, метод не выбрасывает исключение.
 
 ## Исключения
 

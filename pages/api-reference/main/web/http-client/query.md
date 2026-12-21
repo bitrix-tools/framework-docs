@@ -25,7 +25,7 @@ public function query($method, $url, $entityBody = null)
 | --- | --- | --- |
 | method\* | `string` | Задает метод HTTP заглавными буквами, например `HttpClient::HTTP_PUT` или `'DELETE'` |
 | url\* | `string` | Задает абсолютный адрес |
-| entityBody | `array`, `string`, `resource`, `Bitrix\Main\Web\Http\Stream` или `null` | Задает тело запроса. Метод кодирует массив как данные формы. По умолчанию — `null`, пустое тело |
+| entityBody | `array`, `string`, `resource`, [Bitrix\Main\Web\Http\Stream](../http/stream/index.md) или `null` | Задает тело запроса. Метод кодирует массив как данные формы. По умолчанию — `null`, пустое тело |
 
 Типы в таблице описывают назначение аргументов. Сигнатура PHP не объявляет их.
 

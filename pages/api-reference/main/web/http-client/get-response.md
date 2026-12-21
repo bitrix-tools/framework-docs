@@ -9,7 +9,7 @@ description: Метод HttpClient::getResponse возвращает после�
 
 {% endnote %}
 
-Метод `HttpClient::getResponse` возвращает последний ответ объектом PSR-7 `Bitrix\Main\Web\Http\Response`. Объект нужен, когда код работает с интерфейсом `Psr\Http\Message\ResponseInterface`, например передает ответ в библиотеку.
+Метод `HttpClient::getResponse` возвращает последний ответ объектом PSR-7 [Bitrix\Main\Web\Http\Response](../http/response/index.md). Объект нужен, когда код работает с интерфейсом `Psr\Http\Message\ResponseInterface`, например передает ответ в библиотеку.
 
 Сигнатура метода в классе `Bitrix\Main\Web\HttpClient`:
 
