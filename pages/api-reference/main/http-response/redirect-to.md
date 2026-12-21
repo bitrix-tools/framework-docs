@@ -9,7 +9,7 @@ description: Метод HttpResponse::redirectTo создает ответ Redir
 
 {% endnote %}
 
-Метод `HttpResponse::redirectTo` создает ответ-перенаправление `Bitrix\Main\Engine\Response\Redirect` на указанный адрес. Метод переносит в новый ответ заголовки, cookie и статус текущего ответа методом [copyHeadersTo](copy-headers-to.md). Текущий ответ метод не отправляет.
+Метод `HttpResponse::redirectTo` создает ответ-перенаправление [Bitrix\Main\Engine\Response\Redirect](../engine/response/redirect/index.md) на указанный адрес. Метод переносит в новый ответ заголовки, cookie и статус текущего ответа методом [copyHeadersTo](copy-headers-to.md). Текущий ответ метод не отправляет.
 
 Сигнатура метода в классе `Bitrix\Main\HttpResponse`:
 

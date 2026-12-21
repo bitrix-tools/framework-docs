@@ -1,0 +1,9 @@
+title: DataSectionInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Вернуть имя раздела данных
+    href: get-section-name.md
+  - name: Вернуть данные раздела
+    href: get-section-data.md

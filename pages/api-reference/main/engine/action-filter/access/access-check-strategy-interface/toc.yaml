@@ -1,0 +1,9 @@
+title: AccessCheckStrategyInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Создать стратегию проверки
+    href: create.md
+  - name: Проверить право на действие
+    href: check.md

@@ -1,0 +1,41 @@
+title: Binder
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект для функции
+    href: build-for-function.md
+  - name: Создать объект для метода
+    href: build-for-method.md
+  - name: Вызвать функцию с подобранными аргументами
+    href: invoke.md
+  - name: Получить значения аргументов списком
+    href: get-args.md
+  - name: Получить значения аргументов с именами
+    href: get-method-params.md
+  - name: Задать значения аргументов
+    href: set-method-params.md
+  - name: Задать источники параметров
+    href: set-sources-parameters-to-map.md
+  - name: Получить источники параметров
+    href: get-sources-parameters-to-map.md
+  - name: Добавить источник параметров
+    href: append-sources-parameters-to-map.md
+  - name: Задать правила автоподстановки
+    href: set-auto-wired-parameters.md
+  - name: Добавить правило автоподстановки
+    href: append-auto-wired-parameter.md
+  - name: Получить правила автоподстановки
+    href: get-auto-wired-parameters.md
+  - name: Зарегистрировать глобальное правило автоподстановки
+    href: register-global-auto-wired-parameter.md
+  - name: Удалить глобальное правило автоподстановки
+    href: un-register-global-auto-wired-parameter.md
+  - name: Получить объект метода
+    href: get-instance.md
+  - name: Получить метод или функцию
+    href: get-method.md
+  - name: Получить настройки
+    href: get-configuration.md
+  - name: Задать настройки
+    href: set-configuration.md

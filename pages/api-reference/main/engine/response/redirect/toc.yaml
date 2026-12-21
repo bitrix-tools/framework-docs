@@ -1,0 +1,13 @@
+title: Redirect
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить адрес перенаправления
+    href: get-url.md
+  - name: Задать адрес перенаправления
+    href: set-url.md
+  - name: Проверить, отключена ли проверка адреса
+    href: is-skipped-security.md
+  - name: Задать, отключить ли проверку адреса
+    href: set-skip-security.md

@@ -64,7 +64,7 @@ description: Класс Bitrix\Main\Engine\Action — базовый класс 
 | --- | --- |
 | `Bitrix\Main\Engine\InlineAction` | Действие-метод контроллера, например `viewAction` |
 | `Bitrix\Main\Engine\ClosureAction` | Действие из ключа `callable` в `configureActions` |
-| `Bitrix\Main\Engine\FallbackAction` | Действие для неизвестного имени у контроллера с интерфейсом `FallbackActionInterface`. Имя такого действия всегда `fallback` |
+| `Bitrix\Main\Engine\FallbackAction` | Действие для неизвестного имени у контроллера с интерфейсом [FallbackActionInterface](../contract/fallback-action-interface/index.md). Имя такого действия всегда `fallback` |
 | `Bitrix\Main\Engine\Component\InlineAction` | Действие-метод компонента с интерфейсом [Controllerable](../contract/controllerable/index.md) |
 
 ## Смотрите также

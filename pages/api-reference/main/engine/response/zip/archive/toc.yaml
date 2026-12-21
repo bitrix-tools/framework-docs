@@ -1,0 +1,9 @@
+title: Archive
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Добавить элемент в архив
+    href: add-entry.md
+  - name: Проверить, пуст ли архив
+    href: is-empty.md

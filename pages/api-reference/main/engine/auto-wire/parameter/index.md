@@ -53,7 +53,7 @@ description: Класс Bitrix\Main\Engine\AutoWire\Parameter создает о�
 
 Для каждого аргумента действия, тип которого — класс, ядро:
 
-1. Отбирает правила, для которых [match](match.md) возвращает `true`. В список входят правила контроллера и глобальные правила, которые зарегистрировал метод `Binder::registerGlobalAutoWiredParameter`.
+1. Отбирает правила, для которых [match](match.md) возвращает `true`. В список входят правила контроллера и глобальные правила, которые зарегистрировал метод [Binder::registerGlobalAutoWiredParameter](../binder/register-global-auto-wired-parameter.md).
 2. Перебирает их от большего приоритета [getPriority](get-priority.md) к меньшему.
 3. Вызывает [captureData](capture-data.md). Если метод не нашел значение, переходит к следующему правилу.
 4. Вызывает [constructValue](construct-value.md) и передает результат в действие.

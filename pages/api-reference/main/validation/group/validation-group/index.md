@@ -61,7 +61,7 @@ bool(false)
 Сервис проверяет атрибут в таком порядке:
 
 1. Если группа вызова пустая, то есть метод [isNull](is-null.md) вернул `true`, сервис применяет атрибут.
-2. Если атрибут не реализует интерфейс `Bitrix\Main\Validation\Rule\ValidateByGroupInterface`, сервис применяет атрибут.
+2. Если атрибут не реализует интерфейс [Bitrix\Main\Validation\Rule\ValidateByGroupInterface](../../rule/validate-by-group-interface/index.md), сервис применяет атрибут.
 3. Если метод `getGroups` атрибута вернул пустой массив, сервис применяет атрибут.
 4. Иначе сервис создает `ValidationGroup` из каждой группы атрибута методом [create](create.md) и сравнивает с группой вызова методом [isEquals](is-equals.md). Сервис применяет атрибут, если совпала хотя бы одна группа. Если группа атрибута не строка, не элемент перечисления и не объект `Stringable`, например число, метод `create` выбрасывает `Bitrix\Main\ArgumentException`. Проверка `validate` прерывается.
 

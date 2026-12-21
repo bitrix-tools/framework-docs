@@ -1,0 +1,27 @@
+title: ResizedImage
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать ответ по ID изображения
+    href: create-by-image-id.md
+  - name: Создать ответ по описанию изображения
+    href: create-by-image-data.md
+  - name: Получить ширину копии
+    href: get-width.md
+  - name: Задать ширину копии
+    href: set-width.md
+  - name: Получить высоту копии
+    href: get-height.md
+  - name: Задать высоту копии
+    href: set-height.md
+  - name: Получить способ изменения размера
+    href: get-resize-type.md
+  - name: Задать способ изменения размера
+    href: set-resize-type.md
+  - name: Получить фильтры копии
+    href: get-filters.md
+  - name: Задать фильтры копии
+    href: set-filters.md
+  - name: Получить описание изображения
+    href: get-image.md

@@ -22,7 +22,7 @@ description: Класс Bitrix\Main\Engine\Response\BFile отдает клие�
 
 По умолчанию браузер скачивает файл под исходным именем. Имя для скачивания задает второй аргумент обоих методов. Метод `showInline(true)` просит браузер показать файл, а метод `setCacheTime` разрешает браузеру кешировать его.
 
-Для файла с диска, который не сохраняли через `CFile`, используйте родительский класс `Bitrix\Main\Engine\Response\File`.
+Для файла с диска, который не сохраняли через `CFile`, используйте родительский класс [Bitrix\Main\Engine\Response\File](../file/index.md).
 
 Подробнее — в разделе [BFile](../../../../../framework/request-response.md#response-bfile) статьи «Request и Response» и в разделе [Вернуть файлы](../../../../../framework/controllers.md#return-files) статьи «Контроллеры».
 
@@ -36,7 +36,7 @@ description: Класс Bitrix\Main\Engine\Response\BFile отдает клие�
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\Engine\Response\File`. Класс `File` наследует [HttpResponse](../../../http-response/index.md).
+Класс наследует [Bitrix\Main\Engine\Response\File](../file/index.md). Класс `File` наследует [HttpResponse](../../../http-response/index.md).
 
 ### Реализация методов базового класса
 
@@ -53,7 +53,7 @@ description: Класс Bitrix\Main\Engine\Response\BFile отдает клие�
 
 ## Наследники
 
-Класс `Bitrix\Main\Engine\Response\ResizedImage` наследует `BFile`. Он отдает изображение, уменьшенное до заданных размеров.
+Класс [Bitrix\Main\Engine\Response\ResizedImage](../resized-image/index.md) наследует `BFile`. Он отдает изображение, уменьшенное до заданных размеров.
 
 ## Примеры
 

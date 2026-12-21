@@ -35,7 +35,7 @@ description: Класс Bitrix\Main\Validation\ValidationError — ошибка 
 
 | Метод | Особенность реализации |
 | --- | --- |
-| `__construct($message, $code = 0, $customData = null, ?ValidatorInterface $failedValidator = null)` | Четвертым параметром принимает валидатор `Bitrix\Main\Validation\Validator\ValidatorInterface`. Без него метод [getFailedValidator](get-failed-validator.md) возвращает `null`. Валидаторы ядра передают себя именованным аргументом `failedValidator: $this` |
+| `__construct($message, $code = 0, $customData = null, ?ValidatorInterface $failedValidator = null)` | Четвертым параметром принимает валидатор [Bitrix\Main\Validation\Validator\ValidatorInterface](../validator/validator-interface/index.md). Без него метод [getFailedValidator](get-failed-validator.md) возвращает `null`. Валидаторы ядра передают себя именованным аргументом `failedValidator: $this` |
 
 ### Унаследованные методы {#inherited-methods}
 

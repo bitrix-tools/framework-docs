@@ -29,7 +29,7 @@ public function redirectTo($url): HttpResponse
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Engine\Response\Redirect`. Метод `getUrl` объекта возвращает адрес.
+Метод возвращает объект [Bitrix\Main\Engine\Response\Redirect](../response/redirect/index.md). Метод `getUrl` объекта возвращает адрес.
 
 ## Особенности
 

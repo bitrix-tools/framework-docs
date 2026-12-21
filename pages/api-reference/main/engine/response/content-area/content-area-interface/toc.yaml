@@ -1,0 +1,7 @@
+title: ContentAreaInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Вернуть HTML блока
+    href: get-html.md

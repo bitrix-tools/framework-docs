@@ -1,0 +1,13 @@
+title: EntryBuilder
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект
+    href: construct.md
+  - name: Создать пустой каталог
+    href: create-empty-directory.md
+  - name: Создать элемент по описанию файла
+    href: create-from-file-array.md
+  - name: Создать элемент по ID файла
+    href: create-from-file-id.md

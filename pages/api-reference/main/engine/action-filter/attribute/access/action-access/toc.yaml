@@ -1,0 +1,11 @@
+title: ActionAccess
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать атрибут проверки прав
+    href: construct.md
+  - name: Получить фильтр проверки прав
+    href: get-filters.md
+  - name: Получить тип фильтра
+    href: get-type.md

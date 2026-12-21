@@ -93,18 +93,32 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Csrf](engine/action-filter/csrf/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет CSRF-токен перед AJAX-действием контроллера |
 | [HttpMethod](engine/action-filter/http-method/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет HTTP-метод запроса перед действием контроллера |
 | [Cors](engine/action-filter/cors/index.md) | `Bitrix\Main\Engine\ActionFilter` | Добавляет в ответ действия заголовки CORS для запросов со страниц другого сайта |
+| [FilterAttributeInterface](engine/action-filter/attribute/filter-attribute-interface/index.md) | `Bitrix\Main\Engine\ActionFilter\Attribute` | Описывает атрибут, который добавляет фильтры к действию контроллера |
+| [ActionAccess](engine/action-filter/attribute/access/action-access/index.md) | `Bitrix\Main\Engine\ActionFilter\Attribute\Access` | Ограничивает доступ к действию контроллера правом пользователя |
+| [AccessCheckStrategyInterface](engine/action-filter/access/access-check-strategy-interface/index.md) | `Bitrix\Main\Engine\ActionFilter\Access` | Описывает стратегию, по которой фильтр проверяет право на действие |
 | [ExactParameter](engine/auto-wire/exact-parameter/index.md) | `Bitrix\Main\Engine\AutoWire` | Создает объект для аргумента действия контроллера с заданным классом и именем |
 | [Parameter](engine/auto-wire/parameter/index.md) | `Bitrix\Main\Engine\AutoWire` | Создает объект для аргумента действия контроллера с заданным классом |
+| [Binder](engine/auto-wire/binder/index.md) | `Bitrix\Main\Engine\AutoWire` | Подбирает значения аргументов метода или функции из источников параметров и правил автоподстановки |
 | [Controllerable](engine/contract/controllerable/index.md) | `Bitrix\Main\Engine\Contract` | Описывает класс с AJAX-действиями и настройками фильтров |
+| [AccessCheckControllerInterface](engine/contract/access-check-controller-interface/index.md) | `Bitrix\Main\Engine\Contract` | Описывает контроллер, который отдает контроллер прав для проверки доступа к действию |
+| [FallbackActionInterface](engine/contract/fallback-action-interface/index.md) | `Bitrix\Main\Engine\Contract` | Описывает контроллер, который обрабатывает запрос к несуществующему действию |
 | [CurrentUser](engine/current-user/index.md) | `Bitrix\Main\Engine` | Возвращает данные, группы и права текущего пользователя |
 | [Action](engine/action/index.md) | `Bitrix\Main\Engine` | Подбирает аргументы и выполняет метод `run` действия контроллера, служит базовым классом действий |
 | [Controller](engine/controller/index.md) | `Bitrix\Main\Engine` | Выполняет действие AJAX-контроллера с фильтрами, событиями и подбором аргументов, служит базовым классом контроллеров |
 | [JsonPayload](engine/json-payload/index.md) | `Bitrix\Main\Engine` | Передает в действие контроллера данные из тела JSON-запроса |
 | [AjaxJson](engine/response/ajax-json/index.md) | `Bitrix\Main\Engine\Response` | Формирует ответ JSON с ключами `status`, `data` и `errors` |
 | [BFile](engine/response/b-file/index.md) | `Bitrix\Main\Engine\Response` | Отдает из действия контроллера файл, сохраненный через `CFile` |
+| [File](engine/response/file/index.md) | `Bitrix\Main\Engine\Response` | Отдает из действия контроллера файл с диска |
+| [ResizedImage](engine/response/resized-image/index.md) | `Bitrix\Main\Engine\Response` | Отдает из действия контроллера уменьшенную копию изображения |
+| [ContentAreaInterface](engine/response/content-area/content-area-interface/index.md) | `Bitrix\Main\Engine\Response\ContentArea` | Описывает блок HTML-содержимого в ответе действия |
+| [DataSectionInterface](engine/response/content-area/data-section-interface/index.md) | `Bitrix\Main\Engine\Response\ContentArea` | Описывает раздел данных в ответе действия |
 | [Converter](engine/response/converter/index.md) | `Bitrix\Main\Engine\Response` | Переводит строки, ключи и значения массивов между snake_case, camelCase и регистрами |
 | [Page](engine/response/data-type/page/index.md) | `Bitrix\Main\Engine\Response\DataType` | Передает из действия контроллера записи одной страницы списка и общее число записей |
 | [Json](engine/response/json/index.md) | `Bitrix\Main\Engine\Response` | Отправляет ответ JSON из действия контроллера или AJAX-скрипта |
+| [Redirect](engine/response/redirect/index.md) | `Bitrix\Main\Engine\Response` | Перенаправляет клиента на другой адрес из действия контроллера |
+| [Archive](engine/response/zip/archive/index.md) | `Bitrix\Main\Engine\Response\Zip` | Отдает из действия контроллера zip-архив из нескольких файлов |
+| [EntryBuilder](engine/response/zip/entry-builder/index.md) | `Bitrix\Main\Engine\Response\Zip` | Создает элементы архива из файлов и каталогов |
+| [FileEntry](engine/response/zip/file-entry/index.md) | `Bitrix\Main\Engine\Response\Zip` | Описывает файл в zip-архиве ответа |
 | [UrlManager](engine/url-manager/index.md) | `Bitrix\Main\Engine` | Строит адреса действий контроллеров и компонентов |
 | [EntityCollection](entity/entity-collection/index.md) | `Bitrix\Main\Entity` | Хранит набор объектов одного класса, ищет, отбирает и преобразует их |
 | [EntityInterface](entity/entity-interface/index.md) | `Bitrix\Main\Entity` | Описывает объект с идентификатором для коллекции `EntityCollection` |
@@ -287,6 +301,12 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [ValidationService](validation/validation-service/index.md) | `Bitrix\Main\Validation` | Проверяет объекты и параметры функций по атрибутам валидации |
 | [ValidationError](validation/validation-error/index.md) | `Bitrix\Main\Validation` | Хранит ошибку проверки данных: сообщение, код с путем к свойству и валидатор |
 | [ValidationGroup](validation/group/validation-group/index.md) | `Bitrix\Main\Validation\Group` | Задает группу правил, по которой сервис выбирает атрибуты проверки |
+| [PropertyValidationAttributeInterface](validation/rule/property-validation-attribute-interface/index.md) | `Bitrix\Main\Validation\Rule` | Описывает атрибут, который проверяет значение свойства |
+| [AbstractPropertyValidationAttribute](validation/rule/abstract-property-validation-attribute/index.md) | `Bitrix\Main\Validation\Rule` | Служит базовым классом атрибута проверки свойства |
+| [ClassValidationAttributeInterface](validation/rule/class-validation-attribute-interface/index.md) | `Bitrix\Main\Validation\Rule` | Описывает атрибут, который проверяет объект целиком |
+| [AbstractClassValidationAttribute](validation/rule/abstract-class-validation-attribute/index.md) | `Bitrix\Main\Validation\Rule` | Служит базовым классом атрибута проверки объекта |
+| [ValidateByGroupInterface](validation/rule/validate-by-group-interface/index.md) | `Bitrix\Main\Validation\Rule` | Описывает атрибут, который проверяет значение только в своих группах |
+| [ValidatorInterface](validation/validator/validator-interface/index.md) | `Bitrix\Main\Validation\Validator` | Описывает валидатор, который проверяет значение |
 | [Cookie](web/cookie/index.md) | `Bitrix\Main\Web` | Описывает cookie ответа сайта: добавляет префикс к имени, берет домен из списка доменов сайтов, передает cookie на другие сайты |
 | [Document](web/dom/document/index.md) | `Bitrix\Main\Web\DOM` | Разбирает HTML в дерево узлов, ищет и меняет элементы, собирает HTML обратно |
 | [StyleInliner](web/dom/style-inliner/index.md) | `Bitrix\Main\Web\DOM` | Переносит правила CSS в атрибуты `style` элементов, например для HTML писем |

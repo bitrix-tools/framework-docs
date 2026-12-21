@@ -1,0 +1,9 @@
+title: FilterAttributeInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить фильтры атрибута
+    href: get-filters.md
+  - name: Получить тип фильтров
+    href: get-type.md

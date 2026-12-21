@@ -1,0 +1,7 @@
+title: ClassValidationAttributeInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Проверить объект
+    href: validate-object.md

@@ -19,7 +19,7 @@ final public function getBinder()
 
 ## Возвращаемое значение
 
-Метод возвращает объект класса `Bitrix\Main\Engine\AutoWire\ControllerBinder`, наследника `Binder`. До первого вызова `getArguments`, `setArguments` или `runWithSourceParametersList` метод возвращает `null` и сам объект не создает.
+Метод возвращает объект класса `Bitrix\Main\Engine\AutoWire\ControllerBinder`, наследника [Binder](../auto-wire/binder/index.md). До первого вызова `getArguments`, `setArguments` или `runWithSourceParametersList` метод возвращает `null` и сам объект не создает.
 
 ## Примеры
 
