@@ -1,6 +1,6 @@
 ---
 title: Получить разделитель добавочного номера PhoneNumber::getExtensionSeparator
-description: Метод PhoneNumber::getExtensionSeparator возвращает знак ; или #, который отделял добавочный номер в исходной строке.
+description: 'Метод PhoneNumber::getExtensionSeparator возвращает знак ; или #, который отделял добавочный номер в исходной строке.'
 ---
 
 {% note info "" %}

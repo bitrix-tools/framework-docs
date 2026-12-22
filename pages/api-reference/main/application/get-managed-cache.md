@@ -19,7 +19,7 @@ public function getManagedCache()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Data\ManagedCache`. Объект один на запрос.
+Метод возвращает объект [Bitrix\Main\Data\ManagedCache](../data/managed-cache/index.md). Объект один на запрос.
 
 ## Особенности
 

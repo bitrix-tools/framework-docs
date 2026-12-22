@@ -1,6 +1,6 @@
 ---
 title: Получить тему письма EventMessageCompiler::getMailSubject
-description: Метод EventMessageCompiler::getMailSubject возвращает тему письма с подставленными полями события. Поля вида #ПОЛЕ# заменяются значениями из FIELDS и полей сайта.
+description: 'Метод EventMessageCompiler::getMailSubject возвращает тему письма с подставленными полями события. Поля вида #ПОЛЕ# заменяются значениями из FIELDS и полей сайта.'
 ---
 
 {% note info "" %}

@@ -19,7 +19,7 @@ public function getServer()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Server`. Метод `get` объекта возвращает значение из `$_SERVER` по ключу, например `get('HTTP_USER_AGENT')`. До вызова [initialize](initialize.md) метод возвращает `null`.
+Метод возвращает объект [Bitrix\Main\Server](../server/index.md). Метод `get` объекта возвращает значение из `$_SERVER` по ключу, например `get('HTTP_USER_AGENT')`. До вызова [initialize](initialize.md) метод возвращает `null`.
 
 ## Примеры
 

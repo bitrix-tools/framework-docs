@@ -53,7 +53,7 @@ description: Класс Bitrix\Main\Context хранит запрос, отве�
 
 | Класс | Собственные методы |
 | --- | --- |
-| `Bitrix\Main\HttpContext` | Методы выбора сайта и языка и смены адреса запроса — `initializeCulture`, `rewriteUri`, `transferUri` |
+| [Bitrix\Main\HttpContext](../http-context/index.md) | Методы выбора сайта и языка и смены адреса запроса — `initializeCulture`, `rewriteUri`, `transferUri` |
 
 В HTTP-запросе метод [getCurrent](get-current.md) возвращает объект `HttpContext`.
 

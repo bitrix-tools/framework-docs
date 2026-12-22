@@ -1,0 +1,27 @@
+title: ManagedCache
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект управляемого кеша
+    href: construct.md
+  - name: Прочитать значение ключа
+    href: read.md
+  - name: Получить значение ключа
+    href: get.md
+  - name: Прочитать значение напрямую из хранилища
+    href: get-immediate.md
+  - name: Запомнить значение для записи
+    href: set.md
+  - name: Сохранить значение сразу
+    href: set-immediate.md
+  - name: Удалить значение ключа
+    href: clean.md
+  - name: Удалить значения каталога
+    href: clean-dir.md
+  - name: Удалить весь управляемый кеш
+    href: clean-all.md
+  - name: Сохранить запомненные значения
+    href: finalize.md
+  - name: Получить каталог кеша компонента
+    href: get-comp-cache-path.md

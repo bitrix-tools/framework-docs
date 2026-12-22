@@ -1,6 +1,6 @@
 ---
 title: Получить формат имени Culture::getNameFormat
-description: Метод Culture::getNameFormat возвращает формат имени пользователя региональных настроек, например #NAME# #LAST_NAME#.
+description: 'Метод Culture::getNameFormat возвращает формат имени пользователя региональных настроек, например #NAME# #LAST_NAME#.'
 ---
 
 {% note info "" %}

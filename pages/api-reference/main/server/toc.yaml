@@ -1,0 +1,39 @@
+title: Server
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Применить фильтр к данным сервера
+    href: add-filter.md
+  - name: Получить корневой каталог сайта
+    href: get-document-root.md
+  - name: Получить каталог ядра
+    href: get-personal-root.md
+  - name: Получить хост из заголовка Host
+    href: get-http-host.md
+  - name: Получить имя сервера
+    href: get-server-name.md
+  - name: Получить IP-адрес сервера
+    href: get-server-addr.md
+  - name: Получить IP-адрес клиента
+    href: get-remote-addr.md
+  - name: Получить заголовок User-Agent
+    href: get-user-agent.md
+  - name: Получить порт сервера
+    href: get-server-port.md
+  - name: Получить схему запроса
+    href: get-request-scheme.md
+  - name: Получить адрес запроса
+    href: get-request-uri.md
+  - name: Получить HTTP-метод запроса
+    href: get-request-method.md
+  - name: Получить значение PHP_SELF
+    href: get-php-self.md
+  - name: Получить значение SCRIPT_NAME
+    href: get-script-name.md
+  - name: Заменить адрес запроса
+    href: rewrite-uri.md
+  - name: Передать запрос другому файлу
+    href: transfer-uri.md
+  - name: Разобрать данные HTTP-аутентификации
+    href: parse-auth-request.md

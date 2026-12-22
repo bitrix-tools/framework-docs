@@ -1,0 +1,17 @@
+title: Connection
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Подключиться к хранилищу
+    href: connect.md
+  - name: Закрыть подключение
+    href: disconnect.md
+  - name: Получить ресурс подключения
+    href: get-resource.md
+  - name: Проверить, подключено ли соединение
+    href: is-connected.md
+  - name: Получить настройки соединения
+    href: get-configuration.md
+  - name: Получить наибольший размер пакета
+    href: get-max-allowed-packet.md

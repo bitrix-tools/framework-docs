@@ -48,7 +48,7 @@ description: Класс Bitrix\Main\Type\ParameterDictionary хранит пар
 | --- | --- |
 | [Request](../../request/index.md) | Абстрактный базовый класс запроса |
 | [HttpRequest](../../http-request/index.md) | HTTP-запрос, наследует `Request` |
-| `Bitrix\Main\Server` | Данные сервера. Метод [Context::getServer](../../context/get-server.md) возвращает этот объект |
+| [Bitrix\Main\Server](../../server/index.md) | Данные сервера. Метод [Context::getServer](../../context/get-server.md) возвращает этот объект |
 | `Bitrix\Main\Environment` | Переменные окружения. Метод [Context::getEnvironment](../../context/get-environment.md) возвращает этот объект. Фильтра у класса нет, поэтому `toArrayRaw` всегда возвращает `null` |
 
 ## Примеры

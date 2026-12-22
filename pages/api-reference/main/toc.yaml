@@ -83,20 +83,65 @@ items:
     include:
       path: user-group-table/toc.yaml
       mode: link
+  - name: OperationTable
+    href: operation-table/index.md
+    include:
+      path: operation-table/toc.yaml
+      mode: link
+  - name: GroupTaskTable
+    href: group-task-table/index.md
+    include:
+      path: group-task-table/toc.yaml
+      mode: link
   - name: UserFieldTable
     href: user-field-table/index.md
     include:
       path: user-field-table/toc.yaml
+      mode: link
+  - name: UserCounterTable
+    href: user-counter-table/index.md
+    include:
+      path: user-counter-table/toc.yaml
+      mode: link
+  - name: UserAuthActionTable
+    href: user-auth-action-table/index.md
+    include:
+      path: user-auth-action-table/toc.yaml
+      mode: link
+  - name: UserPhoneAuthTable
+    href: user-phone-auth-table/index.md
+    include:
+      path: user-phone-auth-table/toc.yaml
+      mode: link
+  - name: UserIndexTable
+    href: user-index-table/index.md
+    include:
+      path: user-index-table/toc.yaml
+      mode: link
+  - name: FinderDestTable
+    href: finder-dest-table/index.md
+    include:
+      path: finder-dest-table/toc.yaml
       mode: link
   - name: HttpResponse
     href: http-response/index.md
     include:
       path: http-response/toc.yaml
       mode: link
+  - name: Response
+    href: response/index.md
+    include:
+      path: response/toc.yaml
+      mode: link
   - name: Context
     href: context/index.md
     include:
       path: context/toc.yaml
+      mode: link
+  - name: HttpContext
+    href: http-context/index.md
+    include:
+      path: http-context/toc.yaml
       mode: link
   - name: Event
     href: event/index.md
@@ -118,15 +163,40 @@ items:
     include:
       path: http-request/toc.yaml
       mode: link
+  - name: Server
+    href: server/index.md
+    include:
+      path: server/toc.yaml
+      mode: link
   - name: SiteTable
     href: site-table/index.md
     include:
       path: site-table/toc.yaml
       mode: link
+  - name: SiteDomainTable
+    href: site-domain-table/index.md
+    include:
+      path: site-domain-table/toc.yaml
+      mode: link
+  - name: SiteTemplateTable
+    href: site-template-table/index.md
+    include:
+      path: site-template-table/toc.yaml
+      mode: link
   - name: UrlRewriter
     href: url-rewriter/index.md
     include:
       path: url-rewriter/toc.yaml
+      mode: link
+  - name: XmlWriter
+    href: xml-writer/index.md
+    include:
+      path: xml-writer/toc.yaml
+      mode: link
+  - name: UuidGenerator
+    href: uuid-generator/index.md
+    include:
+      path: uuid-generator/toc.yaml
       mode: link
   - name: Access
     items:
@@ -332,13 +402,6 @@ items:
         include:
           path: config/option/toc.yaml
           mode: link
-  - name: Context
-    items:
-      - name: Culture
-        href: context/culture/index.md
-        include:
-          path: context/culture/toc.yaml
-          mode: link
   - name: Controller
     items:
       - name: Export
@@ -364,6 +427,16 @@ items:
         href: data/tagged-cache/index.md
         include:
           path: data/tagged-cache/toc.yaml
+          mode: link
+      - name: ManagedCache
+        href: data/managed-cache/index.md
+        include:
+          path: data/managed-cache/toc.yaml
+          mode: link
+      - name: Connection
+        href: data/connection/index.md
+        include:
+          path: data/connection/toc.yaml
           mode: link
       - name: LocalStorage
         items:
@@ -664,43 +737,6 @@ items:
         include:
           path: file/image/toc.yaml
           mode: link
-      - name: Image
-        items:
-          - name: Color
-            href: file/image/color/index.md
-            include:
-              path: file/image/color/toc.yaml
-              mode: link
-          - name: ImageWatermark
-            href: file/image/image-watermark/index.md
-            include:
-              path: file/image/image-watermark/toc.yaml
-              mode: link
-          - name: Info
-            href: file/image/info/index.md
-            include:
-              path: file/image/info/toc.yaml
-              mode: link
-          - name: Mask
-            href: file/image/mask/index.md
-            include:
-              path: file/image/mask/toc.yaml
-              mode: link
-          - name: Rectangle
-            href: file/image/rectangle/index.md
-            include:
-              path: file/image/rectangle/toc.yaml
-              mode: link
-          - name: TextWatermark
-            href: file/image/text-watermark/index.md
-            include:
-              path: file/image/text-watermark/toc.yaml
-              mode: link
-          - name: Watermark
-            href: file/image/watermark/index.md
-            include:
-              path: file/image/watermark/toc.yaml
-              mode: link
   - name: Filter
     items:
       - name: Component
@@ -871,18 +907,6 @@ items:
             include:
               path: grid/panel/snippet/toc.yaml
               mode: link
-          - name: Snippet
-            items:
-              - name: Onchange
-                href: grid/panel/snippet/onchange/index.md
-                include:
-                  path: grid/panel/snippet/onchange/toc.yaml
-                  mode: link
-              - name: Button
-                href: grid/panel/snippet/button/index.md
-                include:
-                  path: grid/panel/snippet/button/toc.yaml
-                  mode: link
       - name: Row
         items:
           - name: Action
@@ -1014,6 +1038,11 @@ items:
         href: localization/localizable-message-interface/index.md
         include:
           path: localization/localizable-message-interface/toc.yaml
+          mode: link
+      - name: LocalizableMessage
+        href: localization/localizable-message/index.md
+        include:
+          path: localization/localizable-message/toc.yaml
           mode: link
       - name: LanguageTable
         href: localization/language-table/index.md

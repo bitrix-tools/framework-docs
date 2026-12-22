@@ -1,0 +1,13 @@
+title: OperationTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить валидаторы имени операции
+    href: validate-name.md
+  - name: Получить валидаторы идентификатора модуля
+    href: validate-module-id.md
+  - name: Получить валидаторы описания операции
+    href: validate-description.md
+  - name: Получить валидаторы типа объекта операции
+    href: validate-binding.md

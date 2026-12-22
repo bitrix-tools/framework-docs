@@ -1,0 +1,13 @@
+title: FinderDestTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Отобрать коды получателей из кодов прав
+    href: convert-rights.md
+  - name: Перенести последних получателей из настроек пользователей
+    href: migrate-data.md
+  - name: Получить идентификаторы пользователей почты
+    href: get-mail-user-id.md
+  - name: Очистить кеш сортировки последних получателей
+    href: clean-sort-cache.md

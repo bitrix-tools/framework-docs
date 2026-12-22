@@ -1,0 +1,51 @@
+title: Data\Cache\KeyValueEngine
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить имя соединения
+    href: get-connection-name.md
+  - name: Получить класс соединения
+    href: get-connection-class.md
+  - name: Записать значение по ключу
+    href: set.md
+  - name: Получить значение по ключу
+    href: get.md
+  - name: Удалить ключ
+    href: del.md
+  - name: Записать значение без перезаписи
+    href: set-not-exists.md
+  - name: Проверить, есть ли значение в множестве
+    href: check-in-set.md
+  - name: Добавить значение в множество
+    href: add-to-set.md
+  - name: Получить значения множества
+    href: get-set.md
+  - name: Удалить значения из множества
+    href: del-from-set.md
+  - name: Удалить множество и его ключи
+    href: delete-by-set.md
+  - name: Получить размер прочитанных данных
+    href: get-read-bytes.md
+  - name: Получить размер записанных данных
+    href: get-written-bytes.md
+  - name: Получить путь последнего кеша
+    href: get-cache-path.md
+  - name: Закрыть соединение с хранилищем
+    href: close.md
+  - name: Проверить, доступно ли хранилище
+    href: is-available.md
+  - name: Проверить, истек ли кеш
+    href: is-cache-expired.md
+  - name: Прочитать кеш
+    href: read.md
+  - name: Записать кеш
+    href: write.md
+  - name: Удалить кеш
+    href: clean.md
+  - name: Добавить каталог в очередь очистки
+    href: add-clean-path.md
+  - name: Добавить каталоги в очередь очистки списком
+    href: add-clean-paths.md
+  - name: Удалить старые ключи из очереди очистки
+    href: delayed-delete.md

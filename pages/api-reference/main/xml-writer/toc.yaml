@@ -1,0 +1,21 @@
+title: XmlWriter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект записи XML
+    href: construct.md
+  - name: Открыть файл для записи
+    href: open-file.md
+  - name: Получить ошибки открытия файла
+    href: get-errors.md
+  - name: Записать открывающий тег
+    href: write-begin-tag.md
+  - name: Записать закрывающий тег
+    href: write-end-tag.md
+  - name: Записать тег со значением
+    href: write-full-tag.md
+  - name: Записать массив тегами
+    href: write-item.md
+  - name: Закрыть файл
+    href: close-file.md

@@ -1,6 +1,6 @@
 ---
 title: Создать цвет из записи hex Color::createFromHex
-description: Статический метод Color::createFromHex разбирает строку вида #1e90ff или 1e90ff в значения каналов и возвращает новый объект цвета.
+description: 'Статический метод Color::createFromHex разбирает строку вида #1e90ff или 1e90ff в значения каналов и возвращает новый объект цвета.'
 ---
 
 {% note info "" %}

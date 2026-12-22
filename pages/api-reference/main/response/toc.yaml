@@ -1,0 +1,17 @@
+title: Response
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Задать тело ответа
+    href: set-content.md
+  - name: Добавить текст в тело ответа
+    href: append-content.md
+  - name: Получить тело ответа
+    href: get-content.md
+  - name: Отправить ответ
+    href: send.md
+  - name: Вывести переданный текст
+    href: flush.md
+  - name: Очистить ответ
+    href: clear.md

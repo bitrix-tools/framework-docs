@@ -45,3 +45,38 @@ items:
     href: exceeds-max-size.md
   - name: Освободить ресурсы
     href: clear.md
+  - name: Color
+    href: color/index.md
+    include:
+      path: color/toc.yaml
+      mode: link
+  - name: ImageWatermark
+    href: image-watermark/index.md
+    include:
+      path: image-watermark/toc.yaml
+      mode: link
+  - name: Info
+    href: info/index.md
+    include:
+      path: info/toc.yaml
+      mode: link
+  - name: Mask
+    href: mask/index.md
+    include:
+      path: mask/toc.yaml
+      mode: link
+  - name: Rectangle
+    href: rectangle/index.md
+    include:
+      path: rectangle/toc.yaml
+      mode: link
+  - name: TextWatermark
+    href: text-watermark/index.md
+    include:
+      path: text-watermark/toc.yaml
+      mode: link
+  - name: Watermark
+    href: watermark/index.md
+    include:
+      path: watermark/toc.yaml
+      mode: link

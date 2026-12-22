@@ -115,7 +115,7 @@ description: Абстрактный класс Bitrix\Main\DB\Connection вып�
 
 ## Наследование
 
-Класс `Connection` наследует абстрактный класс `Bitrix\Main\Data\Connection`.
+Класс `Connection` наследует абстрактный класс [Bitrix\Main\Data\Connection](../../data/connection/index.md).
 
 ### Реализация методов базового класса
 

@@ -23,15 +23,29 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [TaskTable](task-table/index.md) | `Bitrix\Main` | Читает уровни доступа — именованные наборы операций с буквой — и проверяет длину их полей |
 | [TaskOperationTable](task-operation-table/index.md) | `Bitrix\Main` | Связывает уровни доступа с операциями и показывает, какие действия разрешает уровень |
 | [UserGroupTable](user-group-table/index.md) | `Bitrix\Main` | Хранит привязки пользователей к группам с датами начала и окончания членства |
+| [OperationTable](operation-table/index.md) | `Bitrix\Main` | Хранит операции модулей, из которых состоят уровни доступа |
+| [GroupTaskTable](group-task-table/index.md) | `Bitrix\Main` | Связывает группы пользователей с уровнями доступа |
 | [UserFieldTable](user-field-table/index.md) | `Bitrix\Main` | Читает описания пользовательских полей и подключает поля к ORM-классам |
+| [UserCounterTable](user-counter-table/index.md) | `Bitrix\Main` | Хранит счетчики пользователей по сайтам |
+| [UserAuthActionTable](user-auth-action-table/index.md) | `Bitrix\Main` | Хранит действия, которые ядро выполняет с сессией пользователя, — выход и обновление данных |
+| [UserPhoneAuthTable](user-phone-auth-table/index.md) | `Bitrix\Main` | Хранит номера телефонов для входа и проверяет их формат |
+| [UserIndexTable](user-index-table/index.md) | `Bitrix\Main` | Хранит поисковый индекс пользователей |
+| [FinderDestTable](finder-dest-table/index.md) | `Bitrix\Main` | Хранит недавно выбранные элементы диалога выбора |
 | [HttpResponse](http-response/index.md) | `Bitrix\Main` | Хранит статус, заголовки, cookie и тело HTTP-ответа и отправляет их клиенту |
+| [Response](response/index.md) | `Bitrix\Main` | Служит базовым классом ответа — хранит и отправляет содержимое |
 | [Context](context/index.md) | `Bitrix\Main` | Хранит запрос, ответ, сервер, сайт, язык и региональные настройки текущего запроса |
+| [HttpContext](http-context/index.md) | `Bitrix\Main` | Хранит контекст HTTP-запроса и меняет адрес текущего запроса |
 | [Event](event/index.md) | `Bitrix\Main` | Создает событие модуля, отправляет его обработчикам и собирает результаты |
 | [Loader](loader/index.md) | `Bitrix\Main` | Подключает модули и регистрирует пространства имен и классы для автозагрузки |
 | [Request](request/index.md) | `Bitrix\Main` | Задает общие методы запроса: запрошенная страница, административный раздел, AJAX-запрос, фильтры параметров |
 | [HttpRequest](http-request/index.md) | `Bitrix\Main` | Читает параметры GET и POST, cookie, файлы, заголовки, тело JSON и метод HTTP-запроса |
+| [Server](server/index.md) | `Bitrix\Main` | Читает данные окружения сервера — корень сайта, хост, адрес клиента и параметры запроса |
 | [SiteTable](site-table/index.md) | `Bitrix\Main` | Читает сайты через ORM, находит сайт по домену и возвращает сайт и язык по умолчанию |
+| [SiteDomainTable](site-domain-table/index.md) | `Bitrix\Main` | Хранит домены сайтов |
+| [SiteTemplateTable](site-template-table/index.md) | `Bitrix\Main` | Хранит шаблоны сайта и условия их подключения |
 | [UrlRewriter](url-rewriter/index.md) | `Bitrix\Main` | Читает и меняет правила ЧПУ в файле `urlrewrite.php` |
+| [XmlWriter](xml-writer/index.md) | `Bitrix\Main` | Записывает XML в файл по частям |
+| [UuidGenerator](uuid-generator/index.md) | `Bitrix\Main` | Создает идентификатор UUID версии 4 |
 | [AccessCode](access/access-code/index.md) | `Bitrix\Main\Access` | Разбирает код доступа вида `U1` или `DR15` на тип объекта, префикс и идентификатор, проверяет формат кода |
 | [AccessibleController](access/accessible-controller/index.md) | `Bitrix\Main\Access` | Описывает контроллер доступа. Проверяет право пользователя на действие с объектом, возвращает модель пользователя и фильтр доступных записей |
 | [AccessibleItem](access/accessible-item/index.md) | `Bitrix\Main\Access` | Описывает объект, доступ к которому проверяет контроллер доступа: создает объект по идентификатору и возвращает идентификатор |
@@ -72,7 +86,10 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Export](controller/export/index.md) | `Bitrix\Main\Controller` | Служит основой контроллера пошаговой выгрузки списка в файл CSV или Excel |
 | [Base](controller/filter/base/index.md) | `Bitrix\Main\Controller\Filter` | Служит основой контроллера, который отдает поля фильтра `main.ui.filter` по запросу |
 | [Cache](data/cache/index.md) | `Bitrix\Main\Data` | Кеширует данные и HTML-вывод в файлах, Redis или Memcache |
+| [KeyValueEngine](data/cache/key-value-engine/index.md) | `Bitrix\Main\Data\Cache` | Служит базовым классом механизма хранения кеша «ключ — значение» |
 | [TaggedCache](data/tagged-cache/index.md) | `Bitrix\Main\Data` | Помечает кеш тегами и сбрасывает кеш по тегу |
+| [ManagedCache](data/managed-cache/index.md) | `Bitrix\Main\Data` | Кеширует выборки модуля и сбрасывает кеш при изменении данных |
+| [Connection](data/connection/index.md) | `Bitrix\Main\Data` | Служит базовым классом соединения с базой данных или хранилищем NoSQL |
 | [SessionLocalStorage](data/local-storage/session-local-storage/index.md) | `Bitrix\Main\Data\LocalStorage` | Хранит данные текущей сессии под отдельным именем и работает как массив |
 | [Connection](db/connection/index.md) | `Bitrix\Main\DB` | Выполняет SQL-запросы, управляет транзакциями и структурой таблиц |
 | [MysqliConnection](db/mysqli-connection/index.md) | `Bitrix\Main\DB` | Реализует соединение с MySQL через расширение `mysqli` |
@@ -187,6 +204,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Path](io/path/index.md) | `Bitrix\Main\IO` | Нормализует и объединяет пути, проверяет имена файлов и переводит пути в URI |
 | [Loc](localization/loc/index.md) | `Bitrix\Main\Localization` | Загружает фразы языковых файлов и возвращает фразы по коду |
 | [LocalizableMessageInterface](localization/localizable-message-interface/index.md) | `Bitrix\Main\Localization` | Описывает сообщение, которое возвращает текст на заданном языке |
+| [LocalizableMessage](localization/localizable-message/index.md) | `Bitrix\Main\Localization` | Хранит код фразы и переводит ее на нужный язык при выводе |
 | [LanguageTable](localization/language-table/index.md) | `Bitrix\Main\Localization` | Читает языки интерфейса через ORM |
 | [Address](mail/address/index.md) | `Bitrix\Main\Mail` | Разбирает адрес почты вида `Имя <email>` или `email`, проверяет его и собирает значение для заголовка письма |
 | [Config](mail/callback/config/index.md) | `Bitrix\Main\Mail\Callback` | Задает обратный адрес письма для уведомлений о доставке и подписывает его идентификатор |

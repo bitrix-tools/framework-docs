@@ -1,0 +1,9 @@
+title: UserAuthActionTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Добавить действие выхода из системы
+    href: add-logout-action.md
+  - name: Добавить действие обновления сессии
+    href: add-update-action.md

@@ -1,0 +1,7 @@
+title: UserIndexTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Записать индекс пользователя одним запросом
+    href: merge.md

@@ -1,0 +1,7 @@
+title: UuidGenerator
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать UUID версии 4
+    href: generate-v4.md

@@ -66,7 +66,7 @@ description: Класс Bitrix\Main\SiteTable читает записи сайт
 | `LANGUAGE` | [Bitrix\Main\Localization\LanguageTable](../localization/language-table/index.md) | Язык с кодом из `LANGUAGE_ID`, соединение `INNER JOIN` |
 | `CULTURE` | `Bitrix\Main\Localization\CultureTable` | Региональные настройки с идентификатором из `CULTURE_ID`, соединение `INNER JOIN` |
 
-ORM-класс `Bitrix\Main\SiteDomainTable` хранит домены сайта. У `SiteTable` нет связи с ним.
+ORM-класс [Bitrix\Main\SiteDomainTable](../site-domain-table/index.md) хранит домены сайта. У `SiteTable` нет связи с ним.
 
 **Пример.** Код выводит идентификатор, каталог, язык и формат даты сайта `s1`:
 

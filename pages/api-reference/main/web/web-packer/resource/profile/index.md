@@ -1,6 +1,6 @@
 ---
 title: Profile — профиль модуля в сборке
-description: Класс Bitrix\Main\Web\WebPacker\Resource\Profile задает, как модуль JS-пакета попадет в загрузчик: свойства, метод вызова и настройки языковых фраз.
+description: 'Класс Bitrix\Main\Web\WebPacker\Resource\Profile задает, как модуль JS-пакета попадет в загрузчик: свойства, метод вызова и настройки языковых фраз.'
 ---
 
 {% note info "" %}

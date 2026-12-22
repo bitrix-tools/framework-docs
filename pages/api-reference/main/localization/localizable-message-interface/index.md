@@ -22,7 +22,7 @@ description: Интерфейс Bitrix\Main\Localization\LocalizableMessageInter
 
 Ядро реализует интерфейс в двух классах:
 
-- `Bitrix\Main\Localization\LocalizableMessage` — фраза по коду из языкового файла,
+- [Bitrix\Main\Localization\LocalizableMessage](../localizable-message/index.md) — фраза по коду из языкового файла,
 - `Bitrix\Main\Localization\LocalizableMessagePlural` — фраза с формой множественного числа для заданного числа.
 
 Интерфейс наследует `Stringable`. Класс-реализация должен определить метод `__toString`. Реализации ядра возвращают в нем результат [localize](localize.md) на языке из своих настроек или на текущем языке. Если фразы нет, `localize` возвращает `null`, и приведение объекта к строке завершается ошибкой `TypeError`, например в `Error::getMessage`.

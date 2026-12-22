@@ -35,3 +35,8 @@ items:
     href: set-culture.md
   - name: Задать запрос, ответ, сервер и окружение
     href: initialize.md
+  - name: Culture
+    href: culture/index.md
+    include:
+      path: culture/toc.yaml
+      mode: link

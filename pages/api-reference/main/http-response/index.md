@@ -46,7 +46,7 @@ description: Класс Bitrix\Main\HttpResponse хранит статус, за
 
 ## Наследование
 
-Класс наследует абстрактный класс `Bitrix\Main\Response`.
+Класс наследует абстрактный класс [Bitrix\Main\Response](../response/index.md).
 
 ### Реализация методов базового класса
 

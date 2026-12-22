@@ -1,0 +1,13 @@
+title: HttpContext
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать контекст HTTP-запроса
+    href: construct.md
+  - name: Заменить адрес запроса
+    href: rewrite-uri.md
+  - name: Передать запрос другому файлу
+    href: transfer-uri.md
+  - name: Выбрать сайт, язык и региональные настройки
+    href: initialize-culture.md

@@ -1,0 +1,9 @@
+title: UserPhoneAuthTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить номер телефона
+    href: validate-phone-number.md
+  - name: Привести номер телефона к формату E.164
+    href: normalize-phone-number.md

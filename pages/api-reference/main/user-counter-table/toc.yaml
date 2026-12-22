@@ -1,0 +1,13 @@
+title: UserCounterTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить валидаторы идентификатора сайта
+    href: validate-site-id.md
+  - name: Получить валидаторы кода счетчика
+    href: validate-code.md
+  - name: Получить валидаторы признака отправки
+    href: validate-sent.md
+  - name: Получить валидаторы тега счетчика
+    href: validate-tag.md

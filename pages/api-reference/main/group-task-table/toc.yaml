@@ -1,0 +1,7 @@
+title: GroupTaskTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить валидаторы внешнего идентификатора привязки
+    href: validate-external-id.md

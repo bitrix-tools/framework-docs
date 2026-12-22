@@ -1,6 +1,6 @@
 ---
 title: Получить добавочный номер PhoneNumber::getExtension
-description: Метод PhoneNumber::getExtension возвращает добавочный номер — часть строки после знака ; или #.
+description: 'Метод PhoneNumber::getExtension возвращает добавочный номер — часть строки после знака ; или #.'
 ---
 
 {% note info "" %}

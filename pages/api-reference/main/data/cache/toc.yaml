@@ -49,3 +49,8 @@ items:
     href: set-show-cache-stat.md
   - name: Проверить, включен ли сбор статистики
     href: get-show-cache-stat.md
+  - name: KeyValueEngine
+    href: key-value-engine/index.md
+    include:
+      path: key-value-engine/toc.yaml
+      mode: link

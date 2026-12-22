@@ -23,3 +23,13 @@ items:
     href: get-remove-action.md
   - name: Заменить действия кнопки
     href: set-button-actions.md
+  - name: Onchange
+    href: onchange/index.md
+    include:
+      path: onchange/toc.yaml
+      mode: link
+  - name: Button
+    href: button/index.md
+    include:
+      path: button/toc.yaml
+      mode: link

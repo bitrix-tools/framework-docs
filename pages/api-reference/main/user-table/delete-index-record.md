@@ -9,7 +9,7 @@ description: Метод UserTable::deleteIndexRecord удаляет запись
 
 {% endnote %}
 
-Метод `UserTable::deleteIndexRecord` удаляет запись пользователя из поискового индекса `Bitrix\Main\UserIndexTable`. Метод `CUser::Delete` вызывает его сам при удалении пользователя.
+Метод `UserTable::deleteIndexRecord` удаляет запись пользователя из поискового индекса [Bitrix\Main\UserIndexTable](../user-index-table/index.md). Метод `CUser::Delete` вызывает его сам при удалении пользователя.
 
 Сигнатура метода в классе `Bitrix\Main\UserTable`:
 

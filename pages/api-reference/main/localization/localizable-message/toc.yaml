@@ -1,0 +1,13 @@
+title: LocalizableMessage
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать фразу
+    href: construct.md
+  - name: Получить текст на языке
+    href: localize.md
+  - name: Получить данные фразы строкой
+    href: serialize.md
+  - name: Восстановить данные фразы
+    href: unserialize.md
