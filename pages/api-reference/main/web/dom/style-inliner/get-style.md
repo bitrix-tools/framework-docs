@@ -23,7 +23,7 @@ public static function getStyle(Element $node, $singleStyle = true)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| node\* | `Bitrix\Main\Web\DOM\Element` | Задает элемент |
+| node\* | [Bitrix\Main\Web\DOM\Element](../element/index.md) | Задает элемент |
 | singleStyle | `bool` | Задает формат результата. При `true` для свойства возвращается одно значение, последнее из атрибута. При `false` — массив всех значений. По умолчанию — `true` |
 
 Тип `singleStyle` в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.

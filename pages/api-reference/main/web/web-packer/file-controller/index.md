@@ -40,7 +40,7 @@ description: Класс Bitrix\Main\Web\WebPacker\FileController собирае�
 
 | Метод | Особенность реализации |
 | --- | --- |
-| [Builder::setOutput](../builder/set-output.md) | Принимает только `Output\File`. Для другого объекта бросает `\Bitrix\Main\ArgumentException` с сообщением `Output File expected.` |
+| [Builder::setOutput](../builder/set-output.md) | Принимает только [Output\File](../output/file/index.md). Для другого объекта бросает `\Bitrix\Main\ArgumentException` с сообщением `Output File expected.` |
 | [Builder::getOutput](../builder/get-output.md) | Без заданного вывода создает `Output\File` |
 
 [delete](delete.md), [configureFile](configure-file.md) и [getLoader](get-loader.md) работают со своим внутренним файлом `Output\File` и каждый раз назначают его выводом. Объект, переданный в `setOutput`, после любого из этих методов заменяется.

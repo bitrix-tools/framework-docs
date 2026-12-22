@@ -27,7 +27,7 @@ public function getOriginalName(): string
 
 Если конструктор вызвали с `$addPrefix = false` или имя уже начиналось с префикса, исходное и полное имена совпадают.
 
-Класс `CookiesCrypter` строит по исходному имени ключи частей шифрованной cookie.
+Класс [CookiesCrypter](../cookies-crypter/index.md) строит по исходному имени ключи частей шифрованной cookie.
 
 ## Примеры
 

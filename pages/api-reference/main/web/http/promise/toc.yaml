@@ -1,0 +1,21 @@
+title: Promise
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Зарегистрировать обработчики
+    href: then.md
+  - name: Получить состояние
+    href: get-state.md
+  - name: Дождаться ответа
+    href: wait.md
+  - name: Выполнить обещание
+    href: fulfill.md
+  - name: Отклонить обещание
+    href: reject.md
+  - name: Получить запрос
+    href: get-request.md
+  - name: Получить идентификатор
+    href: get-id.md
+  - name: Получить обработчик запроса
+    href: get-handler.md

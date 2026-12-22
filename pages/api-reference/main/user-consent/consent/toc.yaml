@@ -1,0 +1,13 @@
+title: Consent
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Записать согласие пользователя
+    href: add-by-context.md
+  - name: Получить запись согласия
+    href: get-by-context.md
+  - name: Получить данные источника
+    href: get-origin-data.md
+  - name: Получить тексты пунктов
+    href: get-items.md

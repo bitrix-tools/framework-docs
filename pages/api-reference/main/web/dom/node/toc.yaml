@@ -1,0 +1,69 @@
+title: Node
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить тип узла
+    href: get-node-type.md
+  - name: Получить родителя
+    href: get-parent-node.md
+  - name: Задать родителя
+    href: set-parent-node.md
+  - name: Проверить наличие атрибутов
+    href: has-attributes.md
+  - name: Получить атрибуты
+    href: get-attributes.md
+  - name: Получить имя узла
+    href: get-node-name.md
+  - name: Задать имя узла
+    href: set-node-name.md
+  - name: Получить значение узла
+    href: get-node-value.md
+  - name: Получить текстовое содержимое
+    href: get-text-content.md
+  - name: Получить документ узла
+    href: get-owner-document.md
+  - name: Задать документ узла
+    href: set-owner-document.md
+  - name: Получить первого ребенка
+    href: get-first-child.md
+  - name: Получить последнего ребенка
+    href: get-last-child.md
+  - name: Получить предыдущего соседа
+    href: get-previous-sibling.md
+  - name: Получить следующего соседа
+    href: get-next-sibling.md
+  - name: Получить список детей
+    href: get-child-nodes.md
+  - name: Получить детей массивом
+    href: get-child-nodes-array.md
+  - name: Заменить список детей
+    href: set-child-nodes-array.md
+  - name: Проверить наличие детей
+    href: has-child-nodes.md
+  - name: Добавить ребенка
+    href: append-child.md
+  - name: Вставить ребенка перед другим
+    href: insert-before.md
+  - name: Удалить ребенка
+    href: remove-child.md
+  - name: Заменить ребенка
+    href: replace-child.md
+  - name: Сравнить узлы
+    href: is-equal.md
+  - name: Получить разметку узла
+    href: get-outer-html.md
+  - name: Получить разметку детей
+    href: get-inner-html.md
+  - name: Заменить детей разметкой
+    href: set-inner-html.md
+  - name: Найти все узлы по селектору
+    href: query-selector-all.md
+  - name: Найти первый узел по селектору
+    href: query-selector.md
+  - name: Найти узел среди потомков
+    href: closest.md
+  - name: Получить узел строкой
+    href: to-string.md
+  - name: Получить дерево массивом
+    href: to-array.md

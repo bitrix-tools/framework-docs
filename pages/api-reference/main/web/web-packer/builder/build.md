@@ -24,7 +24,7 @@ public function build()
 | Вывод | Что заполнено в результате |
 | --- | --- |
 | `Output\Base` — по умолчанию | Содержимое пакета, ID файла — `null` |
-| `Output\File` у [FileController](../file-controller/index.md) | Содержимое и ID сохраненного файла; при неудачной записи среди ошибок есть `Empty file ID.` |
+| [Output\File](../output/file/index.md) у [FileController](../file-controller/index.md) | Содержимое и ID сохраненного файла; при неудачной записи среди ошибок есть `Empty file ID.` |
 
 ## Исключения
 

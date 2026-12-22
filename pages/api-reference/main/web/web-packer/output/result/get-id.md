@@ -21,7 +21,7 @@ public function getId()
 
 | Значение | Когда |
 | --- | --- |
-| `int` | Сборка сохранила файл: вывод `Output\File` у [FileController](../../file-controller/index.md) |
+| `int` | Сборка сохранила файл: вывод [Output\File](../file/index.md) у [FileController](../../file-controller/index.md) |
 | `null` | Сборку сделали с выводом по умолчанию `Output\Base` или файл не сохранился |
 
 ## Особенности

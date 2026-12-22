@@ -1,0 +1,39 @@
+title: Cookie
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать cookie
+    href: construct.md
+  - name: Задать домен
+    href: set-domain.md
+  - name: Получить домен
+    href: get-domain.md
+  - name: Задать срок действия
+    href: set-expires.md
+  - name: Получить срок действия
+    href: get-expires.md
+  - name: Задать признак HttpOnly
+    href: set-http-only.md
+  - name: Получить признак HttpOnly
+    href: get-http-only.md
+  - name: Задать имя
+    href: set-name.md
+  - name: Получить имя
+    href: get-name.md
+  - name: Задать путь
+    href: set-path.md
+  - name: Получить путь
+    href: get-path.md
+  - name: Задать признак Secure
+    href: set-secure.md
+  - name: Получить признак Secure
+    href: get-secure.md
+  - name: Задать значение
+    href: set-value.md
+  - name: Получить значение
+    href: get-value.md
+  - name: Задать режим SameSite
+    href: set-same-site.md
+  - name: Получить режим SameSite
+    href: get-same-site.md

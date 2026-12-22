@@ -1672,6 +1672,16 @@ items:
               mode: link
   - name: UrlPreview
     items:
+      - name: HtmlDocument
+        href: url-preview/html-document/index.md
+        include:
+          path: url-preview/html-document/toc.yaml
+          mode: link
+      - name: ParserChain
+        href: url-preview/parser-chain/index.md
+        include:
+          path: url-preview/parser-chain/toc.yaml
+          mode: link
       - name: Router
         href: url-preview/router/index.md
         include:
@@ -1693,6 +1703,21 @@ items:
         href: user-consent/agreement/index.md
         include:
           path: user-consent/agreement/toc.yaml
+          mode: link
+      - name: AgreementLink
+        href: user-consent/agreement-link/index.md
+        include:
+          path: user-consent/agreement-link/toc.yaml
+          mode: link
+      - name: Consent
+        href: user-consent/consent/index.md
+        include:
+          path: user-consent/consent/toc.yaml
+          mode: link
+      - name: Policy
+        href: user-consent/policy/index.md
+        include:
+          path: user-consent/policy/toc.yaml
           mode: link
   - name: UserField
     items:
@@ -1797,12 +1822,37 @@ items:
         include:
           path: web/cookie/toc.yaml
           mode: link
+      - name: CookiesCrypter
+        href: web/cookies-crypter/index.md
+        include:
+          path: web/cookies-crypter/toc.yaml
+          mode: link
+      - name: CryptoCookie
+        href: web/crypto-cookie/index.md
+        include:
+          path: web/crypto-cookie/toc.yaml
+          mode: link
       - name: DOM
         items:
           - name: Document
             href: web/dom/document/index.md
             include:
               path: web/dom/document/toc.yaml
+              mode: link
+          - name: Element
+            href: web/dom/element/index.md
+            include:
+              path: web/dom/element/toc.yaml
+              mode: link
+          - name: Node
+            href: web/dom/node/index.md
+            include:
+              path: web/dom/node/toc.yaml
+              mode: link
+          - name: Parser
+            href: web/dom/parser/index.md
+            include:
+              path: web/dom/parser/toc.yaml
               mode: link
           - name: StyleInliner
             href: web/dom/style-inliner/index.md
@@ -1826,15 +1876,45 @@ items:
           mode: link
       - name: Http
         items:
+          - name: Cookie
+            href: web/http/cookie/index.md
+            include:
+              path: web/http/cookie/toc.yaml
+              mode: link
           - name: Etag
             href: web/http/etag/index.md
             include:
               path: web/http/etag/toc.yaml
               mode: link
+          - name: Message
+            href: web/http/message/index.md
+            include:
+              path: web/http/message/toc.yaml
+              mode: link
+          - name: Promise
+            href: web/http/promise/index.md
+            include:
+              path: web/http/promise/toc.yaml
+              mode: link
+          - name: Range
+            href: web/http/range/index.md
+            include:
+              path: web/http/range/toc.yaml
+              mode: link
           - name: Request
             href: web/http/request/index.md
             include:
               path: web/http/request/toc.yaml
+              mode: link
+          - name: RequestEvent
+            href: web/http/request-event/index.md
+            include:
+              path: web/http/request-event/toc.yaml
+              mode: link
+          - name: RequestEventResult
+            href: web/http/request-event-result/index.md
+            include:
+              path: web/http/request-event-result/toc.yaml
               mode: link
           - name: Response
             href: web/http/response/index.md
@@ -1855,6 +1935,11 @@ items:
         href: web/json/index.md
         include:
           path: web/json/toc.yaml
+          mode: link
+      - name: JWK
+        href: web/jwk/index.md
+        include:
+          path: web/jwk/toc.yaml
           mode: link
       - name: JWT
         href: web/jwt/index.md
@@ -1878,6 +1963,11 @@ items:
             include:
               path: web/user-agent/browser/toc.yaml
               mode: link
+          - name: DetectorInterface
+            href: web/user-agent/detector-interface/index.md
+            include:
+              path: web/user-agent/detector-interface/toc.yaml
+              mode: link
           - name: DeviceType
             href: web/user-agent/device-type/index.md
             include:
@@ -1900,6 +1990,11 @@ items:
             include:
               path: web/web-packer/file-controller/toc.yaml
               mode: link
+          - name: Loader
+            href: web/web-packer/loader/index.md
+            include:
+              path: web/web-packer/loader/toc.yaml
+              mode: link
           - name: Module
             href: web/web-packer/module/index.md
             include:
@@ -1907,6 +2002,11 @@ items:
               mode: link
           - name: Output
             items:
+              - name: File
+                href: web/web-packer/output/file/index.md
+                include:
+                  path: web/web-packer/output/file/toc.yaml
+                  mode: link
               - name: Result
                 href: web/web-packer/output/result/index.md
                 include:

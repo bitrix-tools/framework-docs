@@ -1,0 +1,11 @@
+title: RequestEvent
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать событие
+    href: construct.md
+  - name: Получить клиент
+    href: get-client.md
+  - name: Получить запрос
+    href: get-request.md

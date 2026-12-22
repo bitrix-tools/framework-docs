@@ -1,0 +1,19 @@
+title: Loader
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать загрузчик
+    href: construct.md
+  - name: Задать период кеша
+    href: set-cache-ttl.md
+  - name: Запретить перенос скрипта
+    href: set-skip-moving.md
+  - name: Задать атрибуты тега
+    href: set-tag-attributes.md
+  - name: Получить адрес файла
+    href: get-file-url.md
+  - name: Получить тег скрипта
+    href: get-string.md
+  - name: Получить код загрузки
+    href: get-string-js.md

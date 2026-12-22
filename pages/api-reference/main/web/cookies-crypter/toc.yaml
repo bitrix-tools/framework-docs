@@ -1,0 +1,17 @@
+title: CookiesCrypter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект шифрования
+    href: construct.md
+  - name: Зашифровать cookie
+    href: encrypt.md
+  - name: Расшифровать cookie
+    href: decrypt.md
+  - name: Проверить необходимость шифрования
+    href: should-encrypt.md
+  - name: Проверить необходимость расшифровки
+    href: should-decrypt.md
+  - name: Получить ключ шифрования
+    href: get-cipher-key.md

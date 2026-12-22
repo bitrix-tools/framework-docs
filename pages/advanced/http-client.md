@@ -448,7 +448,7 @@ catch (ClientException $e)
 
 Асинхронные запросы отправляются и после этого не блокируют поток выполнения ожиданием ответа. Клиент не ждет ответ от первого сервера, а сразу отправляет следующий запрос. Это сокращает общее время выполнения, особенно при работе с медленными внешними сервисами.
 
-Для асинхронных запросов используйте метод `sendAsyncRequest()`. Он добавляет запрос в очередь и возвращает объект `Promise` — контейнер для отложенного результата.
+Для асинхронных запросов используйте метод `sendAsyncRequest()`. Он добавляет запрос в очередь и возвращает объект [Promise](../api-reference/main/web/http/promise/index.md) — контейнер для отложенного результата.
 
 Объект `Promise` — это внутренний инструмент Bitrix Framework. Он не связан со стандартами PSR и существует только в контексте [`HttpClient`](../api-reference/main/web/http-client/index.md). Объект поддерживает стандартный интерфейс `\Http\Promise\Promise`.
 
@@ -634,11 +634,11 @@ $http = new HttpClient([
 
 1. Зарегистрируйте обработчик.
 
-2. Получите в обработчике клиент методом `$event->getClient()` и запрос методом `$event->getRequest()`. Обработчик получает объект события `\Bitrix\Main\Web\Http\RequestEvent`.
+2. Получите в обработчике клиент методом `$event->getClient()` и запрос методом `$event->getRequest()`. Обработчик получает объект события [\Bitrix\Main\Web\Http\RequestEvent](../api-reference/main/web/http/request-event/index.md).
 
 3. Создайте новый объект запроса с нужными изменениями.
 
-4. Оберните новый запрос в объект `\Bitrix\Main\Web\Http\RequestEventResult` и передайте его в `$event->addResult()`.
+4. Оберните новый запрос в объект [\Bitrix\Main\Web\Http\RequestEventResult](../api-reference/main/web/http/request-event-result/index.md) и передайте его в `$event->addResult()`.
 
 Обработчик регистрируйте при инициализации проекта, например в файле `/bitrix/php_interface/init.php`.
 

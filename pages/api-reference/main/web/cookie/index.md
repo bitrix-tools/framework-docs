@@ -15,9 +15,9 @@ description: Класс Bitrix\Main\Web\Cookie описывает cookie, кот
 
 Класс `Cookie` нужен, чтобы установить cookie посетителю сайта. Создайте объект, задайте параметры и передайте его в [HttpResponse::addCookie](../../http-response/add-cookie.md). Ядро отправит cookie вместе с заголовками ответа.
 
-От родительского класса `Bitrix\Main\Web\Http\Cookie` класс отличается настройками сайта. Конструктор добавляет к имени префикс, по умолчанию `BITRIX_SM_`, срок действия по умолчанию — 360 дней, флаги `Secure`, `HttpOnly` и `SameSite` берутся из секции `cookies` конфигурации ядра. Домен по умолчанию берется из списка доменов сайтов.
+От родительского класса [Bitrix\Main\Web\Http\Cookie](../http/cookie/index.md) класс отличается настройками сайта. Конструктор добавляет к имени префикс, по умолчанию `BITRIX_SM_`, срок действия по умолчанию — 360 дней, флаги `Secure`, `HttpOnly` и `SameSite` берутся из секции `cookies` конфигурации ядра. Домен по умолчанию берется из списка доменов сайтов.
 
-Объекты `Http\Cookie` использует HTTP-клиент: их хранит коллекция [HttpCookies](../http-cookies/index.md). Для шифрованных значений есть наследник `Bitrix\Main\Web\CryptoCookie`.
+Объекты [Http\Cookie](../http/cookie/index.md) использует HTTP-клиент: их хранит коллекция [HttpCookies](../http-cookies/index.md). Для шифрованных значений есть наследник [Bitrix\Main\Web\CryptoCookie](../crypto-cookie/index.md).
 
 Подробнее о работе с cookie — в статье [Cookie-файлы](../../../../framework/cookies.md).
 
@@ -42,7 +42,7 @@ description: Класс Bitrix\Main\Web\Cookie описывает cookie, кот
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\Web\Http\Cookie`.
+Класс наследует [Bitrix\Main\Web\Http\Cookie](../http/cookie/index.md).
 
 ### Реализация методов базового класса {#implemented-methods}
 
@@ -53,7 +53,7 @@ description: Класс Bitrix\Main\Web\Cookie описывает cookie, кот
 
 ### Унаследованные методы {#inherited-methods}
 
-Методы `setName`, `getName`, `setValue`, `getValue`, `setExpires`, `getExpires`, `setDomain`, `setPath`, `getPath`, `setSecure`, `getSecure`, `setHttpOnly`, `getHttpOnly`, `setSameSite` и `getSameSite` работают как в классе `Bitrix\Main\Web\Http\Cookie`. Метод `setName` заменяет имя целиком и префикс не добавляет. Константы `SAME_SITE_NONE`, `SAME_SITE_LAX` и `SAME_SITE_STRICT` для `setSameSite` объявлены в родителе.
+Методы [setName](../http/cookie/set-name.md), [getName](../http/cookie/get-name.md), [setValue](../http/cookie/set-value.md), [getValue](../http/cookie/get-value.md), [setExpires](../http/cookie/set-expires.md), [getExpires](../http/cookie/get-expires.md), [setDomain](../http/cookie/set-domain.md), [setPath](../http/cookie/set-path.md), [getPath](../http/cookie/get-path.md), [setSecure](../http/cookie/set-secure.md), [getSecure](../http/cookie/get-secure.md), [setHttpOnly](../http/cookie/set-http-only.md), [getHttpOnly](../http/cookie/get-http-only.md), [setSameSite](../http/cookie/set-same-site.md) и [getSameSite](../http/cookie/get-same-site.md) работают как в классе [Http\Cookie](../http/cookie/index.md). Метод `setName` заменяет имя целиком и префикс не добавляет. Константы `SAME_SITE_NONE`, `SAME_SITE_LAX` и `SAME_SITE_STRICT` для `setSameSite` объявлены в родителе.
 
 ## Смотрите также
 

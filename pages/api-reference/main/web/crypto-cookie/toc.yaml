@@ -1,0 +1,7 @@
+title: CryptoCookie
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Перенести атрибуты в другую cookie
+    href: copy-attributes-to.md

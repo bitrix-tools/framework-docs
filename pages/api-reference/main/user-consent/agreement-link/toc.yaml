@@ -1,0 +1,11 @@
+title: AgreementLink
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Построить ссылку на текст соглашения
+    href: get-uri.md
+  - name: Восстановить соглашение по параметрам ссылки
+    href: get-agreement-from-uri-parameters.md
+  - name: Получить ошибки разбора ссылки
+    href: get-errors.md

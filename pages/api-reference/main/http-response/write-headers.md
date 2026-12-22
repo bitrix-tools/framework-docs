@@ -28,7 +28,7 @@ public function writeHeaders()
 1. Строку статуса, если код статуса больше нуля.
 2. Заголовок `Last-Modified`, если время задал метод [setLastModified](set-last-modified.md).
 3. Заголовки ответа. Каждое значение метод отправляет отдельным вызовом `header` в виде `Имя: значение`, в том числе пустое значение. По умолчанию функция `header` заменяет заголовок с тем же именем, поэтому из нескольких значений клиент получит последнее.
-4. Cookie ответа. Метод шифрует значения cookie класса `Bitrix\Main\Web\CryptoCookie`. Метод не отправляет cookie без флага `Cookie::SPREAD_DOMAIN`.
+4. Cookie ответа. Метод шифрует значения cookie класса [Bitrix\Main\Web\CryptoCookie](../web/crypto-cookie/index.md). Метод не отправляет cookie без флага `Cookie::SPREAD_DOMAIN`.
 
 ## Особенности
 

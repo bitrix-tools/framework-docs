@@ -32,7 +32,7 @@ description: Класс Bitrix\Main\Web\Http\Request описывает исхо
 
 ### Реализация методов базового класса
 
-Класс наследует `Bitrix\Main\Web\Http\Message`.
+Класс наследует [Bitrix\Main\Web\Http\Message](../message/index.md).
 
 | Метод | Особенность реализации |
 | --- | --- |
@@ -49,7 +49,7 @@ public function __construct(string $method, UriInterface $uri, ?array $headers =
 
 ### Унаследованные методы
 
-Методы `getProtocolVersion`, `withProtocolVersion`, `getHeaders`, `hasHeader`, `getHeader`, `getHeaderLine`, `withHeader`, `withAddedHeader`, `withoutHeader`, `getBody` и `withBody` работают как в PSR-7 `MessageInterface`. Имена заголовков не зависят от регистра. Метод `getHeadersCollection` возвращает объект [HttpHeaders](../../http-headers/index.md) с заголовками этого запроса, а не копию. Изменения в нем меняют заголовки запроса.
+Методы [getProtocolVersion](../message/get-protocol-version.md), [withProtocolVersion](../message/with-protocol-version.md), [getHeaders](../message/get-headers.md), [hasHeader](../message/has-header.md), [getHeader](../message/get-header.md), [getHeaderLine](../message/get-header-line.md), [withHeader](../message/with-header.md), [withAddedHeader](../message/with-added-header.md), [withoutHeader](../message/without-header.md), [getBody](../message/get-body.md) и [withBody](../message/with-body.md) работают как в PSR-7 `MessageInterface`. Имена заголовков не зависят от регистра. Метод [getHeadersCollection](../message/get-headers-collection.md) возвращает объект [HttpHeaders](../../http-headers/index.md) с заголовками этого запроса, а не копию. Изменения в нем меняют заголовки запроса.
 
 ## Примеры
 

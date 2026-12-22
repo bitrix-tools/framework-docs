@@ -23,7 +23,7 @@ public function setParser(Parser $parser)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| parser\* | `Bitrix\Main\Web\DOM\Parser` | Задает парсер — объект класса, унаследованного от абстрактного `Parser` |
+| parser\* | [Bitrix\Main\Web\DOM\Parser](../parser/index.md) | Задает парсер — объект класса, унаследованного от абстрактного `Parser` |
 
 ## Возвращаемое значение
 

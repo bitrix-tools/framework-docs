@@ -25,7 +25,7 @@ public function getSpread()
 
 Чтобы проверить отдельный флаг, используйте побитовое «и» с константой. Так флаги проверяют `HttpResponse` перед отправкой заголовка и `CMain` перед передачей cookie на другие сайты.
 
-Метод `CryptoCookie::copyAttributesTo` переносит режим в другую cookie через `getSpread` и `setSpread`.
+Метод [CryptoCookie::copyAttributesTo](../crypto-cookie/copy-attributes-to.md) переносит режим в другую cookie через `getSpread` и `setSpread`.
 
 ## Примеры
 

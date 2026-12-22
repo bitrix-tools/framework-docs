@@ -68,7 +68,7 @@ description: Класс Bitrix\Main\Type\Dictionary хранит пары «кл
 | `Bitrix\Main\Server` | Данные сервера, наследует `ParameterDictionary`. Объект возвращает [Context::getServer](../../context/get-server.md) |
 | `Bitrix\Main\Environment` | Переменные окружения, наследует `ParameterDictionary`. Объект возвращает [Context::getEnvironment](../../context/get-environment.md) |
 | [ErrorCollection](../../error-collection/index.md) | Коллекция ошибок. Запись через `[]` принимает только объект `Bitrix\Main\Error` |
-| [HttpCookies](../../web/http-cookies/index.md) | Набор cookie. Запись через `[]` принимает только объект `Bitrix\Main\Web\Http\Cookie` |
+| [HttpCookies](../../web/http-cookies/index.md) | Набор cookie. Запись через `[]` принимает только объект [Bitrix\Main\Web\Http\Cookie](../../web/http/cookie/index.md) |
 | `Bitrix\Main\Copy\ContainerCollection` | Набор контейнеров для копирования. Запись через `[]` принимает только объект `Bitrix\Main\Copy\Container` |
 | `Bitrix\Main\Authentication\Policy\RulesCollection` | Набор правил политики безопасности. Метод `getValues` возвращает значения правил, а не объекты правил |
 

@@ -19,7 +19,7 @@ public function getDocumentElement()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Web\DOM\Element` или `null`.
+Метод возвращает объект [Bitrix\Main\Web\DOM\Element](../element/index.md) или `null`.
 
 ## Особенности
 

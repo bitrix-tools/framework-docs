@@ -1,0 +1,7 @@
+title: DetectorInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Определить браузер
+    href: detect-browser.md

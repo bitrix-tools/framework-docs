@@ -1,0 +1,11 @@
+title: Policy
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить, обязательно ли согласие для языка
+    href: is-required.md
+  - name: Проверить, есть ли стандартный текст
+    href: has-text.md
+  - name: Определить язык и завершиться
+    href: install-default.md

@@ -1,0 +1,31 @@
+title: Message
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать сообщение
+    href: construct.md
+  - name: Получить версию протокола
+    href: get-protocol-version.md
+  - name: Задать версию протокола
+    href: with-protocol-version.md
+  - name: Получить коллекцию заголовков
+    href: get-headers-collection.md
+  - name: Получить все заголовки
+    href: get-headers.md
+  - name: Проверить наличие заголовка
+    href: has-header.md
+  - name: Получить значения заголовка
+    href: get-header.md
+  - name: Получить значения заголовка строкой
+    href: get-header-line.md
+  - name: Заменить заголовок
+    href: with-header.md
+  - name: Добавить значение заголовка
+    href: with-added-header.md
+  - name: Удалить заголовок
+    href: without-header.md
+  - name: Получить тело
+    href: get-body.md
+  - name: Заменить тело
+    href: with-body.md

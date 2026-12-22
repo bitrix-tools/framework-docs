@@ -238,7 +238,7 @@ setCityCookie('Granada')
 
 ## Шифрованные cookie {#crypto-cookie}
 
-Шифрованные cookie `\Bitrix\Main\Web\CryptoCookie` позволяют передавать данные пользователю без раскрытия их содержимого и без изменения.
+Шифрованные cookie [\Bitrix\Main\Web\CryptoCookie](../api-reference/main/web/crypto-cookie/index.md) позволяют передавать данные пользователю без раскрытия их содержимого и без изменения.
 
 Для шифрования данных ядром необходимо указать `crypto_key` в файле настроек `/bitrix/.settings.php`.
 

@@ -1,0 +1,9 @@
+title: ParserChain
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Запустить парсеры метаданных
+    href: extract-metadata.md
+  - name: Зарегистрировать парсер для хоста
+    href: register-metadata-parser.md

@@ -24,7 +24,7 @@ description: Класс Bitrix\Main\Web\DOM\Document разбирает стро
 
 Класс не основан на расширении PHP `dom`. Разбор выполняет `HtmlParser` ядра. Парсер не исправляет разметку по правилам HTML5 и не добавляет `HTML`, `HEAD` и `BODY`. Подробности — на странице [loadHTML](load-html.md).
 
-Методы поиска возвращают обычные массивы. Это задает статическое свойство `Node::$isNodeListAsArray`, по умолчанию `true`. Не меняйте его, режим `false` не работает.
+Методы поиска возвращают обычные массивы. Это задает статическое свойство [Node::$isNodeListAsArray](../node/index.md), по умолчанию `true`. Не меняйте его, режим `false` не работает.
 
 ## Методы класса
 
@@ -54,7 +54,7 @@ description: Класс Bitrix\Main\Web\DOM\Document разбирает стро
 
 ### Реализация методов базового класса
 
-Класс наследует абстрактный класс `Bitrix\Main\Web\DOM\Node`.
+Класс наследует абстрактный класс [Bitrix\Main\Web\DOM\Node](../node/index.md).
 
 | Метод | Особенность реализации |
 | --- | --- |
@@ -63,7 +63,7 @@ description: Класс Bitrix\Main\Web\DOM\Document разбирает стро
 
 ### Унаследованные методы
 
-Методы `getNodeType`, `getNodeName`, `getParentNode`, `getChildNodes`, `getChildNodesArray`, `hasChildNodes`, `getFirstChild`, `getLastChild`, `appendChild`, `insertBefore`, `removeChild`, `getInnerHTML`, `setInnerHTML`, `querySelector`, `querySelectorAll` и `toArray` работают как в классе `Bitrix\Main\Web\DOM\Node`. Метод `appendChild` вставляет только узлы этого документа, для узла другого документа он выбрасывает `DomException`. Методы `replaceChild` и `toString` не реализованы и выбрасывают `DomException`. Метод `getOuterHTML` у документа возвращает пустую строку, используйте [saveHTML](save-html.md). Метод `closest` вопреки названию ищет не среди предков, а среди потомков узла.
+Методы [getNodeType](../node/get-node-type.md), [getNodeName](../node/get-node-name.md), [getParentNode](../node/get-parent-node.md), [getChildNodes](../node/get-child-nodes.md), [getChildNodesArray](../node/get-child-nodes-array.md), [hasChildNodes](../node/has-child-nodes.md), [getFirstChild](../node/get-first-child.md), [getLastChild](../node/get-last-child.md), [appendChild](../node/append-child.md), [insertBefore](../node/insert-before.md), [removeChild](../node/remove-child.md), [getInnerHTML](../node/get-inner-html.md), [setInnerHTML](../node/set-inner-html.md), [querySelector](../node/query-selector.md), [querySelectorAll](../node/query-selector-all.md) и [toArray](../node/to-array.md) работают как в классе [Node](../node/index.md). Метод `appendChild` вставляет только узлы этого документа, для узла другого документа он выбрасывает `DomException`. Методы [replaceChild](../node/replace-child.md) и [toString](../node/to-string.md) не реализованы и выбрасывают `DomException`. Метод [getOuterHTML](../node/get-outer-html.md) у документа возвращает пустую строку, используйте [saveHTML](save-html.md). Метод [closest](../node/closest.md) вопреки названию ищет не среди предков, а среди потомков узла.
 
 ## Примеры
 

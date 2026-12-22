@@ -23,7 +23,7 @@ public function setOutput(Output\Base $output)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| output\* | `Bitrix\Main\Web\WebPacker\Output\Base` | Объект вывода. Готовые выводы: `Output\Base` и `Output\File` у [FileController](../file-controller/index.md) |
+| output\* | `Bitrix\Main\Web\WebPacker\Output\Base` | Объект вывода. Готовые выводы: `Output\Base` и [Output\File](../output/file/index.md) у [FileController](../file-controller/index.md) |
 
 ## Возвращаемое значение
 

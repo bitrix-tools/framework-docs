@@ -1,0 +1,51 @@
+title: HtmlDocument
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать документ из HTML кода
+    href: construct.md
+  - name: Получить адрес страницы
+    href: get-uri.md
+  - name: Получить HTML код страницы
+    href: get-html.md
+  - name: Проверить обязательные метаданные
+    href: check-metadata.md
+  - name: Получить все метаданные
+    href: get-metadata.md
+  - name: Получить заголовок
+    href: get-title.md
+  - name: Задать заголовок
+    href: set-title.md
+  - name: Получить описание
+    href: get-description.md
+  - name: Задать описание
+    href: set-description.md
+  - name: Получить главную картинку
+    href: get-image.md
+  - name: Задать главную картинку
+    href: set-image.md
+  - name: Получить код встраивания
+    href: get-emdbed.md
+  - name: Задать код встраивания
+    href: set-embed.md
+  - name: Записать дополнительное поле
+    href: set-extra-field.md
+  - name: Получить дополнительное поле
+    href: get-extra-field.md
+  - name: Задать срок жизни метаданных
+    href: set-date-expire.md
+  - name: Получить срок жизни метаданных
+    href: get-date-expire.md
+  - name: Задать кодировку страницы
+    href: set-encoding.md
+  - name: Получить кодировку страницы
+    href: get-encoding.md
+  - name: Определить кодировку по разметке
+    href: detect-encoding.md
+  - name: Получить атрибуты тегов
+    href: extract-element-attributes.md
+  - name: Получить значение тега meta
+    href: get-meta-content.md
+  - name: Получить адрес из тега link
+    href: get-link-href.md

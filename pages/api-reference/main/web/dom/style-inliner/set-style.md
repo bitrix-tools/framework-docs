@@ -23,7 +23,7 @@ public static function setStyle(Element $node, $styleList, $append = false)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| node\* | `Bitrix\Main\Web\DOM\Element` | Задает элемент |
+| node\* | [Bitrix\Main\Web\DOM\Element](../element/index.md) | Задает элемент |
 | styleList\* | `array` | Задает свойства, например `['color' => 'red']`. В режиме замены значение может быть массивом, тогда свойство повторится в атрибуте для каждого значения. В режиме добавления значения должны быть строками, массив вызовет `\TypeError` |
 | append | `bool` | Задает режим записи. При `false` метод заменяет атрибут `style` целиком, при `true` добавляет свойства к текущим. По умолчанию — `false` |
 

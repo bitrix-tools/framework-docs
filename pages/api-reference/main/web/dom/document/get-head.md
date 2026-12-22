@@ -19,7 +19,7 @@ public function getHead()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Web\DOM\Element` или `null`, если нет элемента `HTML` или `HEAD`.
+Метод возвращает объект [Bitrix\Main\Web\DOM\Element](../element/index.md) или `null`, если нет элемента `HTML` или `HEAD`.
 
 ## Особенности
 

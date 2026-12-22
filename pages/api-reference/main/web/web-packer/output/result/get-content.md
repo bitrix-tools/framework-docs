@@ -21,7 +21,7 @@ public function getContent()
 
 | Значение | Когда |
 | --- | --- |
-| `string` | Сборка заполнила содержимое: вывод по умолчанию `Output\Base` и вывод `Output\File` у [FileController](../../file-controller/index.md) |
+| `string` | Сборка заполнила содержимое: вывод по умолчанию `Output\Base` и вывод [Output\File](../file/index.md) у [FileController](../../file-controller/index.md) |
 | `null` | Содержимое не задавали, например у нового объекта |
 
 ## Особенности

@@ -1,0 +1,27 @@
+title: File
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Удалить файл по ID
+    href: remove-by-id.md
+  - name: Запомнить содержимое сборки
+    href: set-content.md
+  - name: Задать ID файла
+    href: set-id.md
+  - name: Получить ID файла
+    href: get-id.md
+  - name: Задать модуль файла
+    href: set-module-id.md
+  - name: Задать каталог загрузки
+    href: set-upload-dir.md
+  - name: Задать подкаталог файла
+    href: set-dir.md
+  - name: Задать имя файла
+    href: set-name.md
+  - name: Задать тип содержимого
+    href: set-type.md
+  - name: Удалить файл
+    href: remove.md
+  - name: Получить адрес файла
+    href: get-uri.md

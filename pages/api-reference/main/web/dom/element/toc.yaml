@@ -1,0 +1,45 @@
+title: Element
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить имя тега
+    href: get-tag-name.md
+  - name: Получить идентификатор
+    href: get-id.md
+  - name: Задать идентификатор
+    href: set-id.md
+  - name: Получить имя поля
+    href: get-name.md
+  - name: Задать имя поля
+    href: set-name.md
+  - name: Получить стили
+    href: get-style.md
+  - name: Задать стили
+    href: set-style.md
+  - name: Получить классы строкой
+    href: get-class-name.md
+  - name: Задать классы строкой
+    href: set-class-name.md
+  - name: Получить список классов
+    href: get-class-list.md
+  - name: Задать список классов
+    href: set-class-list.md
+  - name: Получить родительский элемент
+    href: get-parent-element.md
+  - name: Получить атрибуты массивом
+    href: get-attributes-array.md
+  - name: Задать узел атрибута
+    href: set-attribute-node.md
+  - name: Получить узел атрибута
+    href: get-attribute-node.md
+  - name: Удалить узел атрибута
+    href: remove-attribute-node.md
+  - name: Задать атрибут
+    href: set-attribute.md
+  - name: Проверить наличие атрибута
+    href: has-attribute.md
+  - name: Получить значение атрибута
+    href: get-attribute.md
+  - name: Удалить атрибут
+    href: remove-attribute.md

@@ -19,7 +19,7 @@ public function getParser()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Web\DOM\Parser`. Конструктор документа задает общий для всех документов объект `HtmlParser`.
+Метод возвращает объект [Bitrix\Main\Web\DOM\Parser](../parser/index.md). Конструктор документа задает общий для всех документов объект `HtmlParser`.
 
 ## Особенности
 

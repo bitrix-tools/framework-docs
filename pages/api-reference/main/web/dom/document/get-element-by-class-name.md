@@ -29,7 +29,7 @@ public function getElementByClassName($className)
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Web\DOM\Element` или `null`, если элемента нет.
+Метод возвращает объект [Bitrix\Main\Web\DOM\Element](../element/index.md) или `null`, если элемента нет.
 
 ## Особенности
 

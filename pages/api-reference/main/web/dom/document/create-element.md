@@ -29,7 +29,7 @@ public function createElement($tagName)
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Web\DOM\Element`. Имя тега метод приводит к верхнему регистру, например `DIV`.
+Метод возвращает объект [Bitrix\Main\Web\DOM\Element](../element/index.md). Имя тега метод приводит к верхнему регистру, например `DIV`.
 
 ## Особенности
 

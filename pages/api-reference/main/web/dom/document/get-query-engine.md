@@ -23,7 +23,7 @@ public function getQueryEngine()
 
 ## Особенности
 
-- Методы `querySelector` и `querySelectorAll`, унаследованные от `Node`, всегда используют общий `QuerySelectorEngine` и не учитывают движок документа.
+- Методы `querySelector` и `querySelectorAll`, унаследованные от [Node](../node/index.md), всегда используют общий `QuerySelectorEngine` и не учитывают движок документа.
 
 ## Примеры
 

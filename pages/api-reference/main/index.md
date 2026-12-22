@@ -315,10 +315,15 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [FileInputUtility](ui/file-input-utility/index.md) | `Bitrix\Main\UI` | Привязывает файлы к полю загрузки и отбрасывает файлы, которые через него не загружали |
 | [Options](ui/filter/options/index.md) | `Bitrix\Main\UI\Filter` | Читает значения фильтра `main.ui.filter`, хранит пресеты и сохраняет настройки фильтра |
 | [ItemAttributes](ui/viewer/item-attributes/index.md) | `Bitrix\Main\UI\Viewer` | Готовит атрибуты ссылки, которая открывает файл в просмотрщике |
+| [HtmlDocument](url-preview/html-document/index.md) | `Bitrix\Main\UrlPreview` | Хранит HTML-код страницы и метаданные ссылки, которые из него извлекают парсеры |
+| [ParserChain](url-preview/parser-chain/index.md) | `Bitrix\Main\UrlPreview` | Запускает парсеры метаданных для страницы и регистрирует свой парсер для хоста |
 | [Router](url-preview/router/index.md) | `Bitrix\Main\UrlPreview` | Регистрирует обработчики предпросмотра внутренних ссылок и находит обработчик по адресу |
 | [UrlMetadataTable](url-preview/url-metadata-table/index.md) | `Bitrix\Main\UrlPreview` | Хранит метаданные предпросмотра ссылок и находит запись по адресу |
 | [UrlPreview](url-preview/url-preview/index.md) | `Bitrix\Main\UrlPreview` | Получает метаданные внешних страниц и строит предпросмотр внутренних страниц сайта |
 | [Agreement](user-consent/agreement/index.md) | `Bitrix\Main\UserConsent` | Читает и сохраняет пользовательское соглашение: текст, подпись к флажку и ссылку на внешний текст |
+| [AgreementLink](user-consent/agreement-link/index.md) | `Bitrix\Main\UserConsent` | Строит подписанную ссылку на текст соглашения и восстанавливает соглашение по ее параметрам |
+| [Consent](user-consent/consent/index.md) | `Bitrix\Main\UserConsent` | Записывает и читает согласия пользователей, получает названия объектов источника и тексты пунктов |
+| [Policy](user-consent/policy/index.md) | `Bitrix\Main\UserConsent` | Отвечает, обязательно ли согласие для языка и есть ли для него стандартный текст соглашения |
 | [Dispatcher](user-field/dispatcher/index.md) | `Bitrix\Main\UserField` | Обрабатывает запросы интерфейса к пользовательским полям: создает, меняет, удаляет и проверяет поля, возвращает их HTML и ресурсы |
 | [HtmlBuilder](user-field/html-builder/index.md) | `Bitrix\Main\UserField` | Собирает разметку значения поля в шаблонах компонентов `main.field.*`: обертки, разделители, кнопки добавления строки, атрибуты тегов |
 | [Renderer](user-field/renderer/index.md) | `Bitrix\Main\UserField` | Выводит пользовательское поле в режиме, заданном параметром `mode` |
@@ -336,26 +341,41 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [ValidateByGroupInterface](validation/rule/validate-by-group-interface/index.md) | `Bitrix\Main\Validation\Rule` | Описывает атрибут, который проверяет значение только в своих группах |
 | [ValidatorInterface](validation/validator/validator-interface/index.md) | `Bitrix\Main\Validation\Validator` | Описывает валидатор, который проверяет значение |
 | [Cookie](web/cookie/index.md) | `Bitrix\Main\Web` | Описывает cookie ответа сайта: добавляет префикс к имени, берет домен из списка доменов сайтов, передает cookie на другие сайты |
+| [CookiesCrypter](web/cookies-crypter/index.md) | `Bitrix\Main\Web` | Шифрует и подписывает значения cookie, делит их на части по размеру браузерного лимита |
+| [CryptoCookie](web/crypto-cookie/index.md) | `Bitrix\Main\Web` | Cookie, значение которой ядро шифрует при отправке и расшифровывает при чтении |
 | [Document](web/dom/document/index.md) | `Bitrix\Main\Web\DOM` | Разбирает HTML в дерево узлов, ищет и меняет элементы, собирает HTML обратно |
+| [Element](web/dom/element/index.md) | `Bitrix\Main\Web\DOM` | Описывает элемент HTML: имя тега, атрибуты, классы и стили |
+| [Node](web/dom/node/index.md) | `Bitrix\Main\Web\DOM` | Описывает узел дерева HTML: связи с родителем и детьми, атрибуты, поиск и сборку разметки |
+| [Parser](web/dom/parser/index.md) | `Bitrix\Main\Web\DOM` | Базовый класс разбора HTML: строит дерево узлов и возвращает исходный код узла |
 | [StyleInliner](web/dom/style-inliner/index.md) | `Bitrix\Main\Web\DOM` | Переносит правила CSS в атрибуты `style` элементов, например для HTML писем |
 | [HttpClient](web/http-client/index.md) | `Bitrix\Main\Web` | Отправляет HTTP-запросы к внешним сервисам, скачивает файлы, поддерживает PSR-18 и асинхронные запросы |
 | [HttpCookies](web/http-cookies/index.md) | `Bitrix\Main\Web` | Хранит cookie HTTP-клиента, разбирает заголовки `Set-Cookie` и собирает заголовок `Cookie` |
 | [HttpHeaders](web/http-headers/index.md) | `Bitrix\Main\Web` | Хранит HTTP-заголовки и статус, разбирает `Content-Type`, `Content-Disposition` и `Set-Cookie` |
+| [Cookie](web/http/cookie/index.md) | `Bitrix\Main\Web\Http` | Описывает cookie HTTP-клиента: имя, значение, домен, срок и флаги `Secure`, `HttpOnly`, `SameSite` |
 | [Etag](web/http/etag/index.md) | `Bitrix\Main\Web\Http` | Заключает тег сущности в кавычки для заголовка `ETag` и сравнивает его с заголовком `If-None-Match` |
+| [Message](web/http/message/index.md) | `Bitrix\Main\Web\Http` | Хранит заголовки, тело и версию протокола HTTP-сообщения и реализует PSR-7 `MessageInterface` |
+| [Promise](web/http/promise/index.md) | `Bitrix\Main\Web\Http` | Обещание асинхронного HTTP-запроса: состояние, обработчики и ожидание ответа |
+| [Range](web/http/range/index.md) | `Bitrix\Main\Web\Http` | Разбирает заголовок Range и хранит границы запрошенного фрагмента файла |
 | [Request](web/http/request/index.md) | `Bitrix\Main\Web\Http` | Описывает исходящий HTTP-запрос PSR-7 для отправки через `HttpClient` |
+| [RequestEvent](web/http/request-event/index.md) | `Bitrix\Main\Web\Http` | Событие перед отправкой запроса: отдает клиент и запрос обработчикам |
+| [RequestEventResult](web/http/request-event-result/index.md) | `Bitrix\Main\Web\Http` | Результат обработчика события: подменяет запрос, который уйдет на сервер |
 | [Response](web/http/response/index.md) | `Bitrix\Main\Web\Http` | Описывает ответ на исходящий HTTP-запрос по PSR-7: код состояния, текст состояния, заголовки и тело |
 | [Stream](web/http/stream/index.md) | `Bitrix\Main\Web\Http` | Описывает поток PSR-7 поверх ресурса PHP — тело запроса и ответа |
 | [IpAddress](web/ip-address/index.md) | `Bitrix\Main\Web` | Хранит IP-адрес, проверяет, частный ли он и входит ли в подсеть IPv4 |
 | [Json](web/json/index.md) | `Bitrix\Main\Web` | Кодирует, разбирает и проверяет JSON |
+| [JWK](web/jwk/index.md) | `Bitrix\Main\Web` | Преобразует ключи и наборы ключей JWK в открытые ключи OpenSSL для проверки подписи JWT |
 | [JWT](web/jwt/index.md) | `Bitrix\Main\Web` | Создает и проверяет токены JWT, подписывает данные алгоритмами HS\*, RS\* и ES256 |
 | [MimeType](web/mime-type/index.md) | `Bitrix\Main\Web` | Определяет MIME-тип по расширению, имени, содержимому файла или данным в base64, проверяет тип и приводит его к стандартному виду |
 | [Uri](web/uri/index.md) | `Bitrix\Main\Web` | Разбирает адрес на части, меняет параметры запроса, хост и путь и собирает адрес обратно |
 | [Browser](web/user-agent/browser/index.md) | `Bitrix\Main\Web\UserAgent` | Определяет браузер, платформу и тип устройства по строке User-Agent |
+| [DetectorInterface](web/user-agent/detector-interface/index.md) | `Bitrix\Main\Web\UserAgent` | Интерфейс определителя браузера по строке User-Agent |
 | [DeviceType](web/user-agent/device-type/index.md) | `Bitrix\Main\Web\UserAgent` | Задает константы типов устройств и возвращает их названия |
 | [Platform](web/user-agent/platform/index.md) | `Bitrix\Main\Web\UserAgent` | Перечисление платформ устройства посетителя: мобильные, настольные и два вида Linux |
 | [Builder](web/web-packer/builder/index.md) | `Bitrix\Main\Web\WebPacker` | Собирает модули с ресурсами в одну строку JS и отдает ее через выбранный вывод |
 | [FileController](web/web-packer/file-controller/index.md) | `Bitrix\Main\Web\WebPacker` | Собирает ресурсы модулей в JS-файл, сохраняет его в `b_file` и выдает код загрузчика |
+| [Loader](web/web-packer/loader/index.md) | `Bitrix\Main\Web\WebPacker` | Выдает тег `<script>` и код асинхронной загрузки собранного файла WebPacker |
 | [Module](web/web-packer/module/index.md) | `Bitrix\Main\Web\WebPacker` | Модуль JS-пакета: имя, пакет ресурсов и профиль сборки |
+| [File](web/web-packer/output/file/index.md) | `Bitrix\Main\Web\WebPacker\Output` | Сохраняет собранный пакет в файл модуля и выдает адрес файла |
 | [Result](web/web-packer/output/result/index.md) | `Bitrix\Main\Web\WebPacker\Output` | Хранит ID файла и содержимое собранного пакета WebPacker |
 | [Asset](web/web-packer/resource/asset/index.md) | `Bitrix\Main\Web\WebPacker\Resource` | Описывает ресурс пакета: скрипт, стили, верстку или языковой файл |
 | [LangAsset](web/web-packer/resource/lang-asset/index.md) | `Bitrix\Main\Web\WebPacker\Resource` | Поставляет языковые фразы модуля в JS-пакет |

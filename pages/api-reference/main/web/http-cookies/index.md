@@ -13,7 +13,7 @@ description: Класс Bitrix\Main\Web\HttpCookies хранит cookie как �
 
 ## Когда использовать
 
-Класс `HttpCookies` хранит cookie для запросов `HttpClient`. Каждый элемент коллекции — объект `Bitrix\Main\Web\Http\Cookie` с именем и значением.
+Класс `HttpCookies` хранит cookie для запросов `HttpClient`. Каждый элемент коллекции — объект [Bitrix\Main\Web\Http\Cookie](../http/cookie/index.md) с именем и значением.
 
 Методы `HttpClient::getCookies` и `HttpHeaders::getCookies` возвращают коллекцию cookie ответа. Метод `HttpHeaders::getCookies` разбирает заголовки `Set-Cookie` методом [addFromString](add-from-string.md), а `HttpClient::getCookies` вызывает `HttpHeaders::getCookies` для заголовков ответа. Метод `HttpClient::setCookies` собирает заголовок `Cookie` запроса методом [implode](implode.md).
 

@@ -19,7 +19,7 @@ public function getBody()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Web\DOM\Element` или `null`, если нет элемента `HTML` или `BODY`.
+Метод возвращает объект [Bitrix\Main\Web\DOM\Element](../element/index.md) или `null`, если нет элемента `HTML` или `BODY`.
 
 ## Особенности
 

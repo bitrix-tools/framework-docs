@@ -9,7 +9,7 @@ description: Метод FileController::getLoader возвращает загр�
 
 {% endnote %}
 
-Метод `FileController::getLoader` возвращает загрузчик файла — объект `Loader` для того файла, который задан методом [configureFile](configure-file.md).
+Метод `FileController::getLoader` возвращает загрузчик файла — объект [Loader](../loader/index.md) для того файла, который задан методом [configureFile](configure-file.md).
 
 Сигнатура метода в классе `Bitrix\Main\Web\WebPacker\FileController`:
 
@@ -19,7 +19,7 @@ public function getLoader()
 
 ## Возвращаемое значение
 
-Объект `Bitrix\Main\Web\WebPacker\Loader`. Метод создает его один раз и возвращает тот же объект при повторном вызове.
+Объект [Bitrix\Main\Web\WebPacker\Loader](../loader/index.md). Метод создает его один раз и возвращает тот же объект при повторном вызове.
 
 | Метод загрузчика | Что возвращает |
 | --- | --- |
@@ -33,7 +33,7 @@ public function getLoader()
 - Адрес файла загрузчик берет из записи `b_file` по ID. Если файл еще не сохранен, `getStringJs` возвращает пустую строку, а `getString` — пустой тег `<script>`.
 - Адрес строится от значения `main.webpacker.last_site_url` в файле `.settings.php`, а если его нет — от текущего сайта. Значение возвращает [Builder::getDefaultSiteUri](../builder/get-default-site-uri.md).
 - Код загрузки вставляет тег `<script>` с атрибутом `async` и дописывает к адресу параметр, который меняется раз в период кеша.
-- Метод назначает свой внутренний файл `Output\File` выводом сборки. Объект, переданный в `setOutput`, после вызова заменяется.
+- Метод назначает свой внутренний файл [Output\File](../output/file/index.md) выводом сборки. Объект, переданный в `setOutput`, после вызова заменяется.
 
 ## Примеры
 

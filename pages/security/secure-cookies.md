@@ -5,7 +5,7 @@ description: 'Как создать и прочитать зашифрованн
 
 {% note info "" %}
 
-С версии 20.5.400 главного модуля доступны защищенные cookie `\Bitrix\Main\Web\CryptoCookie`.
+С версии 20.5.400 главного модуля доступны защищенные cookie [\Bitrix\Main\Web\CryptoCookie](../api-reference/main/web/crypto-cookie/index.md).
 
 {% endnote %}
 

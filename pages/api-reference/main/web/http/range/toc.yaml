@@ -1,0 +1,13 @@
+title: Range
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать диапазон
+    href: construct.md
+  - name: Получить первый байт
+    href: get-start.md
+  - name: Получить последний байт
+    href: get-end.md
+  - name: Разобрать заголовок Range
+    href: create-from-string.md

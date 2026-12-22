@@ -31,7 +31,7 @@ public static function detect(?string $userAgent = null): Browser
 
 ## Особенности
 
-- Метод ищет детектор в [ServiceLocator](../../../di/service-locator/index.md) под кодом `main.browserDetector`. Если сервиса нет, метод использует детектор ядра `Bitrix\Main\Web\UserAgent\Detector`. Свой детектор должен реализовать интерфейс `Bitrix\Main\Web\UserAgent\DetectorInterface` с методом `detectBrowser(?string $userAgent): Browser`.
+- Метод ищет детектор в [ServiceLocator](../../../di/service-locator/index.md) под кодом `main.browserDetector`. Если сервиса нет, метод использует детектор ядра `Bitrix\Main\Web\UserAgent\Detector`. Свой детектор должен реализовать интерфейс [Bitrix\Main\Web\UserAgent\DetectorInterface](../detector-interface/index.md) с методом [detectBrowser](../detector-interface/detect-browser.md).
 - Детектор ядра сначала ищет в строке подстроки приложений Битрикс24 с учетом регистра:
   - `Bitrix24.Disk` — название `Bitrix24.Disk` и тип `DESKTOP`,
   - `BitrixDesktop` — название `Bitrix24.Desktop` и тип `DESKTOP`,

@@ -1,0 +1,15 @@
+title: Parser
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить общий парсер HTML
+    href: get-html-parser.md
+  - name: Задать настройки
+    href: set-config.md
+  - name: Получить настройки
+    href: get-config.md
+  - name: Разобрать HTML
+    href: parse.md
+  - name: Собрать HTML узла
+    href: get-source.md

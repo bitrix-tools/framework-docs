@@ -23,7 +23,7 @@ public function adoptNode(Node $source)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| source\* | `Bitrix\Main\Web\DOM\Node` | Задает узел из другого документа |
+| source\* | [Bitrix\Main\Web\DOM\Node](../node/index.md) | Задает узел из другого документа |
 
 ## Возвращаемое значение
 
