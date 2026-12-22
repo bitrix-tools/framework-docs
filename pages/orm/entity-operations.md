@@ -297,7 +297,7 @@ catch (ArgumentException $e)
 
 Регистрация обработчика связывает событие сущности с обработчиком, который выполнится при операции.
 
-Класс `Bitrix\Main\ORM\EventManager` регистрирует обработчик для конкретного класса сущности и события. Экземпляр класса возвращает метод `EventManager::getInstance()`. Обработчик получает объект [`Bitrix\Main\ORM\Event`](../api-reference/main/orm/event/index.md).
+Класс [`Bitrix\Main\ORM\EventManager`](../api-reference/main/orm/event-manager/index.md) регистрирует обработчик для конкретного класса сущности и события. Экземпляр класса возвращает метод [`EventManager::getInstance()`](../api-reference/main/orm/event-manager/get-instance.md). Обработчик получает объект [`Bitrix\Main\ORM\Event`](../api-reference/main/orm/event/index.md).
 
 Обработчик можно подключить тремя способами:
 
@@ -315,7 +315,7 @@ catch (ArgumentException $e)
 
 {% endnote %}
 
-Методы `addEventHandler()` и `registerEventHandler()` класса `Bitrix\Main\ORM\EventManager` принимают первым аргументом класс сущности, например `BookTable::class`. Одноименные методы `Bitrix\Main\EventManager` принимают вместо него код модуля, поэтому для событий ORM используйте класс из пространства имен `Bitrix\Main\ORM`. Вторым аргументом передайте код события, например константу `DataManager::EVENT_ON_BEFORE_ADD`.
+Методы [`addEventHandler()`](../api-reference/main/orm/event-manager/add-event-handler.md) и [`registerEventHandler()`](../api-reference/main/orm/event-manager/register-event-handler.md) класса `Bitrix\Main\ORM\EventManager` принимают первым аргументом класс сущности, например `BookTable::class`. Одноименные методы `Bitrix\Main\EventManager` принимают вместо него код модуля, поэтому для событий ORM используйте класс из пространства имен `Bitrix\Main\ORM`. Вторым аргументом передайте код события, например константу `DataManager::EVENT_ON_BEFORE_ADD`.
 
 Регистрацию методы хранят по-разному:
 

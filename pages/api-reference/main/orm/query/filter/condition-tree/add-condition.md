@@ -9,7 +9,7 @@ description: Метод ConditionTree::addCondition добавляет гото�
 
 {% endnote %}
 
-Метод `ConditionTree::addCondition` добавляет готовое условие `Bitrix\Main\ORM\Query\Filter\Condition` или вложенное дерево. В отличие от [where](where.md), метод не проверяет оператор условия.
+Метод `ConditionTree::addCondition` добавляет готовое условие [Bitrix\Main\ORM\Query\Filter\Condition](../condition/index.md) или вложенное дерево. В отличие от [where](where.md), метод не проверяет оператор условия.
 
 Сигнатура метода в классе `Bitrix\Main\ORM\Query\Filter\ConditionTree`:
 
@@ -23,7 +23,7 @@ public function addCondition($condition)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| condition\* | `Bitrix\Main\ORM\Query\Filter\Condition` или `ConditionTree` | Задает условие. Конструктор `Condition` принимает поле, оператор и значение |
+| condition\* | [Bitrix\Main\ORM\Query\Filter\Condition](../condition/index.md) или `ConditionTree` | Задает условие. Конструктор `Condition` принимает поле, оператор и значение |
 
 Тип в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.
 

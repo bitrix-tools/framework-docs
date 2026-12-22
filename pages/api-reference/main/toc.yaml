@@ -438,6 +438,18 @@ items:
         include:
           path: data/connection/toc.yaml
           mode: link
+      - name: Storage
+        items:
+          - name: StorageInterface
+            href: data/storage/storage-interface/index.md
+            include:
+              path: data/storage/storage-interface/toc.yaml
+              mode: link
+          - name: PersistentStorageInterface
+            href: data/storage/persistent-storage-interface/index.md
+            include:
+              path: data/storage/persistent-storage-interface/toc.yaml
+              mode: link
       - name: LocalStorage
         items:
           - name: SessionLocalStorage
@@ -466,6 +478,16 @@ items:
         href: db/result/index.md
         include:
           path: db/result/toc.yaml
+          mode: link
+      - name: ArrayResult
+        href: db/array-result/index.md
+        include:
+          path: db/array-result/toc.yaml
+          mode: link
+      - name: Order
+        href: db/order/index.md
+        include:
+          path: db/order/toc.yaml
           mode: link
       - name: MysqliResult
         href: db/mysqli-result/index.md
@@ -540,6 +562,11 @@ items:
         href: diag/exception-handler/index.md
         include:
           path: diag/exception-handler/toc.yaml
+          mode: link
+      - name: SqlTrackerQuery
+        href: diag/sql-tracker-query/index.md
+        include:
+          path: diag/sql-tracker-query/toc.yaml
           mode: link
   - name: Engine
     items:
@@ -729,6 +756,11 @@ items:
         href: entity/entity-interface/index.md
         include:
           path: entity/entity-interface/toc.yaml
+          mode: link
+      - name: EntityCollectionInterface
+        href: entity/entity-collection-interface/index.md
+        include:
+          path: entity/entity-collection-interface/toc.yaml
           mode: link
   - name: File
     items:
@@ -1049,6 +1081,11 @@ items:
         include:
           path: localization/language-table/toc.yaml
           mode: link
+      - name: CultureTable
+        href: localization/culture-table/index.md
+        include:
+          path: localization/culture-table/toc.yaml
+          mode: link
   - name: Mail
     items:
       - name: Address
@@ -1218,6 +1255,27 @@ items:
             include:
               path: orm/data/data-manager/toc.yaml
               mode: link
+          - name: AddStrategy
+            items:
+              - name: Contract
+                items:
+                  - name: AddStrategy
+                    href: orm/data/add-strategy/contract/add-strategy/index.md
+                    include:
+                      path: orm/data/add-strategy/contract/add-strategy/toc.yaml
+                      mode: link
+              - name: Trait
+                items:
+                  - name: AddInsertIgnoreTrait
+                    href: orm/data/add-strategy/trait/add-insert-ignore-trait/index.md
+                    include:
+                      path: orm/data/add-strategy/trait/add-insert-ignore-trait/toc.yaml
+                      mode: link
+                  - name: AddMergeTrait
+                    href: orm/data/add-strategy/trait/add-merge-trait/index.md
+                    include:
+                      path: orm/data/add-strategy/trait/add-merge-trait/toc.yaml
+                      mode: link
           - name: Result
             href: orm/data/result/index.md
             include:
@@ -1259,6 +1317,11 @@ items:
         href: orm/event-result/index.md
         include:
           path: orm/event-result/toc.yaml
+          mode: link
+      - name: EventManager
+        href: orm/event-manager/index.md
+        include:
+          path: orm/event-manager/toc.yaml
           mode: link
       - name: Fields
         items:
@@ -1330,6 +1393,16 @@ items:
             include:
               path: orm/query/query/toc.yaml
               mode: link
+          - name: Expression
+            href: orm/query/expression/index.md
+            include:
+              path: orm/query/expression/toc.yaml
+              mode: link
+          - name: QueryHelper
+            href: orm/query/query-helper/index.md
+            include:
+              path: orm/query/query-helper/toc.yaml
+              mode: link
           - name: Filter
             items:
               - name: ConditionTree
@@ -1342,6 +1415,18 @@ items:
                 include:
                   path: orm/query/filter/helper/toc.yaml
                   mode: link
+              - name: Condition
+                href: orm/query/filter/condition/index.md
+                include:
+                  path: orm/query/filter/condition/toc.yaml
+                  mode: link
+              - name: Expressions
+                items:
+                  - name: ColumnExpression
+                    href: orm/query/filter/expressions/column-expression/index.md
+                    include:
+                      path: orm/query/filter/expressions/column-expression/toc.yaml
+                      mode: link
           - name: Join
             href: orm/query/join/index.md
             include:
@@ -1656,6 +1741,32 @@ items:
         include:
           path: ui/file-input-utility/toc.yaml
           mode: link
+      - name: AccessRights
+        items:
+          - name: DataProvider
+            href: ui/access-rights/data-provider/index.md
+            include:
+              path: ui/access-rights/data-provider/toc.yaml
+              mode: link
+          - name: Entity
+            items:
+              - name: AccessRightEntityInterface
+                href: ui/access-rights/entity/access-right-entity-interface/index.md
+                include:
+                  path: ui/access-rights/entity/access-right-entity-interface/toc.yaml
+                  mode: link
+      - name: EntitySelector
+        items:
+          - name: Converter
+            href: ui/entity-selector/converter/index.md
+            include:
+              path: ui/entity-selector/converter/toc.yaml
+              mode: link
+          - name: EntityUsageTable
+            href: ui/entity-selector/entity-usage-table/index.md
+            include:
+              path: ui/entity-selector/entity-usage-table/toc.yaml
+              mode: link
       - name: Filter
         items:
           - name: Options
@@ -1669,6 +1780,11 @@ items:
             href: ui/viewer/item-attributes/index.md
             include:
               path: ui/viewer/item-attributes/toc.yaml
+              mode: link
+          - name: FilePreviewTable
+            href: ui/viewer/file-preview-table/index.md
+            include:
+              path: ui/viewer/file-preview-table/toc.yaml
               mode: link
   - name: UrlPreview
     items:

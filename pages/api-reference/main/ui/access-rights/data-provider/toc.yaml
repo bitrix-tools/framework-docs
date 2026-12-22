@@ -1,0 +1,7 @@
+title: DataProvider
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать участника по коду доступа
+    href: get-entity.md

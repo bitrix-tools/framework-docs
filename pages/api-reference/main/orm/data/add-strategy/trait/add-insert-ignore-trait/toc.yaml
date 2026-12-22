@@ -1,0 +1,9 @@
+title: AddInsertIgnoreTrait
+href: index.md
+items:
+  - name: Обзор трейта
+    href: index.md
+  - name: Добавить запись без повтора ключа
+    href: add-insert-ignore.md
+  - name: Добавить несколько записей без повтора ключа
+    href: add-insert-ignore-multi.md

@@ -365,7 +365,7 @@ ORM-классы разделов, свойств и инфоблоков эти
 
 ## События ORM-классов {#orm-events}
 
-ORM-класс элементов `Element{ApiCode}Table` вызывает стандартные события ORM — `OnBeforeAdd`, `OnAfterAdd`, `OnBeforeUpdate`, `OnAfterUpdate`, `OnBeforeDelete`, `OnAfterDelete` и другие. Обработчик подписывают методом `addEventHandler()` объекта `Bitrix\Main\ORM\EventManager` на конкретный ORM-класс. Подробнее об обработчиках ORM — в разделе [События](./../../orm/entity-operations.md#events) статьи об операциях с сущностями.
+ORM-класс элементов `Element{ApiCode}Table` вызывает стандартные события ORM — `OnBeforeAdd`, `OnAfterAdd`, `OnBeforeUpdate`, `OnAfterUpdate`, `OnBeforeDelete`, `OnAfterDelete` и другие. Обработчик подписывают методом [`addEventHandler()`](../../api-reference/main/orm/event-manager/add-event-handler.md) объекта [`Bitrix\Main\ORM\EventManager`](../../api-reference/main/orm/event-manager/index.md) на конкретный ORM-класс. Подробнее об обработчиках ORM — в разделе [События](./../../orm/entity-operations.md#events) статьи об операциях с сущностями.
 
 **Пример.** Подпишите обработчик на изменение элемента через ORM-класс инфоблока новостей.
 

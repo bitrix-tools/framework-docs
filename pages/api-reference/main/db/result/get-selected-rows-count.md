@@ -27,7 +27,7 @@ abstract public function getSelectedRowsCount();
 | --- | --- |
 | `MysqliResult` | Свойство `num_rows` результата `mysqli`. Если результата нет, например после запроса `UPDATE`, метод возвращает `0` |
 | `PgsqlResult` | Функция `pg_num_rows` |
-| `ArrayResult` | Число элементов массива |
+| [ArrayResult](../array-result/index.md) | Число элементов массива |
 
 ## Примеры
 

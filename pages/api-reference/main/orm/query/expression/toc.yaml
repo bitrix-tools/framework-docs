@@ -1,0 +1,29 @@
+title: Expression
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Задать имя поля-выражения
+    href: set-alias.md
+  - name: Создать поле с количеством значений
+    href: count.md
+  - name: Создать поле с подсчетом разных значений
+    href: count-distinct.md
+  - name: Создать поле с суммой
+    href: sum.md
+  - name: Создать поле с наименьшим значением
+    href: min.md
+  - name: Создать поле со средним значением
+    href: avg.md
+  - name: Создать поле с наибольшим значением
+    href: max.md
+  - name: Создать поле с длиной строки
+    href: length.md
+  - name: Создать поле в нижнем регистре
+    href: lower.md
+  - name: Создать поле в верхнем регистре
+    href: upper.md
+  - name: Создать поле со склейкой строк
+    href: concat.md
+  - name: Получить временное имя поля
+    href: get-tmp-name.md

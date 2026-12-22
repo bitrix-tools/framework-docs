@@ -21,7 +21,7 @@ public function getTrackerQuery()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Diag\SqlTrackerQuery` или `null`, если код не включил отслеживание.
+Метод возвращает объект [Bitrix\Main\Diag\SqlTrackerQuery](../../diag/sql-tracker-query/index.md) или `null`, если код не включил отслеживание.
 
 Методы [fetchRaw](fetch-raw.md), [fetch](fetch.md) и [fetchAll](fetch-all.md) дополняют сведения временем выборки, числом и размером прочитанных строк.
 

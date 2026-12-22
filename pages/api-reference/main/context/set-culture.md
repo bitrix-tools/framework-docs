@@ -23,7 +23,7 @@ public function setCulture(Context\Culture $culture)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| culture\* | `Bitrix\Main\Context\Culture` | Задает региональные настройки. Такой объект возвращает метод `fetchObject` у результата `CultureTable::getList` |
+| culture\* | `Bitrix\Main\Context\Culture` | Задает региональные настройки. Такой объект возвращает метод `fetchObject` у результата `CultureTable::getList` — [CultureTable](../localization/culture-table/index.md) |
 
 ## Возвращаемое значение
 

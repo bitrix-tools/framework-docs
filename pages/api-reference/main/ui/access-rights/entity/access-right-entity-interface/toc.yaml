@@ -1,0 +1,21 @@
+title: AccessRightEntityInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Создать участника по идентификатору
+    href: construct.md
+  - name: Получить данные участника
+    href: get-meta-data.md
+  - name: Получить идентификатор участника
+    href: get-id.md
+  - name: Получить тип участника
+    href: get-type.md
+  - name: Получить адрес страницы участника
+    href: get-url.md
+  - name: Получить название участника
+    href: get-name.md
+  - name: Получить адрес аватара участника
+    href: get-avatar.md
+  - name: Проверить, есть ли участник
+    href: exists.md

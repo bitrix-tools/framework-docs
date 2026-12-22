@@ -87,8 +87,8 @@ echo implode(', ', array_column($rows, 'GROUP_ID'));
 | Метод | Трейт | Описание |
 | --- | --- | --- |
 | [deleteByFilter](../orm/data/internal/delete-by-filter-trait/delete-by-filter.md) | [DeleteByFilterTrait](../orm/data/internal/delete-by-filter-trait/index.md) | Удаляет привязки, которые подходят под фильтр, одним запросом |
-| `addInsertIgnore` | `Bitrix\Main\ORM\Data\AddStrategy\Trait\AddInsertIgnoreTrait` | Добавляет привязку. Если привязка с таким первичным ключом уже есть, не меняет ее и возвращает успешный результат |
-| `addInsertIgnoreMulti` | `Bitrix\Main\ORM\Data\AddStrategy\Trait\AddInsertIgnoreTrait` | Добавляет несколько привязок одним запросом и пропускает те, у которых первичный ключ уже есть |
+| `addInsertIgnore` | [Bitrix\Main\ORM\Data\AddStrategy\Trait\AddInsertIgnoreTrait](../orm/data/add-strategy/trait/add-insert-ignore-trait/index.md) | Добавляет привязку. Если привязка с таким первичным ключом уже есть, не меняет ее и возвращает успешный результат |
+| `addInsertIgnoreMulti` | [Bitrix\Main\ORM\Data\AddStrategy\Trait\AddInsertIgnoreTrait](../orm/data/add-strategy/trait/add-insert-ignore-trait/index.md) | Добавляет несколько привязок одним запросом и пропускает те, у которых первичный ключ уже есть |
 
 ## Наследование
 

@@ -1,0 +1,27 @@
+title: Condition
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать условие
+    href: construct.md
+  - name: Получить поле условия
+    href: get-column.md
+  - name: Задать поле условия
+    href: set-column.md
+  - name: Получить оператор условия
+    href: get-operator.md
+  - name: Задать оператор условия
+    href: set-operator.md
+  - name: Получить значение условия
+    href: get-value.md
+  - name: Задать значение условия
+    href: set-value.md
+  - name: Получить отдельные значения условия
+    href: get-atomic-values.md
+  - name: Проверить, содержит ли условие несколько значений
+    href: has-multi-values.md
+  - name: Получить определение поля условия
+    href: get-definition.md
+  - name: Задать определение поля условия
+    href: set-definition.md

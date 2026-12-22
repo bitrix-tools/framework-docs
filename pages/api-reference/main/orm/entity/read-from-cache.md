@@ -33,7 +33,7 @@ public function readFromCache($ttl, $cacheId, $countTotal = false)
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\DB\ArrayResult` или `null`, если записи в кеше нет.
+Метод возвращает объект [Bitrix\Main\DB\ArrayResult](../../db/array-result/index.md) или `null`, если записи в кеше нет.
 
 ## Особенности
 

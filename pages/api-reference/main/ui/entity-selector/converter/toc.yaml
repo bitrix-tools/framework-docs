@@ -1,0 +1,13 @@
+title: Converter
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить правила соответствия кодов
+    href: get-compat-entities.md
+  - name: Перевести коды получателей в элементы
+    href: convert-from-finder-codes.md
+  - name: Перевести элементы в коды получателей
+    href: convert-to-finder-codes.md
+  - name: Отсортировать элементы по типу
+    href: sort-entities.md

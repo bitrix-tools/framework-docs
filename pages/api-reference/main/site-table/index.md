@@ -64,7 +64,7 @@ description: Класс Bitrix\Main\SiteTable читает записи сайт
 | Поле | Связанный ORM-класс | Описание |
 | --- | --- | --- |
 | `LANGUAGE` | [Bitrix\Main\Localization\LanguageTable](../localization/language-table/index.md) | Язык с кодом из `LANGUAGE_ID`, соединение `INNER JOIN` |
-| `CULTURE` | `Bitrix\Main\Localization\CultureTable` | Региональные настройки с идентификатором из `CULTURE_ID`, соединение `INNER JOIN` |
+| `CULTURE` | [Bitrix\Main\Localization\CultureTable](../localization/culture-table/index.md) | Региональные настройки с идентификатором из `CULTURE_ID`, соединение `INNER JOIN` |
 
 ORM-класс [Bitrix\Main\SiteDomainTable](../site-domain-table/index.md) хранит домены сайта. У `SiteTable` нет связи с ним.
 

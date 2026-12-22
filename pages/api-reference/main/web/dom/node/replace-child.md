@@ -1,6 +1,6 @@
 ---
 title: Заменить ребенка Node::replaceChild
-description: Метод Node::replaceChild не реализован: он всегда выбрасывает DomException с текстом Not implemented и дерево не меняет.
+description: 'Метод Node::replaceChild не реализован: он всегда выбрасывает DomException с текстом Not implemented и дерево не меняет.'
 ---
 
 {% note info "" %}

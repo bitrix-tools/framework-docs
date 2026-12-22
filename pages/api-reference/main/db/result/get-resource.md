@@ -27,7 +27,7 @@ public function getResource()
 | --- | --- |
 | `MysqliResult` | Объект `mysqli_result` для запроса с выборкой. Для запроса без выборки, например `UPDATE`, — `true` |
 | `PgsqlResult` | Объект `PgSql\Result` |
-| `ArrayResult` | Массив строк |
+| [ArrayResult](../array-result/index.md) | Массив строк |
 
 Если код отключил выполнение запросов через [Connection::disableQueryExecuting](../connection/disable-query-executing.md), метод возвращает `true`.
 

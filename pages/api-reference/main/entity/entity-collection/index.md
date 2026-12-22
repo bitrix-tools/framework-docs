@@ -61,7 +61,7 @@ final class DemoUnitCollection extends EntityCollection
 
 ## Интерфейсы
 
-Класс реализует интерфейс `Bitrix\Main\Entity\EntityCollectionInterface`. Интерфейс объявляет методы `add`, `isEmpty`, `find`, `filter` и `map` и расширяет встроенные интерфейсы PHP `Countable` и `IteratorAggregate`. Через них работают `count($collection)` и `foreach`.
+Класс реализует интерфейс [Bitrix\Main\Entity\EntityCollectionInterface](../entity-collection-interface/index.md). Интерфейс объявляет методы `add`, `isEmpty`, `find`, `filter` и `map` и расширяет встроенные интерфейсы PHP `Countable` и `IteratorAggregate`. Через них работают `count($collection)` и `foreach`.
 
 ## Примеры
 

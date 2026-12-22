@@ -755,7 +755,7 @@ LEFT JOIN `my_store_book` ... // 7 значений
 
 ### Решение проблем {#decompose}
 
-Для решения этих проблем используется метод `decompose` класса `Bitrix\Main\ORM\Query\QueryHelper`.
+Для решения этих проблем используется метод [`decompose`](../api-reference/main/orm/query/query-helper/decompose.md) класса [`Bitrix\Main\ORM\Query\QueryHelper`](../api-reference/main/orm/query/query-helper/index.md).
 
 ```php
 public static function decompose(Query $query, $fairLimit = true, $separateRelations = true)
@@ -924,7 +924,7 @@ foreach ($books as $book)
 // WHERE `main_user`.`LOGIN` IN (`main_user`.`NAME`, `main_user`.`LAST_NAME`)
 ```
 
-Объект `ColumnExpression` воспринимается как поле сущности, а не произвольное SQL-выражение.
+Объект [`ColumnExpression`](../api-reference/main/orm/query/filter/expressions/column-expression/index.md) воспринимается как поле сущности, а не произвольное SQL-выражение.
 
 ### Множественные условия
 

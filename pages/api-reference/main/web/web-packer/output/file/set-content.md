@@ -1,6 +1,6 @@
 ---
 title: Запомнить содержимое сборки File::setContent
-description: Метод Output\File::setContent сохраняет значение в объекте, но на файл оно не влияет: сборка записывает результат Builder::stringify.
+description: 'Метод Output\File::setContent сохраняет значение в объекте, но на файл оно не влияет: сборка записывает результат Builder::stringify.'
 ---
 
 {% note info "" %}

@@ -1,0 +1,9 @@
+title: AddStrategy
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Записать строку
+    href: add.md
+  - name: Записать несколько строк
+    href: add-multi.md

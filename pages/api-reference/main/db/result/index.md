@@ -69,7 +69,7 @@ description: Абстрактный класс Bitrix\Main\DB\Result читае�
 | --- | --- | --- |
 | [MysqliResult](../mysqli-result/index.md) | Результат запроса MySQL через расширение `mysqli` | Нет |
 | [PgsqlResult](../pgsql-result/index.md) | Результат запроса PostgreSQL | Нет |
-| `ArrayResult` | Массив строк, переданный в конструктор | Нет |
+| [ArrayResult](../array-result/index.md) | Массив строк, переданный в конструктор | Нет |
 | `Bitrix\Main\ORM\Query\Result` | Результат запроса ORM. Передает вызовы объекту `Result` соединения | Методы для работы с объектами ORM |
 
 ### Что реализовать в наследнике

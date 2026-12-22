@@ -1,0 +1,9 @@
+title: AddMergeTrait
+href: index.md
+items:
+  - name: Обзор трейта
+    href: index.md
+  - name: Добавить или изменить запись
+    href: add-merge.md
+  - name: Добавить или изменить несколько записей
+    href: add-merge-multi.md

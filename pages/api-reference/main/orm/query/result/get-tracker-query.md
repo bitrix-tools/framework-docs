@@ -19,7 +19,7 @@ public function getTrackerQuery()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Diag\SqlTrackerQuery` или `null`, если отслеживание запросов не включено.
+Метод возвращает объект [Bitrix\Main\Diag\SqlTrackerQuery](../../../diag/sql-tracker-query/index.md) или `null`, если отслеживание запросов не включено.
 
 ## Примеры
 

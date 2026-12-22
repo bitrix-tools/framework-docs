@@ -31,7 +31,7 @@ public function writeToCache(Main\DB\Result $result, $cacheId, $countTotal = fal
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\DB\ArrayResult` со строками выборки.
+Метод возвращает объект [Bitrix\Main\DB\ArrayResult](../../db/array-result/index.md) со строками выборки.
 
 ## Особенности
 
@@ -58,7 +58,7 @@ echo get_class($cached) . ' ' . count($cached->fetchAll());
 $entity->cleanCache();
 ```
 
-Код выведет `Bitrix\Main\DB\ArrayResult` и число языков, например `Bitrix\Main\DB\ArrayResult 2`.
+Код выведет [Bitrix\Main\DB\ArrayResult](../../db/array-result/index.md) и число языков, например `Bitrix\Main\DB\ArrayResult 2`.
 
 ## Смотрите также
 

@@ -19,7 +19,7 @@ public function getConditions()
 
 ## Возвращаемое значение
 
-Метод возвращает массив. Элемент — условие `Bitrix\Main\ORM\Query\Filter\Condition` или вложенное дерево `ConditionTree`. Методы условия `getColumn`, `getOperator` и `getValue` возвращают поле, оператор и значение.
+Метод возвращает массив. Элемент — условие [Bitrix\Main\ORM\Query\Filter\Condition](../condition/index.md) или вложенное дерево `ConditionTree`. Методы условия `getColumn`, `getOperator` и `getValue` возвращают поле, оператор и значение.
 
 ## Особенности
 

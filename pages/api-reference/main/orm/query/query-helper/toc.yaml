@@ -1,0 +1,9 @@
+title: QueryHelper
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Выбрать объекты со связями по частям
+    href: decompose.md
+  - name: Построить условие по первичным ключам
+    href: get-primary-filter.md

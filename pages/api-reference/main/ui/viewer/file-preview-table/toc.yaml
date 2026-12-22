@@ -1,0 +1,9 @@
+title: FilePreviewTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Удалить старые превью
+    href: delete-old.md
+  - name: Удалить старые превью агентом
+    href: delete-old-agent.md

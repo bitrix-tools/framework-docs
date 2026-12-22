@@ -1,0 +1,73 @@
+title: SqlTrackerQuery
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект запроса
+    href: construct.md
+  - name: Начать замер запроса
+    href: start-query.md
+  - name: Завершить замер запроса
+    href: finish-query.md
+  - name: Начать дополнительный замер
+    href: restart-query.md
+  - name: Завершить дополнительный замер
+    href: refinish-query.md
+  - name: Прибавить размер строки
+    href: add-length.md
+  - name: Получить размер выборки
+    href: get-length.md
+  - name: Учесть прочитанную строку
+    href: increment-fetched.md
+  - name: Получить число прочитанных строк
+    href: get-fetched-rows-count.md
+  - name: Задать число выбранных строк
+    href: set-selected-rows-count.md
+  - name: Получить число выбранных строк
+    href: get-selected-rows-count.md
+  - name: Задать число колонок
+    href: set-selected-fields-count.md
+  - name: Получить число колонок
+    href: get-selected-fields-count.md
+  - name: Задать, есть ли колонки больших типов
+    href: set-has-big-fields.md
+  - name: Проверить, есть ли колонки больших типов
+    href: has-big-fields.md
+  - name: Получить текст запроса
+    href: get-sql.md
+  - name: Задать текст запроса
+    href: set-sql.md
+  - name: Получить параметр binds
+    href: get-binds.md
+  - name: Задать параметр binds
+    href: set-binds.md
+  - name: Получить этап страницы
+    href: get-state.md
+  - name: Задать этап страницы
+    href: set-state.md
+  - name: Получить идентификатор узла
+    href: get-node.md
+  - name: Задать идентификатор узла
+    href: set-node.md
+  - name: Получить время запроса
+    href: get-time.md
+  - name: Задать время запроса
+    href: set-time.md
+  - name: Прибавить время запроса
+    href: add-time.md
+  - name: Получить момент начала запроса
+    href: get-query-start-time.md
+  - name: Задать момент начала запроса
+    href: set-query-start-time.md
+  - name: Получить стек вызовов
+    href: get-trace.md
+  - name: Задать стек вызовов
+    href: set-trace.md
+  - name: Проверить ключ через ArrayAccess
+    href: offset-exists.md
+  - name: Получить сведение через ArrayAccess
+    href: offset-get.md
+  - name: Записать значение через ArrayAccess
+    href: offset-set.md
+  - name: Удалить значение через ArrayAccess
+    href: offset-unset.md

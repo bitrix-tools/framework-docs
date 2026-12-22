@@ -1,0 +1,9 @@
+title: CultureTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Изменить региональные настройки
+    href: update.md
+  - name: Удалить региональные настройки
+    href: delete.md

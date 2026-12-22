@@ -15,7 +15,7 @@ description: Класс Bitrix\Main\Context\Culture — объект регио�
 
 Класс `Culture` хранит региональные настройки — форматы даты, времени и имени, первый день недели, кодировку и разделители чисел. Объект региональных настроек текущего запроса возвращает метод [Context::getCulture](../get-culture.md). Классы [Date](../../type/date/index.md) и [DateTime](../../type/date-time/index.md) берут из этого объекта формат по умолчанию.
 
-Класс — объект ORM-класса `Bitrix\Main\Localization\CultureTable`. Объекты этого класса возвращают методы `fetchObject` и `fetchCollection` у результата `CultureTable::getList`. Значения полей объект отдает именованными методами ORM, например `getWeekStart` для поля `WEEK_START`. Как работают такие методы, описано в статье [Объекты ORM](../../../../orm/objects.md).
+Класс — объект ORM-класса [Bitrix\Main\Localization\CultureTable](../../localization/culture-table/index.md). Объекты этого класса возвращают методы `fetchObject` и `fetchCollection` у результата `CultureTable::getList`. Значения полей объект отдает именованными методами ORM, например `getWeekStart` для поля `WEEK_START`. Как работают такие методы, описано в статье [Объекты ORM](../../../../orm/objects.md).
 
 Управлять региональными настройками в административном разделе можно на странице *Настройки > Настройки продукта > Языковые параметры > Региональные настройки*. Подробнее — в статье [Локализация](../../../../advanced/localization.md).
 

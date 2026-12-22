@@ -13,7 +13,7 @@ description: Класс Bitrix\Main\FinderDestTable записывает и чи
 
 ## Когда использовать
 
-Класс `FinderDestTable` — ORM-класс последних выбранных получателей. Одна запись — один элемент, который пользователь выбрал в одном контексте, например пользователь, группа или отдел. Класс работает с той же таблицей, что и его базовый класс `Bitrix\Main\UI\EntitySelector\EntityUsageTable`. В эту таблицу диалог выбора [ui.entity-selector](../../../ui/entity-selector/index.md) сохраняет недавние элементы.
+Класс `FinderDestTable` — ORM-класс последних выбранных получателей. Одна запись — один элемент, который пользователь выбрал в одном контексте, например пользователь, группа или отдел. Класс работает с той же таблицей, что и его базовый класс [Bitrix\Main\UI\EntitySelector\EntityUsageTable](../ui/entity-selector/entity-usage-table/index.md). В эту таблицу диалог выбора [ui.entity-selector](../../../ui/entity-selector/index.md) сохраняет недавние элементы.
 
 Класс `EntityUsageTable` описывает элемент парой «тип элемента и идентификатор». Класс `FinderDestTable` работает с кодами получателей, например `U1`, `SG3` или `DR5`. Такие коды используют модули и старый диалог выбора `main.ui.selector`. Метод `merge` принимает такой код, а вычисляемые поля `CODE` и `CODE_TYPE` собирают код обратно при выборке.
 
@@ -32,7 +32,7 @@ description: Класс Bitrix\Main\FinderDestTable записывает и чи
 
 ## Коды получателей {#codes}
 
-Метод `merge` разбирает код получателя по образцам из метода `Bitrix\Main\UI\EntitySelector\Converter::getCompatEntities`. Регистр букв в коде не важен.
+Метод `merge` разбирает код получателя по образцам из метода [Bitrix\Main\UI\EntitySelector\Converter::getCompatEntities](../ui/entity-selector/converter/get-compat-entities.md). Регистр букв в коде не важен.
 
 | Код | Тип элемента `ENTITY_ID` | Идентификатор `ITEM_ID` |
 | --- | --- | --- |
@@ -129,7 +129,7 @@ finally
 
 ## Наследование {#inheritance}
 
-Класс наследует `Bitrix\Main\UI\EntitySelector\EntityUsageTable`. Класс `EntityUsageTable` наследует [Bitrix\Main\ORM\Data\DataManager](../orm/data/data-manager/index.md).
+Класс наследует [Bitrix\Main\UI\EntitySelector\EntityUsageTable](../ui/entity-selector/entity-usage-table/index.md). Класс `EntityUsageTable` наследует [Bitrix\Main\ORM\Data\DataManager](../orm/data/data-manager/index.md).
 
 ### Реализация методов базового класса {#implemented-methods}
 

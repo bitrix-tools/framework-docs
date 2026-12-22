@@ -1,0 +1,15 @@
+title: EntityCollectionInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Добавить объект в коллекцию
+    href: add.md
+  - name: Проверить, пуста ли коллекция
+    href: is-empty.md
+  - name: Найти объект по условию
+    href: find.md
+  - name: Отобрать объекты по условию
+    href: filter.md
+  - name: Преобразовать объекты в массив
+    href: map.md

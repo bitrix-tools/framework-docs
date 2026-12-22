@@ -56,7 +56,7 @@ description: Класс Bitrix\Main\Localization\LanguageTable читает че
 
 | Поле | Связанный ORM-класс | Описание |
 | --- | --- | --- |
-| `CULTURE` | `Bitrix\Main\Localization\CultureTable` | Региональные настройки с идентификатором из `CULTURE_ID`, соединение `LEFT JOIN` |
+| `CULTURE` | [Bitrix\Main\Localization\CultureTable](../culture-table/index.md) | Региональные настройки с идентификатором из `CULTURE_ID`, соединение `LEFT JOIN` |
 
 **Пример.** Код выводит активные языки в порядке сортировки с форматом даты из региональных настроек:
 

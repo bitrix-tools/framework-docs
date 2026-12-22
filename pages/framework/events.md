@@ -420,7 +420,7 @@ EventManager::getInstance()->addEventHandler(
 
 ## Основные системные события
 
-Выбирайте событие по операции и моменту, когда нужно выполнить код. Для событий классического API используйте режим совместимости, а для событий ORM — класс `Bitrix\Main\ORM\EventManager` и объект [`Bitrix\Main\ORM\Event`](../api-reference/main/orm/event/index.md).
+Выбирайте событие по операции и моменту, когда нужно выполнить код. Для событий классического API используйте режим совместимости, а для событий ORM — класс [`Bitrix\Main\ORM\EventManager`](../api-reference/main/orm/event-manager/index.md) и объект [`Bitrix\Main\ORM\Event`](../api-reference/main/orm/event/index.md).
 
 | Событие | Модуль или источник | Когда срабатывает | Для чего использовать |
 | --- | --- | --- | --- |

@@ -9,7 +9,7 @@ description: Статический метод Query::expr возвращает 
 
 {% endnote %}
 
-Статический метод `Query::expr` возвращает помощник `Bitrix\Main\ORM\Query\Expression`. Помощник создает [ExpressionField](../../fields/expression-field/index.md) с функцией в одну строку, например `Query::expr('CNT')->count('ID')`.
+Статический метод `Query::expr` возвращает помощник [Bitrix\Main\ORM\Query\Expression](../expression/index.md). Помощник создает [ExpressionField](../../fields/expression-field/index.md) с функцией в одну строку, например `Query::expr('CNT')->count('ID')`.
 
 Сигнатура метода в классе `Bitrix\Main\ORM\Query\Query`:
 

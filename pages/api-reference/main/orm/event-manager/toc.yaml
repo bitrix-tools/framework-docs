@@ -1,0 +1,15 @@
+title: 'ORM\EventManager'
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить объект класса
+    href: get-instance.md
+  - name: Добавить обработчик события ORM-класса
+    href: add-event-handler.md
+  - name: Удалить обработчик события ORM-класса
+    href: remove-event-handler.md
+  - name: Зарегистрировать обработчик события ORM-класса
+    href: register-event-handler.md
+  - name: Удалить регистрацию обработчика события ORM-класса
+    href: un-register-event-handler.md

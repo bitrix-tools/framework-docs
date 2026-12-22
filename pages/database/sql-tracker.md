@@ -62,19 +62,19 @@ echo $tracker->getCounter(); // 2
 
 ## Получить сведения о запросах {#queries}
 
-Метод `getQueries()` объекта `SqlTracker` возвращает массив объектов `Bitrix\Main\Diag\SqlTrackerQuery` в порядке выполнения запросов. Методы объекта `SqlTrackerQuery`:
+Метод `getQueries()` объекта `SqlTracker` возвращает массив объектов [`Bitrix\Main\Diag\SqlTrackerQuery`](../api-reference/main/diag/sql-tracker-query/index.md) в порядке выполнения запросов. Методы объекта `SqlTrackerQuery`:
 
--  `getSql()` — текст запроса `string` в том виде, в котором соединение отправило его в базу данных. Если запрос выполнен через `queryScalar()` или с параметром `$limit`, текст содержит добавленный `LIMIT`.
+-  [`getSql()`](../api-reference/main/diag/sql-tracker-query/get-sql.md) — текст запроса `string` в том виде, в котором соединение отправило его в базу данных. Если запрос выполнен через `queryScalar()` или с параметром `$limit`, текст содержит добавленный `LIMIT`.
 
--  `getTime()` — время выполнения в секундах `float`. В него входит и время выборки строк через `fetch()` из результата запроса.
+-  [`getTime()`](../api-reference/main/diag/sql-tracker-query/get-time.md) — время выполнения в секундах `float`. В него входит и время выборки строк через `fetch()` из результата запроса.
 
--  `getQueryStartTime()` — момент начала запроса, метка времени Unix в секундах `float` с долями секунды. По ней можно восстановить порядок запросов во времени и сопоставить их с другими событиями. Метод доступен с версии `main` 26.1200.0.
+-  [`getQueryStartTime()`](../api-reference/main/diag/sql-tracker-query/get-query-start-time.md) — момент начала запроса, метка времени Unix в секундах `float` с долями секунды. По ней можно восстановить порядок запросов во времени и сопоставить их с другими событиями. Метод доступен с версии `main` 26.1200.0.
 
--  `getTrace()` — стек вызовов `array`. Каждый элемент содержит ключи `file`, `line`, `class`, `type`, `function` и `args`. Глубина стека трекера ограничивает число элементов, ее задает метод [`setDepthBackTrace()`](#summary).
+-  [`getTrace()`](../api-reference/main/diag/sql-tracker-query/get-trace.md) — стек вызовов `array`. Каждый элемент содержит ключи `file`, `line`, `class`, `type`, `function` и `args`. Глубина стека трекера ограничивает число элементов, ее задает метод [`setDepthBackTrace()`](#summary).
 
--  `getNode()` — идентификатор узла соединения `string`. Для подключения без кластера метод возвращает `'0'`.
+-  [`getNode()`](../api-reference/main/diag/sql-tracker-query/get-node.md) — идентификатор узла соединения `string`. Для подключения без кластера метод возвращает `'0'`.
 
--  `getBinds()` — массив `$binds`, переданный в `query()`, `queryScalar()` или `queryExecute()`. Если массив не передан, `query()`, `queryExecute()` и запросы ORM дают пустой массив, а `queryScalar()` — `null`. Назначение параметра описано в разделе [Параметр binds](query-execution.md#binds) статьи о выполнении запросов.
+-  [`getBinds()`](../api-reference/main/diag/sql-tracker-query/get-binds.md) — массив `$binds`, переданный в `query()`, `queryScalar()` или `queryExecute()`. Если массив не передан, `query()`, `queryExecute()` и запросы ORM дают пустой массив, а `queryScalar()` — `null`. Назначение параметра описано в разделе [Параметр binds](query-execution.md#binds) статьи о выполнении запросов.
 
 **Пример.** Код отслеживает выборку пользователей через ORM и выводит сведения о каждом запросе:
 

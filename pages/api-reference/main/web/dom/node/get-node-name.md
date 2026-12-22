@@ -1,6 +1,6 @@
 ---
 title: Получить имя узла Node::getNodeName
-description: Метод Node::getNodeName возвращает имя узла — тег элемента заглавными буквами, #text для текста, #comment для комментария, #document для документа.
+description: 'Метод Node::getNodeName возвращает имя узла — тег элемента заглавными буквами, #text для текста, #comment для комментария, #document для документа.'
 ---
 
 {% note info "" %}

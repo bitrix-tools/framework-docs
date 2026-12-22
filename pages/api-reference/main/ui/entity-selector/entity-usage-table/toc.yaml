@@ -1,0 +1,9 @@
+title: EntityUsageTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Добавить недавно выбранный элемент
+    href: merge.md
+  - name: Получить правила соответствия кодов
+    href: get-compat-entities.md

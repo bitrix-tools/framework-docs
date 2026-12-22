@@ -1,6 +1,6 @@
 ---
 title: Element — элемент HTML
-description: Класс Bitrix\Main\Web\DOM\Element описывает элемент дерева HTML: тег, идентификатор, классы, стили, имя поля и атрибуты.
+description: 'Класс Bitrix\Main\Web\DOM\Element описывает элемент дерева HTML: тег, идентификатор, классы, стили, имя поля и атрибуты.'
 ---
 
 {% note info "" %}

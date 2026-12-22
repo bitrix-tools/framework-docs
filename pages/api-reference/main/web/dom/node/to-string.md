@@ -1,6 +1,6 @@
 ---
 title: Получить узел строкой Node::toString
-description: Метод Node::toString не реализован: он выбрасывает DomException с текстом Not implemented.
+description: 'Метод Node::toString не реализован: он выбрасывает DomException с текстом Not implemented.'
 ---
 
 {% note info "" %}

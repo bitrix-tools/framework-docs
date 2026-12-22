@@ -1,0 +1,11 @@
+title: ColumnExpression
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать поле для значения условия
+    href: construct.md
+  - name: Получить имя поля
+    href: get-definition.md
+  - name: Задать имя поля
+    href: set-definition.md
