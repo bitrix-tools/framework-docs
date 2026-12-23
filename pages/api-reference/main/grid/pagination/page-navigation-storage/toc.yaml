@@ -1,0 +1,9 @@
+title: Grid\Pagination\PageNavigationStorage
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Заполнить навигацию из хранилища
+    href: fill.md
+  - name: Сохранить состояние навигации
+    href: save.md

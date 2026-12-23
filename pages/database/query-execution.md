@@ -167,7 +167,7 @@ $insertedId = $db->add('my_table', [
 
 Если СУБД возвращает ошибку, методы `query()`, `queryScalar()`, `queryExecute()`, `add()` и `addMulti()` выбрасывают исключение `\Bitrix\Main\DB\SqlQueryException`. Методы не возвращают `false` при ошибке, поэтому обрабатывайте ее в блоке `try`/`catch`.
 
-Исключение `SqlQueryException` хранит сведения об ошибке:
+Исключение [`SqlQueryException`](../api-reference/main/exceptions/index.md#database-constructors) хранит сведения об ошибке:
 
 -  `getMessage()` — сообщение вида `Mysql query error: текст ошибки` для MySQL или `Pgsql query error: текст ошибки` для PostgreSQL,
 

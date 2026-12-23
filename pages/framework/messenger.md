@@ -537,7 +537,7 @@ class ItemReceiver extends AbstractReceiver
 
 ### Типы исключений
 
-Исключения обработчика находятся в пространстве имен `Bitrix\Main\Messenger\Internals\Exception\Receiver`. Выбирайте исключение по тому, нужен ли повтор:
+[Исключения обработчика](../api-reference/main/exceptions/index.md#messenger) находятся в пространстве имен `Bitrix\Main\Messenger\Internals\Exception\Receiver`. Выбирайте исключение по тому, нужен ли повтор:
 
 | Исключение | Когда выбрасывать | Что делает брокер |
 |---|---|---|

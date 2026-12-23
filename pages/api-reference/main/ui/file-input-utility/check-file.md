@@ -90,3 +90,4 @@ bool(false)
 
 - [FileInputUtility::checkFiles](check-files.md)
 - [FileInputUtility::registerFile](register-file.md)
+- [UI\Uploader\File](../uploader/file/index.md)

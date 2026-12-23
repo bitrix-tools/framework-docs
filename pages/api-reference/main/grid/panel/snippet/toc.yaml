@@ -33,3 +33,8 @@ items:
     include:
       path: button/toc.yaml
       mode: link
+  - name: Checkbox
+    href: checkbox/index.md
+    include:
+      path: checkbox/toc.yaml
+      mode: link

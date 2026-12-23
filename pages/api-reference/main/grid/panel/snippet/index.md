@@ -90,6 +90,7 @@ CHECKBOX actallrows_
 
 ## Смотрите также
 
+- [Grid\Panel\Snippet\Checkbox](checkbox/index.md)
 - [Grid\Panel\Action\Action](../action/action/index.md)
 - [Grid\Options](../../options/index.md)
 - [Грид main.ui.grid](../../../../../ui/main-ui-grid.md)

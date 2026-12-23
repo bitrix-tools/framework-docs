@@ -80,3 +80,4 @@ array (
 
 - [Snippet::getRemoveButton](get-remove-button.md)
 - [Snippet::getSendSelectedButton](get-send-selected-button.md)
+- [Grid\Panel\Snippet\Checkbox](checkbox/index.md)

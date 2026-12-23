@@ -92,3 +92,4 @@ bool(false)
 
 - [FileInputUtility::registerFile](register-file.md)
 - [FileInputUtility::checkDeletedFiles](check-deleted-files.md)
+- [UI\Uploader\FileRemoved](../uploader/file-removed/index.md)

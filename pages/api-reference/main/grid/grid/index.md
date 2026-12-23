@@ -63,7 +63,7 @@ description: Абстрактный класс Bitrix\Main\Grid\Grid объед�
 | `createPagination(): ?PageNavigation` | [Постраничную навигацию](../../ui/page-navigation/index.md) | `null`, грид выводит все строки на одной странице |
 | `getDefaultSorting(): array` | Сортировку, которая действует, пока пользователь не выбрал свою. Укажите ее в ключе `sort`, например `['sort' => ['TITLE' => 'ASC']]` | `['ID' => 'ASC']`. В массиве нет ключа `sort`, поэтому запрос остается без сортировки |
 | `getActions(): array` | [Действия самого грида](../action/action/index.md). К своим действиям добавьте результат `parent::getActions()` | Действие перехода по страницам, если у грида есть навигация |
-| `createStorage(): ?PageNavigationStorage` | Хранилище номера страницы | Хранилище в сессии |
+| `createStorage(): ?PageNavigationStorage` | [Хранилище номера страницы](../pagination/page-navigation-storage/index.md) | Хранилище в сессии |
 | `processGridActionsRequest(GridRequest $request): ?GridResponse` | Ответ на действие самого грида или `null` | Метод проверяет токен CSRF и параметр `grid_id`, затем запускает действие из `grid_action` |
 
 {% note warning "" %}
@@ -76,7 +76,7 @@ description: Абстрактный класс Bitrix\Main\Grid\Grid объед�
 
 - `getRawRows(): array` — возвращает исходные данные, которые задал [setRawRows](set-raw-rows.md),
 - `getActionById(string $id): ?Action` — находит действие грида по идентификатору,
-- `getPaginationStorage(): ?PageNavigationStorage` — возвращает хранилище номера страницы.
+- `getPaginationStorage(): ?PageNavigationStorage` — возвращает [хранилище номера страницы](../pagination/page-navigation-storage/index.md).
 
 ### Навигация {#pagination}
 
@@ -121,11 +121,11 @@ $APPLICATION->IncludeComponent(
 
 Метод `ComponentParams::get` принимает грид и массив дополнительных параметров компонента. Дополнительные параметры заменяют те, которые метод собрал из грида.
 
-Если ваш компонент выводит грид, унаследуйте его от `Bitrix\Main\Grid\Component\GridComponent`. Этот класс выполняет шаги со второго по четвертый. Наследник создает грид в методе `createGrid`, передает данные в методе `fillRows` и задает количество записей в методе `fillPagination`.
+Если ваш компонент выводит грид, унаследуйте его от [`Bitrix\Main\Grid\Component\GridComponent`](../component/grid-component/index.md). Этот класс выполняет шаги со второго по четвертый. Наследник создает грид в методе `createGrid`, передает данные в методе `fillRows` и задает количество записей в методе `fillPagination`.
 
 ## Наследники
 
-Абстрактный класс `Bitrix\Main\Grid\TabletGrid` создает колонки по скалярным полям ORM-класса. Его наследник реализует метод `getTabletClass(): string`, который возвращает имя ORM-класса.
+Абстрактный класс [`Bitrix\Main\Grid\TabletGrid`](../tablet-grid/index.md) создает колонки по скалярным полям ORM-класса. Его наследник реализует метод `getTabletClass(): string`, который возвращает имя ORM-класса.
 
 Модули наследуют `Grid` для своих списков, например `Bitrix\Catalog\Grid\ProductGrid` и `Bitrix\Intranet\User\Grid\UserGrid`.
 

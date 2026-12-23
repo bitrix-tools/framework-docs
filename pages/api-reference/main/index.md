@@ -13,6 +13,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [ErrorCollection](error-collection/index.md) | `Bitrix\Main` | Хранит список ошибок и ищет ошибку по коду |
 | [Errorable](errorable/index.md) | `Bitrix\Main` | Описывает объект, который отдает накопленные ошибки списком и по коду |
 | [ErrorableImplementation](errorable-implementation/index.md) | `Bitrix\Main` | Добавляет в класс готовые методы чтения ошибок из коллекции |
+| [Исключения модуля](exceptions/index.md) | `Bitrix\Main` | Описывают ошибки ядра — базовый класс `SystemException` и исключения аргументов, базы данных, файлов, доступа, контроллеров, очередей и HTTP-клиента |
 | [EventManager](event-manager/index.md) | `Bitrix\Main` | Добавляет и регистрирует обработчики событий и отправляет события |
 | [ModuleManager](module-manager/index.md) | `Bitrix\Main` | Проверяет, установлен ли модуль, возвращает версии, регистрирует модули и удаляет их регистрацию |
 | [Result](result/index.md) | `Bitrix\Main` | Хранит признак успеха, ошибки и данные результата операции |
@@ -188,6 +189,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [TabletDataProvider](filter/tablet-data-provider/index.md) | `Bitrix\Main\Filter` | Строит поля фильтра по скалярным полям ORM-класса и сам подбирает тип поля |
 | [UserDataProvider](filter/user-data-provider/index.md) | `Bitrix\Main\Filter` | Описывает поля фильтра списка пользователей и скрывает часть полей по правам и настройкам портала |
 | [Grid](grid/grid/index.md) | `Bitrix\Main\Grid` | Служит базовым классом грида и объединяет колонки, строки, фильтр, навигацию и панель действий |
+| [TabletGrid](grid/tablet-grid/index.md) | `Bitrix\Main\Grid` | Служит базовым классом грида, который создает колонки по полям ORM-класса |
 | [Settings](grid/settings/index.md) | `Bitrix\Main\Grid` | Хранит идентификатор грида и режим вывода — HTML или Excel |
 | [Context](grid/context/index.md) | `Bitrix\Main\Grid` | Проверяет, отправил ли текущий запрос грид `main.ui.grid`, и определяет запрошенное действие |
 | [GridRequest](grid/grid-request/index.md) | `Bitrix\Main\Grid` | Описывает запрос к гриду — идентификатор грида и идентификаторы вызванных действий |
@@ -196,12 +198,16 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Action](grid/action/action/index.md) | `Bitrix\Main\Grid\Action` | Описывает действие самого грида и обработку запроса к нему |
 | [Columns](grid/column/columns/index.md) | `Bitrix\Main\Grid\Column` | Хранит колонки грида и собирает список полей для выборки ORM |
 | [DataProvider](grid/column/data-provider/index.md) | `Bitrix\Main\Grid\Column` | Служит базовым классом провайдера колонок, который описывает колонки грида |
+| [TabletColumnsProvider](grid/column/data-provider/tablet-columns-provider/index.md) | `Bitrix\Main\Grid\Column\DataProvider` | Создает колонки грида по скалярным полям ORM-класса |
+| [UfColumnsProvider](grid/column/data-provider/uf-columns-provider/index.md) | `Bitrix\Main\Grid\Column\DataProvider` | Создает колонки грида по пользовательским полям объекта |
 | [Column](grid/column/column/index.md) | `Bitrix\Main\Grid\Column` | Описывает колонку грида: идентификатор, тип, название, сортировку и редактирование |
 | [Config](grid/column/editable/config/index.md) | `Bitrix\Main\Grid\Column\Editable` | Описывает поле редактирования колонки грида |
 | [Hint](grid/column/ui/hint/index.md) | `Bitrix\Main\Grid\Column\UI` | Хранит подсказку рядом с названием колонки — текст, вывод текста как HTML и интерактивный режим |
 | [Icon](grid/column/ui/icon/index.md) | `Bitrix\Main\Grid\Column\UI` | Хранит иконку перед названием колонки — адрес картинки и подпись для атрибутов title и alt |
 | [Layout](grid/column/ui/layout/index.md) | `Bitrix\Main\Grid\Column\UI` | Собирает атрибуты ячейки заголовка и контейнера колонки, хранит признаки счетчика с левым выравниванием и сортировки |
 | [ComponentParams](grid/component/component-params/index.md) | `Bitrix\Main\Grid\Component` | Собирает из объекта грида параметры для компонента `main.ui.grid` |
+| [GridComponent](grid/component/grid-component/index.md) | `Bitrix\Main\Grid\Component` | Служит базовым классом компонента, который выводит грид |
+| [PageNavigationStorage](grid/pagination/page-navigation-storage/index.md) | `Bitrix\Main\Grid\Pagination` | Описывает хранилище номера страницы грида между запросами |
 | [Panel](grid/panel/panel/index.md) | `Bitrix\Main\Grid\Panel` | Собирает действия панели от провайдеров, готовит элементы управления и обрабатывает запрос к действию |
 | [Action](grid/panel/action/action/index.md) | `Bitrix\Main\Grid\Panel\Action` | Описывает действие панели грида для выбранных строк |
 | [DataProvider](grid/panel/action/data-provider/index.md) | `Bitrix\Main\Grid\Panel\Action` | Служит базовым классом провайдера групповых действий панели грида |
@@ -212,8 +218,10 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Snippet](grid/panel/snippet/index.md) | `Bitrix\Main\Grid\Panel` | Строит описания стандартных кнопок и действий панели грида |
 | [Onchange](grid/panel/snippet/onchange/index.md) | `Bitrix\Main\Grid\Panel\Snippet` | Собирает действия для ключа `ONCHANGE` элемента панели и дополняет подтверждения текстами по умолчанию |
 | [Button](grid/panel/snippet/button/index.md) | `Bitrix\Main\Grid\Panel\Snippet` | Собирает описание кнопки для панели групповых действий |
+| [Checkbox](grid/panel/snippet/checkbox/index.md) | `Bitrix\Main\Grid\Panel\Snippet` | Собирает описание флажка для панели групповых действий грида |
 | [Action](grid/row/action/action/index.md) | `Bitrix\Main\Grid\Row\Action` | Описывает действие из контекстного меню строки грида |
 | [BaseAction](grid/row/action/base-action/index.md) | `Bitrix\Main\Grid\Row\Action` | Служит базовым классом действия строки, которое строит пункт меню из своих свойств |
+| [MenuAction](grid/row/action/menu-action/index.md) | `Bitrix\Main\Grid\Row\Action` | Служит базовым классом пункта с вложенным меню для строки грида |
 | [DataProvider](grid/row/action/data-provider/index.md) | `Bitrix\Main\Grid\Row\Action` | Служит базовым классом провайдера действий строк, который собирает меню строки |
 | [SeparatorAction](grid/row/action/separator-action/index.md) | `Bitrix\Main\Grid\Row\Action` | Добавляет разделитель между пунктами контекстного меню строки |
 | [Rows](grid/row/rows/index.md) | `Bitrix\Main\Grid\Row` | Готовит строки грида к выводу и обрабатывает запросы к действиям строк |
@@ -343,6 +351,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [ProvidingData](service/geo-ip/providing-data/index.md) | `Bitrix\Main\Service\GeoIp` | Описывает, какие поля сведений о местоположении заполняет обработчик |
 | [HandlerTable](service/geo-ip/handler-table/index.md) | `Bitrix\Main\Service\GeoIp` | Хранит настройки обработчиков геолокации через ORM |
 | [SessionInterface](session/session-interface/index.md) | `Bitrix\Main\Session` | Описывает сессию пользователя — запуск, сохранение, идентификатор, значения по ключу |
+| [Toolbar](side-panel/toolbar/index.md) | `Bitrix\Main\SidePanel` | Хранит панель свернутых слайдеров пользователя и ее элементы |
 | [Base32](text/base32/index.md) | `Bitrix\Main\Text` | Кодирует данные в Base32 и декодирует обратно |
 | [Converter](text/converter/index.md) | `Bitrix\Main\Text` | Задает кодирование значений для HTML и XML и возвращает готовые объекты-кодировщики |
 | [DateConverter](text/date-converter/index.md) | `Bitrix\Main\Text` | Находит в тексте слова о дате и времени, например «завтра утром», и вычисляет дату |
@@ -374,6 +383,9 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [EntityUsageTable](ui/entity-selector/entity-usage-table/index.md) | `Bitrix\Main\UI\EntitySelector` | Хранит недавно выбранные элементы диалога выбора |
 | [Options](ui/filter/options/index.md) | `Bitrix\Main\UI\Filter` | Читает значения фильтра `main.ui.filter`, хранит пресеты и сохраняет настройки фильтра |
 | [Field](ui/filter/field/index.md) | `Bitrix\Main\UI\Filter` | Собирает готовые описания полей фильтра `main.ui.filter` |
+| [File](ui/uploader/file/index.md) | `Bitrix\Main\UI\Uploader` | Хранит данные загружаемого файла, собирает его из частей, отдает и удаляет временный файл |
+| [FileRemoved](ui/uploader/file-removed/index.md) | `Bitrix\Main\UI\Uploader` | Описывает файл, который пользователь убрал из поля загрузки |
+| [Storable](ui/uploader/storable/index.md) | `Bitrix\Main\UI\Uploader` | Описывает хранилище, в которое загрузчик помещает принятые файлы |
 | [ItemAttributes](ui/viewer/item-attributes/index.md) | `Bitrix\Main\UI\Viewer` | Готовит атрибуты ссылки, которая открывает файл в просмотрщике |
 | [FilePreviewTable](ui/viewer/file-preview-table/index.md) | `Bitrix\Main\UI\Viewer` | Хранит превью файлов для просмотрщика и удаляет устаревшие |
 | [Renderer](ui/viewer/renderer/renderer/index.md) | `Bitrix\Main\UI\Viewer\Renderer` | Описывает отрисовщик файла в просмотрщике |

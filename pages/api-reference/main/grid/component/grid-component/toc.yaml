@@ -1,0 +1,7 @@
+title: Grid\Component\GridComponent
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Выполнить компонент
+    href: execute-component.md

@@ -17,7 +17,7 @@ description: Абстрактный класс Bitrix\Main\Grid\Column\DataProvi
 
 Колонки можно разделить между несколькими провайдерами, например по таблицам, из которых грид берет данные.
 
-Ядро содержит готовые провайдеры в пространстве имен `Bitrix\Main\Grid\Column\DataProvider`. Класс `TabletColumnsProvider` создает колонки по скалярным полям ORM-класса, класс `UfColumnsProvider` — по пользовательским полям.
+Ядро содержит готовые провайдеры в пространстве имен `Bitrix\Main\Grid\Column\DataProvider`. Класс [TabletColumnsProvider](tablet-columns-provider/index.md) создает колонки по скалярным полям ORM-класса, класс [UfColumnsProvider](uf-columns-provider/index.md) — по пользовательским полям.
 
 ## Методы класса
 

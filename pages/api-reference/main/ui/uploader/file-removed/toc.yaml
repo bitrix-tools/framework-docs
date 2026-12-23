@@ -1,0 +1,19 @@
+title: FileRemoved
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект убранного файла
+    href: construct.md
+  - name: Получить идентификатор файла
+    href: get-id.md
+  - name: Получить хеш файла
+    href: get-hash.md
+  - name: Получить имя файла
+    href: get-name.md
+  - name: Получить данные файла массивом
+    href: to-array.md
+  - name: Проверить, обработан ли файл
+    href: is-uploaded.md
+  - name: Проверить, есть ли ошибки
+    href: has-error.md

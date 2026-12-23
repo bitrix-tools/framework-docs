@@ -3,6 +3,8 @@ href: index.md
 items:
   - name: Обзор модуля
     href: index.md
+  - name: Исключения модуля
+    href: exceptions/index.md
   - name: Application
     href: application/index.md
     include:
@@ -943,6 +945,11 @@ items:
         include:
           path: grid/grid/toc.yaml
           mode: link
+      - name: TabletGrid
+        href: grid/tablet-grid/index.md
+        include:
+          path: grid/tablet-grid/toc.yaml
+          mode: link
       - name: Settings
         href: grid/settings/index.md
         include:
@@ -1023,6 +1030,18 @@ items:
             include:
               path: grid/component/component-params/toc.yaml
               mode: link
+          - name: GridComponent
+            href: grid/component/grid-component/index.md
+            include:
+              path: grid/component/grid-component/toc.yaml
+              mode: link
+      - name: Pagination
+        items:
+          - name: PageNavigationStorage
+            href: grid/pagination/page-navigation-storage/index.md
+            include:
+              path: grid/pagination/page-navigation-storage/toc.yaml
+              mode: link
       - name: Panel
         items:
           - name: Panel
@@ -1082,6 +1101,11 @@ items:
                 href: grid/row/action/base-action/index.md
                 include:
                   path: grid/row/action/base-action/toc.yaml
+                  mode: link
+              - name: MenuAction
+                href: grid/row/action/menu-action/index.md
+                include:
+                  path: grid/row/action/menu-action/toc.yaml
                   mode: link
               - name: DataProvider
                 href: grid/row/action/data-provider/index.md
@@ -1820,6 +1844,13 @@ items:
         include:
           path: session/session-interface/toc.yaml
           mode: link
+  - name: SidePanel
+    items:
+      - name: Toolbar
+        href: side-panel/toolbar/index.md
+        include:
+          path: side-panel/toolbar/toc.yaml
+          mode: link
   - name: Text
     items:
       - name: Base32
@@ -1990,6 +2021,23 @@ items:
             href: ui/filter/field/index.md
             include:
               path: ui/filter/field/toc.yaml
+              mode: link
+      - name: Uploader
+        items:
+          - name: File
+            href: ui/uploader/file/index.md
+            include:
+              path: ui/uploader/file/toc.yaml
+              mode: link
+          - name: FileRemoved
+            href: ui/uploader/file-removed/index.md
+            include:
+              path: ui/uploader/file-removed/toc.yaml
+              mode: link
+          - name: Storable
+            href: ui/uploader/storable/index.md
+            include:
+              path: ui/uploader/storable/toc.yaml
               mode: link
       - name: Viewer
         items:

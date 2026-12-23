@@ -178,3 +178,4 @@ finally
 - [Загрузка файлов Uploader](../../../../ui/uploader.md#check-file-before-save)
 - [Сессии](../../../../framework/sessions.md)
 - [Application::getSession](../../application/get-session.md)
+- [UI\Uploader\File](../uploader/file/index.md)

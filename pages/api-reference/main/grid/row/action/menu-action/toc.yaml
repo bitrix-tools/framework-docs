@@ -1,0 +1,11 @@
+title: Grid\Row\Action\MenuAction
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить идентификатор пункта с меню
+    href: get-id.md
+  - name: Обработать запрос к пункту с меню
+    href: process-request.md
+  - name: Собрать пункт с вложенным меню
+    href: get-control.md

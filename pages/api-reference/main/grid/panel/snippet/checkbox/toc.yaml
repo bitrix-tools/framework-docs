@@ -1,0 +1,21 @@
+title: Grid\Panel\Snippet\Checkbox
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать флажок
+    href: construct.md
+  - name: Задать значение
+    href: set-value.md
+  - name: Задать идентификатор
+    href: set-id.md
+  - name: Задать имя
+    href: set-name.md
+  - name: Задать CSS-класс
+    href: set-class.md
+  - name: Задать подпись
+    href: set-text.md
+  - name: Задать действия
+    href: set-onchange.md
+  - name: Получить описание флажка
+    href: to-array.md

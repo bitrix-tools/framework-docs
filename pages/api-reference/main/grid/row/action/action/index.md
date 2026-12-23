@@ -15,7 +15,7 @@ description: Интерфейс Bitrix\Main\Grid\Row\Action\Action описыв�
 
 Интерфейс `Action` описывает действие строки грида — пункт контекстного меню строки. Действие задает пункт меню методом [getControl](get-control.md) и обрабатывает запрос методом [processRequest](process-request.md).
 
-Ядро реализует интерфейс в абстрактных классах [BaseAction](../base-action/index.md) и `MenuAction` и в классе [SeparatorAction](../separator-action/index.md). Класс `BaseAction` строит пункт меню из своих свойств. Наследник `BaseAction` задает текст пункта, идентификатор и обработку запроса.
+Ядро реализует интерфейс в абстрактных классах [BaseAction](../base-action/index.md) и [MenuAction](../menu-action/index.md) и в классе [SeparatorAction](../separator-action/index.md). Класс `BaseAction` строит пункт меню из своих свойств. Наследник `BaseAction` задает текст пункта, идентификатор и обработку запроса.
 
 Метод `prepareActions` наследника [DataProvider](../data-provider/index.md) возвращает действия строк. Для каждой строки метод `prepareControls` провайдера собирает пункты меню из `getControl`. Объект [Rows](../../rows/index.md) находит действие по идентификатору из запроса и вызывает `processRequest`.
 

@@ -1,0 +1,67 @@
+title: File
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект файла
+    href: construct.md
+  - name: Вычислить хеш файла
+    href: init-hash.md
+  - name: Проверить файл или его часть
+    href: check-file.md
+  - name: Сохранить файл или его часть
+    href: save-file.md
+  - name: Создать копию изображения
+    href: create-canvas.md
+  - name: Получить HTTP-клиент загрузчика
+    href: http.md
+  - name: Получить идентификатор файла
+    href: get-id.md
+  - name: Получить хеш файла
+    href: get-hash.md
+  - name: Получить имя файла
+    href: get-name.md
+  - name: Получить заявленный размер файла
+    href: get-size.md
+  - name: Получить заявленный тип файла
+    href: get-type.md
+  - name: Получить данные копии
+    href: get-file.md
+  - name: Записать данные копии
+    href: set-file.md
+  - name: Получить все данные файла
+    href: to-array.md
+  - name: Заменить данные файла
+    href: from-array.md
+  - name: Сохранить данные в журнал
+    href: save-log.md
+  - name: Объединить вложенные массивы
+    href: merge.md
+  - name: Задать статус загрузки
+    href: set-upload-status.md
+  - name: Проверить, загружен ли файл
+    href: is-uploaded.md
+  - name: Задать статус обработки
+    href: set-execute-status.md
+  - name: Проверить, обработан ли файл
+    href: is-executed.md
+  - name: Добавить ошибку
+    href: add-error.md
+  - name: Проверить, есть ли ошибки
+    href: has-error.md
+  - name: Получить коллекцию ошибок
+    href: get-error-collection.md
+  - name: Получить текст ошибок
+    href: get-error-message.md
+  - name: Получить текст ошибки загрузки PHP
+    href: get-upload-error-message.md
+  - name: Отдать временный файл по хешу
+    href: view-file.md
+  - name: Отдать файл в браузер
+    href: view.md
+  - name: Получить адрес просмотра файла
+    href: get-url-from-relative-path.md
+  - name: Удалить временный файл
+    href: delete-file.md
+  - name: Удалить журнал файла
+    href: delete-cache.md

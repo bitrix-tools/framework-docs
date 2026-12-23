@@ -5,3 +5,13 @@ items:
     href: index.md
   - name: Получить колонки провайдера
     href: prepare-columns.md
+  - name: TabletColumnsProvider
+    href: tablet-columns-provider/index.md
+    include:
+      path: tablet-columns-provider/toc.yaml
+      mode: link
+  - name: UfColumnsProvider
+    href: uf-columns-provider/index.md
+    include:
+      path: uf-columns-provider/toc.yaml
+      mode: link

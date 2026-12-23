@@ -255,7 +255,7 @@ interface ClientInterface
 
 -  [`\Bitrix\Main\Web\Http\Stream`](../api-reference/main/web/http/stream/index.md) — тело запроса или ответа,
 
--  `\Bitrix\Main\Web\Http\ClientException` — общее исключение клиента,
+-  [`\Bitrix\Main\Web\Http\ClientException`](../api-reference/main/exceptions/index.md#http) — общее исключение клиента,
 
 -  `\Bitrix\Main\Web\Http\RequestException` — ошибка при обработке запроса,
 

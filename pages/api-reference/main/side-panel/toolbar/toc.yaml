@@ -1,0 +1,41 @@
+title: Toolbar
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить панель
+    href: get.md
+  - name: Получить или создать панель
+    href: get-or-create.md
+  - name: Получить идентификатор панели
+    href: get-id.md
+  - name: Получить контекст панели
+    href: get-context.md
+  - name: Получить идентификатор владельца панели
+    href: get-user-id.md
+  - name: Проверить, свернута ли панель
+    href: is-collapsed.md
+  - name: Свернуть панель
+    href: collapse.md
+  - name: Развернуть панель
+    href: expand.md
+  - name: Добавить элемент или обновить дату его использования
+    href: create-or-update-item.md
+  - name: Получить элемент
+    href: get-item.md
+  - name: Получить последние элементы
+    href: get-items.md
+  - name: Удалить элемент
+    href: remove-item.md
+  - name: Удалить все элементы
+    href: remove-all.md
+  - name: Получить идентификатор кеша
+    href: get-cache-id.md
+  - name: Получить каталог кеша
+    href: get-cache-path.md
+  - name: Сбросить кеш по префиксу
+    href: clear-cache.md
+  - name: Сбросить кеш панели
+    href: clear-toolbar-cache.md
+  - name: Сбросить кеш элементов
+    href: clear-items-cache.md
