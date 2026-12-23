@@ -78,6 +78,8 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Context](authentication/context/index.md) | `Bitrix\Main\Authentication` | Хранит способ входа пользователя, приложение, признак второго фактора и внешний источник |
 | [Method](authentication/method/index.md) | `Bitrix\Main\Authentication` | Перечисляет способы входа пользователя |
 | [ShortCode](authentication/short-code/index.md) | `Bitrix\Main\Authentication` | Создает и проверяет шестизначный код для входа по почте |
+| [Rule](authentication/policy/rule/index.md) | `Bitrix\Main\Authentication\Policy` | Описывает правило политики безопасности: название, значение и группу, которая его задала |
+| [RulesCollection](authentication/policy/rules-collection/index.md) | `Bitrix\Main\Authentication\Policy` | Хранит политику безопасности пользователя: требования к паролю, сессии и попыткам входа |
 | [AbstractCommand](command/abstract-command/index.md) | `Bitrix\Main\Command` | Служит базовым классом команды: проверяет данные, выполняет действие и возвращает результат |
 | [CommandInterface](command/command-interface/index.md) | `Bitrix\Main\Command` | Задает контракт команды с одним методом `run`, который выполняет команду и возвращает результат |
 | [AbstractStorage](composite/data/abstract-storage/index.md) | `Bitrix\Main\Composite\Data` | Описывает хранилище статических копий страниц композитного сайта |
@@ -352,6 +354,9 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [HandlerTable](service/geo-ip/handler-table/index.md) | `Bitrix\Main\Service\GeoIp` | Хранит настройки обработчиков геолокации через ORM |
 | [SessionInterface](session/session-interface/index.md) | `Bitrix\Main\Session` | Описывает сессию пользователя — запуск, сохранение, идентификатор, значения по ключу |
 | [Toolbar](side-panel/toolbar/index.md) | `Bitrix\Main\SidePanel` | Хранит панель свернутых слайдеров пользователя и ее элементы |
+| [Event](sms/event/index.md) | `Bitrix\Main\Sms` | Находит СМС-шаблон по имени события, подставляет данные и отправляет СМС |
+| [Message](sms/message/index.md) | `Bitrix\Main\Sms` | Хранит СМС, собранное по шаблону: отправителя, получателя и текст |
+| [TemplateTable](sms/template-table/index.md) | `Bitrix\Main\Sms` | Читает и сохраняет СМС-шаблоны через ORM |
 | [Base32](text/base32/index.md) | `Bitrix\Main\Text` | Кодирует данные в Base32 и декодирует обратно |
 | [Converter](text/converter/index.md) | `Bitrix\Main\Text` | Задает кодирование значений для HTML и XML и возвращает готовые объекты-кодировщики |
 | [DateConverter](text/date-converter/index.md) | `Bitrix\Main\Text` | Находит в тексте слова о дате и времени, например «завтра утром», и вычисляет дату |
@@ -376,6 +381,8 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [PageNavigation](ui/page-navigation/index.md) | `Bitrix\Main\UI` | Читает номер и размер страницы из адреса, рассчитывает смещение и лимит выборки |
 | [ReversePageNavigation](ui/reverse-page-navigation/index.md) | `Bitrix\Main\UI` | Нумерует страницы от конца выборки |
 | [FileInputUtility](ui/file-input-utility/index.md) | `Bitrix\Main\UI` | Привязывает файлы к полю загрузки и отбрасывает файлы, которые через него не загружали |
+| [FileInput](ui/file-input/index.md) | `Bitrix\Main\UI` | Строит поле выбора файлов для формы административного раздела |
+| [Spotlight](ui/spotlight/index.md) | `Bitrix\Main\UI` | Проверяет, показывать ли пользователю подсказку о новой функции, и хранит отметку о просмотре |
 | [DataProvider](ui/access-rights/data-provider/index.md) | `Bitrix\Main\UI\AccessRights` | Создает участника интерфейса настройки прав по коду доступа |
 | [AccessRightEntityInterface](ui/access-rights/entity/access-right-entity-interface/index.md) | `Bitrix\Main\UI\AccessRights\Entity` | Описывает участника интерфейса настройки прав — пользователя, отдел или группу |
 | [EntityBase](ui/access-rights/entity/entity-base/index.md) | `Bitrix\Main\UI\AccessRights\Entity` | Служит базовым классом участника интерфейса настройки прав |
@@ -383,6 +390,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [EntityUsageTable](ui/entity-selector/entity-usage-table/index.md) | `Bitrix\Main\UI\EntitySelector` | Хранит недавно выбранные элементы диалога выбора |
 | [Options](ui/filter/options/index.md) | `Bitrix\Main\UI\Filter` | Читает значения фильтра `main.ui.filter`, хранит пресеты и сохраняет настройки фильтра |
 | [Field](ui/filter/field/index.md) | `Bitrix\Main\UI\Filter` | Собирает готовые описания полей фильтра `main.ui.filter` |
+| [Uploader](ui/uploader/uploader/index.md) | `Bitrix\Main\UI\Uploader` | Принимает файлы от поля загрузки, проверяет их и передает обработчику, который назначил разработчик |
 | [File](ui/uploader/file/index.md) | `Bitrix\Main\UI\Uploader` | Хранит данные загружаемого файла, собирает его из частей, отдает и удаляет временный файл |
 | [FileRemoved](ui/uploader/file-removed/index.md) | `Bitrix\Main\UI\Uploader` | Описывает файл, который пользователь убрал из поля загрузки |
 | [Storable](ui/uploader/storable/index.md) | `Bitrix\Main\UI\Uploader` | Описывает хранилище, в которое загрузчик помещает принятые файлы |

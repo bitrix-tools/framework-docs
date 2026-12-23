@@ -375,6 +375,18 @@ items:
         include:
           path: authentication/short-code/toc.yaml
           mode: link
+      - name: Policy
+        items:
+          - name: Rule
+            href: authentication/policy/rule/index.md
+            include:
+              path: authentication/policy/rule/toc.yaml
+              mode: link
+          - name: RulesCollection
+            href: authentication/policy/rules-collection/index.md
+            include:
+              path: authentication/policy/rules-collection/toc.yaml
+              mode: link
   - name: Command
     items:
       - name: AbstractCommand
@@ -1851,6 +1863,23 @@ items:
         include:
           path: side-panel/toolbar/toc.yaml
           mode: link
+  - name: Sms
+    items:
+      - name: Event
+        href: sms/event/index.md
+        include:
+          path: sms/event/toc.yaml
+          mode: link
+      - name: Message
+        href: sms/message/index.md
+        include:
+          path: sms/message/toc.yaml
+          mode: link
+      - name: TemplateTable
+        href: sms/template-table/index.md
+        include:
+          path: sms/template-table/toc.yaml
+          mode: link
   - name: Text
     items:
       - name: Base32
@@ -1979,6 +2008,16 @@ items:
         include:
           path: ui/file-input-utility/toc.yaml
           mode: link
+      - name: FileInput
+        href: ui/file-input/index.md
+        include:
+          path: ui/file-input/toc.yaml
+          mode: link
+      - name: Spotlight
+        href: ui/spotlight/index.md
+        include:
+          path: ui/spotlight/toc.yaml
+          mode: link
       - name: AccessRights
         items:
           - name: DataProvider
@@ -2024,6 +2063,11 @@ items:
               mode: link
       - name: Uploader
         items:
+          - name: Uploader
+            href: ui/uploader/uploader/index.md
+            include:
+              path: ui/uploader/uploader/toc.yaml
+              mode: link
           - name: File
             href: ui/uploader/file/index.md
             include:

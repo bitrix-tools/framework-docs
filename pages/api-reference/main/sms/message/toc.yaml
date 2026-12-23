@@ -1,0 +1,13 @@
+title: Message
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить отправителя
+    href: get-sender.md
+  - name: Получить получателя
+    href: get-receiver.md
+  - name: Получить текст
+    href: get-text.md
+  - name: Получить шаблон
+    href: get-template.md

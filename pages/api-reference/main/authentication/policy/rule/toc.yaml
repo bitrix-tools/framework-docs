@@ -1,0 +1,13 @@
+title: Rule
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить название
+    href: get-title.md
+  - name: Получить значение
+    href: get-value.md
+  - name: Получить группу, которая задала значение
+    href: get-group-id.md
+  - name: Сравнить значение
+    href: compare.md

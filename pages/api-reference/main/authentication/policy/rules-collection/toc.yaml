@@ -1,0 +1,9 @@
+title: RulesCollection
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать политику по уровню
+    href: create-by-preset.md
+  - name: Сравнить политики
+    href: compare.md

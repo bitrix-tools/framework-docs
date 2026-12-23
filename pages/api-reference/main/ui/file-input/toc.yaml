@@ -1,0 +1,11 @@
+title: FileInput
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать поле
+    href: construct.md
+  - name: Создать поле для цепочки вызовов
+    href: create-instance.md
+  - name: Получить HTML поля
+    href: show.md

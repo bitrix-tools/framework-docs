@@ -1,0 +1,21 @@
+title: Uploader
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать приемник
+    href: construct.md
+  - name: Принять файлы
+    href: check-post.md
+  - name: Назначить обработчик события
+    href: set-handler.md
+  - name: Задать идентификатор поля
+    href: set-control-id.md
+  - name: Получить параметр загрузки
+    href: get-param.md
+  - name: Удалить временный файл
+    href: delete-file.md
+  - name: Создать копии изображения
+    href: check-canvases.md
+  - name: Получить пути к файлу
+    href: get-paths.md

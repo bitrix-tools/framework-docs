@@ -1,0 +1,47 @@
+title: Spotlight
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать подсказку
+    href: construct.md
+  - name: Проверить, доступна ли подсказка
+    href: is-available.md
+  - name: Получить дату активации
+    href: get-activation-date.md
+  - name: Активировать подсказку
+    href: activate.md
+  - name: Удалить дату активации
+    href: deactivate.md
+  - name: Проверить отметку о просмотре
+    href: is-viewed.md
+  - name: Получить дату просмотра
+    href: get-view-date.md
+  - name: Сохранить отметку о просмотре
+    href: set-view-date.md
+  - name: Удалить отметку о просмотре
+    href: unset-view-date.md
+  - name: Получить идентификатор
+    href: get-id.md
+  - name: Получить тип пользователей
+    href: get-user-type.md
+  - name: Задать тип пользователей
+    href: set-user-type.md
+  - name: Получить все типы пользователей
+    href: get-user-types.md
+  - name: Получить срок для новых пользователей
+    href: get-user-time-span.md
+  - name: Задать срок для новых пользователей
+    href: set-user-time-span.md
+  - name: Получить срок жизни
+    href: get-lifetime.md
+  - name: Задать срок жизни
+    href: set-lifetime.md
+  - name: Получить начало показа
+    href: get-start-date.md
+  - name: Задать начало показа
+    href: set-start-date.md
+  - name: Получить конец показа
+    href: get-end-date.md
+  - name: Задать конец показа
+    href: set-end-date.md

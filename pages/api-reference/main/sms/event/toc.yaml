@@ -1,0 +1,17 @@
+title: Event
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать событие
+    href: construct.md
+  - name: Задать сайт
+    href: set-site.md
+  - name: Задать язык шаблона
+    href: set-language.md
+  - name: Выбрать шаблон
+    href: set-template.md
+  - name: Отправить СМС
+    href: send.md
+  - name: Собрать СМС без отправки
+    href: create-message-list.md
