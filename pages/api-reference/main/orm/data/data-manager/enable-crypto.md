@@ -13,7 +13,7 @@ description: Метод DataManager::enableCrypto включает или вык
 
 Метод `DataManager::enableCrypto` включает или выключает флаг шифрования поля. Метод сохраняет флаг в параметре `~crypto_<имя таблицы>` модуля `main`.
 
-Флаг не действует на поле сам. Поле `Bitrix\Main\ORM\Fields\CryptoField` шифрует значение, пока его параметр `crypto_enabled` не равен `false`. Чтобы поле учитывало флаг, передайте в параметры поля в `getMap` значение `'crypto_enabled' => static::cryptoEnabled('ИМЯ_ПОЛЯ')`.
+Флаг не действует на поле сам. Поле [`Bitrix\Main\ORM\Fields\CryptoField`](../../fields/crypto-field/index.md) шифрует значение, пока его параметр `crypto_enabled` не равен `false`. Чтобы поле учитывало флаг, передайте в параметры поля в `getMap` значение `'crypto_enabled' => static::cryptoEnabled('ИМЯ_ПОЛЯ')`.
 
 Сигнатура метода в классе `Bitrix\Main\ORM\Data\DataManager`:
 

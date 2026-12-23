@@ -23,7 +23,7 @@ public function getGetterTypeHint()
 
 ## Особенности
 
-Наследники с другим типом значения переопределяют метод — `IntegerField`, `FloatField`, `BooleanField`, `DateField`, `DatetimeField`, `ArrayField`, `ObjectField`. Например, `IntegerField` возвращает `\int`.
+Наследники с другим типом значения переопределяют метод — `IntegerField`, `FloatField`, `BooleanField`, `DateField`, `DatetimeField`, `ArrayField`, [`ObjectField`](../object-field/index.md). Например, `IntegerField` возвращает `\int`.
 
 ## Примеры
 

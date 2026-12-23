@@ -26,7 +26,7 @@ public function __construct(
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | alwaysReturnLogger | `bool` | Задает, что возвращают [createById](create-by-id.md) и [createDefault](create-default.md), если логгер не создан. При `true` методы возвращают `Psr\Log\NullLogger`, при `false` — `null`. По умолчанию — `true` |
-| loggerRegistry | `Bitrix\Main\Diag\LoggerRegistry` | Задает реестр, который хранит признак «логгер включен». По умолчанию — новый объект `LoggerRegistry` |
+| loggerRegistry | `Bitrix\Main\Diag\LoggerRegistry` | Задает реестр, который хранит признак «логгер включен». По умолчанию — новый объект [LoggerRegistry](../logger-registry/index.md) |
 | configuration | `array` или `null` | Задает настройки логгеров в формате секции `loggers` — массив, где ключ — идентификатор логгера. По умолчанию — `null`, тогда фабрика читает секцию `loggers` из `.settings.php` |
 
 ## Особенности

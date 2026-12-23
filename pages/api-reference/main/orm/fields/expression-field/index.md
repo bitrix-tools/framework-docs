@@ -59,7 +59,7 @@ new ExpressionField('TOTAL', '%s * %s', ['PRICE', 'QUANTITY']);
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\ORM\Fields\Field` и реализует `IReadable`.
+Класс наследует [Field](../field/index.md) и реализует [IReadable](../i-readable/index.md).
 
 ### Реализация методов базового класса
 

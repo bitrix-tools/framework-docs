@@ -9,7 +9,7 @@ description: Метод LogFormatter::format заменяет метки {клю
 
 {% endnote %}
 
-Метод `LogFormatter::format` заменяет метки `{ключ}` в сообщении значениями из контекста и возвращает готовую строку. Метод реализует интерфейс `Bitrix\Main\Diag\LogFormatterInterface`.
+Метод `LogFormatter::format` заменяет метки `{ключ}` в сообщении значениями из контекста и возвращает готовую строку. Метод реализует интерфейс [`Bitrix\Main\Diag\LogFormatterInterface`](../log-formatter-interface/index.md).
 
 Логгер [Logger](../logger/index.md) вызывает метод сам перед каждой записью и передает сообщение и контекст из [Logger::log](../logger/log.md). Прямой вызов нужен, чтобы получить строку без логгера.
 

@@ -44,7 +44,7 @@ description: Класс Bitrix\Main\ORM\Fields\FieldError — ошибка пр�
 
 | Метод | Особенность реализации |
 | --- | --- |
-| `__construct(Field $field, $message, $code = 'BX_ERROR')` | Первым параметром принимает объект поля `Bitrix\Main\ORM\Fields\Field`. Код по умолчанию — `BX_ERROR`, а не `0`. Дополнительные данные не принимает, поэтому [getCustomData](../../../error/get-custom-data.md) возвращает `null` |
+| `__construct(Field $field, $message, $code = 'BX_ERROR')` | Первым параметром принимает объект поля [`Bitrix\Main\ORM\Fields\Field`](../field/index.md). Код по умолчанию — `BX_ERROR`, а не `0`. Дополнительные данные не принимает, поэтому [getCustomData](../../../error/get-custom-data.md) возвращает `null` |
 
 ### Унаследованные методы
 

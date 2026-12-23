@@ -11,7 +11,7 @@ description: Метод Connection::getTracker возвращает объект
 
 {% endnote %}
 
-Метод `Connection::getTracker` возвращает объект `Bitrix\Main\Diag\SqlTracker` со сведениями о запросах. Метод не включает сбор. Чтобы включить сбор, вызовите [startTracker](start-tracker.md).
+Метод `Connection::getTracker` возвращает объект [`Bitrix\Main\Diag\SqlTracker`](../../diag/sql-tracker/index.md) со сведениями о запросах. Метод не включает сбор. Чтобы включить сбор, вызовите [startTracker](start-tracker.md).
 
 Сигнатура метода в классе `Bitrix\Main\DB\Connection`:
 

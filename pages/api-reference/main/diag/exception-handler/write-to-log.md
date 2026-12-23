@@ -24,7 +24,7 @@ public function writeToLog($exception, $logType = null)
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | exception\* | `\Throwable` | Передает исключение или ошибку `\Error` |
-| logType | `int` или `null` | Задает тип записи — константу `ExceptionHandlerLog`, например `ExceptionHandlerLog::CAUGHT_EXCEPTION`. По умолчанию — `null`. Список типов — в разделе [Типы записей журнала](index.md#log-types) |
+| logType | `int` или `null` | Задает тип записи — константу [ExceptionHandlerLog](../exception-handler-log/index.md), например `ExceptionHandlerLog::CAUGHT_EXCEPTION`. По умолчанию — `null`. Список типов — в разделе [Типы записей журнала](index.md#log-types) |
 
 Типы в таблице описывают назначение аргументов. Сигнатура PHP не объявляет их.
 

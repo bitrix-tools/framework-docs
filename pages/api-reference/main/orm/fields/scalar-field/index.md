@@ -117,7 +117,7 @@ bool(true)
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\ORM\Fields\Field` и реализует интерфейсы `IStorable` и `ITypeHintable`.
+Класс наследует [Field](../field/index.md) и реализует интерфейсы `IStorable` и [ITypeHintable](../i-type-hintable/index.md).
 
 ### Классы полей
 
@@ -136,9 +136,9 @@ bool(true)
 | [EnumField](../enum-field/index.md) | `ScalarField` | `configureValues` |
 | [ArrayField](../array-field/index.md) | `ScalarField` | `configureSerializationJson`, `configureSerializationPhp`, `configureSerializeCallback`, `configureUnserializeCallback` |
 | `JsonField` | `ScalarField` | Нет |
-| `ObjectField` | `ScalarField` | `configureObjectClass`, `configureSerializeCallback`, `configureUnserializeCallback` |
-| `CryptoField` | `TextField` | Нет |
-| `SecretField` | `CryptoField` | `configureSecretLength` |
+| [`ObjectField`](../object-field/index.md) | `ScalarField` | `configureObjectClass`, `configureSerializeCallback`, `configureUnserializeCallback` |
+| [`CryptoField`](../crypto-field/index.md) | `TextField` | Нет |
+| [`SecretField`](../secret-field/index.md) | `CryptoField` | `configureSecretLength` |
 
 ### Реализация методов базового класса
 

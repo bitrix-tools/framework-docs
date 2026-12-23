@@ -25,8 +25,8 @@ public function initialize($exceptionHandlerOutputCreator, $exceptionHandlerLogC
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| exceptionHandlerOutputCreator\* | `callable` | Задает функцию без аргументов, которая возвращает объект вывода сообщения с интерфейсом `Bitrix\Main\Diag\IExceptionHandlerOutput`. Ядро передает [Application::createExceptionHandlerOutput](../../application/create-exception-handler-output.md) |
-| exceptionHandlerLogCreator | `callable` или `null` | Задает функцию без аргументов, которая возвращает журнал ошибок — наследника `Bitrix\Main\Diag\ExceptionHandlerLog` — или `null`. Ядро передает [Application::createExceptionHandlerLog](../../application/create-exception-handler-log.md). По умолчанию — `null`, журнала нет |
+| exceptionHandlerOutputCreator\* | `callable` | Задает функцию без аргументов, которая возвращает объект вывода сообщения с интерфейсом [`Bitrix\Main\Diag\IExceptionHandlerOutput`](../i-exception-handler-output/index.md). Ядро передает [Application::createExceptionHandlerOutput](../../application/create-exception-handler-output.md) |
+| exceptionHandlerLogCreator | `callable` или `null` | Задает функцию без аргументов, которая возвращает журнал ошибок — наследника [`Bitrix\Main\Diag\ExceptionHandlerLog`](../exception-handler-log/index.md) — или `null`. Ядро передает [Application::createExceptionHandlerLog](../../application/create-exception-handler-log.md). По умолчанию — `null`, журнала нет |
 
 Типы в таблице описывают назначение аргументов. Сигнатура PHP не объявляет их.
 

@@ -22,7 +22,7 @@ final public function save()
 Тип результата зависит от состояния объекта до вызова:
 
 - `State::RAW` — результат [AddResult](../../data/add-result/index.md) метода `DataManager::add`,
-- `State::CHANGED` — результат [UpdateResult](../../data/update-result/index.md) метода `DataManager::update`. Если изменились только связи `OneToMany` или `ManyToMany`, метод не вызывает `update` и возвращает пустой успешный `UpdateResult`,
+- `State::CHANGED` — результат [UpdateResult](../../data/update-result/index.md) метода `DataManager::update`. Если изменились только связи `OneToMany` или [`ManyToMany`](../../fields/relations/many-to-many/index.md), метод не вызывает `update` и возвращает пустой успешный `UpdateResult`,
 - `State::ACTUAL` — пустой успешный `UpdateResult`, запись не меняется,
 - `State::DELETED` — пустой успешный [Result](../../data/result/index.md).
 

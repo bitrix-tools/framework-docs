@@ -27,7 +27,7 @@ public function createFromRequest(HttpRequest $request): GridRequest
 
 ## Возвращаемое значение
 
-Метод возвращает новый объект `Bitrix\Main\Grid\UI\GridRequest`. Вызов равносилен коду `new GridRequest($request)`.
+Метод возвращает новый объект [Grid\UI\GridRequest](../../grid-request/index.md). Вызов равносилен коду `new GridRequest($request)`.
 
 ## Особенности
 

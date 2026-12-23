@@ -119,12 +119,18 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [ServiceLocator](di/service-locator/index.md) | `Bitrix\Main\DI` | Регистрирует сервисы и создает их объекты с подстановкой зависимостей |
 | [Logger](diag/logger/index.md) | `Bitrix\Main\Diag` | Служит базовым классом логгеров PSR-3: уровень, форматирование и запись сообщений |
 | [LoggerFactory](diag/logger-factory/index.md) | `Bitrix\Main\Diag` | Создает логгер по идентификатору из настроек `.settings.php` или логгер по умолчанию |
+| [LoggerRegistry](diag/logger-registry/index.md) | `Bitrix\Main\Diag` | Хранит признак включения журнала по его идентификатору |
 | [FileLogger](diag/file-logger/index.md) | `Bitrix\Main\Diag` | Пишет сообщения логгера в файл и ограничивает его размер |
 | [LogFormatter](diag/log-formatter/index.md) | `Bitrix\Main\Diag` | Подставляет значения из контекста в метки сообщения логгера и превращает дату, исключение и стек вызовов в текст |
+| [LogFormatterInterface](diag/log-formatter-interface/index.md) | `Bitrix\Main\Diag` | Описывает форматтер, который превращает сообщение логгера и контекст в готовую строку |
 | [EventLogger](diag/event-logger/index.md) | `Bitrix\Main\Diag` | Пишет сообщения логгера в журнал событий |
 | [Debug](diag/debug/index.md) | `Bitrix\Main\Diag` | Выводит отладочные данные, пишет их в файл и замеряет время выполнения кода |
 | [ExceptionHandler](diag/exception-handler/index.md) | `Bitrix\Main\Diag` | Обрабатывает ошибки и исключения приложения, пишет их в журнал и выводит сообщение |
+| [ExceptionHandlerLog](diag/exception-handler-log/index.md) | `Bitrix\Main\Diag` | Описывает журнал обработчика исключений: типы записей, уровни PSR-3 и методы записи |
+| [IExceptionHandlerOutput](diag/i-exception-handler-output/index.md) | `Bitrix\Main\Diag` | Описывает объект, который показывает сообщение о необработанном исключении |
+| [SqlTracker](diag/sql-tracker/index.md) | `Bitrix\Main\Diag` | Собирает сведения о SQL-запросах соединения: число, время, текст и стек вызовов |
 | [SqlTrackerQuery](diag/sql-tracker-query/index.md) | `Bitrix\Main\Diag` | Хранит сведения об одном SQL-запросе, который записал трассировщик |
+| [StopWatch](diag/stop-watch/index.md) | `Bitrix\Main\Diag` | Измеряет время участка кода и накапливает его в секундах |
 | [Base](engine/action-filter/base/index.md) | `Bitrix\Main\Engine\ActionFilter` | Задает общие методы фильтров, которые выполняются до и после действия контроллера |
 | [Csrf](engine/action-filter/csrf/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет CSRF-токен перед AJAX-действием контроллера |
 | [HttpMethod](engine/action-filter/http-method/index.md) | `Bitrix\Main\Engine\ActionFilter` | Проверяет HTTP-метод запроса перед действием контроллера |
@@ -186,11 +192,15 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Context](grid/context/index.md) | `Bitrix\Main\Grid` | Проверяет, отправил ли текущий запрос грид `main.ui.grid`, и определяет запрошенное действие |
 | [GridRequest](grid/grid-request/index.md) | `Bitrix\Main\Grid` | Описывает запрос к гриду — идентификатор грида и идентификаторы вызванных действий |
 | [GridResponse](grid/grid-response/index.md) | `Bitrix\Main\Grid` | Описывает ответ грида после обработки действия |
+| [Declension](grid/declension/index.md) | `Bitrix\Main\Grid` | Выбирает форму слова для числа по правилам русского языка: форму для одного предмета, для двух и для пяти |
 | [Action](grid/action/action/index.md) | `Bitrix\Main\Grid\Action` | Описывает действие самого грида и обработку запроса к нему |
 | [Columns](grid/column/columns/index.md) | `Bitrix\Main\Grid\Column` | Хранит колонки грида и собирает список полей для выборки ORM |
 | [DataProvider](grid/column/data-provider/index.md) | `Bitrix\Main\Grid\Column` | Служит базовым классом провайдера колонок, который описывает колонки грида |
 | [Column](grid/column/column/index.md) | `Bitrix\Main\Grid\Column` | Описывает колонку грида: идентификатор, тип, название, сортировку и редактирование |
 | [Config](grid/column/editable/config/index.md) | `Bitrix\Main\Grid\Column\Editable` | Описывает поле редактирования колонки грида |
+| [Hint](grid/column/ui/hint/index.md) | `Bitrix\Main\Grid\Column\UI` | Хранит подсказку рядом с названием колонки — текст, вывод текста как HTML и интерактивный режим |
+| [Icon](grid/column/ui/icon/index.md) | `Bitrix\Main\Grid\Column\UI` | Хранит иконку перед названием колонки — адрес картинки и подпись для атрибутов title и alt |
+| [Layout](grid/column/ui/layout/index.md) | `Bitrix\Main\Grid\Column\UI` | Собирает атрибуты ячейки заголовка и контейнера колонки, хранит признаки счетчика с левым выравниванием и сортировки |
 | [ComponentParams](grid/component/component-params/index.md) | `Bitrix\Main\Grid\Component` | Собирает из объекта грида параметры для компонента `main.ui.grid` |
 | [Panel](grid/panel/panel/index.md) | `Bitrix\Main\Grid\Panel` | Собирает действия панели от провайдеров, готовит элементы управления и обрабатывает запрос к действию |
 | [Action](grid/panel/action/action/index.md) | `Bitrix\Main\Grid\Panel\Action` | Описывает действие панели грида для выбранных строк |
@@ -213,9 +223,12 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [ExcelExporter](grid/export/excel-exporter/index.md) | `Bitrix\Main\Grid\Export` | Выгружает грид в файл Excel |
 | [Base](grid/uf/base/index.md) | `Bitrix\Main\Grid\Uf` | Добавляет в грид колонки пользовательских полей |
 | [User](grid/uf/user/index.md) | `Bitrix\Main\Grid\Uf` | Добавляет в грид пользователей колонки пользовательских полей |
+| [GridRequest](grid/ui/grid-request/index.md) | `Bitrix\Main\Grid\UI` | Реализует запрос к гриду для компонента `main.ui.grid`: читает из HTTP-запроса идентификаторы грида, действий панели и строк, флажок «для всех» |
+| [GridResponse](grid/ui/grid-response/index.md) | `Bitrix\Main\Grid\UI` | Хранит сообщения и данные ответа грида для компонента `main.ui.grid` и отправляет их клиенту в JSON |
 | [GridRequestFactory](grid/ui/request/grid-request-factory/index.md) | `Bitrix\Main\Grid\UI\Request` | Создает объект запроса к гриду из HTTP-запроса |
 | [GridResponseFactory](grid/ui/response/grid-response-factory/index.md) | `Bitrix\Main\Grid\UI\Response` | Создает ответ грида из результата действия |
 | [Options](grid/options/index.md) | `Bitrix\Main\Grid` | Читает и сохраняет пользовательские настройки грида — колонки, сортировку и размер страницы |
+| [Attributes](html/attributes/index.md) | `Bitrix\Main\Html` | Собирает атрибуты HTML-элемента и выводит их строкой с экранированием имен и значений |
 | [FileSystemEntry](io/file-system-entry/index.md) | `Bitrix\Main\IO` | Задает общие методы файла и каталога: путь, имя, время изменения, права, удаление и переименование |
 | [FileEntry](io/file-entry/index.md) | `Bitrix\Main\IO` | Задает методы файла: расширение, чтение, запись, размер и права |
 | [DirectoryEntry](io/directory-entry/index.md) | `Bitrix\Main\IO` | Задает методы каталога: создание, содержимое и подкаталоги |
@@ -225,6 +238,7 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Loc](localization/loc/index.md) | `Bitrix\Main\Localization` | Загружает фразы языковых файлов и возвращает фразы по коду |
 | [LocalizableMessageInterface](localization/localizable-message-interface/index.md) | `Bitrix\Main\Localization` | Описывает сообщение, которое возвращает текст на заданном языке |
 | [LocalizableMessage](localization/localizable-message/index.md) | `Bitrix\Main\Localization` | Хранит код фразы и переводит ее на нужный язык при выводе |
+| [LocalizableMessagePlural](localization/localizable-message-plural/index.md) | `Bitrix\Main\Localization` | Откладывает перевод фразы с формой множественного числа и выбирает форму по числу |
 | [LanguageTable](localization/language-table/index.md) | `Bitrix\Main\Localization` | Читает языки интерфейса через ORM |
 | [CultureTable](localization/culture-table/index.md) | `Bitrix\Main\Localization` | Читает и меняет региональные настройки — форматы дат, чисел и имени |
 | [Address](mail/address/index.md) | `Bitrix\Main\Mail` | Разбирает адрес почты вида `Имя <email>` или `email`, проверяет его и собирает значение для заголовка письма |
@@ -268,14 +282,24 @@ description: Классы главного модуля Bitrix Framework, сгр
 | [Event](orm/event/index.md) | `Bitrix\Main\ORM` | Передает обработчикам событие ORM и собирает ошибки и изменения полей |
 | [EventResult](orm/event-result/index.md) | `Bitrix\Main\ORM` | Передает из обработчика события ORM ошибки и изменения полей |
 | [EventManager](orm/event-manager/index.md) | `Bitrix\Main\ORM` | Подписывает обработчики на события ORM-класса |
+| [Field](orm/fields/field/index.md) | `Bitrix\Main\ORM\Fields` | Базовый класс полей ORM: имя, сущность, заголовок, параметры, валидаторы, модификаторы выборки и сохранения |
 | [ArrayField](orm/fields/array-field/index.md) | `Bitrix\Main\ORM\Fields` | Описывает поле ORM, которое хранит массив в формате JSON или PHP |
 | [DatetimeField](orm/fields/datetime-field/index.md) | `Bitrix\Main\ORM\Fields` | Описывает поле с датой и временем и настраивает часовой пояс |
 | [EnumField](orm/fields/enum-field/index.md) | `Bitrix\Main\ORM\Fields` | Описывает поле ORM со значением из заданного списка |
 | [FieldError](orm/fields/field-error/index.md) | `Bitrix\Main\ORM\Fields` | Описывает ошибку проверки значения поля ORM |
+| [IReadable](orm/fields/i-readable/index.md) | `Bitrix\Main\ORM\Fields` | Задает операции поля ORM над значением: приведение к типу, чтение из базы данных и запись в SQL-фрагмент |
+| [ITypeHintable](orm/fields/i-type-hintable/index.md) | `Bitrix\Main\ORM\Fields` | Задает контракт поля, которое сообщает типы значений геттера и сеттера для аннотаций ORM |
 | [ScalarField](orm/fields/scalar-field/index.md) | `Bitrix\Main\ORM\Fields` | Задает общие настройки скалярного поля ORM: первичный ключ, автоинкремент, обязательность, имя колонки |
+| [ObjectField](orm/fields/object-field/index.md) | `Bitrix\Main\ORM\Fields` | Хранит в колонке PHP-объект и превращает его в строку при сохранении и обратно при выборке |
+| [CryptoField](orm/fields/crypto-field/index.md) | `Bitrix\Main\ORM\Fields` | Шифрует значение поля перед записью и расшифровывает его при выборке |
+| [SecretField](orm/fields/secret-field/index.md) | `Bitrix\Main\ORM\Fields` | Хранит случайный секрет, кодирует его в base64 и шифрует, если шифрование включено |
 | [ExpressionField](orm/fields/expression-field/index.md) | `Bitrix\Main\ORM\Fields` | Описывает поле, значение которого вычисляет SQL-выражение над другими полями |
+| [Relation](orm/fields/relations/relation/index.md) | `Bitrix\Main\ORM\Fields\Relations` | Задает тип соединения таблиц и правила каскадного сохранения и удаления для полей связи |
 | [Reference](orm/fields/relations/reference/index.md) | `Bitrix\Main\ORM\Fields\Relations` | Описывает связь с записью другой ORM-сущности |
 | [OneToMany](orm/fields/relations/one-to-many/index.md) | `Bitrix\Main\ORM\Fields\Relations` | Описывает связь ORM «один ко многим» |
+| [ManyToMany](orm/fields/relations/many-to-many/index.md) | `Bitrix\Main\ORM\Fields\Relations` | Описывает связь «многие ко многим» через сущность-посредник и таблицу связи |
+| [IValidator](orm/fields/validators/i-validator/index.md) | `Bitrix\Main\ORM\Fields\Validators` | Контракт валидатора поля ORM: единственный метод проверяет значение перед записью |
+| [Validator](orm/fields/validators/validator/index.md) | `Bitrix\Main\ORM\Fields\Validators` | Базовый класс валидаторов ORM: хранит текст ошибки и подставляет в него значение, имя и заголовок поля |
 | [LengthValidator](orm/fields/validators/length-validator/index.md) | `Bitrix\Main\ORM\Fields\Validators` | Проверяет длину значения поля |
 | [Collection](orm/objectify/collection/index.md) | `Bitrix\Main\ORM\Objectify` | Хранит набор объектов ORM, загружает и сохраняет их вместе |
 | [EntityObject](orm/objectify/entity-object/index.md) | `Bitrix\Main\ORM\Objectify` | Представляет запись ORM объектом: читает и меняет поля, сохраняет и удаляет запись |

@@ -30,7 +30,7 @@ public function createById(
 | --- | --- | --- |
 | id\* | `string` | Задает идентификатор логгера — ключ в секции `loggers` |
 | params | `array` | Задает аргументы для функции из ключа `constructor`. Метод отбрасывает ключи массива и передает значения по порядку. С ключами `className` и `constructorParams` метод не использует аргумент. По умолчанию — `[]` |
-| isCheckEnabledFromRegistry | `bool` | Задает, проверять ли, что логгер включен в реестре `LoggerRegistry`. При `false` метод создает логгер без проверки. По умолчанию — `true` |
+| isCheckEnabledFromRegistry | `bool` | Задает, проверять ли, что логгер включен в реестре [LoggerRegistry](../logger-registry/index.md). При `false` метод создает логгер без проверки. По умолчанию — `true` |
 | returnDefaultLoggerIfNotExists | `bool` | Задает, возвращать ли логгер [createDefault](create-default.md), если логгер включен, но в настройках его нет. По умолчанию — `true` |
 
 ## Возвращаемое значение

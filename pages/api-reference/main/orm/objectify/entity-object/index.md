@@ -13,7 +13,7 @@ description: Абстрактный класс Bitrix\Main\ORM\Objectify\EntityO
 
 ## Когда использовать
 
-Класс `EntityObject` — родитель объектов ORM. Объект представляет одну запись таблицы [DataManager](../../data/data-manager/index.md) или новую запись до сохранения. Объект читает и меняет значения полей, сохраняет запись методом [save](save.md), удаляет методом [delete](delete.md) и управляет связями `OneToMany` и `ManyToMany`.
+Класс `EntityObject` — родитель объектов ORM. Объект представляет одну запись таблицы [DataManager](../../data/data-manager/index.md) или новую запись до сохранения. Объект читает и меняет значения полей, сохраняет запись методом [save](save.md), удаляет методом [delete](delete.md) и управляет связями `OneToMany` и [`ManyToMany`](../../fields/relations/many-to-many/index.md).
 
 Объект подходит, когда запись нужно прочитать, изменить и сохранить целиком. Массивы из `fetch` и статические методы `DataManager::add` и `update` решают те же задачи без объекта.
 

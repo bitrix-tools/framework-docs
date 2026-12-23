@@ -29,7 +29,7 @@ public function getField($name)
 
 ## Возвращаемое значение
 
-Метод возвращает объект поля — наследник `Bitrix\Main\ORM\Fields\Field`.
+Метод возвращает объект поля — наследник [`Bitrix\Main\ORM\Fields\Field`](../fields/field/index.md).
 
 ## Исключения
 

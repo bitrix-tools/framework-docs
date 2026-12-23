@@ -9,7 +9,7 @@ description: Метод SqlTrackerQuery::addTime прибавляет время
 
 {% endnote %}
 
-Метод `SqlTrackerQuery::addTime` прибавляет время к времени запроса и к общему времени трассировщика `SqlTracker`. Метод [refinishQuery](refinish-query.md) вызывает его, чтобы учесть время чтения строк, а классический API — чтобы учесть время чтения строк результата `CDBResult`.
+Метод `SqlTrackerQuery::addTime` прибавляет время к времени запроса и к общему времени трассировщика [`SqlTracker`](../sql-tracker/index.md). Метод [refinishQuery](refinish-query.md) вызывает его, чтобы учесть время чтения строк, а классический API — чтобы учесть время чтения строк результата `CDBResult`.
 
 Сигнатура метода в классе `Bitrix\Main\Diag\SqlTrackerQuery`:
 

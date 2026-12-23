@@ -19,7 +19,7 @@ public function createExceptionHandlerOutput()
 
 ## Возвращаемое значение
 
-Метод возвращает объект с интерфейсом `Bitrix\Main\Diag\IExceptionHandlerOutput`. Класс зависит от приложения.
+Метод возвращает объект с интерфейсом [`Bitrix\Main\Diag\IExceptionHandlerOutput`](../diag/i-exception-handler-output/index.md). Класс зависит от приложения.
 
 | Приложение | Класс | Вывод |
 | --- | --- | --- |

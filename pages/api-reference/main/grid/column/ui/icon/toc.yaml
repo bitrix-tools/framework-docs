@@ -1,0 +1,15 @@
+title: Grid\Column\UI\Icon
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать иконку
+    href: construct.md
+  - name: Задать адрес картинки
+    href: set-url.md
+  - name: Получить адрес картинки
+    href: get-url.md
+  - name: Задать подпись иконки
+    href: set-title.md
+  - name: Получить подпись иконки
+    href: get-title.md

@@ -11,7 +11,7 @@ description: Метод Connection::stopTracker выключает сбор св
 
 {% endnote %}
 
-Метод `Connection::stopTracker` выключает сбор сведений о запросах, который включил [startTracker](start-tracker.md). Объект `SqlTracker` и собранные сведения остаются, их возвращает [getTracker](get-tracker.md).
+Метод `Connection::stopTracker` выключает сбор сведений о запросах, который включил [startTracker](start-tracker.md). Объект [SqlTracker](../../diag/sql-tracker/index.md) и собранные сведения остаются, их возвращает [getTracker](get-tracker.md).
 
 Сигнатура метода в классе `Bitrix\Main\DB\Connection`:
 

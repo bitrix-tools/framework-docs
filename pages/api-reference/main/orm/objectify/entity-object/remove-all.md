@@ -9,7 +9,7 @@ description: Метод EntityObject::removeAll загружает коллек�
 
 {% endnote %}
 
-Метод `EntityObject::removeAll` удаляет из коллекции связи `OneToMany` или `ManyToMany` все объекты. Если коллекция не загружена, метод сначала загружает из базы данных первичные ключи связанных записей. Метод [save](save.md) записывает изменение. Это универсальная форма именованных методов вида `removeAllUnits`.
+Метод `EntityObject::removeAll` удаляет из коллекции связи `OneToMany` или [`ManyToMany`](../../fields/relations/many-to-many/index.md) все объекты. Если коллекция не загружена, метод сначала загружает из базы данных первичные ключи связанных записей. Метод [save](save.md) записывает изменение. Это универсальная форма именованных методов вида `removeAllUnits`.
 
 Сигнатура метода в классе `Bitrix\Main\ORM\Objectify\EntityObject`:
 

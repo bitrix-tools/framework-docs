@@ -9,7 +9,7 @@ description: Метод SqlTrackerQuery::finishQuery рассчитывает в
 
 {% endnote %}
 
-Метод `SqlTrackerQuery::finishQuery` завершает замер, который начал метод [startQuery](start-query.md). Метод рассчитывает время запроса, сохраняет стек вызовов и прибавляет время к общему времени трассировщика `SqlTracker`.
+Метод `SqlTrackerQuery::finishQuery` завершает замер, который начал метод [startQuery](start-query.md). Метод рассчитывает время запроса, сохраняет стек вызовов и прибавляет время к общему времени трассировщика [`SqlTracker`](../sql-tracker/index.md).
 
 Сигнатура метода в классе `Bitrix\Main\Diag\SqlTrackerQuery`:
 

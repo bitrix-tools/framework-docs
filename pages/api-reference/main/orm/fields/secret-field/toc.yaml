@@ -1,0 +1,13 @@
+title: SecretField
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Задать длину секрета
+    href: configure-secret-length.md
+  - name: Кодировать значение в base64
+    href: encode.md
+  - name: Раскодировать значение из base64
+    href: decode.md
+  - name: Получить случайные байты
+    href: get-random-bytes.md

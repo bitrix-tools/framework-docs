@@ -11,7 +11,7 @@ description: Метод Connection::setTracker задает объект SqlTrac
 
 {% endnote %}
 
-Метод `Connection::setTracker` задает объект `Bitrix\Main\Diag\SqlTracker` для сведений о запросах. Так несколько соединений собирают сведения в один объект. Метод не включает сбор. Чтобы включить сбор, вызовите [startTracker](start-tracker.md).
+Метод `Connection::setTracker` задает объект [`Bitrix\Main\Diag\SqlTracker`](../../diag/sql-tracker/index.md) для сведений о запросах. Так несколько соединений собирают сведения в один объект. Метод не включает сбор. Чтобы включить сбор, вызовите [startTracker](start-tracker.md).
 
 Сигнатура метода в классе `Bitrix\Main\DB\Connection`:
 

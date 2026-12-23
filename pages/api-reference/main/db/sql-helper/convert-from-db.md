@@ -26,7 +26,7 @@ public function convertFromDb($value, ORM\Fields\IReadable $field)
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | value\* | `mixed` | Задает значение из базы данных |
-| field\* | `Bitrix\Main\ORM\Fields\IReadable` | Задает поле ORM |
+| field\* | [`Bitrix\Main\ORM\Fields\IReadable`](../../orm/fields/i-readable/index.md) | Задает поле ORM |
 
 Тип `value` в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.
 

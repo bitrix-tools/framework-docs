@@ -26,7 +26,7 @@ final public function delete()
 | Исключение | Когда возникает |
 | --- | --- |
 | `Bitrix\Main\ArgumentException` | У объекта нет первичного ключа, например объект новый и не сохранен |
-| `Bitrix\Main\SystemException` | У объекта нет первичного ключа, а у ORM-класса есть связь `ManyToMany` или связь `OneToMany` с правилом `FOLLOW` или `SET_NULL` — метод загружает такие связи |
+| `Bitrix\Main\SystemException` | У объекта нет первичного ключа, а у ORM-класса есть связь [`ManyToMany`](../../fields/relations/many-to-many/index.md) или связь `OneToMany` с правилом `FOLLOW` или `SET_NULL` — метод загружает такие связи |
 | `Bitrix\Main\DB\SqlQueryException` | База данных отклонила запрос, например запись связана внешним ключом |
 
 ## Особенности

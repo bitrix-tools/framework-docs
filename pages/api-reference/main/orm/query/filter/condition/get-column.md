@@ -22,7 +22,7 @@ public function getColumn()
 Метод возвращает одно из значений:
 
 - строку — имя поля или цепочку через точку, например `GROUP.NAME`,
-- объект поля `Bitrix\Main\ORM\Fields\Field`, например поле [ExpressionField](../../../fields/expression-field/index.md) со случайным именем `TMP_…`, которое записывает метод [ConditionTree::whereExpr](../condition-tree/where-expr.md),
+- объект поля [`Bitrix\Main\ORM\Fields\Field`](../../../fields/field/index.md), например поле [ExpressionField](../../../fields/expression-field/index.md) со случайным именем `TMP_…`, которое записывает метод [ConditionTree::whereExpr](../condition-tree/where-expr.md),
 - `null`, если у условия нет поля, например в условии `EXISTS` из метода [ConditionTree::whereExists](../condition-tree/where-exists.md).
 
 ## Особенности

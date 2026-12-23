@@ -23,7 +23,7 @@ public function setHandlerOutput(IExceptionHandlerOutput $handlerOutput)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| handlerOutput\* | `Bitrix\Main\Diag\IExceptionHandlerOutput` | Задает объект вывода. Интерфейс требует один метод — `renderExceptionMessage($exception, $debug = false)` |
+| handlerOutput\* | [`Bitrix\Main\Diag\IExceptionHandlerOutput`](../i-exception-handler-output/index.md) | Задает объект вывода. Интерфейс требует один метод — `renderExceptionMessage($exception, $debug = false)` |
 
 ## Возвращаемое значение
 

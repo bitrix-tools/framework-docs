@@ -26,7 +26,7 @@ public function handleException($exception, $logType = ExceptionHandlerLog::UNCA
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | exception\* | `\Throwable` | Передает исключение или ошибку `\Error` |
-| logType | `int` | Задает тип записи в журнале — константу `ExceptionHandlerLog`. По умолчанию — `ExceptionHandlerLog::UNCAUGHT_EXCEPTION`. Список типов — в разделе [Типы записей журнала](index.md#log-types) |
+| logType | `int` | Задает тип записи в журнале — константу [ExceptionHandlerLog](../exception-handler-log/index.md). По умолчанию — `ExceptionHandlerLog::UNCAUGHT_EXCEPTION`. Список типов — в разделе [Типы записей журнала](index.md#log-types) |
 
 Типы в таблице описывают назначение аргументов. Сигнатура PHP не объявляет их.
 

@@ -38,7 +38,7 @@ public function createDefault(bool $showArgs = false): ?LoggerInterface
 
 - Метод создает `FileLogger` с максимальным размером `0`, поэтому логгер по умолчанию не ограничивает размер файла.
 - Логгер `main.Default` с ключом `constructor` получает два аргумента — имя файла из `LOG_FILENAME` и значение `showArgs`.
-- Метод не проверяет, включен ли логгер `main.Default` в реестре `LoggerRegistry`.
+- Метод не проверяет, включен ли логгер `main.Default` в реестре [LoggerRegistry](../logger-registry/index.md).
 
 ## Примеры
 

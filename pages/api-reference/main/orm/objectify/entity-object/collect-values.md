@@ -37,7 +37,7 @@ final public function collectValues($valuesType = Values::ALL, $fieldsMask = Fie
 
 Метод возвращает массив. Ключи — имена полей, как они заданы в `getMap` класса таблицы. В массив попадают только поля, у которых в объекте есть значение. Незагруженных полей в массиве нет.
 
-Значение ссылки `Reference` — связанный объект, значение связи `OneToMany` или `ManyToMany` — коллекция [Collection](../collection/index.md). Если `recursive` равен `true`, метод возвращает вместо них массивы.
+Значение ссылки `Reference` — связанный объект, значение связи `OneToMany` или [`ManyToMany`](../../fields/relations/many-to-many/index.md) — коллекция [Collection](../collection/index.md). Если `recursive` равен `true`, метод возвращает вместо них массивы.
 
 ## Особенности
 

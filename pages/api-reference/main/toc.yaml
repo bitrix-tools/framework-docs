@@ -601,6 +601,11 @@ items:
         include:
           path: diag/logger-factory/toc.yaml
           mode: link
+      - name: LoggerRegistry
+        href: diag/logger-registry/index.md
+        include:
+          path: diag/logger-registry/toc.yaml
+          mode: link
       - name: FileLogger
         href: diag/file-logger/index.md
         include:
@@ -610,6 +615,11 @@ items:
         href: diag/log-formatter/index.md
         include:
           path: diag/log-formatter/toc.yaml
+          mode: link
+      - name: LogFormatterInterface
+        href: diag/log-formatter-interface/index.md
+        include:
+          path: diag/log-formatter-interface/toc.yaml
           mode: link
       - name: EventLogger
         href: diag/event-logger/index.md
@@ -626,10 +636,30 @@ items:
         include:
           path: diag/exception-handler/toc.yaml
           mode: link
+      - name: ExceptionHandlerLog
+        href: diag/exception-handler-log/index.md
+        include:
+          path: diag/exception-handler-log/toc.yaml
+          mode: link
+      - name: IExceptionHandlerOutput
+        href: diag/i-exception-handler-output/index.md
+        include:
+          path: diag/i-exception-handler-output/toc.yaml
+          mode: link
+      - name: SqlTracker
+        href: diag/sql-tracker/index.md
+        include:
+          path: diag/sql-tracker/toc.yaml
+          mode: link
       - name: SqlTrackerQuery
         href: diag/sql-tracker-query/index.md
         include:
           path: diag/sql-tracker-query/toc.yaml
+          mode: link
+      - name: StopWatch
+        href: diag/stop-watch/index.md
+        include:
+          path: diag/stop-watch/toc.yaml
           mode: link
   - name: Engine
     items:
@@ -933,6 +963,11 @@ items:
         include:
           path: grid/grid-response/toc.yaml
           mode: link
+      - name: Declension
+        href: grid/declension/index.md
+        include:
+          path: grid/declension/toc.yaml
+          mode: link
       - name: Action
         items:
           - name: Action
@@ -963,6 +998,23 @@ items:
                 href: grid/column/editable/config/index.md
                 include:
                   path: grid/column/editable/config/toc.yaml
+                  mode: link
+          - name: UI
+            items:
+              - name: Hint
+                href: grid/column/ui/hint/index.md
+                include:
+                  path: grid/column/ui/hint/toc.yaml
+                  mode: link
+              - name: Icon
+                href: grid/column/ui/icon/index.md
+                include:
+                  path: grid/column/ui/icon/toc.yaml
+                  mode: link
+              - name: Layout
+                href: grid/column/ui/layout/index.md
+                include:
+                  path: grid/column/ui/layout/toc.yaml
                   mode: link
       - name: Component
         items:
@@ -1086,6 +1138,16 @@ items:
               mode: link
       - name: UI
         items:
+          - name: GridRequest
+            href: grid/ui/grid-request/index.md
+            include:
+              path: grid/ui/grid-request/toc.yaml
+              mode: link
+          - name: GridResponse
+            href: grid/ui/grid-response/index.md
+            include:
+              path: grid/ui/grid-response/toc.yaml
+              mode: link
           - name: Request
             items:
               - name: GridRequestFactory
@@ -1104,6 +1166,13 @@ items:
         href: grid/options/index.md
         include:
           path: grid/options/toc.yaml
+          mode: link
+  - name: Html
+    items:
+      - name: Attributes
+        href: html/attributes/index.md
+        include:
+          path: html/attributes/toc.yaml
           mode: link
   - name: IO
     items:
@@ -1153,6 +1222,11 @@ items:
         href: localization/localizable-message/index.md
         include:
           path: localization/localizable-message/toc.yaml
+          mode: link
+      - name: LocalizableMessagePlural
+        href: localization/localizable-message-plural/index.md
+        include:
+          path: localization/localizable-message-plural/toc.yaml
           mode: link
       - name: LanguageTable
         href: localization/language-table/index.md
@@ -1403,6 +1477,11 @@ items:
           mode: link
       - name: Fields
         items:
+          - name: Field
+            href: orm/fields/field/index.md
+            include:
+              path: orm/fields/field/toc.yaml
+              mode: link
           - name: ArrayField
             href: orm/fields/array-field/index.md
             include:
@@ -1423,10 +1502,35 @@ items:
             include:
               path: orm/fields/field-error/toc.yaml
               mode: link
+          - name: IReadable
+            href: orm/fields/i-readable/index.md
+            include:
+              path: orm/fields/i-readable/toc.yaml
+              mode: link
+          - name: ITypeHintable
+            href: orm/fields/i-type-hintable/index.md
+            include:
+              path: orm/fields/i-type-hintable/toc.yaml
+              mode: link
           - name: ScalarField
             href: orm/fields/scalar-field/index.md
             include:
               path: orm/fields/scalar-field/toc.yaml
+              mode: link
+          - name: ObjectField
+            href: orm/fields/object-field/index.md
+            include:
+              path: orm/fields/object-field/toc.yaml
+              mode: link
+          - name: CryptoField
+            href: orm/fields/crypto-field/index.md
+            include:
+              path: orm/fields/crypto-field/toc.yaml
+              mode: link
+          - name: SecretField
+            href: orm/fields/secret-field/index.md
+            include:
+              path: orm/fields/secret-field/toc.yaml
               mode: link
           - name: ExpressionField
             href: orm/fields/expression-field/index.md
@@ -1435,6 +1539,11 @@ items:
               mode: link
           - name: Relations
             items:
+              - name: Relation
+                href: orm/fields/relations/relation/index.md
+                include:
+                  path: orm/fields/relations/relation/toc.yaml
+                  mode: link
               - name: Reference
                 href: orm/fields/relations/reference/index.md
                 include:
@@ -1445,8 +1554,23 @@ items:
                 include:
                   path: orm/fields/relations/one-to-many/toc.yaml
                   mode: link
+              - name: ManyToMany
+                href: orm/fields/relations/many-to-many/index.md
+                include:
+                  path: orm/fields/relations/many-to-many/toc.yaml
+                  mode: link
           - name: Validators
             items:
+              - name: IValidator
+                href: orm/fields/validators/i-validator/index.md
+                include:
+                  path: orm/fields/validators/i-validator/toc.yaml
+                  mode: link
+              - name: Validator
+                href: orm/fields/validators/validator/index.md
+                include:
+                  path: orm/fields/validators/validator/toc.yaml
+                  mode: link
               - name: LengthValidator
                 href: orm/fields/validators/length-validator/index.md
                 include:

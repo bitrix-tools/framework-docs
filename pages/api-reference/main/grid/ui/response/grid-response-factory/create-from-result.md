@@ -27,7 +27,7 @@ public function createFromResult(Result $result): GridResponse
 
 ## Возвращаемое значение
 
-Метод возвращает новый объект `Bitrix\Main\Grid\UI\GridResponse`:
+Метод возвращает новый объект [Grid\UI\GridResponse](../../grid-response/index.md):
 
 - каждый текст ошибки из [getErrorMessages](../../../../result/get-error-messages.md) становится сообщением с типом `MessageType::ERROR`,
 - данные из [getData](../../../../result/get-data.md) становятся данными ответа, если массив непустой.

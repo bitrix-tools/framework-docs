@@ -23,7 +23,7 @@ public function addField($fieldInfo, $fieldName = null)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| fieldInfo\* | `array` или `Bitrix\Main\ORM\Fields\Field` | Задает поле объектом или описанием массивом |
+| fieldInfo\* | `array` или [`Bitrix\Main\ORM\Fields\Field`](../fields/field/index.md) | Задает поле объектом или описанием массивом |
 | fieldName | `string` или `null` | Задает имя поля. Для объекта поля можно не передавать. По умолчанию — `null` |
 
 Тип в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.

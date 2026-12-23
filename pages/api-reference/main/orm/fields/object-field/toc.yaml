@@ -1,0 +1,23 @@
+title: ObjectField
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить классы объектов
+    href: get-object-classes.md
+  - name: Добавить класс объекта
+    href: configure-object-class.md
+  - name: Задать функцию кодирования
+    href: configure-serialize-callback.md
+  - name: Задать функцию декодирования
+    href: configure-unserialize-callback.md
+  - name: Превратить объект в строку
+    href: encode.md
+  - name: Восстановить объект из строки
+    href: decode.md
+  - name: Проверить тип значения
+    href: cast.md
+  - name: Преобразовать значение из базы
+    href: convert-value-from-db.md
+  - name: Преобразовать значение для SQL
+    href: convert-value-to-db.md

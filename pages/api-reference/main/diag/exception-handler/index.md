@@ -134,13 +134,13 @@ CAUGHT_EXCEPTION: Rate is invalid
 | Объект | Класс | Что делает |
 | --- | --- | --- |
 | Журнал ошибок | Наследник `Bitrix\Main\Diag\ExceptionHandlerLog` | Метод `write($exception, $logType)` записывает исключение. Ядро по умолчанию создает `Bitrix\Main\Diag\FileExceptionHandlerLog`, который пишет в файл через [FileLogger](../file-logger/index.md) |
-| Вывод сообщения | Класс с интерфейсом `Bitrix\Main\Diag\IExceptionHandlerOutput` | Метод `renderExceptionMessage($exception, $debug)` показывает сообщение. Класс `Bitrix\Main\Diag\ExceptionHandlerOutput` в режиме отладки выводит текст исключения и стек вызовов, иначе — короткое сообщение «При выполнении скрипта возникла ошибка» со ссылкой на настройки `.settings.php` |
+| Вывод сообщения | Класс с интерфейсом [`Bitrix\Main\Diag\IExceptionHandlerOutput`](../i-exception-handler-output/index.md) | Метод `renderExceptionMessage($exception, $debug)` показывает сообщение. Класс `Bitrix\Main\Diag\ExceptionHandlerOutput` в режиме отладки выводит текст исключения и стек вызовов, иначе — короткое сообщение «При выполнении скрипта возникла ошибка» со ссылкой на настройки `.settings.php` |
 
 Методы [setHandlerLog](set-handler-log.md) и [setHandlerOutput](set-handler-output.md) задают объекты напрямую. Такой объект важнее функций из [initialize](initialize.md). Обработчик вызывает функцию, только если объекта еще нет.
 
 ### Типы записей журнала {#log-types}
 
-Метод `write` получает вторым аргументом тип записи — константу `ExceptionHandlerLog`. Статические методы `ExceptionHandlerLog::logTypeToString` и `ExceptionHandlerLog::logTypeToLevel` возвращают имя типа и уровень PSR-3. Журнал `FileExceptionHandlerLog` выбирает по нему уровень сообщения логгера.
+Метод `write` получает вторым аргументом тип записи — константу [ExceptionHandlerLog](../exception-handler-log/index.md). Статические методы [ExceptionHandlerLog::logTypeToString](../exception-handler-log/log-type-to-string.md) и [ExceptionHandlerLog::logTypeToLevel](../exception-handler-log/log-type-to-level.md) возвращают имя типа и уровень PSR-3. Журнал `FileExceptionHandlerLog` выбирает по нему уровень сообщения логгера.
 
 | Константа | Значение | Уровень | Кто передает |
 | --- | --- | --- | --- |
@@ -157,7 +157,7 @@ CAUGHT_EXCEPTION: Rate is invalid
 
 Ядро создает объект `ExceptionHandler` напрямую, поэтому наследник класса не заменит обработчик приложения. Поведение ядра меняют через журнал ошибок и вывод сообщения.
 
-Свой журнал — наследник `ExceptionHandlerLog`. Наследник реализует два абстрактных метода.
+Свой журнал — наследник [ExceptionHandlerLog](../exception-handler-log/index.md). Наследник реализует два абстрактных метода.
 
 | Метод | Что делает |
 | --- | --- |

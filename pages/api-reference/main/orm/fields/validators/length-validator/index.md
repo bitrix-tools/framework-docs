@@ -29,7 +29,7 @@ description: Класс Bitrix\Main\ORM\Fields\Validators\LengthValidator про
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\ORM\Fields\Validators\Validator`.
+Класс наследует [`Bitrix\Main\ORM\Fields\Validators\Validator`](../validator/index.md).
 
 ### Реализация методов базового класса
 

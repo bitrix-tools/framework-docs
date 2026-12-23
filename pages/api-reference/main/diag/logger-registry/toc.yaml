@@ -1,0 +1,13 @@
+title: LoggerRegistry
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Включить журнал
+    href: enable.md
+  - name: Выключить журнал
+    href: disable.md
+  - name: Проверить журнал
+    href: is-enabled.md
+  - name: Получить включенные журналы
+    href: get-enabled-loggers-ids.md

@@ -23,7 +23,7 @@ public function setHandlerLog(?ExceptionHandlerLog $handlerLog = null)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| handlerLog | `Bitrix\Main\Diag\ExceptionHandlerLog` или `null` | Задает журнал ошибок — объект наследника `ExceptionHandlerLog`. По умолчанию — `null` |
+| handlerLog | `Bitrix\Main\Diag\ExceptionHandlerLog` или `null` | Задает журнал ошибок — объект наследника [ExceptionHandlerLog](../exception-handler-log/index.md). По умолчанию — `null` |
 
 ## Возвращаемое значение
 

@@ -23,7 +23,7 @@ public function setDefinition($definition)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| definition\* | `string`, `Bitrix\Main\ORM\Fields\Field` или `null` | Задает поле — имя поля, цепочку через точку или объект поля |
+| definition\* | `string`, [`Bitrix\Main\ORM\Fields\Field`](../../../fields/field/index.md) или `null` | Задает поле — имя поля, цепочку через точку или объект поля |
 
 Тип в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.
 

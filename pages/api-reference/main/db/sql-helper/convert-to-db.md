@@ -26,7 +26,7 @@ public function convertToDb($value, ?ORM\Fields\IReadable $field = null)
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | value\* | `mixed` | Задает значение |
-| field | `Bitrix\Main\ORM\Fields\IReadable`, `null` | Задает поле ORM, по типу которого метод преобразует значение, например результат [Connection::getTableField](../connection/get-table-field.md). По умолчанию — `null` |
+| field | [`Bitrix\Main\ORM\Fields\IReadable`](../../orm/fields/i-readable/index.md), `null` | Задает поле ORM, по типу которого метод преобразует значение, например результат [Connection::getTableField](../connection/get-table-field.md). По умолчанию — `null` |
 
 Тип `value` в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.
 

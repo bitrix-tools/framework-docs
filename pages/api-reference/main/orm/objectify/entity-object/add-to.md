@@ -9,7 +9,7 @@ description: Метод EntityObject::addTo добавляет объект ORM 
 
 {% endnote %}
 
-Метод `EntityObject::addTo` добавляет объект связанного ORM-класса в коллекцию связи `OneToMany` или `ManyToMany`. Метод [save](save.md) записывает изменение в базу данных. Это универсальная форма именованных методов вида `addToUnits`.
+Метод `EntityObject::addTo` добавляет объект связанного ORM-класса в коллекцию связи `OneToMany` или [`ManyToMany`](../../fields/relations/many-to-many/index.md). Метод [save](save.md) записывает изменение в базу данных. Это универсальная форма именованных методов вида `addToUnits`.
 
 Сигнатура метода в классе `Bitrix\Main\ORM\Objectify\EntityObject`:
 

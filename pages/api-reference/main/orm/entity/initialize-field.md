@@ -24,7 +24,7 @@ public function initializeField($fieldName, $fieldInfo)
 | Параметр | Тип | Описание |
 | --- | --- | --- |
 | fieldName\* | `string` | Задает имя поля. Для объекта поля непустое нечисловое имя заменяет имя объекта |
-| fieldInfo\* | `array` или `Bitrix\Main\ORM\Fields\Field` | Задает поле объектом или описанием массивом |
+| fieldInfo\* | `array` или [`Bitrix\Main\ORM\Fields\Field`](../fields/field/index.md) | Задает поле объектом или описанием массивом |
 
 Тип в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.
 

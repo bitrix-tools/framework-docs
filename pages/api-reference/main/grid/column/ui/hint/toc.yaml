@@ -1,0 +1,19 @@
+title: Grid\Column\UI\Hint
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать подсказку
+    href: construct.md
+  - name: Задать текст подсказки
+    href: set-text.md
+  - name: Получить текст подсказки
+    href: get-text.md
+  - name: Задать вывод текста как HTML
+    href: set-html.md
+  - name: Проверить вывод текста как HTML
+    href: is-html.md
+  - name: Задать интерактивный режим
+    href: set-interactivity.md
+  - name: Проверить интерактивный режим
+    href: is-interactivity.md

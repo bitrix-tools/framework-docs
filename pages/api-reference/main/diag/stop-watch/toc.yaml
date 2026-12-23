@@ -1,0 +1,19 @@
+title: StopWatch
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать секундомер
+    href: construct.md
+  - name: Запустить измерение
+    href: start.md
+  - name: Остановить измерение
+    href: stop.md
+  - name: Сбросить время
+    href: reset.md
+  - name: Получить время круга
+    href: flyback.md
+  - name: Задать накопленное время
+    href: set.md
+  - name: Получить накопленное время
+    href: get.md

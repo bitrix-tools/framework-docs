@@ -9,7 +9,7 @@ description: Метод SqlTrackerQuery::refinishQuery прибавляет к �
 
 {% endnote %}
 
-Метод `SqlTrackerQuery::refinishQuery` завершает отсчет, который начал метод [restartQuery](restart-query.md), и прибавляет прошедшее время к времени запроса и к общему времени трассировщика `SqlTracker`. Метод [Result::fetchRaw](../../db/result/fetch-raw.md) вызывает его после чтения каждой строки результата.
+Метод `SqlTrackerQuery::refinishQuery` завершает отсчет, который начал метод [restartQuery](restart-query.md), и прибавляет прошедшее время к времени запроса и к общему времени трассировщика [`SqlTracker`](../sql-tracker/index.md). Метод [Result::fetchRaw](../../db/result/fetch-raw.md) вызывает его после чтения каждой строки результата.
 
 Сигнатура метода в классе `Bitrix\Main\Diag\SqlTrackerQuery`:
 

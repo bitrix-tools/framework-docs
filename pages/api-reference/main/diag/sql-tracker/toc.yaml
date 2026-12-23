@@ -1,0 +1,39 @@
+title: SqlTracker
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать трекер
+    href: construct.md
+  - name: Очистить собранные запросы
+    href: reset.md
+  - name: Создать объект запроса
+    href: get-new-tracker-query.md
+  - name: Прибавить время запроса
+    href: add-time.md
+  - name: Получить число запросов
+    href: get-counter.md
+  - name: Получить общее время запросов
+    href: get-time.md
+  - name: Получить список запросов
+    href: get-queries.md
+  - name: Получить глубину стека
+    href: get-depth-back-trace.md
+  - name: Задать глубину стека
+    href: set-depth-back-trace.md
+  - name: Задать файл журнала
+    href: start-file-log.md
+  - name: Записать запрос в файл
+    href: write-file-log.md
+  - name: Выключить журнал
+    href: stop-file-log.md
+  - name: Начать обход запросов
+    href: rewind.md
+  - name: Получить текущий запрос
+    href: current.md
+  - name: Получить ключ текущего запроса
+    href: key.md
+  - name: Перейти к следующему запросу
+    href: next.md
+  - name: Проверить текущий запрос
+    href: valid.md

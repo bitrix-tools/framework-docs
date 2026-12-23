@@ -90,9 +90,9 @@ description: Класс Bitrix\Main\Grid\Column\Column описывает кол
 | `getNextSortOrder` | Возвращает направление следующей сортировки: противоположное текущему или результат `getFirstOrder`, если сортировки нет |
 | `setSortIndex`, `getSortIndex` | Задает и возвращает порядковый номер колонки в списке колонок. По умолчанию — `0` |
 | `setShown`, `isShown` | Задает и проверяет, показана ли колонка. Если видимость не задали, `isShown` возвращает результат [isDefault](is-default.md) |
-| `setIcon`, `getIcon` | Задает и возвращает иконку заголовка — объект `Bitrix\Main\Grid\Column\UI\Icon` или `null` |
-| `setHint`, `getHint` | Задает и возвращает подсказку заголовка — объект `Bitrix\Main\Grid\Column\UI\Hint` или `null` |
-| `getLayout` | Возвращает объект `Bitrix\Main\Grid\Column\UI\Layout` с атрибутами разметки заголовка и ячеек. Создает объект при первом вызове |
+| `setIcon`, `getIcon` | Задает и возвращает иконку заголовка — объект [Grid\Column\UI\Icon](../ui/icon/index.md) или `null` |
+| `setHint`, `getHint` | Задает и возвращает подсказку заголовка — объект [Grid\Column\UI\Hint](../ui/hint/index.md) или `null` |
+| `getLayout` | Возвращает объект [Grid\Column\UI\Layout](../ui/layout/index.md) с атрибутами разметки заголовка и ячеек. Создает объект при первом вызове |
 
 ## Примеры
 

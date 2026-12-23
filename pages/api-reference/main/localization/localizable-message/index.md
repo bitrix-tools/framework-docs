@@ -22,7 +22,7 @@ description: Класс Bitrix\Main\Localization\LocalizableMessage хранит
 - конструктор [Error](../../error/index.md) — в параметре `message`,
 - правила валидации из `Bitrix\Main\Validation\Rule` — в параметре `errorMessage`.
 
-Класс реализует интерфейс [LocalizableMessageInterface](../localizable-message-interface/index.md) и встроенный интерфейс PHP `\Serializable`. Соседний класс `Bitrix\Main\Localization\LocalizableMessagePlural` хранит фразу с формой множественного числа.
+Класс реализует интерфейс [LocalizableMessageInterface](../localizable-message-interface/index.md) и встроенный интерфейс PHP `\Serializable`. Соседний класс [LocalizableMessagePlural](../localizable-message-plural/index.md) хранит фразу с формой множественного числа.
 
 Создавайте объект, только когда сообщение понадобится. Если путь к файлу фразы не передали, конструктор определяет его по стеку вызовов, а это лишняя работа.
 

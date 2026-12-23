@@ -34,7 +34,7 @@ public function createExceptionHandlerLog()
 
 ## Возвращаемое значение
 
-Метод возвращает объект наследника `Bitrix\Main\Diag\ExceptionHandlerLog` или `null`.
+Метод возвращает объект наследника [`Bitrix\Main\Diag\ExceptionHandlerLog`](../diag/exception-handler-log/index.md) или `null`.
 
 | Настройки ключа `log` | Результат |
 | --- | --- |

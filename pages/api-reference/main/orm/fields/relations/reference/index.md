@@ -42,7 +42,7 @@ description: Класс Bitrix\Main\ORM\Fields\Relations\Reference описыв�
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\ORM\Fields\Relations\Relation`, тот — `Bitrix\Main\ORM\Fields\Field`.
+Класс наследует [`Bitrix\Main\ORM\Fields\Relations\Relation`](../relation/index.md), тот — [Field](../../field/index.md).
 
 ### Унаследованные методы
 

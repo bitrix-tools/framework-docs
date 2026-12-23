@@ -1,0 +1,35 @@
+title: ManyToMany
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать поле связи
+    href: construct.md
+  - name: Получить маску типа поля
+    href: get-type-mask.md
+  - name: Задать сущность-посредник
+    href: configure-mediator-entity.md
+  - name: Задать имя таблицы связи для посредника
+    href: configure-mediator-table-name.md
+  - name: Задать имя таблицы связи
+    href: configure-table-name.md
+  - name: Задать столбец ключа текущей сущности
+    href: configure-local-primary.md
+  - name: Задать имя ссылки на свою сущность
+    href: configure-local-reference.md
+  - name: Задать столбец ключа связанной сущности
+    href: configure-remote-primary.md
+  - name: Задать имя ссылки на связанную сущность
+    href: configure-remote-reference.md
+  - name: Получить связанную сущность
+    href: get-remote-entity.md
+  - name: Получить сущность-посредник
+    href: get-mediator-entity.md
+  - name: Получить имя ссылки на свою сущность
+    href: get-local-reference-name.md
+  - name: Получить ссылку на свою сущность
+    href: get-local-reference.md
+  - name: Получить имя ссылки на связанную сущность
+    href: get-remote-reference-name.md
+  - name: Получить ссылку на связанную сущность
+    href: get-remote-reference.md

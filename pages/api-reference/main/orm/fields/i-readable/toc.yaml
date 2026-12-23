@@ -1,0 +1,11 @@
+title: IReadable
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Привести значение к типу поля
+    href: cast.md
+  - name: Преобразовать значение из базы данных
+    href: convert-value-from-db.md
+  - name: Получить значение в виде фрагмента SQL
+    href: convert-value-to-db.md

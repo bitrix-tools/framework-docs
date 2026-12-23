@@ -1,0 +1,13 @@
+title: ExceptionHandlerLog
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить имя типа записи
+    href: log-type-to-string.md
+  - name: Получить уровень PSR-3
+    href: log-type-to-level.md
+  - name: Записать исключение
+    href: write.md
+  - name: Настроить журнал
+    href: initialize.md

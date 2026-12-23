@@ -1,0 +1,25 @@
+title: Relation
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Задать правило каскадного сохранения
+    href: configure-cascade-save-policy.md
+  - name: Задать правило каскадного удаления
+    href: configure-cascade-delete-policy.md
+  - name: Получить связанную сущность
+    href: get-ref-entity.md
+  - name: Получить имя связанной сущности
+    href: get-ref-entity-name.md
+  - name: Задать тип соединения таблиц
+    href: configure-join-type.md
+  - name: Получить тип соединения таблиц
+    href: get-join-type.md
+  - name: Получить правило каскадного сохранения
+    href: get-cascade-save-policy.md
+  - name: Получить правило каскадного удаления
+    href: get-cascade-delete-policy.md
+  - name: Получить тип значения геттера
+    href: get-getter-type-hint.md
+  - name: Получить тип значения сеттера
+    href: get-setter-type-hint.md

@@ -23,7 +23,7 @@ public function __construct($column, $operator, $value)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| column\* | `string`, `Bitrix\Main\ORM\Fields\Field` или `null` | Задает поле. Строка — имя поля или цепочка через точку, например `GROUP.NAME`. Если передать объект поля, например [ExpressionField](../../../fields/expression-field/index.md), запрос зарегистрирует его как runtime-поле. Для оператора `exists` передайте `null` |
+| column\* | `string`, [`Bitrix\Main\ORM\Fields\Field`](../../../fields/field/index.md) или `null` | Задает поле. Строка — имя поля или цепочка через точку, например `GROUP.NAME`. Если передать объект поля, например [ExpressionField](../../../fields/expression-field/index.md), запрос зарегистрирует его как runtime-поле. Для оператора `exists` передайте `null` |
 | operator\* | `string` | Задает оператор, например `=`, `in` или `between`. Список операторов — в разделе [Операторы и значения](index.md#operators) |
 | value\* | `mixed` | Задает значение. Какие значения подходят для оператора — в разделе [Операторы и значения](index.md#operators) |
 

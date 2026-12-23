@@ -40,7 +40,7 @@ final public function set($fieldName, $value)
 | `Bitrix\Main\ArgumentException` | Для ссылки `Reference` передали объект другого ORM-класса или непустое значение, но не объект. Значения `null`, `0`, `false` и пустую строку метод принимает |
 | `Bitrix\Main\SystemException` | Поле входит в первичный ключ, а объект уже сохранен или создан из существующей записи |
 | `Bitrix\Main\SystemException` | Поле — выражение `ExpressionField` или runtime-поле запроса |
-| `Bitrix\Main\SystemException` | Поле — связь `OneToMany` или `ManyToMany`. Для них используйте [addTo](add-to.md) и [removeFrom](remove-from.md) |
+| `Bitrix\Main\SystemException` | Поле — связь `OneToMany` или [`ManyToMany`](../../fields/relations/many-to-many/index.md). Для них используйте [addTo](add-to.md) и [removeFrom](remove-from.md) |
 
 ## Особенности
 

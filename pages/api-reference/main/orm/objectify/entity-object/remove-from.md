@@ -9,7 +9,7 @@ description: Метод EntityObject::removeFrom удаляет объект ORM
 
 {% endnote %}
 
-Метод `EntityObject::removeFrom` удаляет объект связанного ORM-класса из коллекции связи `OneToMany` или `ManyToMany`. Метод [save](save.md) записывает изменение в базу данных. Это универсальная форма именованных методов вида `removeFromUnits`.
+Метод `EntityObject::removeFrom` удаляет объект связанного ORM-класса из коллекции связи `OneToMany` или [`ManyToMany`](../../fields/relations/many-to-many/index.md). Метод [save](save.md) записывает изменение в базу данных. Это универсальная форма именованных методов вида `removeFromUnits`.
 
 Сигнатура метода в классе `Bitrix\Main\ORM\Objectify\EntityObject`:
 

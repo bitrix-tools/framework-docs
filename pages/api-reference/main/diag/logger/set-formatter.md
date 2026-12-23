@@ -31,7 +31,7 @@ public function setFormatter(LogFormatterInterface $formatter)
 
 ## Особенности
 
-Интерфейс `LogFormatterInterface` требует один метод `format($message, array $context = []): string`. В модуле `main` его реализуют два класса.
+Интерфейс [LogFormatterInterface](../log-formatter-interface/index.md) требует один метод — [format](../log-formatter-interface/format.md). В модуле `main` его реализуют два класса.
 
 | Класс | Что возвращает |
 | --- | --- |

@@ -9,7 +9,7 @@ description: Метод EntityObject::sysFillRelationCollection загружае
 
 {% endnote %}
 
-Метод `EntityObject::sysFillRelationCollection` возвращает коллекцию связи `OneToMany` или `ManyToMany`. Если коллекция еще не загружена, метод выбирает из базы данных первичные ключи связанных записей методом [fill](fill.md) и отмечает коллекцию загруженной.
+Метод `EntityObject::sysFillRelationCollection` возвращает коллекцию связи `OneToMany` или [`ManyToMany`](../../fields/relations/many-to-many/index.md). Если коллекция еще не загружена, метод выбирает из базы данных первичные ключи связанных записей методом [fill](fill.md) и отмечает коллекцию загруженной.
 
 Ядро вызывает метод само:
 

@@ -22,7 +22,7 @@ public function getDefinition()
 Метод возвращает одно из значений:
 
 - строку — имя поля или цепочку через точку, например `GROUP.NAME`,
-- объект поля `Bitrix\Main\ORM\Fields\Field`, например [ExpressionField](../../../fields/expression-field/index.md) из условия `whereExpr`,
+- объект поля [`Bitrix\Main\ORM\Fields\Field`](../../../fields/field/index.md), например [ExpressionField](../../../fields/expression-field/index.md) из условия `whereExpr`,
 - `null`, если у условия нет поля, например в условии `EXISTS`.
 
 Если поле условия — объект [ColumnExpression](../expressions/column-expression/index.md), метод возвращает строку — результат метода [getDefinition](../expressions/column-expression/get-definition.md) этого объекта.

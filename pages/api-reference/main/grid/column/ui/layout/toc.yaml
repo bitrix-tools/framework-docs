@@ -1,0 +1,19 @@
+title: Grid\Column\UI\Layout
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект разметки
+    href: construct.md
+  - name: Задать признак счетчика с левым выравниванием
+    href: set-has-left-aligned-counter.md
+  - name: Проверить признак счетчика с левым выравниванием
+    href: is-has-left-aligned-counter.md
+  - name: Разрешить сортировку по колонке
+    href: set-sortable.md
+  - name: Проверить сортировку по колонке
+    href: is-sortable.md
+  - name: Получить атрибуты ячейки заголовка
+    href: get-cell-attributes.md
+  - name: Получить атрибуты контейнера колонки
+    href: get-container-attributes.md

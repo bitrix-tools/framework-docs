@@ -17,7 +17,7 @@ description: Класс Bitrix\Main\ORM\Fields\Relations\OneToMany описыв�
 
 Через поле `OneToMany` запрос выбирает поля связанных записей, например `'select' => ['NAME', 'UNITS.CODE']`. Результат содержит по строке на каждую связанную запись. Объект ORM возвращает связанные записи коллекцией. Для поля связи у объекта есть методы `addTo...`, `removeFrom...`, `removeAll...` и `fill...`.
 
-Связь «многие ко многим» описывает класс `Bitrix\Main\ORM\Fields\Relations\ManyToMany`.
+Связь «многие ко многим» описывает класс [`Bitrix\Main\ORM\Fields\Relations\ManyToMany`](../many-to-many/index.md).
 
 Подробнее о связях — в статье [Связи между сущностями](../../../../../../orm/entity-relations.md).
 
@@ -46,7 +46,7 @@ description: Класс Bitrix\Main\ORM\Fields\Relations\OneToMany описыв�
 
 ## Наследование
 
-Класс наследует `Bitrix\Main\ORM\Fields\Relations\Relation`, тот — `Bitrix\Main\ORM\Fields\Field`.
+Класс наследует [`Bitrix\Main\ORM\Fields\Relations\Relation`](../relation/index.md), тот — [Field](../../field/index.md).
 
 ### Унаследованные методы
 

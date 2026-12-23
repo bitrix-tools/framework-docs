@@ -1,0 +1,13 @@
+title: Attributes
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Задать атрибут
+    href: set.md
+  - name: Задать атрибут data-*
+    href: set-data.md
+  - name: Получить значение атрибута
+    href: get.md
+  - name: Удалить атрибут
+    href: remove.md

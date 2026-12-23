@@ -31,7 +31,7 @@ final public function get($fieldName)
 
 Метод возвращает несохраненное значение поля, если оно есть, иначе значение, прочитанное из базы данных. Если значения нет, метод возвращает `null`.
 
-Значение ссылки `Reference` — объект связанной записи. Значение связи `OneToMany` или `ManyToMany` — коллекция [Collection](../collection/index.md).
+Значение ссылки `Reference` — объект связанной записи. Значение связи `OneToMany` или [`ManyToMany`](../../fields/relations/many-to-many/index.md) — коллекция [Collection](../collection/index.md).
 
 ## Исключения
 

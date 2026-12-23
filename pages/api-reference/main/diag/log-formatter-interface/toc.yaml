@@ -1,0 +1,7 @@
+title: LogFormatterInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Сформировать строку сообщения
+    href: format.md

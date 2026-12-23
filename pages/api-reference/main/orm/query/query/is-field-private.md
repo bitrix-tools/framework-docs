@@ -23,7 +23,7 @@ public static function isFieldPrivate($field)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| field\* | `Bitrix\Main\ORM\Fields\Field` | Задает поле |
+| field\* | [`Bitrix\Main\ORM\Fields\Field`](../../fields/field/index.md) | Задает поле |
 
 Тип в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.
 

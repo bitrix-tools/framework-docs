@@ -1,0 +1,13 @@
+title: Grid\UI\GridResponse
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Добавить сообщение
+    href: add-message.md
+  - name: Задать данные ответа
+    href: set-payload.md
+  - name: Проверить, есть ли что отправить
+    href: is-sendable.md
+  - name: Отправить ответ
+    href: send.md

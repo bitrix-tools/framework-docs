@@ -9,7 +9,7 @@ description: Конструктор SqlTrackerQuery создает пустой 
 
 {% endnote %}
 
-Конструктор `SqlTrackerQuery::__construct` создает пустой объект запроса и связывает его с трассировщиком `Bitrix\Main\Diag\SqlTracker`. Обычно код не вызывает конструктор. Метод `SqlTracker::getNewTrackerQuery` создает объект и сразу добавляет его в список запросов трассировщика.
+Конструктор `SqlTrackerQuery::__construct` создает пустой объект запроса и связывает его с трассировщиком [`Bitrix\Main\Diag\SqlTracker`](../sql-tracker/index.md). Обычно код не вызывает конструктор. Метод `SqlTracker::getNewTrackerQuery` создает объект и сразу добавляет его в список запросов трассировщика.
 
 Сигнатура метода в классе `Bitrix\Main\Diag\SqlTrackerQuery`:
 

@@ -1,0 +1,9 @@
+title: ITypeHintable
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить тип значения геттера
+    href: get-getter-type-hint.md
+  - name: Получить тип значения сеттера
+    href: get-setter-type-hint.md
