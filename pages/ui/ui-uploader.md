@@ -585,6 +585,8 @@ BX.bind(BX('unit-photos-clear'), 'click', () => {
 
 -  [Просмотр файлов ui.viewer](./ui-viewer.md)
 
+-  [Текстовый редактор ui.text-editor](./ui-text-editor.md)
+
 -  [Объявления для скринридера LiveAnnouncer](./a11y/live-announcer.md)
 
 -  [Автозагрузка классов](../framework/autoloading.md)

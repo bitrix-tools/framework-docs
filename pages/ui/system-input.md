@@ -143,6 +143,8 @@ document.getElementById('comment-container').append(comment.render());
 
 ![](./_images/system-input-2.png){width=411px height=199px}
 
+Если текст нужно форматировать, используйте [текстовый редактор ui.text-editor](./ui-text-editor.md).
+
 ## Добавить очистку
 
 Передайте `withClear: true`, чтобы показать иконку очистки. В JS-классе компонент сам очищает поле и затем вызывает обработчик `onClear`.

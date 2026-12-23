@@ -327,6 +327,8 @@ items:
         href: /pages/ui/ui-forms.md
       - name: Системное поле ввода
         href: /pages/ui/system-input.md
+      - name: Текстовый редактор ui.text-editor
+        href: /pages/ui/ui-text-editor.md
       - name: Переключатель ui.switcher
         href: /pages/ui/ui-switcher.md
       - name: Загрузка файлов Uploader
