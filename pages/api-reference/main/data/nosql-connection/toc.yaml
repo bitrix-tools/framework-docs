@@ -1,0 +1,9 @@
+title: NosqlConnection
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить значение по ключу
+    href: get.md
+  - name: Сохранить значение по ключу
+    href: set.md

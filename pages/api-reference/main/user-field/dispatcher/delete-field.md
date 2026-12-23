@@ -47,7 +47,7 @@ public function deleteField($fieldInfo)
 
 ## Примеры
 
-**Пример.** Код создает поле и удаляет его дважды. Второй вызов возвращает `false` и оставляет ошибку, ее код выводит результат обработки:
+**Пример.** Код создает поле и удаляет его дважды. Второй вызов возвращает `false` и оставляет ошибку, ее код выводит результат обработки. В блоке `finally` метод `DropEntity` удаляет таблицы тестового объекта:
 
 ```php
 <?php
@@ -69,13 +69,21 @@ $fieldInfo = [
     'SIGNATURE' => $dispatcher->getCreateSignature(['ENTITY_ID' => $entityId]),
 ];
 
-$created = $dispatcher->createField($fieldInfo);
+try
+{
+    $created = $dispatcher->createField($fieldInfo);
 
-$first = $dispatcher->deleteField($fieldInfo);
-$second = $dispatcher->deleteField($fieldInfo);
+    $first = $dispatcher->deleteField($fieldInfo);
+    $second = $dispatcher->deleteField($fieldInfo);
 
-$dispatcher->setView(new Display());
-$result = $dispatcher->getResult();
+    $dispatcher->setView(new Display());
+    $result = $dispatcher->getResult();
+}
+finally
+{
+    $userTypeEntity = new \CUserTypeEntity();
+    $userTypeEntity->DropEntity($entityId);
+}
 
 echo Json::encode([$created, $first, $second]) . PHP_EOL;
 echo Json::encode($result['ERROR']);
@@ -87,6 +95,14 @@ echo Json::encode($result['ERROR']);
 [true,true,false]
 ["UF_DEMO_CODE: Field not found","UF_DEMO_CODE: Поле не найдено"]
 ```
+
+{% note warning "" %}
+
+Передавайте в `DropEntity` только код тестового объекта. С кодом рабочего объекта, например `USER`, метод удалит все пользовательские поля этого объекта и таблицы с их значениями.
+
+Пишите код объекта прописными латинскими буквами и не передавайте пустую строку. Метод убирает из кода объекта все символы, кроме `A-Z`, `0-9` и `_`. Если после этого код объекта пустой, метод удалит описания пользовательских полей всех объектов сайта. Так произойдет, например, со значением `user` и с пустой строкой.
+
+{% endnote %}
 
 ## Смотрите также
 

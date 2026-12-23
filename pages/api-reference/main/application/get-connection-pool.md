@@ -21,7 +21,7 @@ public function getConnectionPool()
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Data\ConnectionPool`.
+Метод возвращает объект [Bitrix\Main\Data\ConnectionPool](../data/connection-pool/index.md).
 
 ## Особенности
 

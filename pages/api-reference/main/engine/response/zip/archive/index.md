@@ -24,7 +24,7 @@ description: Класс Bitrix\Main\Engine\Response\Zip\Archive отдает к�
 Архив принимает элементы трех классов:
 
 - [FileEntry](../file-entry/index.md) — файл сайта,
-- `Bitrix\Main\Engine\Response\Zip\DirectoryEntry` — пустой каталог,
+- [Bitrix\Main\Engine\Response\Zip\DirectoryEntry](../directory-entry/index.md) — пустой каталог,
 - `Bitrix\Main\Engine\Response\Zip\ArchiveEntry` — устаревший класс элемента. Для новых архивов создавайте элементы через `EntryBuilder`.
 
 Для одного файла архив не нужен. Используйте ответ [BFile](../../b-file/index.md).
@@ -196,7 +196,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $archive = new Archive('price.zip');
 $archive->addEntry(new FileEntry('price/readme.txt', '/upload/demo_api/readme.txt', 5));
-$archive->addEntry((new EntryBuilder())->createEmptyDirectory('price/empty'));
+$archive->addEntry((new EntryBuilder())->createEmptyDirectory('price/empty/'));
 
 $archive->send();
 
@@ -209,7 +209,7 @@ echo 'Content-Disposition: ' . $archive->getHeaders()->get('Content-Disposition'
 
 ```text
 - 5 /upload/demo_api/readme.txt price/readme.txt
-0 0 @directory price/empty
+0 0 @directory price/empty/
 X-Archive-Files: zip
 Content-Disposition: attachment; filename="price.zip"; filename*=utf-8''price.zip
 ```

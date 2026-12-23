@@ -1,0 +1,15 @@
+title: DirectoryEntry
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать пустой каталог
+    href: create-empty-directory.md
+  - name: Получить путь каталога в архиве
+    href: get-path.md
+  - name: Получить размер
+    href: get-size.md
+  - name: Получить признак каталога
+    href: get-server-relative-url.md
+  - name: Получить контрольную сумму
+    href: get-crc32.md

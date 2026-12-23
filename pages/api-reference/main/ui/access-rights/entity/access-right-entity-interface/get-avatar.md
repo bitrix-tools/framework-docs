@@ -17,7 +17,7 @@ description: Метод AccessRightEntityInterface::getAvatar возвращае
 public function getAvatar(int $width, int $height): ?string;
 ```
 
-В интерфейсе у параметров нет значений по умолчанию. Абстрактный класс `EntityBase` и все реализации ядра объявляют метод так:
+В интерфейсе у параметров нет значений по умолчанию. Абстрактный класс [EntityBase](../entity-base/index.md) и все реализации ядра объявляют метод так:
 
 ```php
 public function getAvatar(int $width = 58, int $height = 58): ?string

@@ -9,7 +9,7 @@ description: Метод KeyValueEngine::isCacheExpired в механизмах �
 
 {% endnote %}
 
-Метод `KeyValueEngine::isCacheExpired` всегда возвращает `false`, потому что механизм «ключ — значение» ставит срок жизни самим ключам. Интерфейс `Bitrix\Main\Data\CacheEngineInterface` объявляет этот метод. Метод нужен файловому механизму `CacheEngineFiles`, который проверяет срок жизни по файлу кеша.
+Метод `KeyValueEngine::isCacheExpired` всегда возвращает `false`, потому что механизм «ключ — значение» ставит срок жизни самим ключам. Интерфейс [Bitrix\Main\Data\CacheEngineInterface](../../cache-engine-interface/index.md) объявляет этот метод. Метод нужен файловому механизму `CacheEngineFiles`, который проверяет срок жизни по файлу кеша.
 
 Сигнатура метода в классе `Bitrix\Main\Data\Cache\KeyValueEngine`:
 

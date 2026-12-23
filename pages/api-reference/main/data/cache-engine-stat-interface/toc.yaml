@@ -1,0 +1,11 @@
+title: CacheEngineStatInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить размер прочитанных данных
+    href: get-read-bytes.md
+  - name: Получить размер записанных данных
+    href: get-written-bytes.md
+  - name: Получить путь последнего кеша
+    href: get-cache-path.md

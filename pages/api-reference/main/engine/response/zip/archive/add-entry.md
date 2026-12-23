@@ -23,7 +23,7 @@ public function addEntry($archiveEntry): void
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| archiveEntry\* | `Bitrix\Main\Engine\Response\Zip\EntryInterface` или `Bitrix\Main\Engine\Response\Zip\ArchiveEntry` | Задает элемент архива — объект [FileEntry](../file-entry/index.md), `DirectoryEntry` или объект другого класса с интерфейсом `EntryInterface`. Класс `ArchiveEntry` устарел |
+| archiveEntry\* | [Bitrix\Main\Engine\Response\Zip\EntryInterface](../entry-interface/index.md) или `Bitrix\Main\Engine\Response\Zip\ArchiveEntry` | Задает элемент архива — объект [FileEntry](../file-entry/index.md), [DirectoryEntry](../directory-entry/index.md) или объект другого класса с интерфейсом `EntryInterface`. Класс `ArchiveEntry` устарел |
 
 Тип в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.
 

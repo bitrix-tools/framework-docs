@@ -29,7 +29,7 @@ public function exists(): bool;
 | `AccessDirector`, `AccessDeputy`, `UserAll`, `AccessTeamDirector`, `AccessTeamDeputy`, `AccessTeamEmployee` | Идентификатор равен `0` или в структуре модуля `humanresources` есть узел с таким идентификатором |
 | `Other` | Всегда |
 
-Метод класса `EntityBase` возвращает `true`, если метод `loadModel` записал данные в свойство `$model`.
+Метод класса [EntityBase](../entity-base/index.md) возвращает `true`, если метод `loadModel` записал данные в свойство `$model`.
 
 ## Особенности
 

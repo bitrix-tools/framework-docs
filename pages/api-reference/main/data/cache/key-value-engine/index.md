@@ -20,7 +20,7 @@ description: 'Абстрактный класс Bitrix\Main\Data\Cache\KeyValueE
 1. Нужна атомарная операция в общем хранилище, например блокировка на время пересчета. Метод [Cache::createCacheEngine](../create-cache-engine.md) возвращает механизм сайта. Если объект — наследник `KeyValueEngine`, используйте его методы [setNotExists](set-not-exists.md), [set](set.md), [get](get.md) и [del](del.md). Например, так делают классы модуля `call`.
 2. Нужен свой механизм хранения для другого хранилища. Наследник реализует десять абстрактных методов работы с ключами и множествами. Запись, чтение и очистку кеша наследник берет у базового класса. Подробнее — в разделе [Как объявить свой механизм хранения](#extend).
 
-Файловый механизм хранения `CacheEngineFiles` и механизм без хранения `CacheEngineNone` не наследуют `KeyValueEngine`. Они сразу реализуют интерфейс `Bitrix\Main\Data\CacheEngineInterface`.
+Файловый механизм хранения `CacheEngineFiles` и механизм без хранения `CacheEngineNone` не наследуют `KeyValueEngine`. Они сразу реализуют интерфейс [Bitrix\Main\Data\CacheEngineInterface](../../cache-engine-interface/index.md).
 
 Подробнее о настройке хранилища кеша — в разделе «Конфигурация кеша» статьи [Кеширование](../../../../../performance/caching.md#cache-config).
 
@@ -333,9 +333,9 @@ finally
 
 ## Наследование {#inheritance}
 
-Класс абстрактный и не наследует другие классы. Класс реализует интерфейсы `Bitrix\Main\Data\CacheEngineInterface` и `Bitrix\Main\Data\CacheEngineStatInterface`. Первый интерфейс объявляет методы [isAvailable](is-available.md), [clean](clean.md), [read](read.md), [write](write.md) и [isCacheExpired](is-cache-expired.md), второй — методы [getReadBytes](get-read-bytes.md), [getWrittenBytes](get-written-bytes.md) и [getCachePath](get-cache-path.md).
+Класс абстрактный и не наследует другие классы. Класс реализует интерфейсы `Bitrix\Main\Data\CacheEngineInterface` и [Bitrix\Main\Data\CacheEngineStatInterface](../../cache-engine-stat-interface/index.md). Первый интерфейс объявляет методы [isAvailable](is-available.md), [clean](clean.md), [read](read.md), [write](write.md) и [isCacheExpired](is-cache-expired.md), второй — методы [getReadBytes](get-read-bytes.md), [getWrittenBytes](get-written-bytes.md) и [getCachePath](get-cache-path.md).
 
-Готовые механизмы `CacheEngineRedis`, `CacheEngineMemcache` и `CacheEngineApc` дополнительно реализуют интерфейс `Bitrix\Main\Data\LocalStorage\Storage\CacheEngineInterface`.
+Готовые механизмы `CacheEngineRedis`, `CacheEngineMemcache` и `CacheEngineApc` дополнительно реализуют интерфейс [Bitrix\Main\Data\LocalStorage\Storage\CacheEngineInterface](../../local-storage/storage/cache-engine-interface/index.md).
 
 ## Смотрите также
 

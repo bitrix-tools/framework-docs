@@ -15,7 +15,7 @@ description: Абстрактный класс Bitrix\Main\Data\Connection — �
 
 Класс `Connection` — общая основа всех соединений ядра с базой данных и с хранилищами Memcache, Memcached и Redis. Класс хранит настройки соединения, ресурс подключения и признак, подключено ли соединение. Наследник решает, как подключаться.
 
-Код приложения не создает объект соединения — это делает пул соединений. Пул берет настройки из раздела `connections` файла `.settings.php`, создает объект класса из ключа `className` и передает настройки в конструктор. Пул добавляет к настройкам ключ `name` с именем соединения. Метод [Application::getConnection](../../application/get-connection.md) возвращает соединение с базой данных по умолчанию. Чтобы получить соединение по имени, вызовите метод `getConnection` у пула из [Application::getConnectionPool](../../application/get-connection-pool.md).
+Код приложения не создает объект соединения — это делает пул соединений. Пул берет настройки из раздела `connections` файла `.settings.php`, создает объект класса из ключа `className` и передает настройки в конструктор. Пул добавляет к настройкам ключ `name` с именем соединения. Метод [Application::getConnection](../../application/get-connection.md) возвращает соединение с базой данных по умолчанию. Чтобы получить соединение по имени, вызовите метод [getConnection](../connection-pool/get-connection.md) у пула из [Application::getConnectionPool](../../application/get-connection-pool.md).
 
 Для SQL-запросов используйте методы [DB\Connection](../../db/connection/index.md). Методы этого класса нужны, когда код открывает или закрывает подключение сам либо работает с ресурсом подключения напрямую.
 
@@ -35,7 +35,7 @@ description: Абстрактный класс Bitrix\Main\Data\Connection — �
 | Класс | Описание |
 | --- | --- |
 | [DB\Connection](../../db/connection/index.md) | Абстрактный класс соединения с базой данных. Реализации — [MysqliConnection](../../db/mysqli-connection/index.md) и [PgsqlConnection](../../db/pgsql-connection/index.md) |
-| `Bitrix\Main\Data\NosqlConnection` | Абстрактный класс соединения с NoSQL-хранилищем. Добавляет абстрактные методы `get` и `set`. Реализации — `MemcacheConnection`, `MemcachedConnection`, `RedisConnection` и `HsphpReadConnection` из того же пространства имен |
+| [Bitrix\Main\Data\NosqlConnection](../nosql-connection/index.md) | Абстрактный класс соединения с NoSQL-хранилищем. Добавляет абстрактные методы `get` и `set`. Реализации — `MemcacheConnection`, `MemcachedConnection`, `RedisConnection` и `HsphpReadConnection` из того же пространства имен |
 
 ## Как написать наследника {#extend}
 

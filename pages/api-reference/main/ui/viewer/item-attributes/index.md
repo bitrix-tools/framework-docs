@@ -55,7 +55,8 @@ description: Класс Bitrix\Main\UI\Viewer\ItemAttributes готовит data
 | `video` | `Video` | `video/mp4`, `video/webm`, `video/ogg`, `video/quicktime`, `video/x-flv` |
 | `audio` | `Audio` | `audio/mp3`, `audio/mpeg`, `audio/ogg`, `audio/mp4`, `audio/x-m4a`, `audio/wav`, `audio/x-wav` |
 | `image` | `Image` | `image/jpeg`, `image/png`, `image/gif`, `image/webp`, `image/bmp` |
-| `code` | `Code` | Текст и код размером до 2 Мб, например `text/plain`, `text/html`, `text/css`, `text/csv`, `text/markdown`, `application/json`, `application/xml`, `text/javascript`, `application/x-php` |
+| `markdown` | `Markdown` | `text/markdown` размером до 2 Мб, если модуль `ui` поддерживает этот тип |
+| `code` | `Code` | Текст и код размером до 2 Мб, например `text/plain`, `text/html`, `text/css`, `text/csv`, `application/json`, `application/xml`, `text/javascript`, `application/x-php`. Файлы `text/markdown` — если тип `markdown` недоступен |
 | `unknown` | `Stub`, `RestrictedBySize` | Остальные файлы и текстовые файлы больше 2 Мб. Просмотрщик показывает заглушку с кнопкой скачивания |
 
 Класс ищет тип по порядку:
@@ -66,7 +67,7 @@ description: Класс Bitrix\Main\UI\Viewer\ItemAttributes готовит data
 
 Если ничего не подошло, файл получает тип `unknown`.
 
-Модули добавляют свои типы через событие `onPreviewRendererBuildList` модуля `main`. Класс проверяет эти типы раньше встроенных. Например, модуль Диск добавляет тип `markdown`, если на сайте доступен обработчик разметки этого модуля. Тогда файл `text/markdown` получает этот тип вместо `code`.
+Модули добавляют свои типы через событие [onPreviewRendererBuildList](../renderer/renderer/index.md#register) модуля `main`. Класс проверяет эти типы раньше встроенных. Например, модуль Диск добавляет тип `board` для досок.
 
 {% note warning "" %}
 

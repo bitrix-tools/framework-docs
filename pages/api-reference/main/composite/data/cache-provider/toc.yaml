@@ -1,0 +1,13 @@
+title: CacheProvider
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Проверить, можно ли кешировать страницу
+    href: is-cacheable.md
+  - name: Получить приватный ключ кеша
+    href: get-cache-private-key.md
+  - name: Сохранить приватный ключ в cookie
+    href: set-user-private-key.md
+  - name: Подготовить страницу перед записью в кеш
+    href: on-before-end-buffer-content.md

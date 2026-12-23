@@ -48,7 +48,7 @@ public static function buildByFileData(array $fileData, $sourceUri)
 | --- | --- |
 | `\Bitrix\Main\ArgumentException` | В массиве нет ключа `ID` или его значение пустое, например `0` |
 | `\TypeError` | Код передал в `fileData` не массив, например `false` из метода `CFile::GetFileArray`, когда файла нет |
-| `\Bitrix\Main\SystemException` | Обработчик события `onPreviewRendererBuildList` или `onTransformationBuildList` модуля `main` вернул не массив либо массив с неподходящим классом |
+| `\Bitrix\Main\SystemException` | Обработчик события [onPreviewRendererBuildList](../renderer/renderer/index.md#register) или [onTransformationBuildList](../transformation/transformation/index.md#register) модуля `main` вернул не массив либо массив с неподходящим классом |
 
 ## Примеры
 

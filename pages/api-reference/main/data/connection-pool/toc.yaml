@@ -1,0 +1,25 @@
+title: ConnectionPool
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать отдельный пул соединений
+    href: construct.md
+  - name: Получить соединение по имени
+    href: get-connection.md
+  - name: Задать настройки соединения
+    href: set-connection-parameters.md
+  - name: Создать копию соединения
+    href: clone-connection.md
+  - name: Закрыть подключения к базам данных
+    href: disconnect.md
+  - name: Получить соединение с подчиненным сервером
+    href: get-slave-connection.md
+  - name: Направить запросы на основной сервер
+    href: use-master-only.md
+  - name: Проверить, включен ли режим основного сервера
+    href: is-master-only.md
+  - name: Не учитывать запросы на изменение данных
+    href: ignore-dml.md
+  - name: Проверить, что пул не учел запросов на изменение данных
+    href: is-slave-possible.md

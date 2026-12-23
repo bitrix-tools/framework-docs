@@ -34,7 +34,7 @@ description: Интерфейс Bitrix\Main\UI\AccessRights\Entity\AccessRightEn
 
 ## Реализации в ядре {#implementations}
 
-Все реализации модуля `main` лежат в пространстве имен `Bitrix\Main\UI\AccessRights\Entity` и наследуют абстрактный класс `EntityBase`. Своих страниц в справочнике у них нет. Метод [DataProvider::getEntity](../../data-provider/get-entity.md) выбирает класс по типу из кода доступа — подробнее в разделе [Какие типы поддерживает провайдер](../../data-provider/index.md#types).
+Все реализации модуля `main` лежат в пространстве имен `Bitrix\Main\UI\AccessRights\Entity` и наследуют абстрактный класс [EntityBase](../entity-base/index.md). Своих страниц в справочнике у реализаций нет. Метод [DataProvider::getEntity](../../data-provider/get-entity.md) выбирает класс по типу из кода доступа — подробнее в разделе [Какие типы поддерживает провайдер](../../data-provider/index.md#types).
 
 | Класс | Что описывает | Результат `getType` |
 | --- | --- | --- |

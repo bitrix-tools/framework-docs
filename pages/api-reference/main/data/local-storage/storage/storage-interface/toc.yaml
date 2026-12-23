@@ -1,0 +1,9 @@
+title: StorageInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Прочитать данные хранилища
+    href: read.md
+  - name: Записать данные хранилища
+    href: write.md

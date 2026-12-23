@@ -35,7 +35,7 @@ public static function buildAsUnknownType($sourceUri)
 
 | Исключение | Когда возникает |
 | --- | --- |
-| `\Bitrix\Main\SystemException` | Обработчик события `onPreviewRendererBuildList` или `onTransformationBuildList` модуля `main` вернул не массив либо массив с неподходящим классом |
+| `\Bitrix\Main\SystemException` | Обработчик события [onPreviewRendererBuildList](../renderer/renderer/index.md#register) или [onTransformationBuildList](../transformation/transformation/index.md#register) модуля `main` вернул не массив либо массив с неподходящим классом |
 
 ## Особенности
 

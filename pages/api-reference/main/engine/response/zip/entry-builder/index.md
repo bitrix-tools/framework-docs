@@ -19,7 +19,7 @@ description: Класс Bitrix\Main\Engine\Response\Zip\EntryBuilder созда�
 - [createFromFileArray](create-from-file-array.md) — элемент-файл по массиву описания файла, например из `CFile::GetFileArray`,
 - [createEmptyDirectory](create-empty-directory.md) — пустой каталог.
 
-Методы файлов возвращают объект [FileEntry](../file-entry/index.md), метод каталога — объект `Bitrix\Main\Engine\Response\Zip\DirectoryEntry`. Для файла, которого нет в таблице файлов, например из каталога `/upload/` без записи в таблице, создайте объект `FileEntry` конструктором.
+Методы файлов возвращают объект [FileEntry](../file-entry/index.md), метод каталога — объект [Bitrix\Main\Engine\Response\Zip\DirectoryEntry](../directory-entry/index.md). Для файла, которого нет в таблице файлов, например из каталога `/upload/` без записи в таблице, создайте объект `FileEntry` конструктором.
 
 Класс заменяет устаревший `Bitrix\Main\Engine\Response\Zip\ArchiveEntry`. Метод `ArchiveEntry::createFromFileId` отбирал файлы по модулю. В классе `EntryBuilder` такой проверки нет.
 
@@ -84,7 +84,7 @@ try
 
     var_dump($builder->createFromFileId(999999999));
 
-    $directory = $builder->createEmptyDirectory('docs/empty');
+    $directory = $builder->createEmptyDirectory('docs/empty/');
     echo get_class($directory) . ' ' . $directory->getPath();
 }
 finally
@@ -98,7 +98,7 @@ finally
 ```text
 Bitrix\Main\Engine\Response\Zip\FileEntry docs/units.csv 23
 NULL
-Bitrix\Main\Engine\Response\Zip\DirectoryEntry docs/empty
+Bitrix\Main\Engine\Response\Zip\DirectoryEntry docs/empty/
 ```
 
 ## Смотрите также

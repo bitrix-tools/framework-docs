@@ -17,9 +17,9 @@ description: Интерфейс Bitrix\Main\Data\Storage\StorageInterface опи
 
 Используйте `StorageInterface` как тип параметра, если классу подходит любое хранилище — с записью в базу данных сразу или с отложенной записью. Если данные должны дожить до конца срока хранения, указывайте типом параметра интерфейс-наследник [PersistentStorageInterface](../persistent-storage-interface/index.md).
 
-Сервис-локатор [ServiceLocator](../../../di/service-locator/index.md) возвращает объект хранилища по имени интерфейса. Файл `.settings.php` модуля `main` регистрирует под именем `StorageInterface` класс `Bitrix\Main\Data\Storage\ConnectionBasedPersistentStorage` — тот же, что под именем `PersistentStorageInterface`. Для двух имен сервис-локатор возвращает разные объекты этого класса. Подробнее — в статье [Временное хранение](../../../../../framework/storage.md).
+Сервис-локатор [ServiceLocator](../../../di/service-locator/index.md) возвращает объект хранилища по имени интерфейса. Файл `.settings.php` модуля `main` регистрирует под именем `StorageInterface` класс [Bitrix\Main\Data\Storage\ConnectionBasedPersistentStorage](../connection-based-persistent-storage/index.md) — тот же, что под именем `PersistentStorageInterface`. Для двух имен сервис-локатор возвращает разные объекты этого класса. Подробнее — в статье [Временное хранение](../../../../../framework/storage.md).
 
-Не путайте этот интерфейс с интерфейсом `Bitrix\Main\Data\LocalStorage\Storage\StorageInterface`. Второй интерфейс описывает, где менеджер `SessionLocalStorageManager` хранит данные [SessionLocalStorage](../../local-storage/session-local-storage/index.md), и с PSR-16 не связан.
+Не путайте этот интерфейс с интерфейсом [Bitrix\Main\Data\LocalStorage\Storage\StorageInterface](../../local-storage/storage/storage-interface/index.md). Второй интерфейс описывает, где менеджер `SessionLocalStorageManager` хранит данные [SessionLocalStorage](../../local-storage/session-local-storage/index.md), и с PSR-16 не связан.
 
 ## Методы интерфейса {#methods}
 

@@ -17,7 +17,7 @@ description: 'Интерфейс Bitrix\Main\Data\Storage\PersistentStorageInter
 
 Интерфейс наследует [StorageInterface](../storage-interface/index.md) и не добавляет своих методов. Методы описывает стандарт PSR-16. Список методов и их сигнатуры — в разделе [Методы интерфейса](../storage-interface/index.md#methods).
 
-Метод [ServiceLocator::get](../../../di/service-locator/get.md) возвращает объект хранилища по имени интерфейса. Создавать объект конструктором не нужно. Файл `.settings.php` модуля `main` регистрирует под этим именем класс `Bitrix\Main\Data\Storage\ConnectionBasedPersistentStorage`. Этот класс хранит значения в таблице постоянного хранилища через ORM-класс `Bitrix\Main\Data\Internal\Storage\PersistentStorageTable`.
+Метод [ServiceLocator::get](../../../di/service-locator/get.md) возвращает объект хранилища по имени интерфейса. Создавать объект конструктором не нужно. Файл `.settings.php` модуля `main` регистрирует под этим именем класс [Bitrix\Main\Data\Storage\ConnectionBasedPersistentStorage](../connection-based-persistent-storage/index.md). Этот класс хранит значения в таблице постоянного хранилища через ORM-класс `Bitrix\Main\Data\Internal\Storage\PersistentStorageTable`.
 
 Модули `crm`, `disk`, `biconnector` и другие получают хранилище этим способом. Модуль `main` получает его так же, чтобы загружать файлы в пользовательские поля. Подробнее — в статье [Временное хранение](../../../../../framework/storage.md).
 
@@ -71,7 +71,7 @@ Bitrix\Main\Data\Storage\Exception\InvalidTtlException
 | Метод | Как работает в `ConnectionBasedPersistentStorage` |
 | --- | --- |
 | `get` | Возвращает значение, только если срок хранения еще не истек. Иначе возвращает `default` |
-| `set` | Требует время жизни. Если `ttl` равен `null`, нулю, отрицательному числу или отрицательному интервалу, метод выбрасывает `InvalidTtlException`. Это расходится с PSR-16, где значение `null` означает срок по умолчанию. Метод перезаписывает значение с тем же ключом |
+| `set` | Требует время жизни. Если `ttl` равен `null`, нулю, отрицательному числу или интервалу со свойством `invert`, равным `1`, метод выбрасывает `InvalidTtlException`. Это расходится с PSR-16, где значение `null` означает срок по умолчанию. Нулевой интервал `PT0S` и интервал `\DateInterval::createFromDateString('-1 day')`, у которого `invert` равно `0`, проходят проверку, но `get` уже не возвращает такое значение. Метод перезаписывает значение с тем же ключом |
 | `delete` | Возвращает `true`, даже если ключа нет |
 | `clear` | Всегда выбрасывает `Bitrix\Main\NotSupportedException` |
 | `getMultiple` | Читает все ключи одним запросом, но не проверяет срок хранения, поэтому может вернуть значение, срок которого уже истек. Для пустого списка ключей возвращает пустой массив. Если срок важен, читайте ключи по одному методом `get` |
@@ -94,8 +94,9 @@ Bitrix\Main\Data\Storage\Exception\InvalidTtlException
 
 | Исключение | Когда возникает |
 | --- | --- |
-| `Bitrix\Main\Data\Storage\Exception\InvalidTtlException` | Код передал в метод `set` или `setMultiple` параметр `ttl` со значением `null`, числом не больше нуля или отрицательным интервалом `DateInterval` |
+| `Bitrix\Main\Data\Storage\Exception\InvalidTtlException` | Код передал в метод `set` или `setMultiple` параметр `ttl` со значением `null`, числом не больше нуля или интервалом `DateInterval` со свойством `invert`, равным `1` |
 | `Bitrix\Main\Data\Storage\Exception\StorageException` | Метод `set` или `delete` не смог записать изменения. Сообщение содержит ошибки ORM |
+| `Bitrix\Main\ArgumentException` | Метод `set` или `setMultiple` не смог преобразовать значение в JSON, например строка содержит некорректные символы UTF-8. Метод `get`, `has` или `getMultiple` прочитал из таблицы некорректный JSON, например база данных обрезала слишком длинное значение |
 | `Bitrix\Main\NotSupportedException` | Код вызвал метод `clear` |
 
 Классы `InvalidTtlException` и `StorageException` наследуют `Bitrix\Main\SystemException`.

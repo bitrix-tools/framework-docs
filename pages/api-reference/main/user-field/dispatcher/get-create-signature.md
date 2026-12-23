@@ -43,7 +43,7 @@ public function getCreateSignature(array $fieldParam)
 
 ## Примеры
 
-**Пример.** Код получает подпись, создает с ней поле и удаляет его. В конце код сравнивает подписи для разных полей одного объекта:
+**Пример.** Код получает подпись, создает с ней поле и удаляет его. В блоке `finally` метод `DropEntity` удаляет таблицы тестового объекта. В конце код сравнивает подписи для разных полей одного объекта:
 
 ```php
 <?php
@@ -64,8 +64,16 @@ $fieldInfo = [
     'SIGNATURE' => $signature,
 ];
 
-var_dump($dispatcher->createField($fieldInfo));
-var_dump($dispatcher->deleteField($fieldInfo));
+try
+{
+    var_dump($dispatcher->createField($fieldInfo));
+    var_dump($dispatcher->deleteField($fieldInfo));
+}
+finally
+{
+    $userTypeEntity = new \CUserTypeEntity();
+    $userTypeEntity->DropEntity($entityId);
+}
 
 var_dump(
     $signature === $dispatcher->getCreateSignature([
@@ -82,6 +90,14 @@ bool(true)
 bool(true)
 bool(true)
 ```
+
+{% note warning "" %}
+
+Передавайте в `DropEntity` только код тестового объекта. С кодом рабочего объекта, например `USER`, метод удалит все пользовательские поля этого объекта и таблицы с их значениями.
+
+Пишите код объекта прописными латинскими буквами и не передавайте пустую строку. Метод убирает из кода объекта все символы, кроме `A-Z`, `0-9` и `_`. Если после этого код объекта пустой, метод удалит описания пользовательских полей всех объектов сайта. Так произойдет, например, со значением `user` и с пустой строкой.
+
+{% endnote %}
 
 ## Смотрите также
 

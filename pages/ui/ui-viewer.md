@@ -346,7 +346,7 @@ BX.Catalog.Viewer.Actions.remove = function(item, params) {
 || **Тип** | **Что открывает** ||
 || `image` | Изображения `image/gif`, `image/jpeg`, `image/png`, `image/webp`, `image/bmp`. Просмотрщик запрашивает у сервера копию, уменьшенную до `1920` пикселей по большей стороне ||
 || `video` | Видео `video/mp4`, `video/webm`, `video/ogg`, `video/quicktime`, `video/x-flv` ||
-|| `audio` | Аудио `audio/mp3`, `audio/mpeg`, `audio/ogg`, `audio/mp4`, `audio/x-m4a` ||
+|| `audio` | Аудио `audio/mp3`, `audio/mpeg`, `audio/ogg`, `audio/mp4`, `audio/x-m4a`, `audio/wav`, `audio/x-wav` ||
 || `document` | Файлы `application/pdf` ||
 || `markdown` | Файлы `text/markdown`. Просмотрщик показывает отформатированный текст. Тип доступен с версии 26.1300.0 модуля `main` и 26.1000.0 модуля `ui`. Если версия одного из модулей ниже, такие файлы открываются типом `code`. Файл больше `2` Мб открывается как неизвестный ||
 || `code` | Текстовые файлы и файлы с кодом, например `text/plain`, `text/html`, `text/css`, `text/csv`, `application/json`, `application/xml`, `application/x-php`, `text/javascript` и другие текстовые типы, а также `text/markdown`, если тип `markdown` недоступен. Файл больше `2` Мб открывается как неизвестный ||
@@ -358,7 +358,7 @@ BX.Catalog.Viewer.Actions.remove = function(item, params) {
 #|
 || **Что конвертируется** | **Во что** | **Предельный размер исходного файла** ||
 || Документы `doc`, `docx`, `xls`, `xlsx`, `ppt`, `pptx`, `rtf`, `odt`, `epub`, `djvu` и другие офисные форматы | PDF | `10` Мб, для Битрикс24 — `40` Мб. Значение меняет настройка `max_size_for_document_transformation` модуля `main` ||
-|| Видео `avi`, `mkv`, `wmv`, `3gp` и другие форматы, которые браузер не проигрывает | MP4 | `300` Мб, для коммерческого Битрикс24 — `3072` Мб. Значение меняет настройка `max_size_for_video_transformation` модуля `main` ||
+|| Видео `avi`, `mkv`, `wmv`, `3gp` и другие форматы, которые браузер не проигрывает | MP4 | `300` Мб. Значение меняет настройка `max_size_for_video_transformation` модуля `main`. На платных тарифах облачного Битрикс24 — `3072` Мб, это значение задает параметр `max_size_for_video_transformation_paid` ||
 |#
 
 Как только сервер сообщил, что конвертация запущена, просмотрщик начинает ждать готовую копию. Если в браузере установлено соединение Push and Pull, о завершении приходит уведомление. Без соединения просмотрщик переспрашивает сервер каждые `5` секунд. Ожидание ограничено `22` секундами: после этого в окне выводится сообщение о неудачной конвертации со ссылкой на скачивание файла.
@@ -492,7 +492,7 @@ document.getElementById('printDocument').addEventListener('click', function() {
 
 Свой тип нужен, когда встроенные классы формат не открывают или когда файл показывают по-особому: в редакторе, на доске, во внешнем сервисе.
 
-Серверную часть добавляют классом-наследником `\Bitrix\Main\UI\Viewer\Renderer\Renderer`. Класс объявляет типы содержимого, которые он берет на себя, код типа для JavaScript и разметку.
+Серверную часть добавляют классом-наследником [`\Bitrix\Main\UI\Viewer\Renderer\Renderer`](../api-reference/main/ui/viewer/renderer/renderer/index.md). Класс объявляет типы содержимого, которые он берет на себя, код типа для JavaScript и разметку.
 
 #|
 || **Метод** | **Описание** ||

@@ -27,7 +27,7 @@ public static function createCacheEngine($params = [])
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Data\CacheEngineInterface`. Класс механизма зависит от значения `type`.
+Метод возвращает объект [Bitrix\Main\Data\CacheEngineInterface](../cache-engine-interface/index.md). Класс механизма зависит от значения `type`.
 
 | Значение `type` | Класс механизма |
 | --- | --- |

@@ -321,7 +321,7 @@ Slave-база повторяет подключение сама, но с па�
 
 Это действует только до конца текущего запроса к сайту. На следующем запросе, например после редиректа, чтение этих таблиц снова может идти из slave-базы, и данные могут еще не успеть синхронизироваться.
 
-Чтобы временно направить запросы только в master-базу, например прочитать данные, записанные на предыдущем запросе, используйте метод `Bitrix\Main\Data\ConnectionPool::useMasterOnly($mode)`. Метод значение не возвращает. Пул соединений возвращает метод [`Application::getConnectionPool()`](../api-reference/main/application/get-connection-pool.md), вызов — `Bitrix\Main\Application::getInstance()->getConnectionPool()`.
+Чтобы временно направить запросы только в master-базу, например прочитать данные, записанные на предыдущем запросе, используйте метод [`Bitrix\Main\Data\ConnectionPool::useMasterOnly($mode)`](../api-reference/main/data/connection-pool/use-master-only.md). Метод значение не возвращает. Пул соединений возвращает метод [`Application::getConnectionPool()`](../api-reference/main/application/get-connection-pool.md), вызов — `Bitrix\Main\Application::getInstance()->getConnectionPool()`.
 
 Параметр `$mode` управляет режимом.
 

@@ -33,7 +33,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 
 $builder = new EntryBuilder();
 
-foreach (['units', 'prices'] as $path)
+foreach (['units/', 'prices/'] as $path)
 {
     echo $builder->createEmptyDirectory($path)->getPath() . PHP_EOL;
 }
@@ -42,8 +42,8 @@ foreach (['units', 'prices'] as $path)
 Код выведет:
 
 ```text
-units
-prices
+units/
+prices/
 ```
 
 ## Смотрите также

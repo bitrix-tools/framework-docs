@@ -1,0 +1,17 @@
+title: ResultIterator
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать итератор результата
+    href: construct.md
+  - name: Получить текущую строку
+    href: current.md
+  - name: Перейти к следующей строке
+    href: next.md
+  - name: Получить номер текущей строки
+    href: key.md
+  - name: Проверить, есть ли текущая строка
+    href: valid.md
+  - name: Начать обход результата
+    href: rewind.md

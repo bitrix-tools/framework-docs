@@ -25,7 +25,7 @@ public function getViewerType()
 
 | Исключение | Когда возникает |
 | --- | --- |
-| `\Bitrix\Main\SystemException` | Код удалил атрибут `data-viewer-type`, и метод выбирает тип заново, а обработчик события `onPreviewRendererBuildList` или `onTransformationBuildList` вернул неверный список классов |
+| `\Bitrix\Main\SystemException` | Код удалил атрибут `data-viewer-type`, и метод выбирает тип заново, а обработчик события [onPreviewRendererBuildList](../renderer/renderer/index.md#register) или [onTransformationBuildList](../transformation/transformation/index.md#register) вернул неверный список классов |
 
 ## Особенности
 

@@ -35,7 +35,7 @@ Bitrix Framework предлагает два решения для управл�
 
 Реализация включает два основных класса.
 
-1. `ConnectionBasedPersistentStorage` — хранит данные в базе данных и реализует `PersistentStorageInterface`,
+1. [`ConnectionBasedPersistentStorage`](../api-reference/main/data/storage/connection-based-persistent-storage/index.md) — хранит данные в базе данных и реализует `PersistentStorageInterface`,
 
 2. `DeferredStorageDecorator` — добавляет отложенную запись поверх любого `StorageInterface`.
 

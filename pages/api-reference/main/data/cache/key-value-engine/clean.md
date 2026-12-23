@@ -9,7 +9,7 @@ description: Метод KeyValueEngine::clean удаляет кеш файла, 
 
 {% endnote %}
 
-Метод `KeyValueEngine::clean` удаляет кеш файла, каталога кеша или всего базового каталога — в зависимости от переданных аргументов. Методы [Cache::clean](../clean.md) и [Cache::cleanDir](../clean-dir.md) вызывают `clean`. Интерфейс `Bitrix\Main\Data\CacheEngineInterface` объявляет этот метод.
+Метод `KeyValueEngine::clean` удаляет кеш файла, каталога кеша или всего базового каталога — в зависимости от переданных аргументов. Методы [Cache::clean](../clean.md) и [Cache::cleanDir](../clean-dir.md) вызывают `clean`. Интерфейс [Bitrix\Main\Data\CacheEngineInterface](../../cache-engine-interface/index.md) объявляет этот метод.
 
 Сигнатура метода в классе `Bitrix\Main\Data\Cache\KeyValueEngine`:
 

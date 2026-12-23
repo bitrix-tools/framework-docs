@@ -1,0 +1,13 @@
+title: EntryInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить путь элемента в архиве
+    href: get-path.md
+  - name: Получить размер файла
+    href: get-size.md
+  - name: Получить адрес файла на сервере
+    href: get-server-relative-url.md
+  - name: Получить контрольную сумму
+    href: get-crc32.md

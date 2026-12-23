@@ -9,7 +9,7 @@ description: Метод KeyValueEngine::read читает данные кеша 
 
 {% endnote %}
 
-Метод `KeyValueEngine::read` читает данные кеша и записывает их в переменную по ссылке. Метод [Cache::initCache](../init-cache.md) вызывает `read`. Интерфейс `Bitrix\Main\Data\CacheEngineInterface` объявляет этот метод.
+Метод `KeyValueEngine::read` читает данные кеша и записывает их в переменную по ссылке. Метод [Cache::initCache](../init-cache.md) вызывает `read`. Интерфейс [Bitrix\Main\Data\CacheEngineInterface](../../cache-engine-interface/index.md) объявляет этот метод.
 
 Сигнатура метода в классе `Bitrix\Main\Data\Cache\KeyValueEngine`:
 

@@ -385,6 +385,20 @@ items:
         include:
           path: command/command-interface/toc.yaml
           mode: link
+  - name: Composite
+    items:
+      - name: Data
+        items:
+          - name: AbstractStorage
+            href: composite/data/abstract-storage/index.md
+            include:
+              path: composite/data/abstract-storage/toc.yaml
+              mode: link
+          - name: CacheProvider
+            href: composite/data/cache-provider/index.md
+            include:
+              path: composite/data/cache-provider/toc.yaml
+              mode: link
   - name: Config
     items:
       - name: Configuration
@@ -433,11 +447,38 @@ items:
         include:
           path: data/managed-cache/toc.yaml
           mode: link
+      - name: CacheEngineInterface
+        href: data/cache-engine-interface/index.md
+        include:
+          path: data/cache-engine-interface/toc.yaml
+          mode: link
+      - name: CacheEngineStatInterface
+        href: data/cache-engine-stat-interface/index.md
+        include:
+          path: data/cache-engine-stat-interface/toc.yaml
+          mode: link
       - name: Connection
         href: data/connection/index.md
         include:
           path: data/connection/toc.yaml
           mode: link
+      - name: ConnectionPool
+        href: data/connection-pool/index.md
+        include:
+          path: data/connection-pool/toc.yaml
+          mode: link
+      - name: NosqlConnection
+        href: data/nosql-connection/index.md
+        include:
+          path: data/nosql-connection/toc.yaml
+          mode: link
+      - name: Configurator
+        items:
+          - name: ConnectionConfigurator
+            href: data/configurator/connection-configurator/index.md
+            include:
+              path: data/configurator/connection-configurator/toc.yaml
+              mode: link
       - name: Storage
         items:
           - name: StorageInterface
@@ -450,6 +491,11 @@ items:
             include:
               path: data/storage/persistent-storage-interface/toc.yaml
               mode: link
+          - name: ConnectionBasedPersistentStorage
+            href: data/storage/connection-based-persistent-storage/index.md
+            include:
+              path: data/storage/connection-based-persistent-storage/toc.yaml
+              mode: link
       - name: LocalStorage
         items:
           - name: SessionLocalStorage
@@ -457,6 +503,18 @@ items:
             include:
               path: data/local-storage/session-local-storage/toc.yaml
               mode: link
+          - name: Storage
+            items:
+              - name: StorageInterface
+                href: data/local-storage/storage/storage-interface/index.md
+                include:
+                  path: data/local-storage/storage/storage-interface/toc.yaml
+                  mode: link
+              - name: CacheEngineInterface
+                href: data/local-storage/storage/cache-engine-interface/index.md
+                include:
+                  path: data/local-storage/storage/cache-engine-interface/toc.yaml
+                  mode: link
   - name: DB
     items:
       - name: Connection
@@ -478,6 +536,11 @@ items:
         href: db/result/index.md
         include:
           path: db/result/toc.yaml
+          mode: link
+      - name: ResultIterator
+        href: db/result-iterator/index.md
+        include:
+          path: db/result-iterator/toc.yaml
           mode: link
       - name: ArrayResult
         href: db/array-result/index.md
@@ -647,6 +710,11 @@ items:
             include:
               path: engine/contract/fallback-action-interface/toc.yaml
               mode: link
+          - name: RoutableAction
+            href: engine/contract/routable-action/index.md
+            include:
+              path: engine/contract/routable-action/toc.yaml
+              mode: link
       - name: CurrentUser
         href: engine/current-user/index.md
         include:
@@ -739,6 +807,16 @@ items:
                 href: engine/response/zip/file-entry/index.md
                 include:
                   path: engine/response/zip/file-entry/toc.yaml
+                  mode: link
+              - name: DirectoryEntry
+                href: engine/response/zip/directory-entry/index.md
+                include:
+                  path: engine/response/zip/directory-entry/toc.yaml
+                  mode: link
+              - name: EntryInterface
+                href: engine/response/zip/entry-interface/index.md
+                include:
+                  path: engine/response/zip/entry-interface/toc.yaml
                   mode: link
       - name: UrlManager
         href: engine/url-manager/index.md
@@ -1736,6 +1814,11 @@ items:
         include:
           path: ui/page-navigation/toc.yaml
           mode: link
+      - name: ReversePageNavigation
+        href: ui/reverse-page-navigation/index.md
+        include:
+          path: ui/reverse-page-navigation/toc.yaml
+          mode: link
       - name: FileInputUtility
         href: ui/file-input-utility/index.md
         include:
@@ -1754,6 +1837,11 @@ items:
                 href: ui/access-rights/entity/access-right-entity-interface/index.md
                 include:
                   path: ui/access-rights/entity/access-right-entity-interface/toc.yaml
+                  mode: link
+              - name: EntityBase
+                href: ui/access-rights/entity/entity-base/index.md
+                include:
+                  path: ui/access-rights/entity/entity-base/toc.yaml
                   mode: link
       - name: EntitySelector
         items:
@@ -1774,6 +1862,11 @@ items:
             include:
               path: ui/filter/options/toc.yaml
               mode: link
+          - name: Field
+            href: ui/filter/field/index.md
+            include:
+              path: ui/filter/field/toc.yaml
+              mode: link
       - name: Viewer
         items:
           - name: ItemAttributes
@@ -1786,6 +1879,20 @@ items:
             include:
               path: ui/viewer/file-preview-table/toc.yaml
               mode: link
+          - name: Renderer
+            items:
+              - name: Renderer
+                href: ui/viewer/renderer/renderer/index.md
+                include:
+                  path: ui/viewer/renderer/renderer/toc.yaml
+                  mode: link
+          - name: Transformation
+            items:
+              - name: Transformation
+                href: ui/viewer/transformation/transformation/index.md
+                include:
+                  path: ui/viewer/transformation/transformation/toc.yaml
+                  mode: link
   - name: UrlPreview
     items:
       - name: HtmlDocument
@@ -1841,6 +1948,11 @@ items:
         href: user-field/dispatcher/index.md
         include:
           path: user-field/dispatcher/toc.yaml
+          mode: link
+      - name: IDisplay
+        href: user-field/i-display/index.md
+        include:
+          path: user-field/i-display/toc.yaml
           mode: link
       - name: HtmlBuilder
         href: user-field/html-builder/index.md

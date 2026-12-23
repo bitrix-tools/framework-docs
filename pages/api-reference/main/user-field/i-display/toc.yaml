@@ -1,0 +1,15 @@
+title: IDisplay
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить HTML поля
+    href: display.md
+  - name: Получить описание поля
+    href: get-field.md
+  - name: Задать описание поля
+    href: set-field.md
+  - name: Задать дополнительный параметр
+    href: set-additional-parameter.md
+  - name: Удалить данные поля
+    href: clear.md

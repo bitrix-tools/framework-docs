@@ -1,0 +1,17 @@
+title: Renderer
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить MIME-типы файлов
+    href: get-allowed-content-types.md
+  - name: Получить код типа просмотрщика
+    href: get-js-type.md
+  - name: Получить предельный размер файла
+    href: get-size-restriction.md
+  - name: Подготовить разметку для просмотрщика
+    href: render.md
+  - name: Получить данные для JS-класса
+    href: get-data.md
+  - name: Получить значение параметра
+    href: get-option.md

@@ -1,0 +1,15 @@
+title: Transformation
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить MIME-типы исходных файлов
+    href: get-input-content-types.md
+  - name: Получить MIME-тип результата
+    href: get-output-content-type.md
+  - name: Получить расширение результата
+    href: get-output-extension.md
+  - name: Создать объект для отправки файла на преобразование
+    href: build-transformer.md
+  - name: Получить предельный размер исходного файла
+    href: get-input-max-size.md

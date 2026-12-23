@@ -21,7 +21,7 @@ public function getView()
 
 ## Возвращаемое значение
 
-Метод возвращает объект с интерфейсом `Bitrix\Main\UserField\IDisplay`.
+Метод возвращает объект с интерфейсом [Bitrix\Main\UserField\IDisplay](../i-display/index.md).
 
 ## Исключения
 

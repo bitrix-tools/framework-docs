@@ -1,0 +1,9 @@
+title: CacheEngineInterface
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Прочитать данные из кеша
+    href: read.md
+  - name: Записать данные в кеш
+    href: write.md

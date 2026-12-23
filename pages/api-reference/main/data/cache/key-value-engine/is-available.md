@@ -9,7 +9,7 @@ description: Метод KeyValueEngine::isAvailable проверяет, соед
 
 {% endnote %}
 
-Метод `KeyValueEngine::isAvailable` проверяет, соединился ли механизм с хранилищем. Интерфейс `Bitrix\Main\Data\CacheEngineInterface` объявляет этот метод. Метод [Cache::createCacheEngine](../create-cache-engine.md) вызывает его после создания механизма. Если `isAvailable` вернул `false`, метод `createCacheEngine` заменяет механизм на `CacheEngineNone` и выдает предупреждение `Cache engine is not available`.
+Метод `KeyValueEngine::isAvailable` проверяет, соединился ли механизм с хранилищем. Интерфейс [Bitrix\Main\Data\CacheEngineInterface](../../cache-engine-interface/index.md) объявляет этот метод. Метод [Cache::createCacheEngine](../create-cache-engine.md) вызывает его после создания механизма. Если `isAvailable` вернул `false`, метод `createCacheEngine` заменяет механизм на `CacheEngineNone` и выдает предупреждение `Cache engine is not available`.
 
 Сигнатура метода в классе `Bitrix\Main\Data\Cache\KeyValueEngine`:
 

@@ -48,6 +48,7 @@ public static function calcDates($fieldId, $source, &$result)
 ## Особенности
 
 - Ключ `<поле>_datesel` метод пишет для типов из `DateType`. Для типов из `AdditionalDateType` метод его не пишет.
+- Для `MORE_THAN_DAYS_AGO` метод возвращает границы одного дня. Например, для `3` это день, который был четыре дня назад.
 - Для `CURRENT_QUARTER` метод пишет в `<поле>_datesel` значение `QUARTER`.
 
 ## Примеры

@@ -1,0 +1,25 @@
+title: AbstractStorage
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать объект хранилища
+    href: construct.md
+  - name: Записать копию страницы
+    href: write.md
+  - name: Прочитать копию страницы
+    href: read.md
+  - name: Проверить, есть ли копия страницы
+    href: exists.md
+  - name: Удалить копию страницы
+    href: delete.md
+  - name: Удалить все копии страниц
+    href: delete-all.md
+  - name: Получить хеш копии
+    href: get-md5.md
+  - name: Получить время изменения копии
+    href: get-last-modified.md
+  - name: Получить размер копии
+    href: get-size.md
+  - name: Проверить, нужно ли учитывать размер в квоте
+    href: should-count-quota.md

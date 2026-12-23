@@ -11,7 +11,7 @@ description: Метод Dispatcher::setView задает объект с инт�
 
 Метод `Dispatcher::setView` задает объект вывода. Его использует [getResult](get-result.md), когда собирает HTML накопленных полей.
 
-Объект вывода реализует интерфейс `IDisplay` из того же пространства имен. Этот интерфейс реализуют классы `Display`, `DisplayEdit` и `DisplayView`.
+Объект вывода реализует интерфейс [IDisplay](../i-display/index.md) из того же пространства имен. Этот интерфейс реализуют классы `Display`, `DisplayEdit` и `DisplayView`.
 
 Сигнатура метода в классе `Bitrix\Main\UserField\Dispatcher`:
 
@@ -25,7 +25,7 @@ public function setView(IDisplay $view)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| view\* | `Bitrix\Main\UserField\IDisplay` | Задает объект вывода. Метод `display()` этого объекта возвращает HTML поля |
+| view\* | `Bitrix\Main\UserField\IDisplay` | Задает объект вывода. Метод [display](../i-display/display.md) этого объекта возвращает HTML поля |
 
 ## Возвращаемое значение
 

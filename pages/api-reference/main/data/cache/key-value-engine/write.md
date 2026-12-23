@@ -9,7 +9,7 @@ description: Метод KeyValueEngine::write записывает данные 
 
 {% endnote %}
 
-Метод `KeyValueEngine::write` записывает данные кеша. Метод [Cache::endDataCache](../end-data-cache.md) вызывает `write`. Интерфейс `Bitrix\Main\Data\CacheEngineInterface` объявляет этот метод. Метод строит ключ хранилища из каталогов и имени файла. Подробнее — в разделе [Как механизм хранит кеш](index.md#storage).
+Метод `KeyValueEngine::write` записывает данные кеша. Метод [Cache::endDataCache](../end-data-cache.md) вызывает `write`. Интерфейс [Bitrix\Main\Data\CacheEngineInterface](../../cache-engine-interface/index.md) объявляет этот метод. Метод строит ключ хранилища из каталогов и имени файла. Подробнее — в разделе [Как механизм хранит кеш](index.md#storage).
 
 Сигнатура метода в классе `Bitrix\Main\Data\Cache\KeyValueEngine`:
 

@@ -1,0 +1,9 @@
+title: RoutableAction
+href: index.md
+items:
+  - name: Обзор интерфейса
+    href: index.md
+  - name: Получить класс контроллера
+    href: get-controller-class.md
+  - name: Получить имя действия
+    href: get-default-name.md

@@ -1,0 +1,21 @@
+title: ConnectionBasedPersistentStorage
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить значение по ключу
+    href: get.md
+  - name: Сохранить значение по ключу
+    href: set.md
+  - name: Удалить значение по ключу
+    href: delete.md
+  - name: Удалить все значения
+    href: clear.md
+  - name: Получить несколько значений
+    href: get-multiple.md
+  - name: Сохранить несколько значений
+    href: set-multiple.md
+  - name: Удалить несколько значений
+    href: delete-multiple.md
+  - name: Проверить, есть ли значение
+    href: has.md

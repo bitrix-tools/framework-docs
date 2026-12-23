@@ -23,11 +23,11 @@ public function createEmptyDirectory(string $path): DirectoryEntry
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| path\* | `string` | Задает путь каталога в архиве, например `docs/empty` |
+| path\* | `string` | Задает путь каталога в архиве, например `docs/empty/`. Ставьте `/` в конце пути — [зачем нужен символ](../directory-entry/index.md#server) |
 
 ## Возвращаемое значение
 
-Метод возвращает объект `Bitrix\Main\Engine\Response\Zip\DirectoryEntry`. Методы объекта возвращают такие значения:
+Метод возвращает объект [Bitrix\Main\Engine\Response\Zip\DirectoryEntry](../directory-entry/index.md). Методы объекта возвращают такие значения:
 
 | Метод | Значение |
 | --- | --- |
@@ -40,8 +40,8 @@ public function createEmptyDirectory(string $path): DirectoryEntry
 
 ## Особенности
 
-- Метод не проверяет путь и принимает даже пустую строку или путь с `/` в конце.
-- Не всякая версия mod_zip поддерживает пустой каталог. Модуль `disk` добавляет пустые каталоги в архив только в Битрикс24, где версия mod_zip известна. Проверьте архив с пустым каталогом на своем сервере.
+- Метод не проверяет путь, принимает даже пустую строку и не добавляет `/` в конец.
+- Не всякая версия mod_zip поддерживает пустой каталог. Модуль `disk` добавляет пустые каталоги в архив только в облачном Битрикс24, где версия mod_zip известна. Проверьте архив с пустым каталогом на своем сервере.
 
 ## Примеры
 
@@ -53,7 +53,7 @@ use Bitrix\Main\Engine\Response\Zip\EntryBuilder;
 
 require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
-$directory = (new EntryBuilder())->createEmptyDirectory('docs/empty');
+$directory = (new EntryBuilder())->createEmptyDirectory('docs/empty/');
 
 echo $directory->getCrc32() . ' '
     . $directory->getSize() . ' '
@@ -61,7 +61,7 @@ echo $directory->getCrc32() . ' '
     . $directory->getPath();
 ```
 
-Код выведет `0 0 @directory docs/empty`.
+Код выведет `0 0 @directory docs/empty/`.
 
 ## Смотрите также
 

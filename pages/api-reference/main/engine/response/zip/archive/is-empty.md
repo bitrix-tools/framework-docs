@@ -40,7 +40,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.
 $archive = new Archive('units.zip');
 var_dump($archive->isEmpty());
 
-$archive->addEntry((new EntryBuilder())->createEmptyDirectory('units'));
+$archive->addEntry((new EntryBuilder())->createEmptyDirectory('units/'));
 var_dump($archive->isEmpty());
 ```
 

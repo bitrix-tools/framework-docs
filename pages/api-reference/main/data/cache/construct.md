@@ -23,7 +23,7 @@ public function __construct($cacheEngine)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| cacheEngine\* | `Bitrix\Main\Data\CacheEngineInterface` | Задает механизм хранения, например `CacheEngineFiles` или `CacheEngineNone` |
+| cacheEngine\* | [Bitrix\Main\Data\CacheEngineInterface](../cache-engine-interface/index.md) | Задает механизм хранения, например `CacheEngineFiles` или `CacheEngineNone` |
 
 Тип в таблице описывает назначение аргумента. Сигнатура PHP не объявляет его.
 

@@ -1,0 +1,27 @@
+title: Field
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Подготовить строковое поле
+    href: string.md
+  - name: Подготовить многострочное поле
+    href: textarea.md
+  - name: Подготовить числовое поле
+    href: number.md
+  - name: Подготовить поле даты
+    href: date.md
+  - name: Подготовить поле произвольной даты
+    href: custom-date.md
+  - name: Подготовить список с одним значением
+    href: select.md
+  - name: Подготовить список с несколькими значениями
+    href: multi-select.md
+  - name: Подготовить поле выбора объектов
+    href: entity-selector.md
+  - name: Подготовить поле выбора адресатов
+    href: dest-selector.md
+  - name: Подготовить поле со своим выбором объекта
+    href: custom-entity.md
+  - name: Подготовить поле со своим HTML
+    href: custom.md

@@ -9,7 +9,7 @@ description: Метод KeyValueEngine::getWrittenBytes возвращает р�
 
 {% endnote %}
 
-Метод `KeyValueEngine::getWrittenBytes` возвращает размер данных, которые объект механизма записал последним вызовом [write](write.md). Интерфейс `Bitrix\Main\Data\CacheEngineStatInterface` объявляет этот метод. Класс [Cache](../index.md) вызывает его после записи и передает размер в статистику кеша.
+Метод `KeyValueEngine::getWrittenBytes` возвращает размер данных, которые объект механизма записал последним вызовом [write](write.md). Интерфейс [Bitrix\Main\Data\CacheEngineStatInterface](../../cache-engine-stat-interface/index.md) объявляет этот метод. Класс [Cache](../index.md) вызывает его после записи и передает размер в статистику кеша.
 
 Сигнатура метода в классе `Bitrix\Main\Data\Cache\KeyValueEngine`:
 
@@ -19,7 +19,7 @@ public function getWrittenBytes()
 
 ## Возвращаемое значение
 
-Метод возвращает целое число — длину сериализованных данных в байтах. Если объект еще ничего не записал, метод возвращает `0`.
+Метод возвращает целое число — длину сериализованных данных в байтах. Если объект еще ничего не записал, метод возвращает `0`. Метод [Cache::createCacheEngine](../create-cache-engine.md) может вернуть копию объекта, который уже работал с кешем. Копия сохраняет прежнее значение этого объекта.
 
 ## Особенности
 

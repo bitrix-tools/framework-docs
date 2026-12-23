@@ -409,7 +409,7 @@ $users = UserTable::getList([
 
 **Массив.** Подключает класс хранилища по имени, в том числе собственный класс. Ключи массива:
 
--  `class_name` — полное имя класса, который реализует интерфейс `Bitrix\Main\Data\CacheEngineInterface`, например `\Bitrix\Main\Data\CacheEngineRedis`,
+-  `class_name` — полное имя класса, который реализует интерфейс [`Bitrix\Main\Data\CacheEngineInterface`](../api-reference/main/data/cache-engine-interface/index.md), например `\Bitrix\Main\Data\CacheEngineRedis`,
 
 -  `extension` — необязательное имя PHP-расширения, без которого класс не подключается, например `'extension' => 'redis'`,
 

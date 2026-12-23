@@ -9,7 +9,7 @@ description: Конструктор TaggedCache создает отдельны�
 
 {% endnote %}
 
-Конструктор `TaggedCache::__construct` создает отдельный объект тегированного кеша. Объект получает пул соединений с базой данных из `Application::getInstance()->getConnectionPool()`.
+Конструктор `TaggedCache::__construct` создает отдельный объект тегированного кеша. Объект получает [пул соединений](../connection-pool/index.md) с базой данных из `Application::getInstance()->getConnectionPool()`.
 
 В коде модуля используйте общий объект из [Application::getTaggedCache](../../application/get-tagged-cache.md). Конструктор нужен, когда список начатых каталогов не должен смешиваться с общим объектом.
 

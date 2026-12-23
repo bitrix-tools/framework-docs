@@ -392,7 +392,7 @@ $field = [
 
 ### Дата
 
-Тип `date` показывает готовые варианты периода и ручной ввод диапазона. Подтипы даты определены в `Bitrix\Main\UI\Filter\DateType`.
+Тип `date` показывает готовые варианты периода и ручной ввод диапазона. Подтипы даты определены в [`Bitrix\Main\UI\Filter\DateType`](../api-reference/main/ui/filter/field/date.md#subtypes).
 
 **Пример.** Поле даты без подтипов `DateType::LAST_60_DAYS` и `DateType::LAST_90_DAYS` в ключе `exclude`.
 
