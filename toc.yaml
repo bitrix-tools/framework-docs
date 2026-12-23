@@ -20,7 +20,7 @@ navigation:
 
       - text: 'Справочник API'
         type: 'link'
-        url: '/api/'
+        url: '/pages/api-reference/index.html'
         target: '_blank'
 
       - text: 'Быстрый старт'

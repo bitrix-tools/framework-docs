@@ -28,7 +28,7 @@ $request = Context::getCurrent()->getRequest();
 
 Метод `get()` возвращает параметр из объединенных GET- и POST-данных. При совпадении имен используется значение из POST. Параметры запроса доступны только для чтения. Вызов `set('param', $value)` или запись `$request['param'] = $value` бросает исключение `\Bitrix\Main\NotSupportedException`.
 
-Методы получения одного значения возвращают `null`, если параметра, файла или cookie с таким именем в запросе нет. Методы `getQueryList()`, `getPostList()`, `getFileList()` и `getCookieList()` возвращают объект [\Bitrix\Main\Type\ParameterDictionary](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Type-ParameterDictionary.html). Метод `toArray()` этого объекта возвращает значения массивом.
+Методы получения одного значения возвращают `null`, если параметра, файла или cookie с таким именем в запросе нет. Методы `getQueryList()`, `getPostList()`, `getFileList()` и `getCookieList()` возвращают объект [\Bitrix\Main\Type\ParameterDictionary](../api-reference/main/type/parameter-dictionary/index.md). Метод `toArray()` этого объекта возвращает значения массивом.
 
 -  Получить параметр GET или POST. Метод `get()` возвращает строку, массив или `null`.
 
@@ -417,7 +417,7 @@ $error = AjaxJson::createError(new ErrorCollection([
 
 #### Component {#response-component}
 
-Класс [Component](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-Component.html) выполняет компонент и возвращает его HTML в ответе `AjaxJson`. Конструктор принимает аргументы:
+Класс [Component](../api-reference/main/engine/response/component/index.md) выполняет компонент и возвращает его HTML в ответе `AjaxJson`. Конструктор принимает аргументы:
 
 -  `$componentName` — имя компонента, обязательный аргумент,
 
@@ -479,7 +479,7 @@ Application::getInstance()->end(0, $response);
 
 #### File {#response-file}
 
-Класс [File](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-File.html) отдает файл с диска для скачивания. Конструктор принимает полный путь к файлу, имя для скачивания и MIME-тип, по умолчанию `application/octet-stream`. Если имя не передано, ответ берет имя файла из пути. Файл должен лежать внутри корня сайта: для файла вне корня клиент получит пустой ответ. Метод `showInline(true)` у ответа `File` результат не меняет — файл с диска браузер всегда скачивает.
+Класс [File](../api-reference/main/engine/response/file/index.md) отдает файл с диска для скачивания. Конструктор принимает полный путь к файлу, имя для скачивания и MIME-тип, по умолчанию `application/octet-stream`. Если имя не передано, ответ берет имя файла из пути. Файл должен лежать внутри корня сайта: для файла вне корня клиент получит пустой ответ. Метод `showInline(true)` у ответа `File` результат не меняет — файл с диска браузер всегда скачивает.
 
 **Пример.** Код отдает файл `/upload/export/manual.txt` для скачивания под именем `manual.txt`:
 
@@ -524,7 +524,7 @@ Application::getInstance()->end(0, $response);
 
 #### ResizedImage {#response-resized-image}
 
-Класс [ResizedImage](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-ResizedImage.html) отдает изображение, уменьшенное до заданных ширины и высоты, и показывает его в браузере без вызова `showInline()`. Ответ создают статические методы:
+Класс [ResizedImage](../api-reference/main/engine/response/resized-image/index.md) отдает изображение, уменьшенное до заданных ширины и высоты, и показывает его в браузере без вызова `showInline()`. Ответ создают статические методы:
 
 -  `ResizedImage::createByImageId($imageId, $width, $height, $name)` — по ID изображения. Если файла с таким ID нет, метод бросает исключение `\Bitrix\Main\ObjectNotFoundException`,
 
@@ -550,7 +550,7 @@ Application::getInstance()->end(0, $response);
 
 #### Zip-архив {#response-zip}
 
-Класс [Zip\Archive](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-Zip-Archive.html) отдает zip-архив из файлов сайта. Архив собирает модуль mod_zip веб-сервера nginx. Без mod_zip клиент получит текстовый список файлов вместо архива.
+Класс [Zip\Archive](../api-reference/main/engine/response/zip/archive/index.md) отдает zip-архив из файлов сайта. Архив собирает модуль mod_zip веб-сервера nginx. Без mod_zip клиент получит текстовый список файлов вместо архива.
 
 Элементы архива создает класс `Zip\EntryBuilder`. Метод `createFromFileId($fileId, $path)` объекта `EntryBuilder` возвращает элемент архива или `null`, если файла с таким ID нет. Второй аргумент задает путь файла внутри архива, по умолчанию — исходное имя файла.
 
@@ -583,15 +583,9 @@ if ($archive->isEmpty())
 Application::getInstance()->end(0, $archive);
 ```
 
-{% note warning "" %}
-
-Класс [Zip\ArchiveEntry](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-Zip-ArchiveEntry.html) устарел. Архив по-прежнему принимает его элементы. Для новых архивов создавайте элементы через `Zip\EntryBuilder`.
-
-{% endnote %}
-
 ### Перенаправление {#redirect}
 
-Класс [Redirect](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Engine-Response-Redirect.html) формирует перенаправление на другой адрес. Ответ по умолчанию получает статус `302 Found`. Другой статус задайте методом `setStatus()`.
+Класс [Redirect](../api-reference/main/engine/response/redirect/index.md) формирует перенаправление на другой адрес. Ответ по умолчанию получает статус `302 Found`. Другой статус задайте методом `setStatus()`.
 
 При отправке ответ заполняет заголовок `Location`:
 

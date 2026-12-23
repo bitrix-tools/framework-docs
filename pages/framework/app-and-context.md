@@ -9,7 +9,7 @@ description: 'Объект приложения и контекст. Докум�
 
 Приложение в Bitrix Framework инициализирует ядро и служит точкой входа. Через объект приложения можно получить соединение с базой данных и управляемый кэш.
 
--  **Наследование**. Каждое приложение наследует [`Bitrix\Main\Application`](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Application.html). Например, [`Bitrix\Main\HttpApplication`](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-HttpApplication.html) обрабатывает HTTP-запросы.
+-  **Наследование**. Каждое приложение наследует [`Bitrix\Main\Application`](../api-reference/main/application/index.md). Например, [`Bitrix\Main\HttpApplication`](../api-reference/main/http-application/index.md) обрабатывает HTTP-запросы.
 
 -  **Singleton**. Приложение реализует шаблон Singleton, то есть создает только один экземпляр объекта в рамках одного запроса. Получить его можно так:
 
@@ -23,7 +23,7 @@ $application = Application::getInstance();
 
 **Контекст** связан с текущим запросом и содержит объект запроса, ответ и серверные параметры.
 
--  **Наследование**. Базовый класс контекста — [`Bitrix\Main\Context`](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Context.html). Класс `Bitrix\Main\HttpContext` наследует его для работы с HTTP-запросами.
+-  **Наследование**. Базовый класс контекста — [`Bitrix\Main\Context`](../api-reference/main/context/index.md). Класс `Bitrix\Main\HttpContext` наследует его для работы с HTTP-запросами.
 
 -  **Получение контекста**. Чтобы получить контекст текущего хита, используйте:
 
@@ -70,7 +70,7 @@ $context = Application::getInstance()->getContext();
 $request = $context->getRequest();
 ```
 
--  **Класс запроса**. Запрос — экземпляр класса, наследующего [`Bitrix\Main\Request`](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Request.html). Для HTTP-запросов это [`Bitrix\Main\HttpRequest`](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-HttpRequest.html), который предоставляет доступ к параметрам.
+-  **Класс запроса**. Запрос — экземпляр класса, наследующего [`Bitrix\Main\Request`](../api-reference/main/request/index.md). Для HTTP-запросов это [`Bitrix\Main\HttpRequest`](../api-reference/main/http-request/index.md), который предоставляет доступ к параметрам.
 
 ## Доступ к параметрам
 

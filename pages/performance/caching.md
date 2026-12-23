@@ -25,7 +25,7 @@ description: 'Кеширование. Оптимизация производи�
 
 ## Класс для кеширования
 
-[Cache](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Data-Cache.html) — основной класс для кеширования PHP-переменных и HTML-результатов.
+[Cache](../api-reference/main/data/cache/index.md) — основной класс для кеширования PHP-переменных и HTML-результатов.
 
 ### Основные методы класса
 

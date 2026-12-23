@@ -699,7 +699,7 @@ BX.ajax.runAction('my:content.Iblock.create', {
 
 ## Респонсы
 
-Действие контроллера возвращает объект [`Bitrix\Main\HttpResponse`](../api-reference/main/http-response/index.md) или один из готовых классов ответа: `Json`, [`AjaxJson`](../api-reference/main/engine/response/ajax-json/index.md), `Component`, `File`, `BFile`, `ResizedImage`, `Redirect`, `Zip\Archive`. Назначение каждого класса, параметры конструктора и формат ответа описаны в статье [Request и Response](request-response.md#response-formats). Кроме них, в пространстве имен `Bitrix\Main\Engine\Response` есть классы `HtmlContent`, `OpenDesktopApp` и `OpenMobileApp`.
+Действие контроллера возвращает объект [`Bitrix\Main\HttpResponse`](../api-reference/main/http-response/index.md) или один из готовых классов ответа: `Json`, [`AjaxJson`](../api-reference/main/engine/response/ajax-json/index.md), [`Component`](../api-reference/main/engine/response/component/index.md), `File`, `BFile`, `ResizedImage`, `Redirect`, `Zip\Archive`. Назначение каждого класса, параметры конструктора и формат ответа описаны в статье [Request и Response](request-response.md#response-formats). Кроме них, в пространстве имен `Bitrix\Main\Engine\Response` есть классы `HtmlContent`, `OpenDesktopApp` и `OpenMobileApp`.
 
 Добавьте методы из примеров раздела в `/local/modules/my.content/lib/Infrastructure/Controller/Web/Iblock.php`. Маршруты для проверки уже [добавлены](#http-route) в `/local/routes/web.php`.
 
@@ -919,7 +919,7 @@ http://localhost/content/render/component/1/
 
 ### Отрисовать компонент для AJAX {#render-component-ajax}
 
-Метод `renderComponentAjax()` формирует ответ для обработки в браузере.
+Метод `renderComponentAjax()` формирует ответ [Component](../api-reference/main/engine/response/component/index.md) для обработки в браузере.
 
 Добавьте `componentAction()` в `/local/modules/my.content/lib/Infrastructure/Controller/Ajax/Iblock.php`.
 

@@ -34,7 +34,7 @@ description: Интерфейс Bitrix\Main\Engine\Response\ContentArea\DataSect
 
 Ответ `HtmlContent` вызывает методы раздела после [getHtml](../content-area-interface/get-html.md). Поэтому данные можно собрать при выводе HTML и вернуть в разделе.
 
-В ядре интерфейс реализует класс `Bitrix\Main\Engine\Response\ContentArea\Component`. Раздел `componentResult` этого класса содержит ключи результата компонента, которые перечислили в аргументе `dataKeys` метода контроллера `renderComponentAjax`.
+В ядре интерфейс реализует класс `Bitrix\Main\Engine\Response\ContentArea\Component`. Раздел `componentResult` этого класса содержит ключи результата компонента, которые перечислили в аргументе `dataKeys` ответа [Component](../../component/index.md) или метода контроллера `renderComponentAjax`.
 
 Подробнее — в разделе [Отрисовать компонент для AJAX](../../../../../../framework/controllers.md#render-component-ajax) статьи «Контроллеры».
 

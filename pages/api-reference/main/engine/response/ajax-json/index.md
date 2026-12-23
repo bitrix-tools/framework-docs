@@ -72,7 +72,7 @@ JS-метод `BX.ajax.runAction` выполняет обещание, толь�
 
 ## Наследники
 
-Класс `Bitrix\Main\Engine\Response\HtmlContent` наследует `AjaxJson`. Он записывает в ключ `data` HTML-код и подключенные ресурсы — списки CSS- и JS-файлов, строки ресурсов и дополнительные параметры.
+Класс `Bitrix\Main\Engine\Response\HtmlContent` наследует `AjaxJson`. Он записывает в ключ `data` HTML-код и подключенные ресурсы — списки CSS- и JS-файлов, строки ресурсов и дополнительные параметры. Его наследник [Component](../component/index.md) берет HTML из компонента.
 
 ## Примеры
 

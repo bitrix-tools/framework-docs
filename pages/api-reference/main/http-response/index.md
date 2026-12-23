@@ -72,7 +72,7 @@ description: Класс Bitrix\Main\HttpResponse хранит статус, за
 | Класс | Назначение |
 | --- | --- |
 | [Json](../engine/response/json/index.md) | Возвращает данные в формате JSON |
-| `AjaxJson`, `HtmlContent`, `Component` | Возвращают JSON со статусом, данными и ошибками для AJAX-вызовов |
+| [AjaxJson](../engine/response/ajax-json/index.md), `HtmlContent`, [Component](../engine/response/component/index.md) | Возвращают JSON со статусом, данными и ошибками для AJAX-вызовов |
 | [Redirect](../engine/response/redirect/index.md) | Перенаправляет на другой адрес |
 | [File](../engine/response/file/index.md), [BFile](../engine/response/b-file/index.md), [ResizedImage](../engine/response/resized-image/index.md) | Отдают файл или изображение |
 | [Zip\Archive](../engine/response/zip/archive/index.md) | Отдает ZIP-архив |

@@ -71,7 +71,7 @@ echo $session['foo']; // bar
 
 Сессионный кеш хранит временные данные текущего пользователя, например список просмотренных товаров или настройки фильтра. В отличие от данных сессии, он не блокирует параллельные запросы пользователя, если кеш хранится в памяти, например в Memcache, Redis или APC. Сохранять в самой сессии большие объемы данных не рекомендуется, потому что каждый хит читает и записывает сессию целиком и ждет ее блокировки.
 
-Метод `getLocalSession($name)` экземпляра приложения возвращает объект [\\Bitrix\\Main\\Data\\LocalStorage\\SessionLocalStorage](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Data-LocalStorage-SessionLocalStorage.html). Параметр `$name` — имя группы данных, например `someCategory`. Объект работает как массив и поддерживает методы `get()`, `set()` и `clear()`.
+Метод `getLocalSession($name)` экземпляра приложения возвращает объект [\\Bitrix\\Main\\Data\\LocalStorage\\SessionLocalStorage](../api-reference/main/data/local-storage/session-local-storage/index.md). Параметр `$name` — имя группы данных, например `someCategory`. Объект работает как массив и поддерживает методы `get()`, `set()` и `clear()`.
 
 **Пример.** Код записывает в группу `someCategory` два значения, если их еще нет, и выводит список товаров:
 

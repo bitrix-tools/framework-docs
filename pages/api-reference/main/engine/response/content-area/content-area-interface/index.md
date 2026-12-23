@@ -35,7 +35,7 @@ public function __construct(ContentAreaInterface $content, $status = self::STATU
 
 Реализации в ядре:
 
-- `Bitrix\Main\Engine\Response\ContentArea\Component` — выполняет компонент. Ответ `Bitrix\Main\Engine\Response\Component` и метод контроллера `renderComponentAjax` используют этот класс.
+- `Bitrix\Main\Engine\Response\ContentArea\Component` — выполняет компонент. Ответ [Component](../../component/index.md) и метод контроллера `renderComponentAjax` используют этот класс.
 - `Bitrix\Main\UserField\Engine\SettingsArea` — выводит форму настроек пользовательского поля.
 
 Для компонента свой класс не нужен — верните из действия результат `renderComponentAjax`. Реализуйте интерфейс, если HTML собирает не компонент, например свой шаблон или готовая строка.

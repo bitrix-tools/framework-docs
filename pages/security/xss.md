@@ -13,7 +13,7 @@ XSS (Cross-Site Scripting) — уязвимость, которая позвол
 
 -  `htmlspecialcharsbx` — функция преобразует спецсимволы `<`, `>`, `"`, `&` в HTML-сущности. По умолчанию использует флаг `ENT_COMPAT` и не экранирует одинарную кавычку `'`. Чтобы экранировать оба вида кавычек, передайте вторым аргументом `ENT_QUOTES`.
 
--  [`\Bitrix\Main\Text\HtmlFilter::encode`](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Text-HtmlFilter.html#method_encode) — работает аналогично, включая флаг `ENT_COMPAT` по умолчанию. Оба способа используют кодировку UTF-8.
+-  [`\Bitrix\Main\Text\HtmlFilter::encode`](../api-reference/main/text/html-filter/encode.md) — работает аналогично, включая флаг `ENT_COMPAT` по умолчанию. Оба способа используют кодировку UTF-8.
 
 {% note warning "" %}
 
@@ -138,7 +138,7 @@ $someData = htmlspecialcharsbx($someData);
 
 Неэкранированный JSON может содержать закрывающие теги `</script>`, уязвимости XSS и вредоносный JavaScript.
 
-Метод [`Json::encode`](https://docs.1c-bitrix.ru/api/classes/Bitrix-Main-Web-Json.html#method_encode):
+Метод [`Json::encode`](../api-reference/main/web/json/encode.md):
 
 -  преобразует данные в JSON,
 
