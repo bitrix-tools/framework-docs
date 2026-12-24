@@ -3,7 +3,7 @@ title: Экспорт и импорт
 description: 'Экспорт и импорт. Модуль Торговый каталог Bitrix: профили обмена, PHP-шаблоны и сценарии выгрузки и загрузки товаров.'
 ---
 
-Импорт и экспорт в модуле каталога работают через профили и PHP-шаблоны. Профиль хранит имя рабочего шаблона и параметры запуска в поле `SETUP_VARS`. Шаблон выполняет прикладную задачу: выгружает товары в файл, читает файл импорта, обновляет карточки товаров, цены или остатки.
+Импорт и экспорт в модуле каталога работают через профили и PHP-шаблоны. Профиль хранит имя рабочего шаблона в поле `FILE_NAME`, а параметры запуска — в поле `SETUP_VARS`. Шаблон выгружает товары в файл, читает файл импорта, обновляет карточки товаров, цены или остатки.
 
 Для обмена данными подготовьте рабочий шаблон, передайте ему настройки через профиль, запустите экспорт или импорт и проверьте результат.
 
@@ -19,7 +19,7 @@ description: 'Экспорт и импорт. Модуль Торговый ка
 
 Файл `_setup.php` рядом с рабочим скриптом используют для мастера настроек в административной части.
 
-Профиль связывает настройки и рабочий файл. В `FILE_NAME` хранится имя шаблона без `_run.php`, а в `SETUP_VARS` — строка параметров. Если профиль не помечен как `DEFAULT_PROFILE`, при запуске система передает эти параметры в шаблон как обычные PHP-переменные, например `$IBLOCK_ID`, `$SETUP_FILE_NAME` или `$URL_DATA_FILE`.
+Профиль связывает настройки и рабочий файл. В `FILE_NAME` хранится имя шаблона без `_run.php`, а в `SETUP_VARS` — строка параметров. Если профиль не помечен как `DEFAULT_PROFILE`, при запуске система передает эти параметры в шаблон как обычные PHP-переменные, например `$IBLOCK_ID`, `$SETUP_FILE_NAME` или `$URL_DATA_FILE`. Переменные создает функция `extract()` с флагом `EXTR_SKIP` до подключения шаблона. Поэтому присваивание в шаблоне заменит значение из профиля. Если имя параметра совпадет со служебной переменной запуска, например `profile_id` или `strFile`, параметр в шаблон не попадет.
 
 {% note warning "" %}
 
@@ -50,7 +50,9 @@ description: 'Экспорт и импорт. Модуль Торговый ка
 
 Пользовательский шаблон экспорта размещают в `/bitrix/php_interface/include/catalog_export/`. В шаблоне должен быть весь код, который нужен для выгрузки данных. Предустановленные шаблоны могут только подключать рабочие скрипты.
 
-Шаблон экспорта — обычный PHP-скрипт без вывода данных на экран. В скрипте доступны стандартные переменные системы и переменные, которые установил мастер экспорта или профиль.
+Шаблон экспорта — обычный PHP-скрипт без вывода данных на экран. Версия PHP — 8.2 и выше. Метод `CCatalogExport::PreGenerateExport()` подключает шаблон внутри статического метода, поэтому глобальные переменные ядра шаблон объявляет сам. Если шаблону нужны `$USER` или `$APPLICATION`, добавьте в начало `global $USER;` или `global $APPLICATION;`. Штатный шаблон `csv_new_run.php` так и делает и создает временного пользователя, когда авторизованного нет. В агенте авторизованного пользователя нет, агент выполняет код с `$USER = null`. В cron скрипт запускается с флагом `BX_CAT_CRON`.
+
+Если файла с именем профиля нет в папке проекта, метод ищет шаблон в `/bitrix/modules/catalog/load/`. Дайте шаблону собственное имя. Имена штатных шаблонов, например `csv_new`, уже заняты: установщик создает в папке проекта файлы, которые подключают скрипты модуля.
 
 В примере ниже `$IBLOCK_ID` — идентификатор инфоблока каталога. Профиль передает его в шаблон через `SETUP_VARS`, а шаблон приводит значение к числу и сохраняет в `$productIblockId`.
 
@@ -58,14 +60,18 @@ description: 'Экспорт и импорт. Модуль Торговый ка
 
 -  `$SETUP_FILE_NAME` — путь к файлу данных, в который шаблон записывает результат. Путь может быть относительным или абсолютным. После экспорта система покажет полный путь к файлу.
 
--  `$strExportErrorMessage` — текст ошибки экспорта. Если шаблон установит эту переменную, система считает экспорт неудачным и покажет ее содержимое.
+-  `$strExportErrorMessage` — текст ошибки экспорта. Административная страница показывает его при ручном запуске и считает экспорт неудачным.
+
+Файл шаблона `furniture_csv_run.php`:
 
 ```php
+<?php
 //<title>Экспорт мебели в CSV</title>
 
 $productIblockId = (int)$IBLOCK_ID;
 $exportFile = (string)$SETUP_FILE_NAME;
 $allowedDirectory = '/upload/export/';
+$strExportErrorMessage = '';
 
 if ($productIblockId <= 0)
 {
@@ -75,59 +81,91 @@ elseif ($exportFile === '')
 {
     $strExportErrorMessage = 'Не указан файл экспорта';
 }
-elseif (strncmp($exportFile, $allowedDirectory, strlen($allowedDirectory)) !== 0)
-{
-    $strExportErrorMessage = 'Файл экспорта должен находиться в /upload/export/';
-}
 else
 {
-    $filePath = $_SERVER['DOCUMENT_ROOT'] . $exportFile;
-    $file = fopen($filePath, 'wb');
+    $exportFile = \Rel2Abs('/', $exportFile);
 
-    if (!$file)
+    if (preg_match(BX_CATALOG_FILENAME_REG, $exportFile))
     {
-        $strExportErrorMessage = 'Не удалось открыть файл экспорта';
+        $strExportErrorMessage = 'В пути к файлу экспорта есть недопустимые символы';
+    }
+    elseif (mb_strtolower(mb_substr($exportFile, mb_strlen($exportFile) - 4)) !== '.csv')
+    {
+        $strExportErrorMessage = 'Файл экспорта должен иметь расширение .csv';
+    }
+    elseif (strncmp($exportFile, $allowedDirectory, strlen($allowedDirectory)) !== 0)
+    {
+        $strExportErrorMessage = 'Файл экспорта должен находиться в /upload/export/';
     }
     else
     {
-        fputcsv($file, ['ID', 'XML_ID', 'NAME'], ';');
+        $filePath = $_SERVER['DOCUMENT_ROOT'] . $exportFile;
+        \CheckDirPath($filePath);
+        $file = fopen($filePath, 'wb');
 
-        $elementsIterator = \CIBlockElement::GetList(
-            ['ID' => 'ASC'],
-            [
-                'IBLOCK_ID' => $productIblockId,
-                'ACTIVE' => 'Y',
-            ],
-            false,
-            false,
-            ['ID', 'XML_ID', 'NAME']
-        );
-
-        while ($element = $elementsIterator->Fetch())
+        if (!$file)
         {
-            fputcsv(
-                $file,
-                [
-                    (int)$element['ID'],
-                    (string)$element['XML_ID'],
-                    (string)$element['NAME'],
-                ],
-                ';'
-            );
+            $strExportErrorMessage = 'Не удалось открыть файл экспорта';
         }
+        else
+        {
+            // пустой escape сохраняет обратный слеш в конце значения
+            fputcsv($file, ['ID', 'XML_ID', 'NAME'], ';', escape: '');
 
-        fclose($file);
+            $elementsIterator = \CIBlockElement::GetList(
+                ['ID' => 'ASC'],
+                [
+                    'IBLOCK_ID' => $productIblockId,
+                    'ACTIVE' => 'Y',
+                ],
+                false,
+                false,
+                ['ID', 'XML_ID', 'NAME']
+            );
+
+            while ($element = $elementsIterator->Fetch())
+            {
+                fputcsv(
+                    $file,
+                    [
+                        (int)$element['ID'],
+                        (string)$element['XML_ID'],
+                        (string)$element['NAME'],
+                    ],
+                    ';',
+                    escape: ''
+                );
+            }
+
+            fclose($file);
+        }
     }
+}
+
+if ($strExportErrorMessage !== '')
+{
+    \CheckDirPath($_SERVER['DOCUMENT_ROOT'] . '/upload/export/'); // каталога может еще не быть
+    \Bitrix\Main\Diag\Debug::writeToFile(
+        $strExportErrorMessage,
+        date('Y-m-d H:i:s'),
+        '/upload/export/furniture-errors.log'
+    );
 }
 ```
 
+Вторая строка шаблона — комментарий `//<title>`. Административная страница ищет `<title>` в первых 1500 байтах файла `_run.php` и показывает найденный текст как название шаблона, а без него — имя файла.
+
 Этот пример выгружает только карточки элементов инфоблока. В вызове `CIBlockElement::GetList()` первый массив задает сортировку по `ID`, второй — фильтр по инфоблоку и активности, последний — поля, которые попадут в CSV. Если нужно добавить цены, остатки или свойства, расширьте выборку и получите дополнительные данные через API каталога.
+
+Строка, которую вернул `PreGenerateExport()`, не означает, что шаблон закончил работу без ошибок. Метод не читает `$strExportErrorMessage`. Он обновляет дату последнего запуска и возвращает строку для агента, а переменную показывает только административная страница. Если профиль запускают методом, агентом или cron, ошибку в журнал записывает сам шаблон, как в примере.
 
 ### Подготовить мастер экспорта
 
-Мастер экспорта задает дополнительные параметры шаблона: инфоблок, группы товаров, путь к файлу данных и другие настройки. Если шаблону не нужны дополнительные параметры, файл `_setup.php` можно не создавать.
+Мастер экспорта задает дополнительные параметры шаблона, например инфоблок, группы товаров и путь к файлу данных. Если шаблону не нужны дополнительные параметры, файл `_setup.php` можно не создавать.
 
-Мастер может состоять из нескольких шагов. Номер текущего шага хранит переменная `$STEP`. При переходе к следующему шагу увеличьте `$STEP`. На последнем шаге установите `$FINITE = true`. После этого система передаст управление шаблону экспорта или сохранит профиль.
+Мастер может состоять из нескольких шагов. Номер текущего шага хранит переменная `$STEP`, страница получает его из запроса. При переходе к следующему шагу увеличьте `$STEP`. На последнем шаге установите `$FINITE = true`. После этого система передаст управление шаблону экспорта или сохранит профиль.
+
+Каждый шаг мастера — отдельный запрос, переменные между шагами не сохраняются. Список полей `$SETUP_FIELDS_LIST` система читает только после последнего шага. Задавайте его в ветке, где установлен `$FINITE = true`, или передавайте скрытым полем формы вместе с остальными параметрами.
 
 После окончания мастера подготовьте переменные:
 
@@ -139,26 +177,38 @@ else
 
 Поля из `$SETUP_FIELDS_LIST` попадут в `SETUP_VARS` профиля. При запуске профиля система разберет эту строку и создаст одноименные переменные в рабочем шаблоне.
 
-В примере показана серверная логика мастера: проверка параметров и передача списка полей в профиль. HTML-форму мастера добавьте по правилам административной страницы проекта.
+Мастер экспорта в примере — один файл `furniture_csv_setup.php` из двух частей: обработка запроса и [форма](#setup-form).
+
+Первая часть проверяет параметры и передает список полей в профиль. При редактировании и копировании профиля она подставляет в форму сохраненные значения из массива `$arOldSetupVars`, который готовит административная страница.
 
 ```php
+<?php
+
 $errorMessage = '';
+$STEP = (int)$STEP;
+
+if ($STEP === 1 && in_array($ACTION, ['EXPORT_EDIT', 'EXPORT_COPY'], true))
+{
+    $IBLOCK_ID = $arOldSetupVars['IBLOCK_ID'] ?? 0;
+    $SETUP_FILE_NAME = $arOldSetupVars['SETUP_FILE_NAME'] ?? '';
+    $SETUP_PROFILE_NAME = $arOldSetupVars['SETUP_PROFILE_NAME'] ?? '';
+}
 
 if ($STEP > 1)
 {
-    $IBLOCK_ID = (int)$IBLOCK_ID;
+    $IBLOCK_ID = (int)($IBLOCK_ID ?? 0);
 
     if ($IBLOCK_ID <= 0)
     {
         $errorMessage .= 'Инфоблок не выбран.<br>';
     }
 
-    if ((string)$SETUP_FILE_NAME === '')
+    if ((string)($SETUP_FILE_NAME ?? '') === '')
     {
         $errorMessage .= 'Не указан файл данных.<br>';
     }
 
-    if ($ACTION === 'EXPORT_SETUP' && (string)$SETUP_PROFILE_NAME === '')
+    if ($ACTION === 'EXPORT_SETUP' && (string)($SETUP_PROFILE_NAME ?? '') === '')
     {
         $errorMessage .= 'Не указано имя профиля.<br>';
     }
@@ -169,14 +219,45 @@ if ($STEP > 1)
     }
 }
 
-if ((int)$STEP === 1)
+if ($STEP === 2)
 {
     $SETUP_FIELDS_LIST = 'IBLOCK_ID,SETUP_FILE_NAME';
-}
-elseif ((int)$STEP === 2)
-{
     $FINITE = true;
 }
+?>
+```
+
+#### Форма мастера {#setup-form}
+
+Вторая часть `furniture_csv_setup.php` выводит форму. Тег `<form>` мастер добавляет сам, административная страница его не создает.
+
+Страница обрабатывает запрос только с действующей сессией, поэтому форма отправляет поле сессии, которое выводит `bitrix_sessid_post()`. В скрытых полях передайте номер следующего шага `STEP`, имя шаблона без `_run.php` в `ACT_FILE` и текущее действие `ACTION`. При редактировании и копировании профиля нужен еще `PROFILE_ID`, без него страница вернет ошибку.
+
+Значения полей экранируйте через `htmlspecialcharsbx()`, ошибку выводите сообщением административного интерфейса.
+
+```php
+<?php
+if ($errorMessage !== '')
+{
+    \CAdminMessage::ShowMessage([
+        'MESSAGE' => $errorMessage,
+        'TYPE' => 'ERROR',
+        'HTML' => true, // в тексте ошибки есть теги <br>
+    ]);
+}
+?>
+<form method="post" action="<?= htmlspecialcharsbx($APPLICATION->GetCurPage()) ?>">
+    <?= bitrix_sessid_post() ?>
+    <input type="hidden" name="lang" value="<?= LANGUAGE_ID ?>">
+    <input type="hidden" name="STEP" value="2">
+    <input type="hidden" name="ACT_FILE" value="<?= htmlspecialcharsbx((string)$_REQUEST['ACT_FILE']) ?>">
+    <input type="hidden" name="ACTION" value="<?= htmlspecialcharsbx((string)$ACTION) ?>">
+    <input type="hidden" name="PROFILE_ID" value="<?= (int)($PROFILE_ID ?? 0) ?>">
+    <label>Инфоблок <input type="text" name="IBLOCK_ID" value="<?= (int)($IBLOCK_ID ?? 0) ?>"></label>
+    <label>Файл экспорта <input type="text" name="SETUP_FILE_NAME" value="<?= htmlspecialcharsbx((string)($SETUP_FILE_NAME ?? '')) ?>"></label>
+    <label>Название профиля <input type="text" name="SETUP_PROFILE_NAME" value="<?= htmlspecialcharsbx((string)($SETUP_PROFILE_NAME ?? '')) ?>"></label>
+    <input type="submit" name="submit_btn" value="Сохранить">
+</form>
 ```
 
 ### Создать профиль экспорта {#create-export-profile}
@@ -191,15 +272,15 @@ elseif ((int)$STEP === 2)
 
 -  `SETUP_VARS` — строка с параметрами шаблона в формате URL-запроса,
 
--  `IN_MENU` — показывать в административном меню: `Y` или `N`,
+-  `IN_MENU` — показывать в административном меню, значения `Y` или `N`,
 
--  `IN_AGENT` — запускать агентом: `Y` или `N`,
+-  `IN_AGENT` — признак запуска агентом, значения `Y` или `N`. Метод только записывает значение в профиль, задание агента создают отдельным вызовом `CAgent::AddAgent()`,
 
--  `IN_CRON` — запускать через cron: `Y` или `N`,
+-  `IN_CRON` — признак запуска через cron, значения `Y` или `N`. Строку расписания в `/bitrix/crontab/crontab.cfg` записывает административная страница,
 
--  `DEFAULT_PROFILE` — назначить профилем по умолчанию: `Y` или `N`,
+-  `DEFAULT_PROFILE` — назначить профилем по умолчанию, значения `Y` или `N`,
 
--  `NEED_EDIT` — требовать редактирования перед запуском: `Y` или `N`.
+-  `NEED_EDIT` — требовать редактирования перед запуском, значения `Y` или `N`.
 
 `FILE_NAME` должен совпадать с именем файла шаблона без суффикса `_run.php`. Например, для файла `furniture_csv_run.php` передайте `furniture_csv`.
 
@@ -226,11 +307,47 @@ if (!$exportProfileId)
 }
 ```
 
-Метод возвращает идентификатор профиля или `false`. В примере результат сохраняется в `$exportProfileId`. Этот идентификатор нужен для запуска, обновления и удаления профиля.
+Метод возвращает идентификатор профиля или `false`, если не заполнены обязательные `FILE_NAME` и `NAME`. В примере результат сохраняется в `$exportProfileId`. Этот идентификатор нужен для запуска, обновления и удаления профиля.
+
+### Запустить экспорт по расписанию {#schedule-export}
+
+Поля `IN_AGENT` и `IN_CRON` — только признаки в профиле. Задание, которое запускает профиль по расписанию, создают отдельно.
+
+Агент вызывает `CCatalogExport::PreGenerateExport()` с идентификатором профиля. Интервал задают в секундах, метод `CAgent::AddAgent()` регистрирует агента в модуле `catalog`. Профилю нужно поставить `IN_AGENT => 'Y'`.
+
+```php
+$agentInterval = 24 * 60 * 60;
+
+$agentId = \CAgent::AddAgent(
+    'CCatalogExport::PreGenerateExport(' . $exportProfileId . ');',
+    'catalog',
+    'N',
+    $agentInterval,
+    '',
+    'Y'
+);
+
+if (!$agentId)
+{
+    throw new \RuntimeException('Не удалось создать агента экспорта');
+}
+
+\CCatalogExport::Update($exportProfileId, ['IN_AGENT' => 'Y']);
+```
+
+Если такой агент уже есть, `AddAgent()` вернет `false`.
+
+Метод `PreGenerateExport()` возвращает строку с кодом следующего запуска, и агент продолжает работу. Когда метод вернет `false`, система удалит агента. Устройство фоновых задач описано в статье [Агенты и фоновые задачи](./../../framework/background-jobs.md).
+
+Для cron административная страница добавляет в `/bitrix/crontab/crontab.cfg` строку с запуском `cron_frame.php` и идентификатором профиля. Скрипт `cron_frame.php` лежит в `/bitrix/php_interface/include/catalog_export/`. Перед первым запуском подготовьте этот файл и расписание.
+
+1. Откройте `cron_frame.php` и замените метки: `#DOCUMENT_ROOT#` — на корневой каталог сайта, `#PHP_PATH#` — на путь к PHP, `#SITE_ID#` — на код сайта. Административная страница подставляет `#DOCUMENT_ROOT#` и `#PHP_PATH#`, только когда создает файл сама. Если файл уже есть, она его не меняет. С незамененным `#SITE_ID#` скрипт завершается сообщением `No defined site - $siteID`.
+
+2. Загрузите расписание в cron командой `crontab` с путем к `/bitrix/crontab/crontab.cfg`. Команда заменит все текущие задания пользователя, поэтому сначала перенесите их в этот файл. Страница выполняет команду сама, если включить автоматическую установку заданий.
 
 ### Запустить экспорт по профилю {#run-export-profile}
 
-Запуск выполняет `CCatalogExport::PreGenerateExport()`. В метод передайте `$exportProfileId` — идентификатор профиля, который вернул `CCatalogExport::Add()` или `CCatalogExport::GetByID()`.
+Запуск выполняет `CCatalogExport::PreGenerateExport()`. В метод передайте идентификатор профиля. `CCatalogExport::Add()` возвращает этот идентификатор, а `CCatalogExport::GetByID()` — массив полей профиля, где идентификатор лежит в поле `ID`. Метод приводит аргумент к целому числу, поэтому массив из `GetByID()` передавать нельзя. От непустого массива приведение дает `1`, и запустится профиль с идентификатором `1`.
 
 Метод находит профиль, подключает файл шаблона и обновляет дату последнего запуска. Для профиля, у которого `DEFAULT_PROFILE` не равен `Y`, метод разбирает параметры из `SETUP_VARS` и передает их в шаблон.
 
@@ -245,7 +362,7 @@ if ($agentCall === false)
 
 Метод возвращает строку для запуска агента или `false`. Запуск отменяется, если профиль не найден, требует редактирования или файл шаблона отсутствует.
 
-После запуска проверьте файл, путь к которому передан в `SETUP_FILE_NAME`. Если шаблон установил `$strExportErrorMessage`, экспорт завершится с ошибкой.
+После запуска проверьте файл, путь к которому передан в `SETUP_FILE_NAME`, и журнал ошибок, который ведет шаблон.
 
 ### Получить список профилей экспорта {#get-export-profiles}
 
@@ -267,6 +384,8 @@ $profileCount = \CCatalogExport::GetList([], [], true);
 
 В первом параметре `GetList()` передайте сортировку, во втором — фильтр. В примере метод выбирает профили, которые показываются в административном меню, и сортирует их по названию. Если вызвать метод `GetList()` с третьим параметром `true`, он вернет только количество записей.
 
+Фильтр поддерживает ключи `ID`, `FILE_NAME`, `NAME`, `DEFAULT_PROFILE`, `IN_MENU`, `IN_AGENT`, `IN_CRON`, `NEED_EDIT`, `CREATED_BY` и `MODIFIED_BY`. Значение каждого ключа — строка или число. Префикс `!` означает «не равно». Другие префиксы, неизвестные ключи и пустые значения метод пропускает без ошибки. Например, с фильтром `['=IN_AGENT' => 'Y']` он вернет все профили.
+
 ### Получить профиль экспорта по идентификатору {#get-export-profile}
 
 Один профиль экспорта можно получить через `GetByID()`. В метод передайте идентификатор профиля.
@@ -277,9 +396,9 @@ $profile = \CCatalogExport::GetByID($exportProfileId);
 
 Метод `GetByID()` возвращает массив полей профиля или `false`, если профиль не найден.
 
-### Обновить и удалить профиль экспорта {#update-delete-export-profile}
+### Обновить профиль экспорта {#update-delete-export-profile}
 
-Чтобы изменить профиль экспорта, используйте `CCatalogExport::Update()`. Чтобы удалить — `CCatalogExport::Delete()`.
+Чтобы изменить профиль экспорта, используйте `CCatalogExport::Update()`. В метод передайте идентификатор профиля и массив новых значений.
 
 ```php
 $updatedExportProfileId = \CCatalogExport::Update($exportProfileId, [
@@ -294,11 +413,19 @@ if (!$updatedExportProfileId)
 {
     throw new \RuntimeException('Не удалось обновить профиль экспорта');
 }
+```
 
+Метод `Update()` возвращает переданный идентификатор, даже если записи с таким идентификатором нет. Значение `false` метод возвращает, только когда идентификатор не положительный или не прошла проверка полей. Поэтому после обновления проверьте профиль через `GetByID()`.
+
+### Удалить профиль экспорта {#delete-export-profile}
+
+Чтобы удалить профиль, вызовите `CCatalogExport::Delete()` с его идентификатором.
+
+```php
 \CCatalogExport::Delete($exportProfileId);
 ```
 
-Метод `Update()` возвращает идентификатор обновленного профиля или `false`. `Delete()` удаляет профиль и возвращает результат операции.
+Метод `Delete()` возвращает результат запроса на удаление, даже если строк с таким идентификатором не нашлось. Задание cron метод не удаляет. Агент снимется сам при следующем запуске, когда `PreGenerateExport()` вернет `false`.
 
 ## Импорт
 
@@ -308,7 +435,9 @@ if (!$updatedExportProfileId)
 
 Пользовательский шаблон импорта размещают в `/bitrix/php_interface/include/catalog_import/`. В качестве шаблонов система предлагает файлы, которые заканчиваются на `_run.php`. Если рядом есть файл с таким же именем и суффиксом `_setup.php`, система считает его мастером импорта.
 
-Шаблон импорта — обычный PHP-скрипт без вывода данных на экран. В нем доступны стандартные переменные системы и переменные, которые установил мастер импорта или профиль.
+Шаблон импорта — обычный PHP-скрипт без вывода данных на экран. Версия PHP — 8.2 и выше. Метод `CCatalogImport::PreGenerateImport()` подключает шаблон внутри статического метода, поэтому глобальные переменные ядра шаблон объявляет сам. Если шаблону нужны `$USER` или `$APPLICATION`, добавьте в начало `global $USER;` или `global $APPLICATION;`. В агенте авторизованного пользователя нет, агент выполняет код с `$USER = null`, а в cron скрипт запускается с флагом `BX_CAT_CRON`.
+
+Если файла с именем профиля нет в папке проекта, метод ищет шаблон в `/bitrix/modules/catalog/load_import/`. Дайте шаблону собственное имя, которое не совпадает с именами штатных шаблонов.
 
 В примере ниже `$IBLOCK_ID` — идентификатор инфоблока каталога, а `$URL_DATA_FILE` — путь к CSV-файлу импорта. Профиль передает эти значения через `SETUP_VARS`, затем шаблон сохраняет их в `$productIblockId` и `$dataFile`.
 
@@ -316,14 +445,18 @@ if (!$updatedExportProfileId)
 
 -  `$URL_DATA_FILE` — путь к файлу данных для импорта.
 
--  `$strImportErrorMessage` — текст ошибки импорта. Если шаблон установит эту переменную, система считает импорт неудачным и покажет ее содержимое.
+-  `$strImportErrorMessage` — текст ошибки импорта. Административная страница показывает его при ручном запуске и считает импорт неудачным.
+
+Файл шаблона `furniture_csv_run.php`:
 
 ```php
+<?php
 //<title>Импорт мебели из CSV</title>
 
 $productIblockId = (int)$IBLOCK_ID;
 $dataFile = (string)$URL_DATA_FILE;
 $allowedDirectory = '/upload/import/';
+$strImportErrorMessage = '';
 
 if ($productIblockId <= 0)
 {
@@ -333,88 +466,120 @@ elseif ($dataFile === '')
 {
     $strImportErrorMessage = 'Не указан файл импорта';
 }
-elseif (strncmp($dataFile, $allowedDirectory, strlen($allowedDirectory)) !== 0)
-{
-    $strImportErrorMessage = 'Файл импорта должен находиться в /upload/import/';
-}
-elseif (!is_readable($_SERVER['DOCUMENT_ROOT'] . $dataFile))
-{
-    $strImportErrorMessage = 'Файл импорта недоступен для чтения';
-}
 else
 {
-    $file = fopen($_SERVER['DOCUMENT_ROOT'] . $dataFile, 'rb');
-    $element = new \CIBlockElement;
+    $dataFile = \Rel2Abs('/', $dataFile);
 
-    if (!$file)
+    if (preg_match(BX_CATALOG_FILENAME_REG, $dataFile))
     {
-        $strImportErrorMessage = 'Не удалось открыть файл импорта';
+        $strImportErrorMessage = 'В пути к файлу импорта есть недопустимые символы';
+    }
+    elseif (mb_strtolower(mb_substr($dataFile, mb_strlen($dataFile) - 4)) !== '.csv')
+    {
+        $strImportErrorMessage = 'Файл импорта должен иметь расширение .csv';
+    }
+    elseif (strncmp($dataFile, $allowedDirectory, strlen($allowedDirectory)) !== 0)
+    {
+        $strImportErrorMessage = 'Файл импорта должен находиться в /upload/import/';
+    }
+    elseif (!is_readable($_SERVER['DOCUMENT_ROOT'] . $dataFile))
+    {
+        $strImportErrorMessage = 'Файл импорта недоступен для чтения';
     }
     else
     {
-        fgetcsv($file, 0, ';'); // пропускаем строку заголовков
+        $file = fopen($_SERVER['DOCUMENT_ROOT'] . $dataFile, 'rb');
+        $element = new \CIBlockElement;
 
-        while (($row = fgetcsv($file, 0, ';')) !== false)
+        if (!$file)
         {
-            [$xmlId, $name] = array_pad($row, 2, '');
-
-            $xmlId = trim((string)$xmlId);
-            $name = trim((string)$name);
-
-            if ($xmlId === '' || $name === '')
-            {
-                $strImportErrorMessage = 'В файле импорта есть строка без XML_ID или названия';
-                break;
-            }
-
-            $elementRow = \CIBlockElement::GetList(
-                [],
-                [
-                    'IBLOCK_ID' => $productIblockId,
-                    '=XML_ID' => $xmlId,
-                ],
-                false,
-                false,
-                ['ID']
-            )->Fetch();
-
-            if ($elementRow)
-            {
-                $result = $element->Update((int)$elementRow['ID'], [
-                    'NAME' => $name,
-                ]);
-            }
-            else
-            {
-                $result = $element->Add([
-                    'IBLOCK_ID' => $productIblockId,
-                    'XML_ID' => $xmlId,
-                    'NAME' => $name,
-                    'ACTIVE' => 'Y',
-                ]);
-            }
-
-            if (!$result)
-            {
-                $strImportErrorMessage = $element->LAST_ERROR ?: 'Не удалось сохранить элемент каталога';
-                break;
-            }
+            $strImportErrorMessage = 'Не удалось открыть файл импорта';
         }
+        else
+        {
+            fgetcsv($file, 0, ';', escape: ''); // пропускаем строку заголовков
 
-        fclose($file);
+            while (($row = fgetcsv($file, 0, ';', escape: '')) !== false)
+            {
+                if ($row === [null] || $row === [''])
+                {
+                    continue; // пропускаем пустую строку
+                }
+
+                [, $xmlId, $name] = array_pad($row, 3, '');
+
+                $xmlId = trim((string)$xmlId);
+                $name = trim((string)$name);
+
+                if ($xmlId === '' || $name === '')
+                {
+                    $strImportErrorMessage = 'В файле импорта есть строка без XML_ID или названия';
+                    break;
+                }
+
+                $elementRow = \CIBlockElement::GetList(
+                    [],
+                    [
+                        'IBLOCK_ID' => $productIblockId,
+                        '=XML_ID' => $xmlId,
+                    ],
+                    false,
+                    false,
+                    ['ID']
+                )->Fetch();
+
+                if ($elementRow)
+                {
+                    $result = $element->Update((int)$elementRow['ID'], [
+                        'NAME' => $name,
+                    ]);
+                }
+                else
+                {
+                    $result = $element->Add([
+                        'IBLOCK_ID' => $productIblockId,
+                        'XML_ID' => $xmlId,
+                        'NAME' => $name,
+                        'ACTIVE' => 'Y',
+                    ]);
+                }
+
+                if (!$result)
+                {
+                    $strImportErrorMessage = $element->LAST_ERROR ?: 'Не удалось сохранить элемент каталога';
+                    break;
+                }
+            }
+
+            fclose($file);
+        }
     }
+}
+
+if ($strImportErrorMessage !== '')
+{
+    \CheckDirPath($_SERVER['DOCUMENT_ROOT'] . '/upload/import/'); // каталога может еще не быть
+    \Bitrix\Main\Diag\Debug::writeToFile(
+        $strImportErrorMessage,
+        date('Y-m-d H:i:s'),
+        '/upload/import/furniture-errors.log'
+    );
 }
 ```
 
-Пример импортирует только карточки элементов инфоблока. В каждой строке CSV первое значение попадает в `$xmlId`, второе — в `$name`. Поле `XML_ID` используется как внешний идентификатор товара: по нему пример ищет существующий элемент и обновляет его, а если элемент не найден — создает новый.
+Вторая строка шаблона — комментарий `//<title>`. Административная страница ищет `<title>` в первых 1500 байтах файла `_run.php` и показывает найденный текст как название шаблона, а без него — имя файла.
 
-Чтобы элемент стал товаром торгового каталога, добавьте товарные параметры через `\Bitrix\Catalog\Model\Product::add()` или `update()`. Чтобы загрузить цену, вызовите методы класса `\Bitrix\Catalog\Model\Price`. Для остатков по складам используйте API складского учета.
+Пример импортирует только карточки элементов инфоблока. Колонки файла совпадают с файлом из примера экспорта, поэтому выгруженный файл можно загрузить обратно. Перед импортом перенесите его из `/upload/export/` в `/upload/import/`. Первое значение строки — `ID`, его пример пропускает, второе попадает в `$xmlId`, третье — в `$name`. Поле `XML_ID` работает как внешний идентификатор товара. По нему пример ищет существующий элемент и обновляет его, а если элемент не найден — создает новый.
+
+Обработка идет построчно, одной транзакции нет. Когда пример прерывает цикл по ошибке, элементы, сохраненные до этой строки, остаются в инфоблоке.
+
+Чтобы элемент стал товаром торгового каталога, добавьте товарные параметры через `\Bitrix\Catalog\Model\Product::add()` или `update()`, как в разделе [Изменить товарные параметры](./products-and-offers.md#update-product-parameters). Чтобы загрузить цену, вызовите методы класса `\Bitrix\Catalog\Model\Price`, как в разделе [Добавить цену товару](./products-and-offers.md#add-price). Для остатков по складам используйте API складского учета.
 
 ### Подготовить мастер импорта
 
-Мастер импорта задает дополнительные параметры шаблона: тип инфоблока, действие с отсутствующими товарами, путь к файлу данных и другие настройки. Если шаблону не нужны дополнительные параметры, файл `_setup.php` можно не создавать.
+Мастер импорта задает дополнительные параметры шаблона, например тип инфоблока, действие с отсутствующими товарами и путь к файлу данных. Если шаблону не нужны дополнительные параметры, файл `_setup.php` можно не создавать.
 
-Многошаговый мастер импорта использует те же служебные переменные, что и мастер экспорта.
+Многошаговый мастер импорта использует те же служебные переменные, что и мастер экспорта. Каждый шаг — отдельный запрос, поэтому список полей задавайте в ветке с `$FINITE = true` или передавайте скрытым полем.
 
 -  `$STEP` — текущий шаг мастера.
 
@@ -427,23 +592,33 @@ else
 Минимальная логика мастера импорта может проверять файл данных и передавать в профиль список переменных:
 
 ```php
+<?php
+
 $errorMessage = '';
+$STEP = (int)$STEP;
+
+if ($STEP === 1 && in_array($ACTION, ['IMPORT_EDIT', 'IMPORT_COPY'], true))
+{
+    $IBLOCK_ID = $arOldSetupVars['IBLOCK_ID'] ?? 0;
+    $URL_DATA_FILE = $arOldSetupVars['URL_DATA_FILE'] ?? '';
+    $SETUP_PROFILE_NAME = $arOldSetupVars['SETUP_PROFILE_NAME'] ?? '';
+}
 
 if ($STEP > 1)
 {
-    $IBLOCK_ID = (int)$IBLOCK_ID;
+    $IBLOCK_ID = (int)($IBLOCK_ID ?? 0);
 
     if ($IBLOCK_ID <= 0)
     {
         $errorMessage .= 'Инфоблок не выбран.<br>';
     }
 
-    if ((string)$URL_DATA_FILE === '')
+    if ((string)($URL_DATA_FILE ?? '') === '')
     {
         $errorMessage .= 'Не указан файл импорта.<br>';
     }
 
-    if ($ACTION === 'IMPORT_SETUP' && (string)$SETUP_PROFILE_NAME === '')
+    if ($ACTION === 'IMPORT_SETUP' && (string)($SETUP_PROFILE_NAME ?? '') === '')
     {
         $errorMessage .= 'Не указано имя профиля.<br>';
     }
@@ -454,15 +629,15 @@ if ($STEP > 1)
     }
 }
 
-if ((int)$STEP === 1)
+if ($STEP === 2)
 {
     $SETUP_FIELDS_LIST = 'IBLOCK_ID,URL_DATA_FILE';
-}
-elseif ((int)$STEP === 2)
-{
     $FINITE = true;
 }
+?>
 ```
+
+После этого кода в том же файле `furniture_csv_setup.php` выведите форму. Возьмите [форму мастера экспорта](#setup-form) и замените поле `SETUP_FILE_NAME` на `URL_DATA_FILE`. Остальные поля не меняйте: действие импорта страница передаст в `$ACTION`.
 
 ### Создать профиль импорта {#create-import-profile}
 
@@ -495,7 +670,7 @@ if (!$importProfileId)
 
 ### Запустить импорт по профилю {#run-import-profile}
 
-Запуск выполняет `CCatalogImport::PreGenerateImport()`. В метод передайте `$importProfileId` — идентификатор профиля, который вернул `CCatalogImport::Add()` или `CCatalogImport::GetByID()`.
+Запуск выполняет `CCatalogImport::PreGenerateImport()`. В метод передайте идентификатор профиля. `CCatalogImport::Add()` возвращает этот идентификатор, а `CCatalogImport::GetByID()` — массив полей профиля, где идентификатор лежит в поле `ID`. Метод приводит аргумент к целому числу, поэтому массив из `GetByID()` передавать нельзя. От непустого массива приведение дает `1`, и запустится профиль с идентификатором `1`.
 
 Метод подключает шаблон и обновляет дату запуска. Для профиля, у которого `DEFAULT_PROFILE` не равен `Y`, метод разбирает параметры из `SETUP_VARS` и передает их в шаблон.
 
@@ -508,13 +683,15 @@ if ($agentCall === false)
 }
 ```
 
-Метод возвращает строку агента или `false` при ошибке запуска.
+Метод возвращает строку агента или `false` при ошибке запуска. Он тоже не читает `$strImportErrorMessage`, поэтому строку в ответе нельзя считать подтверждением успешной обработки.
 
-После запуска проверьте измененные элементы инфоблока, цены и остатки, если шаблон их обновляет. Если шаблон установил `$strImportErrorMessage`, импорт завершится с ошибкой.
+После запуска проверьте измененные элементы инфоблока, цены и остатки, если шаблон их обновляет, и журнал ошибок, который ведет шаблон.
 
-### Получить, обновить и удалить профили импорта {#manage-import-profiles}
+Для запуска импорта агентом и через cron действует та же схема, что [для экспорта](#schedule-export). Агент вызывает `CCatalogImport::PreGenerateImport()` с идентификатором профиля, а `cron_frame.php` для импорта лежит в `/bitrix/php_interface/include/catalog_import/`.
 
-Работа с профилями импорта повторяет логику [экспорта](#get-export-profiles). Используйте методы `GetList()`, `GetByID()`, `Update()` и `Delete()` класса `CCatalogImport`.
+### Получить профили импорта {#manage-import-profiles}
+
+Работа с профилями импорта повторяет логику [экспорта](#get-export-profiles). Список профилей возвращает `GetList()`, один профиль — `GetByID()` класса `CCatalogImport`.
 
 ```php
 $profilesIterator = \CCatalogImport::GetList(
@@ -528,7 +705,17 @@ while ($profile = $profilesIterator->Fetch())
 }
 
 $profile = \CCatalogImport::GetByID($importProfileId);
+```
 
+В примере `GetList()` выбирает профили импорта с именем шаблона `furniture_csv` и сортирует результат по убыванию `ID`.
+
+`GetList()` возвращает итератор профилей, `GetByID()` — массив полей профиля или `false`, если профиль не найден.
+
+### Обновить профиль импорта {#update-import-profile}
+
+Чтобы изменить профиль импорта, вызовите `CCatalogImport::Update()` с идентификатором профиля и массивом новых значений.
+
+```php
 $updatedImportProfileId = \CCatalogImport::Update($importProfileId, [
     'NAME' => 'Импорт мебели из CSV по расписанию',
 ]);
@@ -537,21 +724,19 @@ if (!$updatedImportProfileId)
 {
     throw new \RuntimeException('Не удалось обновить профиль импорта');
 }
+```
 
+Метод возвращает переданный идентификатор, даже если записи с таким идентификатором нет. Проверьте результат через `GetByID()`.
+
+### Удалить профиль импорта {#delete-import-profile}
+
+Чтобы удалить профиль импорта, вызовите `CCatalogImport::Delete()` с его идентификатором.
+
+```php
 \CCatalogImport::Delete($importProfileId);
 ```
 
-В примере `GetList()` выбирает профили импорта с именем шаблона `furniture_csv` и сортирует результат по убыванию `ID`.
-
-Методы возвращают:
-
--  `GetList()` — список профилей,
-
--  `GetByID()` — один профиль в виде массива,
-
--  `Update()` — идентификатор профиля или `false`,
-
--  `Delete()` — результат удаления.
+Метод возвращает результат запроса на удаление, даже если строк с таким идентификатором не нашлось. Задание cron и агент метод не удаляет. Агент снимется сам при следующем запуске, когда `PreGenerateImport()` вернет `false`.
 
 {% note warning "" %}
 
@@ -569,7 +754,7 @@ if (!$updatedImportProfileId)
 
 -  файл содержит ожидаемые строки и кодировку,
 
--  в результате запуска нет сообщения из `$strExportErrorMessage`.
+-  в журнале ошибок шаблона нет новых записей.
 
 После импорта проверьте:
 
@@ -579,7 +764,9 @@ if (!$updatedImportProfileId)
 
 -  товарные параметры, цены и остатки изменились, если шаблон их обрабатывает,
 
--  в результате запуска нет сообщения из `$strImportErrorMessage`.
+-  в журнале ошибок шаблона нет новых записей.
+
+Журнал проверяйте всегда, когда профиль запускают методом, агентом или cron. Ответ метода в этом случае не содержит текста ошибки из `$strExportErrorMessage` и `$strImportErrorMessage`.
 
 ```php
 $profile = \CCatalogExport::GetByID($exportProfileId);
@@ -613,7 +800,21 @@ if (!is_readable($_SERVER['DOCUMENT_ROOT'] . $exportFile))
 
 -  записывать описание ошибки в `$strExportErrorMessage` или `$strImportErrorMessage`, если входные данные некорректны.
 
-Для регулярного обмена учитывайте объем каталога. Большой импорт лучше разбить на шаги в мастере или вынести запуск в cron, чтобы не зависеть от времени выполнения административного запроса.
+Путь к файлу данных шаблон проверяет сам. Перед сравнением приведите путь к абсолютному виду через `Rel2Abs('/', $path)`, затем проверьте допустимые символы по константе `BX_CATALOG_FILENAME_REG`, расширение `.csv` и только после этого префикс каталога. Проверка префикса без нормализации пропускает путь вида `/upload/export/../../bitrix/php_interface/init.php`, а `fopen()` с режимом `wb` обнуляет такой файл. Каталог для файла создавайте через `CheckDirPath()`, сам `fopen()` каталог не создаст.
+
+Пошаговую загрузку реализует рабочий шаблон `_run.php`, а не мастер. Шаблон сохраняет позицию в файле и служебные переменные, а мастер только собирает настройки профиля. Пошаговая загрузка работает при запуске из административной части. Метод `PreGenerateImport()` определяет константу `CATALOG_LOAD_NO_STEP`, и при запуске методом, агентом или cron файл читается целиком за один проход. Для больших каталогов выносите запуск в cron.
+
+Чтобы административная страница начала следующий шаг импорта, шаблон задает переменные:
+
+-  `$bAllDataLoaded` — `false`, если файл прочитан не до конца,
+
+-  `$CUR_FILE_POS` — позиция в файле, с которой начнется следующий шаг, больше `0`,
+
+-  `$SETUP_VARS_LIST` — имена параметров профиля через запятую, которые нужны на следующем шаге,
+
+-  `$INTERNAL_VARS_LIST` — имена служебных переменных шаблона через запятую.
+
+В шаблоне экспорта вместо первых двух переменных используют `$finalExport` и `$CUR_ELEMENT_ID` — идентификатор последнего выгруженного элемента. Пошаговый экспорт отключает константа `CATALOG_EXPORT_NO_STEP`.
 
 ## Продолжить изучение
 

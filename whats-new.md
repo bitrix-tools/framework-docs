@@ -20,6 +20,13 @@ title: Что нового
 
 ### 2026
 
+#### 24 декабря
+
+- Обновили статью [Экспорт и импорт](./pages/modules/catalog/export-import.md) — описали [запуск по расписанию](./pages/modules/catalog/export-import.md#schedule-export).
+- Обновили статьи [Как выбрать API торгового каталога](./pages/modules/catalog/choose-catalog-api.md) и [Складской учет](./pages/modules/catalog/inventory-management.md).
+- Обновили статьи [Схема работы интернет-магазина и основные объекты](./pages/modules/sale/architecture.md) и [Резервирование и списание](./pages/modules/sale/reservation-deduct.md).
+- Обновили статьи [Диагностика и обслуживание Push and Pull](./pages/modules/pull/maintenance-and-troubleshooting.md) и [Стандартные провайдеры в ui.entity-selector](./pages/ui/entity-selector/standard-providers.md) — уточнили проверку клиента и сервера очередей, условия показа ссылки приглашения гостя.
+
 #### 23 декабря
 
 - Добавили в [справочник API](./pages/api-reference/main/index.md) класс модуля main. Engine — [Response\Component](./pages/api-reference/main/engine/response/component/index.md).

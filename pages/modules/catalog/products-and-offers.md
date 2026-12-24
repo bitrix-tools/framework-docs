@@ -187,7 +187,7 @@ if (!$result->isSuccess())
 
 1. Создайте элемент инфоблока через `CIBlockElement::Add()`.
 
-2. Добавьте товарную запись через `\Bitrix\Catalog\Model\Product::add()` с типом `\Bitrix\Catalog\ProductTable::TYPE_SERVICE`.
+2. Добавьте товарную запись через `\Bitrix\Catalog\Model\Product::add()` с типом `\Bitrix\Catalog\ProductTable::TYPE_SERVICE` и доступностью `'AVAILABLE' => 'Y'`. Без `AVAILABLE` услуга будет недоступна для покупки.
 
 3. Добавьте цену через `\Bitrix\Catalog\Model\Price::add()`.
 
@@ -208,8 +208,9 @@ if (!$serviceId)
 }
 
 $productResult = \Bitrix\Catalog\Model\Product::add([
-    'ID'   => $serviceId,
-    'TYPE' => \Bitrix\Catalog\ProductTable::TYPE_SERVICE,
+    'ID'        => $serviceId,
+    'TYPE'      => \Bitrix\Catalog\ProductTable::TYPE_SERVICE,
+    'AVAILABLE' => \Bitrix\Catalog\ProductTable::STATUS_YES, // услугу можно купить
 ]);
 
 if (!$productResult->isSuccess())
@@ -619,7 +620,9 @@ if (!$result->isSuccess())
 
 ## Удалить товар
 
-Перед удалением проверьте наличие торговых предложений. Если предложения существуют, удалите их сначала. Затем удалите родительскую карточку. Система не удаляет предложения автоматически вместе с родителем.
+Вместе с товаром система удаляет все его торговые предложения. Если предложения еще нужны, не удаляйте товар.
+
+Если хотя бы одно предложение удалить не удалось, товар тоже останется. При этом часть предложений может быть уже удалена, и система их не восстановит.
 
 В примерах удаления `$productId` — идентификатор простого товара или родительского товара с предложениями.
 
@@ -642,7 +645,7 @@ if (!\CIBlockElement::Delete($productId))
 
 ### Удалить товар с торговыми предложениями {#delete-product-with-offers}
 
-Чтобы удалить товар с торговыми предложениями, выполните три шага.
+Чтобы удалить товар вместе с предложениями, достаточно вызвать `CIBlockElement::Delete()` для товара. Если нужно знать, какое именно предложение не удалилось, удаляйте их по одному. Для этого выполните три шага.
 
 1. Получите список предложений через `CCatalogSKU::getOffersList()`.
 

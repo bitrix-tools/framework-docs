@@ -1043,11 +1043,16 @@ $orderableBasket = $basket->getOrderableItems();
 
 -  `$userId` — идентификатор пользователя, на которого оформляется заказ, например, `1`,
 
+-  `$personTypeId` — идентификатор типа плательщика, доступного на этом сайте,
+
 -  `$orderableBasket` — позиции корзины, доступные для заказа.
+
+Задайте тип плательщика до вызова `Order::setBasket()`. Этот метод загружает коллекцию свойств заказа. Если тип еще не задан, в коллекцию попадут свойства всех типов плательщиков, а последующий вызов `setPersonTypeId()` ее не обновит.
 
 ```php
 $siteId = 's1'; // идентификатор сайта
 $userId = 1;
+$personTypeId = 1;
 
 $basket = \Bitrix\Sale\Basket::loadItemsForFUser(
     \Bitrix\Sale\Fuser::getId(),
@@ -1064,6 +1069,13 @@ if (!$refreshResult->isSuccess())
 $orderableBasket = $basket->getOrderableItems();
 
 $order = \Bitrix\Sale\Order::create($siteId, $userId);
+$personTypeResult = $order->setPersonTypeId($personTypeId);
+
+if (!$personTypeResult->isSuccess())
+{
+    throw new \RuntimeException(implode('; ', $personTypeResult->getErrorMessages()));
+}
+
 $basketResult = $order->setBasket($orderableBasket);
 
 if (!$basketResult->isSuccess())
@@ -1072,7 +1084,7 @@ if (!$basketResult->isSuccess())
 }
 ```
 
-После этого заполните тип плательщика, свойства, оплату и отгрузку. Полный сценарий оформления смотрите в статье [Создание заказа](./order-create.md).
+После этого заполните свойства, оплату и отгрузку. Полный сценарий оформления смотрите в статье [Создание заказа](./order-create.md).
 
 Чтобы пересчитать одну строку, передайте в `refresh()` стратегию `RefreshFactory::createSingle($basketItem->getBasketCode())`.
 
