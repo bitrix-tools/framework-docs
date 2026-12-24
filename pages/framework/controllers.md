@@ -1058,7 +1058,7 @@ return [
 
 {% endnote %}
 
-## Обработать ошибки
+## Обработать ошибки {#obrabotat-oshibki}
 
 Чтобы вернуть ошибку в стандартном JSON-ответе, добавьте объект [`Bitrix\Main\Error`](../api-reference/main/error/index.md) через `addError()`:
 

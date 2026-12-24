@@ -54,7 +54,7 @@ description: Класс Bitrix\Main\Mail\Sender управляет запися�
 | [hasUserAvailableSmtpSenderByEmail](has-user-available-smtp-sender-by-email.md) | Проверяет доступного пользователю SMTP-отправителя по адресу | |
 | [checkSenderNameCharacters](check-sender-name-characters.md) | Проверяет имя отправителя на недопустимые символы | |
 
-## Запись отправителя
+## Запись отправителя {#zapis-otpravitelya}
 
 Запись отправителя хранит ORM-класс `Bitrix\Main\Mail\Internal\SenderTable`. Через него класс `Sender` читает и меняет данные, прямые запросы к базе данных в классе не используются.
 

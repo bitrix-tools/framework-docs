@@ -31,7 +31,7 @@ description: 'Лента событий ui.timeline. UI Bitrix Framework: кла
 \Bitrix\Main\UI\Extension::load('ui.timeline');
 ```
 
-Вместе с расширением подключаются его зависимости: `main.core`, `main.core.events`, `main.popup`, `main.date`, `main.loader`, `ui.dialogs.messagebox`, `ui.design-tokens` и `ui.fonts.opensans`. Загружать их отдельно не нужно.
+Зависимости расширения загружаются вместе с ним, подключать их отдельно не нужно.
 
 Если вы работаете в модульном JavaScript, импортируйте объект `Timeline` из `ui.timeline`.
 
@@ -51,20 +51,13 @@ import { Timeline } from 'ui.timeline';
 
 3. Вставьте этот узел в контейнер на странице.
 
-**Пример.** Лента из двух записей выводится в узел `document-timeline`: сначала создание документа, затем смена стадии.
+**Пример.** Лента из двух записей выводится в узел `document-timeline`: сначала смена стадии, ниже создание документа.
 
 ```js
 import { Timeline } from 'ui.timeline';
 
 const stream = new Timeline.Stream({
     items: [
-        {
-            id: 1,
-            action: 'item_create',
-            title: 'Документ создан',
-            createdTimestamp: 1757923200000,
-            userId: 1,
-        },
         {
             id: 2,
             action: 'stage_change',
@@ -75,6 +68,13 @@ const stream = new Timeline.Stream({
                 stageFrom: { id: 1, name: 'Черновик' },
                 stageTo: { id: 2, name: 'На проверке' },
             },
+        },
+        {
+            id: 1,
+            action: 'item_create',
+            title: 'Документ создан',
+            createdTimestamp: 1757923200000,
+            userId: 1,
         },
     ],
     users: {
@@ -103,7 +103,6 @@ document.getElementById('document-timeline').appendChild(stream.render());
 type StreamOptions = {
     items?: Array;
     users?: Object;
-    nameFormat?: string;
     pageSize?: number;
     tasks?: Array;
     editors?: Editor[];
@@ -113,9 +112,8 @@ type StreamOptions = {
 
 #|
 || **Параметр** | **Тип** | **Описание** ||
-|| `items` | `Array` | Задает записи общего списка. Для каждого набора данных лента создает запись и добавляет ее в список. По умолчанию пустой массив ||
+|| `items` | `Array` | Задает записи общего списка. Для каждого набора данных лента создает запись и добавляет ее в список. Передавайте записи от новых к старым, на такой порядок рассчитаны `insertItem()` и подгрузка при прокрутке. По умолчанию пустой массив ||
 || `users` | `Object` | Задает данные об авторах записей. Ключ — идентификатор пользователя, значение — объект с полями `fullName`, `link` и `photo`. Ключи, которые не приводятся к положительному числу, лента пропускает. По умолчанию список пуст ||
-|| `nameFormat` | `string` | Задает формат имени пользователя. Лента передает его каждой записи. По умолчанию значение не задано ||
 || `pageSize` | `number` | Задает число записей на страницу. Лента сравнивает с ним длину списка и решает, включать ли подгрузку при прокрутке. Нулевое и отрицательное значение лента заменяет на `20`. По умолчанию `20` ||
 || `tasks` | `Array` | Задает записи раздела запланированных заданий. По умолчанию пустой массив ||
 || `editors` | `Editor[]` | Задает редакторы над лентой. Лента принимает только объекты класса `Editor` и его наследников, остальные пропускает. По умолчанию список пуст ||
@@ -132,7 +130,7 @@ type StreamOptions = {
 
 Если автора нет в списке `users`, лента рисует пустую ссылку вместо аватара.
 
-## Описать запись ленты
+## Описать запись ленты {#timeline-item}
 
 Запись ленты — это объект данных, а не готовый DOM. Лента выбирает по этим данным класс отрисовки, создает запись и хранит ее у себя.
 
@@ -142,9 +140,9 @@ type StreamOptions = {
 || `action` | `string` | Задает код типа записи. По коду лента выбирает класс отрисовки. По умолчанию пустая строка ||
 || `itemClassName` | `string` | Задает имя класса отрисовки строкой, например `My.Documents.SignedItem`. Лента ищет класс по этому имени и использует его вместо класса из `action`. Если класса с таким именем нет, лента возвращается к выбору по коду из `action`. По умолчанию значение не задано ||
 || `title` | `string` | Задает заголовок записи. Лента показывает его в верхней строке вместе со временем и аватаром автора и экранирует при выводе. По умолчанию пустая строка ||
-|| `description` | `string` | Задает содержимое записи. Лента вставляет значение в разметку как HTML. По умолчанию пустая строка ||
+|| `description` | `string` | Задает текст записи. Его показывают записи `item_create` и записи с кодом, которого нет в карте типов. Лента экранирует значение, HTML-теги выводятся как текст. По умолчанию пустая строка ||
 || `htmlDescription` | `string` | Задает содержимое записи комментария в HTML. Классы записей об изменениях это поле не выводят. По умолчанию пустая строка ||
-|| `textDescription` | `string` | Задает содержимое записи без разметки. По умолчанию пустая строка ||
+|| `textDescription` | `string` | Задает текст комментария без разметки. Лента его не показывает, а по длине решает, нужна ли кнопка развертывания. По умолчанию пустая строка ||
 || `createdTimestamp` | `number` | Задает время создания записи в миллисекундах. Лента показывает его в заголовке записи и группирует по нему записи по дням. По умолчанию значение не задано ||
 || `userId` | `number` | Задает идентификатор автора записи. По нему лента берет данные из параметра `users` ||
 || `isFixed` | `boolean` | Помечает запись прикрепленной. Лента дополнительно создает копию записи в разделе прикрепленных. По умолчанию `false` ||
@@ -155,13 +153,13 @@ type StreamOptions = {
 
 Если передать время в секундах, все записи попадут в 1970 год и разделители дней соберутся в один день.
 
-Без положительного значения в этом поле лента не определит день записи. Метод `insertItem()` в таком случае добавит запись в список, но не покажет ее в разметке.
+Без положительного значения в поле `createdTimestamp` лента не определит день записи. Метод `insertItem()` в таком случае добавит запись в список, но не покажет ее в разметке.
 
 {% endnote %}
 
 {% note warning "" %}
 
-Поля `description` и `htmlDescription` лента вставляет в разметку как HTML, без экранирования. Заголовок записи, названия стадий и названия полей она экранирует сама. Если в содержимое записи попадает текст, который ввел пользователь, экранируйте или очищайте его на сервере.
+Поле `htmlDescription` лента вставляет в разметку как HTML, без экранирования. Поле `description`, заголовок записи, названия стадий и названия полей она экранирует сама. Если в `htmlDescription` попадает текст, который ввел пользователь, экранируйте или очищайте его на сервере.
 
 {% endnote %}
 
@@ -169,7 +167,7 @@ type StreamOptions = {
 
 #|
 || **Код типа** | **Класс** | **Что показывает запись** ||
-|| `item_create` | `History` | Заголовок, время и автора. Подходит для записи о создании объекта ||
+|| `item_create` | `History` | Заголовок, время, автора и текст из `description`. Подходит для записи о создании объекта и для записи с произвольным текстом ||
 || `stage_change` | `StageChange` | Смену стадии и список заполненных полей ||
 || `fields_change` | `FieldsChange` | Только список заполненных полей ||
 || `comment` | `Comment` | Комментарий с кнопкой раскрытия, вложениями и меню правки ||
@@ -191,6 +189,7 @@ type StreamOptions = {
 || `item` | `Object` | Задает данные объекта до изменения. Метод `getItem()` возвращает этот объект своему классу записи, готовые классы его не выводят ||
 || `task` | `Object` | Задает задание, при выполнении которого появилась запись, объектом с полями `id`, `title` и `description`. Готовые классы записей это поле не выводят: значение доступно своему классу через `this.data.task` ||
 || `scope` | `string` | Задает способ изменения. От него зависит значок записи ||
+|| `files` | `Array` | Задает идентификаторы вложений комментария. Если массив не пуст, запись показывает блок вложений и загружает его содержимое через событие `onLoadFilesContent` ||
 |#
 
 Блок смены стадии лента рисует, только если заданы обе стадии и их идентификаторы различаются. Если стадия не менялась, запись покажет лишь заполненные поля.
@@ -276,7 +275,7 @@ class DocumentSigned extends Timeline.History
 
 Своей записи можно дать меню действий. Лента строит его на меню из расширения [main.popup](./main-popup.md). Переопределите метод `getActions()` — он возвращает массив пунктов, у каждого пункта есть текст в поле `text` и обработчик нажатия в поле `onclick`. Базовый класс возвращает пустой массив, поэтому у записи без своих действий кнопки меню нет.
 
-**Пример.** Метод добавляет записи один пункт меню.
+**Пример.** Методы класса `DocumentSigned` добавляют записи пункт меню, который открывает документ по адресу из `data.item.url`.
 
 ```js
 getActions()
@@ -288,9 +287,15 @@ getActions()
         },
     ];
 }
+
+openDocument()
+{
+    this.getActionsMenu().close();
+    window.open(this.getItem().url);
+}
 ```
 
-Меню после нажатия на пункт остается открытым. Закройте его в обработчике вызовом `this.getActionsMenu().close()`.
+Меню после нажатия на пункт остается открытым, поэтому обработчик закрывает его сам.
 
 ### Связать класс с кодом типа
 
@@ -311,7 +316,7 @@ const stream = new Timeline.Stream({
 
 {% note warning "" %}
 
-Коды `item_create`, `stage_change`, `fields_change` и `comment` лента записывает в карту типов после ваших значений, поэтому переопределить их через `itemClasses` нельзя. Для своей записи выбирайте другой код типа.
+Коды `item_create`, `stage_change`, `fields_change` и `comment` переопределить через `itemClasses` нельзя. Для своей записи выбирайте другой код типа.
 
 {% endnote %}
 
@@ -331,7 +336,17 @@ EventEmitter.subscribe('BX.UI.Timeline.Stream:onAfterInit', (event) => {
 
 Подпишитесь на событие до того, как чужой код создаст ленту. Обработчик, добавленный позже, не сработает.
 
+Записи из параметра `items` к моменту события уже созданы, поэтому новый класс к ним не применится. Он подействует на записи, которые лента создаст позже, например при подгрузке или через `createItem()`. Чтобы изменить класс записей из `items`, передайте в их данных поле `itemClassName`.
+
 Третий способ — поле `itemClassName` в данных самой записи. Оно принимает имя класса строкой, и лента находит класс по этому имени в глобальной области видимости. Способ подходит, когда тип записи приходит с сервера вместе с данными.
+
+**Пример.** Код открывает класс `DocumentSigned` для поиска по имени `BX.My.Documents.DocumentSigned`. Это имя сервер передает в поле `itemClassName`.
+
+```js
+import { Reflection } from 'main.core';
+
+Reflection.namespace('BX.My.Documents').DocumentSigned = DocumentSigned;
+```
 
 ## Управлять записями ленты
 
@@ -384,13 +399,13 @@ if (pinnedItem)
 
 При нажатии на скрепку лента переключает раздел прикрепленных сама: меняет признак `isFixed` записи, добавляет или убирает копию и только после этого бросает событие `onPinClick`. Обработчику остается сохранить новое состояние на сервере — оно лежит в поле `isFixed` записи из данных события.
 
-**Пример.** Обработчик сохраняет новое состояние скрепки.
+**Пример.** Обработчик сохраняет новое состояние скрепки. Действие `updateIsFixed` — метод вашего [контроллера](../framework/controllers.md).
 
 ```js
 stream.subscribe('onPinClick', (event) => {
     const item = event.getData().item;
 
-    BX.ajax.runAction('example.Timeline.updateIsFixed', {
+    BX.ajax.runAction('my:module.Timeline.updateIsFixed', {
         data: {
             id: item.getId(),
             isFixed: item.isFixed ? 'y' : 'n',
@@ -464,6 +479,8 @@ stream.subscribe('onScrollToTheBottom', () => {
         });
 
         stream.renderItems();
+    }).catch(() => {
+        stream.stopProgress();
     });
 });
 ```
@@ -474,7 +491,7 @@ stream.subscribe('onScrollToTheBottom', () => {
 
 Редактор — это блок над лентой, через который пользователь создает новые записи. Редакторы передают в параметре `editors` конструктора, и лента показывает их в самом верху.
 
-Класс `Editor` абстрактный. Его метод `render()` бросает ошибку `This method should be overridden`, поэтому создавать экземпляр `Editor` напрямую нельзя — наследуйте от него свой класс и переопределите отрисовку.
+Класс `Editor` абстрактный, создавать его экземпляр напрямую нельзя. Унаследуйте от него свой класс и переопределите метод `render()`.
 
 #|
 || **Метод** | **Описание** ||
@@ -491,6 +508,53 @@ stream.subscribe('onScrollToTheBottom', () => {
 Параметр `id` конструктора задает идентификатор редактора. Если передать пустую строку или значение другого типа, редактор подставит случайный идентификатор, и обратиться к нему по имени вы не сможете.
 
 Об ошибках редактор сообщает событием `error` с текстом в поле `message`. Лента подписывается на это событие у каждого переданного редактора и выводит текст в консоль браузера. Свое сообщение пользователю покажите в собственном обработчике.
+
+**Пример.** Редактор `NoteEditor` показывает поле ввода и кнопку, а по клику создает запись в ленте. Корневой узел он сохраняет в `this.layout.container`, с этим узлом работают `getContainer()`, `isRendered()` и индикатор загрузки. Метод `saveNote()` напишите сами, он отправляет текст на сервер и возвращает промис с данными записи.
+
+```js
+import { Event, Tag } from 'main.core';
+import { Timeline } from 'ui.timeline';
+
+class NoteEditor extends Timeline.Editor
+{
+    getTitle()
+    {
+        return 'Заметка';
+    }
+
+    render()
+    {
+        const input = Tag.render`<textarea></textarea>`;
+        const button = Tag.render`<button type="button">Добавить</button>`;
+        Event.bind(button, 'click', () => this.save(input));
+
+        this.layout.container = Tag.render`<div>${input}${button}</div>`;
+
+        return this.layout.container;
+    }
+
+    save(input)
+    {
+        this.startProgress();
+
+        this.saveNote(input.value).then((data) => {
+            stream.insertItem(stream.createItem(data));
+            input.value = '';
+        }).catch(() => {
+            this.emit('error', { message: 'Не удалось сохранить заметку' });
+        }).finally(() => {
+            this.stopProgress();
+        });
+    }
+}
+
+const stream = new Timeline.Stream({
+    items: documentHistory,
+    editors: [
+        new NoteEditor({ id: 'DocumentNoteEditor' }),
+    ],
+});
+```
 
 ## Редактировать комментарии
 
@@ -534,7 +598,7 @@ import { EventEmitter } from 'main.core.events';
 
 EventEmitter.subscribe('BX.UI.Timeline.CommentEditor:onLoadVisualEditor', (event) => {
     return new Promise((resolve, reject) => {
-        BX.ajax.runAction('example.Comment.getVisualEditor', {
+        BX.ajax.runAction('my:module.Comment.getVisualEditor', {
             data: {
                 name: event.getData().name,
                 commentId: event.getData().commentId,
@@ -555,20 +619,34 @@ EventEmitter.subscribe('BX.UI.Timeline.CommentEditor:onLoadVisualEditor', (event
 
 Новую запись в ленту редактор не добавляет: создайте ее в обработчике сами.
 
-**Пример.** Обработчик сохраняет комментарий и вставляет новую запись в начало ленты.
+Поле `comment` содержит данные [записи ленты](#timeline-item) с кодом типа `comment`. После правки существующего комментария запись, в которой его правили, обновляется сама по этим данным. Если комментарий прикреплен, вторую копию обновите в обработчике события `afterSave`. При удалении комментария лента убирает обе копии сама.
+
+Идентификатор документа или другого объекта, к которому относится комментарий, событие не содержит. Добавьте его в запрос сами.
+
+**Пример.** Обработчик различает новый комментарий и правку существующего. Идентификатор документа лежит в переменной `documentId`. Новую запись он вставляет в начало ленты. Второй обработчик обновляет обе копии прикрепленного комментария.
 
 ```js
+import { EventEmitter } from 'main.core.events';
+import { Timeline } from 'ui.timeline';
+
+const stream = new Timeline.Stream({
+    items: documentHistory,
+    editors: [
+        new Timeline.CommentEditor({ id: 'DocumentCommentEditor' }),
+    ],
+});
+
 EventEmitter.subscribe('BX.UI.Timeline.CommentEditor:onSave', (event) => {
+    const { description, files, commentId } = event.getData();
+    const isNew = !commentId;
+
     return new Promise((resolve, reject) => {
-        BX.ajax.runAction('example.Comment.add', {
-            data: {
-                description: event.getData().description,
-                files: event.getData().files,
-            },
+        BX.ajax.runAction(isNew ? 'my:module.Comment.add' : 'my:module.Comment.update', {
+            data: isNew ? { documentId, description, files } : { id: commentId, description, files },
         }).then((response) => {
             event.getData().comment = response.data.comment;
 
-            const item = stream.createItem(response.data.comment);
+            const item = isNew ? stream.createItem(response.data.comment) : null;
             if (item)
             {
                 stream.insertItem(item);
@@ -576,10 +654,20 @@ EventEmitter.subscribe('BX.UI.Timeline.CommentEditor:onSave', (event) => {
 
             resolve();
         }).catch((response) => {
-            event.getData().message = response.errors[0].message;
+            event.getData().message = response.errors?.[0]?.message ?? 'Не удалось сохранить комментарий';
             reject();
         });
     });
+});
+
+EventEmitter.subscribe('BX.UI.Timeline.CommentEditor:afterSave', (event) => {
+    const { commentId, comment } = event.getData().data;
+
+    if (stream.getPinnedItem(commentId))
+    {
+        stream.getItem(commentId)?.update(comment);
+        stream.getPinnedItem(commentId).update(comment);
+    }
 });
 ```
 
@@ -589,16 +677,33 @@ EventEmitter.subscribe('BX.UI.Timeline.CommentEditor:onSave', (event) => {
 
 Готовую запись комментария лента отрисовывает классом `Comment`. Из объекта `Timeline` этот класс не экспортируется: лента создает его сама для записей с кодом типа `comment`.
 
-Комментарий приходит в ленту не полностью. Длинный текст и вложения запись догружает отдельными асинхронными событиями по действию пользователя.
+Текст комментария передавайте в поле `htmlDescription` целиком, длинный текст запись свернет сама. Содержимое, которое зависит от вложений, запись догружает отдельными асинхронными событиями.
 
 #|
 || **Событие** | **Когда срабатывает** | **Что вернуть обработчику** ||
-|| `onLoadContent` | При нажатии кнопки развертывания длинного комментария | Объект в поле `comment` данных события с готовым HTML в его поле `htmlDescription` ||
+|| `onLoadContent` | При первом развертывании комментария с вложениями. У комментария без вложений событие не приходит | Объект в поле `comment` данных события с готовым HTML в его поле `htmlDescription` ||
 || `onLoadFilesContent` | При отрисовке блока вложений | Готовый HTML блока вложений в поле `html` данных события ||
 || `onDelete` | После подтверждения удаления в диалоге | Ничего. Достаточно разрешить промис: запись удалится из ленты сама ||
 |#
 
 Кнопку развертывания запись показывает, если текст в поле `textDescription` длиннее 128 символов или к комментарию приложены файлы. Меню записи содержит пункты «Изменить» и «Удалить»: первый переключает запись в режим правки, второй показывает диалог подтверждения из расширения [ui.dialogs.messagebox](./dialogs-messagebox.md) и бросает событие `onDelete`.
+
+**Пример.** Обработчик запрашивает текст комментария, в который уже вставлены вложения.
+
+```js
+import { EventEmitter } from 'main.core.events';
+
+EventEmitter.subscribe('BX.UI.Timeline.Comment:onLoadContent', (event) => {
+    return new Promise((resolve, reject) => {
+        BX.ajax.runAction('my:module.Comment.get', {
+            data: { id: event.getData().commentId },
+        }).then((response) => {
+            event.getData().comment = response.data.comment;
+            resolve();
+        }).catch(reject);
+    });
+});
+```
 
 Те же действия доступны из кода методами записи комментария.
 
@@ -606,9 +711,9 @@ EventEmitter.subscribe('BX.UI.Timeline.CommentEditor:onSave', (event) => {
 || **Метод** | **Описание** ||
 || `switchToEditMode()` | Переключает запись в режим правки и показывает редактор ||
 || `switchToViewMode()` | Возвращает запись в режим просмотра ||
-|| `loadContent()` | Запускает догрузку полного текста комментария через событие `onLoadContent` ||
+|| `loadContent()` | Запускает догрузку текста комментария вместе с вложениями через событие `onLoadContent` ||
 || `loadFilesContent()` | Запускает догрузку блока вложений через событие `onLoadFilesContent` ||
-|| `getCommendEditor()` | Возвращает редактор комментария, создавая его при первом вызове. Имя метода написано с опечаткой в исходном коде расширения ||
+|| `getCommendEditor()` | Возвращает редактор комментария, создавая его при первом вызове. Имя метода пишется именно так: `Commend`, а не `Comment` ||
 |#
 
 События `onLoadContent`, `onLoadFilesContent` и `onDelete` обрабатывают отклоненный промис одинаково: запись берет текст из поля `message` данных события и бросает событие `error`.
@@ -617,17 +722,83 @@ EventEmitter.subscribe('BX.UI.Timeline.CommentEditor:onSave', (event) => {
 
 Серверную часть комментариев обслуживают два класса пространства имен `Bitrix\UI\Timeline`. Через них отвечают на асинхронные события редактора: собирают HTML визуального редактора, разбирают текст и рассылают уведомления об упоминаниях.
 
-Класс `Bitrix\UI\Timeline\Comment` строит ответы для интерфейса. Конструктор принимает идентификатор объекта пользовательских полей и имя поля для вложений — через них класс находит файлы, приложенные к комментарию.
+Класс `Bitrix\UI\Timeline\Comment` строит ответы для интерфейса. Конструктор `new Comment($entityId, $fieldName)` принимает две строки, идентификатор объекта пользовательских полей и имя поля для вложений. Через них класс находит файлы, приложенные к комментарию. Поле создайте заранее, с типом `disk_file` и признаком «Множественное».
 
--  `getVisualEditorResponse($name, $id, $text)` — собирает компонент `bitrix:main.post.form` с настроенным набором кнопок и возвращает его. Результат возвращают из действия контроллера, которое вызывает обработчик события `onLoadVisualEditor`.
+Перед обращением к классам подключите модуль вызовом `Loader::includeModule('ui')`.
+
+-  `getVisualEditorResponse($name, $id, $text)` — собирает компонент `bitrix:main.post.form` с настроенным набором кнопок и возвращает его. В `$name` и `$id` передайте `name` и `commentId` из события `onLoadVisualEditor`, а в `$text` — сохраненный текст комментария в BB-кодах. Для нового комментария `$id` равен `0`, а `$text` — пустой строке. Если в `$name` есть что-то кроме латинских букв, цифр и `_`, метод выбросит `ArgumentException`.
 
 -  `getFilesContentResponse($id)` — собирает компонент показа вложений и возвращает его. Возвращает `null`, если у объекта нет приложенных файлов.
 
--  `saveFiles($id, $files)` — сохраняет вложения в пользовательское поле объекта и возвращает признак успеха.
+-  `saveFiles($id, $files)` — сохраняет вложения в пользовательское поле объекта и возвращает признак успеха. В `$files` передайте массив `files` из события `onSave`.
 
 -  `getFileUserFields($id)` — возвращает пользовательские поля объекта с файлами. Без установленного модуля `disk` возвращает пустой массив.
 
--  `sendMentions($id, $fromUserId, $text, $message, $previouslyMentionedUserIds, $options)` — отправляет уведомления пользователям, упомянутым в тексте, и возвращает идентификаторы отправленных сообщений. Автора комментария и ранее упомянутых пользователей метод пропускает, а два последних параметра необязательны.
+-  `sendMentions($id, $fromUserId, $text, $message, $previouslyMentionedUserIds, $options)` — отправляет уведомления пользователям, упомянутым в тексте, и возвращает идентификаторы отправленных сообщений. Автора комментария и ранее упомянутых пользователей метод пропускает. Два последних параметра необязательны.
+
+   В ключе `notify` массива `$options` передайте поля уведомления, которые дополнят или заменят стандартные. По умолчанию уведомление уходит от модуля `rpa`, поэтому укажите в `NOTIFY_MODULE` идентификатор своего модуля, а в `NOTIFY_TAG` — свой тег.
+
+   Уведомления уходят только с установленным модулем `im`. Перед вызовом метода подключите модуль `rpa`, без него метод завершится ошибкой. Если модуля `rpa` нет в вашей установке, получите идентификаторы пользователей методом `getMentionedUserIds()` класса `CommentParser` и отправьте уведомления методом `CIMNotify::Add()`.
+
+Каждое действие, которое читает, меняет или удаляет комментарий, должно проверять права текущего пользователя. Перед вызовом `saveFiles()` проверьте и то, что пользователю доступны сами файлы.
+
+**Пример.** Действия [контроллера](../framework/controllers.md) возвращают визуальный редактор для события `onLoadVisualEditor` и сохраняют новый комментарий для события `onSave`. Остальные методы класса напишите сами. Методы `canViewComment()`, `canEditDocument()` и `canReadFiles()` проверяют права, `getCommentText()` и `saveComment()` читают и записывают комментарий, а `getCommentData()` собирает данные записи.
+
+```php
+namespace My\Module\Controller;
+
+use Bitrix\Main\Engine\Controller;
+use Bitrix\Main\Engine\Response\Component;
+use Bitrix\Main\Error;
+use Bitrix\Main\Loader;
+
+class Comment extends Controller
+{
+    public function getVisualEditorAction(string $name, int $commentId = 0): ?Component
+    {
+        if (!Loader::includeModule('ui'))
+        {
+            return null;
+        }
+
+        if ($commentId > 0 && !$this->canViewComment($commentId))
+        {
+            $this->addError(new Error('Комментарий недоступен'));
+
+            return null;
+        }
+
+        $text = $commentId > 0 ? $this->getCommentText($commentId) : '';
+        $comment = new \Bitrix\UI\Timeline\Comment('MY_DOCUMENT_COMMENT', 'UF_FILES');
+
+        return $comment->getVisualEditorResponse($name, $commentId, $text);
+    }
+
+    public function addAction(int $documentId, string $description, array $files = []): ?array
+    {
+        if (!Loader::includeModule('ui'))
+        {
+            return null;
+        }
+
+        if (!$this->canEditDocument($documentId) || !$this->canReadFiles($files))
+        {
+            $this->addError(new Error('Недостаточно прав'));
+
+            return null;
+        }
+
+        $commentId = $this->saveComment($documentId, $description);
+        if ($files)
+        {
+            $comment = new \Bitrix\UI\Timeline\Comment('MY_DOCUMENT_COMMENT', 'UF_FILES');
+            $comment->saveFiles($commentId, $files);
+        }
+
+        return ['comment' => $this->getCommentData($commentId)];
+    }
+}
+```
 
 Класс `CommentParser` разбирает текст комментария, который пришел из визуального редактора в формате BB-кодов.
 
@@ -637,12 +808,15 @@ EventEmitter.subscribe('BX.UI.Timeline.CommentEditor:onSave', (event) => {
 
 -  `getMentionedUserIds($text)` — возвращает идентификаторы пользователей, упомянутых в тексте.
 
--  `setUserFields($userFields)` — задает пользовательские поля для разбора текста и возвращает сам объект.
+-  `setUserFields($userFields)` — задает пользовательские поля с вложениями, на которые ссылается текст, и возвращает сам объект. Вызывайте метод, когда готовите ответ на `onLoadContent`, чтобы вложения попали в текст. Передайте результат метода `getFileUserFields($id)` класса `Comment`. Те же поля можно передать в конструктор `CommentParser`.
 
-**Пример.** Код разбирает текст комментария и готовит данные записи для ленты.
+**Пример.** Код разбирает текст комментария и готовит данные записи для ленты. Такой массив возвращает метод `getCommentData()` из примера контроллера.
 
 ```php
+use Bitrix\Main\Loader;
 use Bitrix\UI\Timeline\CommentParser;
+
+Loader::includeModule('ui');
 
 $parser = new CommentParser();
 
@@ -653,12 +827,42 @@ $comment = [
     'textDescription' => $parser->getText($text),
     'createdTimestamp' => $createdTime->getTimestamp() * 1000,
     'userId' => $userId,
+    'data' => [
+        // Идентификаторы вложений, если они есть
+        'files' => $fileIds,
+    ],
 ];
+```
+
+**Пример.** Код уведомляет пользователей, которых упомянули в комментарии к документу.
+
+```php
+use Bitrix\Main\Loader;
+use Bitrix\UI\Timeline\Comment;
+
+if (Loader::includeModule('ui') && Loader::includeModule('rpa'))
+{
+    $comment = new Comment('MY_DOCUMENT_COMMENT', 'UF_FILES');
+
+    $comment->sendMentions(
+        $commentId,
+        $userId,
+        $text,
+        'Вас упомянули в комментарии к документу',
+        [],
+        [
+            'notify' => [
+                'NOTIFY_MODULE' => 'my.module',
+                'NOTIFY_TAG' => 'MY_MODULE|DOCUMENT_COMMENT|' . $commentId,
+            ],
+        ]
+    );
+}
 ```
 
 {% note warning "" %}
 
-Разбор текста опирается на модули `blog`, `forum` и `socialnetwork`: класс берет первый установленный из них. Если ни один не установлен, он использует базовый разборщик текста, и часть BB-кодов останется необработанной. Уведомления об упоминаниях уходят только с установленным модулем `im`, а вложения работают только с модулем `disk`.
+Для полного разбора текста нужен хотя бы один из модулей: `blog`, `forum` или `socialnetwork`. Если ни один не установлен, часть BB-кодов останется необработанной. Вложения работают только с модулем `disk`.
 
 {% endnote %}
 
@@ -698,17 +902,17 @@ $comment = [
 События редактора и комментария делятся на синхронные и асинхронные. Асинхронное событие ждет промис от обработчика и продолжает работу после его разрешения. Через такие события расширение получает данные с сервера.
 
 #|
-|| **Событие** | **Тип** | **Когда срабатывает** ||
-|| `CommentEditor:onLoadVisualEditor` | Асинхронное | При первом переходе в поле ввода комментария ||
-|| `CommentEditor:beforeSave` | Синхронное | Перед сохранением комментария ||
-|| `CommentEditor:onSave` | Асинхронное | При сохранении комментария ||
-|| `CommentEditor:afterSave` | Синхронное | После того, как обработчик `onSave` разрешил промис ||
-|| `CommentEditor:cancel` | Синхронное | При отмене правки и после успешного сохранения ||
-|| `CommentEditor:error` | Синхронное | При ошибке загрузки редактора или сохранения ||
-|| `Comment:onLoadContent` | Асинхронное | При развертывании длинного комментария ||
-|| `Comment:onLoadFilesContent` | Асинхронное | При отрисовке блока вложений ||
-|| `Comment:onDelete` | Асинхронное | После подтверждения удаления комментария ||
-|| `Comment:error` | Синхронное | При ошибке загрузки содержимого или удаления ||
+|| **Событие** | **Тип** | **Когда срабатывает** | **Данные события** ||
+|| `CommentEditor:onLoadVisualEditor` | Асинхронное | При первом переходе в поле ввода комментария | `name` — имя визуального редактора, `commentId` — идентификатор комментария ||
+|| `CommentEditor:beforeSave` | Синхронное | Перед сохранением комментария | `description`, `files` ||
+|| `CommentEditor:onSave` | Асинхронное | При сохранении комментария | `description`, `files`, `commentId` ||
+|| `CommentEditor:afterSave` | Синхронное | После того, как обработчик `onSave` разрешил промис | `data` — данные события `onSave` вместе с полями, которые добавил обработчик ||
+|| `CommentEditor:cancel` | Синхронное | При отмене правки и после сохранения, в том числе неудачного | Нет ||
+|| `CommentEditor:error` | Синхронное | При ошибке загрузки редактора или сохранения | `message` — текст ошибки ||
+|| `Comment:onLoadContent` | Асинхронное | При первом развертывании комментария с вложениями | `commentId` — идентификатор комментария ||
+|| `Comment:onLoadFilesContent` | Асинхронное | При отрисовке блока вложений | `commentId` — идентификатор комментария ||
+|| `Comment:onDelete` | Асинхронное | После подтверждения удаления комментария | `commentId` — идентификатор комментария ||
+|| `Comment:error` | Синхронное | При ошибке загрузки содержимого или удаления | `message` — текст ошибки ||
 |#
 
 На события конкретного объекта подписывайтесь методом `subscribe()`: так обработчик получит события только этой ленты.
@@ -719,7 +923,7 @@ stream.subscribe('onAfterRender', () => {
 });
 ```
 
-Глобальная подписка нужна для классов, экземпляры которых создает сама лента. Объекта комментария у вас нет, поэтому его события перехватывают по полному имени.
+Глобальная подписка нужна для классов, экземпляры которых создает сама лента. Объект комментария создает лента, поэтому его события удобнее перехватывать по полному имени.
 
 ```js
 import { EventEmitter } from 'main.core.events';
@@ -738,5 +942,7 @@ EventEmitter.subscribe('BX.UI.Timeline.Comment:onDelete', (event) => {
 -  [Загрузка файлов Uploader](./uploader.md) — прием файлов от браузера, если вы собираете свой редактор с вложениями.
 
 -  [Работа с эмодзи](./emoji.md) — кодирование и декодирование эмодзи в тексте комментария.
+
+-  [Контроллеры](../framework/controllers.md) — действия, которые вызывают обработчики событий ленты.
 
 -  [Расширения](../framework/extensions.md) — подключение JavaScript-расширений Bitrix Framework.

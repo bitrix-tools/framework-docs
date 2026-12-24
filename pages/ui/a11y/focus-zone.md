@@ -120,19 +120,19 @@ type FocusZoneDirection = 'previous' | 'next' | 'start' | 'end';
 
 #|
 || **Параметр** | **Тип** | **Описание** ||
-|| [`bindKeys`](#настроить-клавиши) | `number` | Задает клавиши навигации через `FocusKeys`. По умолчанию используются <code>FocusKeys.ArrowVertical &#124; FocusKeys.HomeAndEnd</code> ||
-|| [`focusOutBehavior`](#выбрать-поведение-на-краях) | <code>'stop' &#124; 'wrap'</code> | Определяет поведение на первом и последнем элементе. По умолчанию — `'stop'` ||
-|| [`focusInStrategy`](#выбрать-начальный-элемент) | <code>string &#124; function</code> | Определяет начальный элемент при входе фокуса в контейнер. По умолчанию — `'previous'` ||
-|| [`activeDescendantControl`](#использовать-активный-потомок) | `HTMLElement` | Задает управляющий элемент, на котором остается DOM-фокус. Активный потомок передается через `aria-activedescendant` ||
-|| [`onActiveDescendantChanged`](#использовать-активный-потомок) | `function` | Вызывается при изменении активного потомка. Получает новый элемент, предыдущий элемент и `directlyActivated`: `true`, если активный потомок изменился после клавиши навигации ||
-|| [`getNextFocusable`](#настроить-свою-навигацию) | `function` | Возвращает следующий элемент для своей навигации ||
-|| [`focusableElementFilter`](#отфильтровать-элементы) | `function` | Исключает элементы из управления зоной ||
+|| [`bindKeys`](#nastroit-klavishi) | `number` | Задает клавиши навигации через `FocusKeys`. По умолчанию используются <code>FocusKeys.ArrowVertical &#124; FocusKeys.HomeAndEnd</code> ||
+|| [`focusOutBehavior`](#vybrat-povedenie-na-krayah) | <code>'stop' &#124; 'wrap'</code> | Определяет поведение на первом и последнем элементе. По умолчанию — `'stop'` ||
+|| [`focusInStrategy`](#vybrat-nachalnyj-element) | <code>string &#124; function</code> | Определяет начальный элемент при входе фокуса в контейнер. По умолчанию — `'previous'` ||
+|| [`activeDescendantControl`](#ispolzovat-aktivnyj-potomok) | `HTMLElement` | Задает управляющий элемент, на котором остается DOM-фокус. Активный потомок передается через `aria-activedescendant` ||
+|| [`onActiveDescendantChanged`](#ispolzovat-aktivnyj-potomok) | `function` | Вызывается при изменении активного потомка. Получает новый элемент, предыдущий элемент и `directlyActivated`: `true`, если активный потомок изменился после клавиши навигации ||
+|| [`getNextFocusable`](#nastroit-svoyu-navigaciyu) | `function` | Возвращает следующий элемент для своей навигации ||
+|| [`focusableElementFilter`](#otfiltrovat-elementy) | `function` | Исключает элементы из управления зоной ||
 || `preventScroll` | `boolean` | Передается в `focus()` и управляет прокруткой при перемещении фокуса. По умолчанию — `false` ||
-|| [`ignoreHoverEvents`](#использовать-активный-потомок) | `boolean` | Отключает изменение активного потомка при наведении мыши. Используется только с `activeDescendantControl`. По умолчанию — `false` ||
-|| [`tabbableOnly`](#отфильтровать-элементы) | `boolean` | Ограничивает набор элементов теми, которые доступны через `Tab`. По умолчанию — `false` ||
+|| [`ignoreHoverEvents`](#ispolzovat-aktivnyj-potomok) | `boolean` | Отключает изменение активного потомка при наведении мыши. Используется только с `activeDescendantControl`. По умолчанию — `false` ||
+|| [`tabbableOnly`](#otfiltrovat-elementy) | `boolean` | Ограничивает набор элементов теми, которые доступны через `Tab`. По умолчанию — `false` ||
 |#
 
-## Настроить клавиши
+## Настроить клавиши {#nastroit-klavishi}
 
 Параметр `bindKeys` задает, какие клавиши управляют переходом по элементам. Используйте константы `FocusKeys` и объединяйте их через побитовое ИЛИ.
 
@@ -173,7 +173,7 @@ focusZone.activate();
 || `FocusKeys.All` | Все поддерживаемые клавиши ||
 |#
 
-## Выбрать поведение на краях
+## Выбрать поведение на краях {#vybrat-povedenie-na-krayah}
 
 Параметр `focusOutBehavior` определяет, что делать на первом и последнем элементе зоны.
 
@@ -189,7 +189,7 @@ focusZone.activate();
 
 {% endnote %}
 
-## Выбрать начальный элемент
+## Выбрать начальный элемент {#vybrat-nachalnyj-element}
 
 Параметр `focusInStrategy` определяет, какой элемент становится текущим, когда фокус входит в контейнер.
 
@@ -220,7 +220,7 @@ const focusZone = new FocusZone(list, {
 focusZone.activate();
 ```
 
-## Использовать активный потомок
+## Использовать активный потомок {#ispolzovat-aktivnyj-potomok}
 
 Передайте параметр `activeDescendantControl`, если DOM-фокус должен оставаться на управляющем элементе, а активный пункт должен передаваться через `aria-activedescendant`. В такой модели активный потомок показывает выбранный пункт списка, но браузерный фокус остается на поле ввода.
 
@@ -255,7 +255,7 @@ focusZone.activate();
 
 Если нужно запретить выбор элемента при наведении мыши, передайте `ignoreHoverEvents: true`. Параметр действует только в режиме `activeDescendantControl`.
 
-## Настроить свою навигацию
+## Настроить свою навигацию {#nastroit-svoyu-navigaciyu}
 
 Параметр `getNextFocusable` задает функцию, которая выбирает следующий элемент. Используйте его для сеток и сложных виджетов, где линейного перехода недостаточно.
 
@@ -309,7 +309,7 @@ focusZone.activate();
 
 Значение `direction` принимает один из вариантов: `'previous'`, `'next'`, `'start'`, `'end'`. Используйте его, если навигация зависит не от конкретной клавиши, а от направления перехода.
 
-## Отфильтровать элементы
+## Отфильтровать элементы {#otfiltrovat-elementy}
 
 Параметр `focusableElementFilter` исключает часть фокусируемых элементов из управления зоной. Верните `false`, чтобы элемент не участвовал в навигации.
 

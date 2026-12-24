@@ -3,7 +3,7 @@ title: Навигация фокуса FocusNavigator
 description: "FocusNavigator. ui.a11y: поиск и перемещение фокуса внутри DOM-контейнера."
 ---
 
-`FocusNavigator` ищет элементы, которые могут получить фокус, и программно перемещает фокус внутри DOM-контейнера. Используйте его, когда нужно управлять фокусом в панели, форме, меню или виджете без включения ловушки фокуса.
+`FocusNavigator` ищет элементы, которые могут получить фокус, и программно перемещает фокус внутри DOM-контейнера. Используйте его, когда нужно управлять фокусом в панели, форме, меню или виджете без включения ловушки фокуса. Все методы статические, экземпляр класса создавать не нужно.
 
 В Bitrix Framework за навигацию фокуса отвечает расширение `ui.a11y`. В нем доступны класс `FocusNavigator` и событие `RESTORE_FOCUS_EVENT` для возврата фокуса.
 
@@ -27,18 +27,22 @@ import { FocusNavigator } from 'ui.a11y';
 import { FocusNavigator, RESTORE_FOCUS_EVENT } from 'ui.a11y';
 ```
 
+В скрипте на странице без сборки после `Extension::load()` те же экспорты доступны в глобальном объекте `BX.UI.Accessibility`.
+
 ## Найти элемент без перемещения фокуса
 
 Методы поиска возвращают подходящий `HTMLElement` или `null`, если элемент не найден. Они не вызывают `focus()` и не меняют активный элемент страницы.
 
 #|
 || **Метод** | **Что возвращает** ||
-|| `getFirst(container, options?)` | Первый элемент внутри контейнера, доступный для фокуса ||
-|| `getLast(container, options?)` | Последний элемент внутри контейнера, доступный для фокуса ||
+|| `getFirst(container, options?)` | Первый элемент внутри контейнера, доступный для перехода по `Tab` ||
+|| `getLast(container, options?)` | Последний элемент внутри контейнера, доступный для перехода по `Tab` ||
 || `getNext(container, options?)` | Следующий элемент относительно текущего активного элемента или `options.from` ||
 || `getPrevious(container, options?)` | Предыдущий элемент относительно текущего активного элемента или `options.from` ||
 |#
 
+
+Чтобы методы учитывали и элементы с `tabindex="-1"`, передайте `tabbableOnly: false`.
 
 Методы поиска не меняют `tabindex` контейнера и не вызывают событие возврата фокуса. Если подходящего элемента нет или фильтр `accept` отклонил все элементы, метод возвращает `null`.
 
@@ -69,14 +73,18 @@ if (firstField)
 || `focusNext(container, options?)` | Перемещает фокус на следующий подходящий элемент | <code>HTMLElement &#124; null</code> ||
 || `focusPrevious(container, options?)` | Перемещает фокус на предыдущий подходящий элемент | <code>HTMLElement &#124; null</code> ||
 || `focusContainer(container, options?)` | Перемещает фокус на контейнер. Если у контейнера нет `tabindex`, добавляет `tabindex="-1"` | `HTMLElement` ||
-|| `focusBySelector(container, selector, options?)` | Перемещает фокус на первый элемент, который совпадает с CSS-селектором и проходит параметры обхода | <code>HTMLElement &#124; null</code> ||
+|| `focusBySelector(container, selector, options?)` | Перемещает фокус на элемент, который совпадает с CSS-селектором и проходит параметры обхода. Если фокус уже внутри контейнера, ищет только после текущего элемента. Чтобы проверить весь контейнер, передайте `wrap: true` | <code>HTMLElement &#124; null</code> ||
 || `focusTarget(target, options?)` | Перемещает фокус на переданный элемент. Если передан `null`, возвращает `null` | <code>HTMLElement &#124; null</code> ||
 |#
 
 
 Проверяйте результат методов перемещения перед действиями с найденным элементом. Если метод вернул `null`, оставьте текущий фокус без изменений или выберите запасную точку фокуса, например контейнер.
 
+Методы `focusTarget()` и `restoreFocus()` возвращают переданный элемент, даже если он скрыт или отключен и фокус не получил. Перед вызовом проверьте такой элемент методом [InteractivityChecker.isFocusable()](./interactivity-checker.md).
+
 Передавайте в `focusBySelector()` валидный CSS-селектор. Если селектор не совпал ни с одним подходящим элементом, метод возвращает `null`.
+
+**Пример.** Код ищет поле поиска во всей панели, даже если фокус уже стоит на одном из ее элементов. Если поля нет, фокус получает сама панель.
 
 ```js
 import { FocusNavigator } from 'ui.a11y';
@@ -87,7 +95,9 @@ if (!container)
     throw new Error('Filter panel was not found.');
 }
 
-const focusedElement = FocusNavigator.focusBySelector(container, '[name="search"]');
+const focusedElement = FocusNavigator.focusBySelector(container, '[name="search"]', {
+    wrap: true,
+});
 if (!focusedElement)
 {
     FocusNavigator.focusContainer(container);
@@ -114,11 +124,11 @@ type FocusNavigatorOptions = {
 #|
 || **Параметр** | **Тип** | **По умолчанию** | **Описание** ||
 || `from` | `HTMLElement` | Текущий активный элемент внутри контейнера | Задает элемент, от которого начинается поиск следующего или предыдущего элемента ||
-|| `tabbableOnly` | `boolean` | `true` для методов поиска и перехода. Для `focusBySelector()` и `createWalker()` задайте значение явно | Учитывает только элементы, доступные для перехода по `Tab`. Передайте `false`, чтобы учитывать элементы с `tabindex="-1"`, которые могут получить фокус программно ||
+|| `tabbableOnly` | `boolean` | `true` для методов поиска и перехода, `false` для `focusBySelector()` и `createWalker()` | Учитывает только элементы, доступные для перехода по `Tab`. Передайте `false`, чтобы учитывать элементы с `tabindex="-1"`, которые могут получить фокус программно ||
 || `wrap` | `boolean` | `false` | Разрешает циклический переход: после последнего элемента поиск продолжается с первого, а перед первым — с последнего ||
 || `accept` | `(el: HTMLElement) => boolean` | Все найденные элементы проходят фильтр | Фильтрует найденные элементы. Верните `true`, чтобы элемент участвовал в навигации ||
-|| `preventScroll` | `boolean` | Поведение `focus()` без дополнительного запрета прокрутки | Передается в `focus()` и управляет прокруткой при перемещении фокуса ||
-|| `focusVisible` | `boolean` | Поведение `focus()` без дополнительного управления видимостью фокуса | Передается в `focus()` для управления видимостью фокусного состояния ||
+|| `preventScroll` | `boolean` | Поведение `focus()` без дополнительного запрета прокрутки | Передается в `focus()`. Значение `true` запрещает браузеру прокручивать страницу к элементу ||
+|| `focusVisible` | `boolean` | Поведение `focus()` без дополнительного управления видимостью фокуса | Передается в `focus()`. Значение `true` показывает индикатор фокуса, `false` скрывает его. Поддержка зависит от браузера ||
 |#
 
 
@@ -170,8 +180,10 @@ FocusNavigator.focusFirst(container, {
 
 Используйте метод `restoreFocus()`, когда после закрытия панели, меню или временного элемента нужно вернуть фокус на кнопку, которая открыла интерфейс.
 
+**Пример.** Код возвращает фокус на кнопку, если она видима и не отключена. Обработчик события отменяет возврат, если у кнопки задан атрибут `data-skip-focus="true"`.
+
 ```js
-import { FocusNavigator, RESTORE_FOCUS_EVENT } from 'ui.a11y';
+import { FocusNavigator, InteractivityChecker, RESTORE_FOCUS_EVENT } from 'ui.a11y';
 
 const openButton = document.querySelector('#open-menu-button');
 if (!openButton)
@@ -180,15 +192,18 @@ if (!openButton)
 }
 
 openButton.addEventListener(RESTORE_FOCUS_EVENT, (event) => {
-    if (openButton.disabled)
+    if (openButton.dataset.skipFocus === 'true')
     {
         event.preventDefault();
     }
 });
 
-FocusNavigator.restoreFocus(openButton, {
-    preventScroll: true,
-});
+if (InteractivityChecker.isFocusable(openButton))
+{
+    FocusNavigator.restoreFocus(openButton, {
+        preventScroll: true,
+    });
+}
 ```
 
 ## Контракты методов
@@ -204,11 +219,11 @@ FocusNavigator.restoreFocus(openButton, {
 || `focusNext(container, options?)` | `container` — DOM-контейнер, `options.from` может задать начальную точку | <code>HTMLElement &#124; null</code> | Перемещает фокус на следующий подходящий элемент. При `wrap: true` может перейти с последнего элемента на первый ||
 || `focusPrevious(container, options?)` | `container` — DOM-контейнер, `options.from` может задать начальную точку | <code>HTMLElement &#124; null</code> | Перемещает фокус на предыдущий подходящий элемент. При `wrap: true` может перейти с первого элемента на последний ||
 || `focusContainer(container, options?)` | `container` — DOM-контейнер, `options` — параметры вызова `focus()` | `HTMLElement` | Перемещает фокус на контейнер. Если у контейнера нет `tabindex`, добавляет `tabindex="-1"` ||
-|| `focusBySelector(container, selector, options?)` | `container` — DOM-контейнер, `selector` — валидный CSS-селектор, `options` — параметры обхода | <code>HTMLElement &#124; null</code> | Перемещает фокус на первый подходящий элемент по селектору. Если совпадений нет, фокус не меняется ||
-|| `focusTarget(target, options?)` | `target` — элемент или `null`, `options` — параметры вызова `focus()` | <code>HTMLElement &#124; null</code> | Перемещает фокус на переданный элемент. Если передан `null`, фокус не меняется ||
-|| `restoreFocus(target, options?)` | `target` — элемент для возврата фокуса, `options` — параметры вызова `focus()` | <code>HTMLElement &#124; null</code> | Перед перемещением фокуса отправляет событие `a11y:restore-focus`. Если событие отменено через `preventDefault()`, фокус не меняется ||
-|| `getActiveElement(node?)` | `node` — документ или узел | `HTMLElement` | Возвращает активный элемент документа или активный элемент внутри доступного `iframe` ||
-|| `createWalker(container, options?)` | `container` — DOM-контейнер, `options` — параметры обхода | Объект обхода элементов | Учитывает `tabbableOnly` и `accept`. Используйте, когда стандартных методов поиска недостаточно ||
+|| `focusBySelector(container, selector, options?)` | `container` — DOM-контейнер, `selector` — валидный CSS-селектор, `options` — параметры обхода | <code>HTMLElement &#124; null</code> | Перемещает фокус на подходящий элемент по селектору. Если фокус внутри контейнера и `wrap` не включен, элементы до текущего не проверяет. Если совпадений нет, фокус не меняется ||
+|| `focusTarget(target, options?)` | `target` — элемент или `null`, `options` — параметры вызова `focus()` | <code>HTMLElement &#124; null</code> | Перемещает фокус на переданный элемент и возвращает его, даже если элемент скрыт или отключен и фокус не получил. Если передан `null`, фокус не меняется ||
+|| `restoreFocus(target, options?)` | `target` — элемент для возврата фокуса, `options` — параметры вызова `focus()` | <code>HTMLElement &#124; null</code> | Перед перемещением фокуса отправляет событие `a11y:restore-focus`. Если событие отменено через `preventDefault()`, фокус не меняется, метод возвращает `null`. Скрытый или отключенный элемент возвращает, хотя фокус он не получил ||
+|| `getActiveElement(node?)` | `node` — документ или узел | <code>HTMLElement &#124; null</code> | Возвращает активный элемент документа или активный элемент внутри доступного `iframe`. Если активного элемента нет, возвращает `null` ||
+|| `createWalker(container, options?)` | `container` — DOM-контейнер, `options` — параметры обхода | `TreeWalker` | Возвращает стандартный объект браузера для обхода DOM. Учитывает `tabbableOnly` и `accept`. Используйте, когда стандартных методов поиска недостаточно ||
 |#
 
 ## Служебные методы
@@ -222,9 +237,33 @@ FocusNavigator.restoreFocus(openButton, {
 |#
 
 
-`getActiveElement()` проверяет активный элемент внутри доступного `iframe`. Если документ `iframe` недоступен, используйте активный элемент текущего документа как запасной сценарий.
+`getActiveElement()` проверяет активный элемент внутри доступного `iframe`. Если документ `iframe` недоступен, например загружен с другого домена, метод возвращает сам элемент `iframe`.
 
-`createWalker()` нужен для собственного обхода, когда стандартных методов `getFirst()`, `getNext()` или `focusNext()` недостаточно. Передайте `tabbableOnly: true`, если обход должен учитывать только элементы, доступные через `Tab`.
+`createWalker()` нужен для собственного обхода, когда стандартных методов `getFirst()`, `getNext()` или `focusNext()` недостаточно. Передайте `tabbableOnly: true`, если обход должен учитывать только элементы, доступные через `Tab`. Следующий элемент возвращает метод `nextNode()`, а после последнего элемента — `null`.
+
+**Пример.** Код считает элементы панели, на которые можно перейти по `Tab`.
+
+```js
+import { FocusNavigator } from 'ui.a11y';
+
+const container = document.querySelector('#toolbar');
+if (!container)
+{
+    throw new Error('Toolbar was not found.');
+}
+
+const walker = FocusNavigator.createWalker(container, {
+    tabbableOnly: true,
+});
+
+let count = 0;
+while (walker.nextNode())
+{
+    count += 1;
+}
+
+console.log(count);
+```
 
 ## Связанные материалы
 

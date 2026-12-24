@@ -45,7 +45,7 @@ description: Класс Bitrix\Main\Mail\Mail собирает письмо из
 | GENERATE_TEXT_VERSION | `bool` | Собирать текстовую версию письма. Значение по умолчанию берется из опции `mail_gen_text_version` |
 | CONTEXT | `Context` | Контекст отправки. Объект [Context](../context/index.md) |
 
-## Опции модуля
+## Опции модуля {#opcii-modulya}
 
 Метод [initSettings](init-settings.md) читает опции модуля `main` и константу `BX_MS_SMTP`, конструктор вызывает метод при создании объекта. Значения по умолчанию перечислены так, как они заданы в вызове `Config\Option::get`.
 
