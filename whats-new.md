@@ -22,6 +22,14 @@ title: Что нового
 
 #### 24 декабря
 
+- Обновили статью [Поле выбора файлов FileInput](./pages/ui/file-input.md) — исправили пример сохранения файлов из формы. Прежний обработчик удалял файл по номеру из запроса и не проверял, что файл относится к документу. Если вы использовали этот пример, обновите свой код.
+- Обновили статью [Загрузка файлов Uploader](./pages/ui/uploader.md) — исправили пример приема файлов своим обработчиком, описали [отправку файлов из своего интерфейса](./pages/ui/uploader.md#own-interface).
+- Обновили статью [Загрузчик файлов ui.uploader](./pages/ui/ui-uploader.md) — добавили [параметры виджета TileWidget](./pages/ui/ui-uploader.md#widget-options), [компактный виджет StackWidget](./pages/ui/ui-uploader.md#stack-widget), [управление файлами из кода](./pages/ui/ui-uploader.md#manage-files) и [загрузку без виджета](./pages/ui/ui-uploader.md#own-interface).
+- Обновили статьи о выборе элементов ui.entity-selector. В [Провайдерах данных](./pages/ui/entity-selector/data-providers.md) исправили примеры провайдера и фильтра, описали [показ сохраненных значений](./pages/ui/entity-selector/data-providers.md#preselected), [загрузку дочерних элементов](./pages/ui/entity-selector/data-providers.md#children) и [сообщения об ошибках](./pages/ui/entity-selector/data-providers.md#errors). В [Стандартных провайдерах](./pages/ui/entity-selector/standard-providers.md) показали, как [прочитать данные выбранного элемента](./pages/ui/entity-selector/standard-providers.md#custom-data) и [исключить элементы из выбора](./pages/ui/entity-selector/standard-providers.md#exclude). В [TagSelector](./pages/ui/entity-selector/tag-selector.md) добавили поле с одним тегом и отправку выбранных значений с формой. В [Dialog](./pages/ui/entity-selector/dialog.md) и [Общих параметрах](./pages/ui/entity-selector/options.md) исправили примеры, в которых элементы не появлялись в списке.
+- Обновили статью [Лента событий ui.timeline](./pages/ui/ui-timeline.md) — добавили примеры своего редактора, сохранения комментария на сервере и загрузки его текста.
+- Обновили статью [Окно сообщения](./pages/ui/dialogs-messagebox.md) — уточнили, что должен вернуть [обработчик кнопки](./pages/ui/dialogs-messagebox.md#handle-button-click), чтобы кнопка не осталась заблокированной.
+- Обновили статью [Менеджер уведомлений](./pages/ui/notification-manager.md) — исправили описание события `close` и замены уведомлений с одинаковой `category`.
+- Обновили статьи [Подсказка](./pages/ui/hint.md) и [Анимации Lottie](./pages/ui/lottie.md) — добавили подключение расширений подсказки для Vue 3 из PHP, пример подсказки без иконки и [управление анимацией по имени](./pages/ui/lottie.md#control-by-name).
 - Обновили статью [Экспорт и импорт](./pages/modules/catalog/export-import.md) — описали [запуск по расписанию](./pages/modules/catalog/export-import.md#schedule-export).
 - Обновили статьи [Как выбрать API торгового каталога](./pages/modules/catalog/choose-catalog-api.md) и [Складской учет](./pages/modules/catalog/inventory-management.md).
 - Обновили статьи [Схема работы интернет-магазина и основные объекты](./pages/modules/sale/architecture.md) и [Резервирование и списание](./pages/modules/sale/reservation-deduct.md).
@@ -188,7 +196,7 @@ title: Что нового
 - Обновили статью [Пре- и постфильтры](./pages/framework/pre-post-filters.md#cache-response) — добавили фильтр кеширования ответа `CacheResponse`, общий набор префильтров и постфильтров `filters`, ключи `+filters` и `-filters`, атрибуты `Rule\Filter`, `Rule\EnableFilter` и `Rule\DisableFilter`, пропуск действия через `ActionEventResult::skipAction()`.
 - Обновили статью [Контроллеры](./pages/framework/controllers.md) — описали пропуск действия в событии `onBeforeAction` и параметр `isActionAllowed` события `onAfterAction`.
 - Обновили статью [Стандартные провайдеры в ui.entity-selector](./pages/ui/entity-selector/standard-providers.md#project-access-codes) — добавили параметры `siteId` и `closed` провайдера `project` и описание провайдера `project-access-codes`.
-- Обновили статью [Консольные команды](./pages/framework/console-commands.md#kak-prosmotret-spisok-komand) — добавили команды `main:agent:get` и `main:event-handler:list`, описали флаг `readonly` в командах `main:settings:<секция>-set`.
+- Обновили статью [Консольные команды](./pages/framework/console-commands.md#list-commands) — добавили команды `main:agent:get` и `main:event-handler:list`, описали флаг `readonly` в командах `main:settings:<секция>-set`.
 - Обновили статью [Выбор и настройка поискового движка](./pages/modules/search/search-engines.md#opensearch) — указали поддержку OpenSearch 3.x.
 - Обновили справочник API контроллеров — добавили ключи `filters`, `+filters` и `-filters` в методы [Controller::configureActions](./pages/api-reference/main/engine/controller/configure-actions.md) и [Controllerable::configureActions](./pages/api-reference/main/engine/contract/controllerable/configure-actions.md), описали пропуск действия в методе [Controller::run](./pages/api-reference/main/engine/controller/run.md).
 - Обновили статью [JS-ядро main.core и события](./pages/ui/main-core.md#http-client) — добавили HTTP-клиент `HttpClient` и метод `Runtime.extractAssets`, отметили, что `BX.Promise` устарел.
@@ -275,7 +283,7 @@ title: Что нового
 - Добавили новую статью [Индикатор загрузки main.loader](./pages/ui/main-loader.md).
 - Добавили новую статью [Загрузчик файлов ui.uploader](./pages/ui/ui-uploader.md).
 - Добавили новую статью [Вкладки ui.tabs](./pages/ui/ui-tabs.md).
-- Обновили статью [Всплывающие окна и меню main.popup](./pages/ui/main-popup.md#ne-perehvatyvat-esc-u-okna) — добавили опцию `blockBackgroundEsc`, которая управляет перехватом клавиши Esc открытым окном.
+- Обновили статью [Всплывающие окна и меню main.popup](./pages/ui/main-popup.md#background-esc) — добавили опцию `blockBackgroundEsc`, которая управляет перехватом клавиши Esc открытым окном.
 - Обновили статью [Таблица main.ui.grid](./pages/ui/main-ui-grid.md#server-actions) — добавили обработку действий на сервере, редактирование строк, JavaScript API и события таблицы.
 - Обновили статью [Фильтр main.ui.filter](./pages/ui/main-ui-filter.md#upravlyat-filtrom-iz-javascript) — добавили JavaScript API и события фильтра.
 - Обновили статью [Боковая панель main.sidepanel](./pages/ui/main-sidepanel.md#slider-page) — добавили страницу для слайдера на компоненте `ui.sidepanel.wrapper` и прием сообщений между слайдерами.
@@ -492,7 +500,7 @@ title: Что нового
 #### 19 февраля
 
 - Добавили описание преобразования данных в статью [Request и Response](./pages/framework/request-response.md#converter).
-- Описали как обработать элементы коллекции в статье [Коллекции](./pages/orm/collections.md#walk).
+- Описали как обработать элементы коллекции в статье [Коллекции](./pages/orm/collections.md#perebrat-obuekty-kollekcii).
 
 #### 10 февраля
 
@@ -510,7 +518,7 @@ title: Что нового
 
 -  Добавили новый раздел [Информационные блоки](./pages/modules/iblocks/overview.md).
 -  Добавили описание новых команд в статье [Консольные команды](./pages/framework/console-commands.md#vstroennye-komandy).
--  Описали рендеринг компонента для AJAX в статье [Контроллеры](./pages/framework/controllers.md#rendering-komponenta-dlya-ajax).
+-  Описали рендеринг компонента для AJAX в статье [Контроллеры](./pages/framework/controllers.md#render-component-ajax).
 -  Добавили новый раздел Валидация массивов в статью [Валидация](./pages/framework/validation.md#validaciya-massivov).
 -  Добавили информацию про мобильные PUSH-уведомления в статью [Двухэтапная авторизация](./pages/security/two-factor-auth.md#mobilnye-push-uvedomleniya)
 
@@ -528,12 +536,12 @@ title: Что нового
 
 #### 25 ноября
 
--  Добавили описание типа параметров `CUSTOM` в статью [Компоненты](./pages/framework/components.md#tip-parametrov-custom).
+-  Добавили описание типа параметров `CUSTOM` в статью [Компоненты](./pages/framework/components.md#custom-type).
 -  Добавили новую статью [Консольные команды](./pages/framework/console-commands.md). Спасибо [bxmaximum](https://github.com/bxmaximum) за [вклад](https://github.com/bitrix-tools/framework-docs/pull/24) в документацию.
 -  Полностью обновили статью [Роутинг](./pages/framework/routing.md).
--  Добавили описание режима `Autowire` в статью [Service Locator](./pages/framework/service-locator.md#rezhim-autowire).
+-  Добавили описание режима `Autowire` в статью [Service Locator](./pages/framework/service-locator.md#autowire).
 -  Добавили архив с примером компонента в статью [Создание компонента](./pages/get-started/create-component.md#arhiv-s-primerom-komponenta).
--  Добавили архив с примером модуля в статью [Создание модуля](./pages/get-started/create-module.md#arhiv-s-primerom-modulya).
+-  Добавили архив с примером модуля в статью [Создание модуля](./pages/get-started/create-module.md#ustanovka-i-proverka).
 
 Партнеры и разработчики, которые внесли вклад в развитие нашей документации:
 

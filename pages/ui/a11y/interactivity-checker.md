@@ -27,11 +27,11 @@ import { InteractivityChecker } from 'ui.a11y';
 
 #|
 || **Метод** | **Что проверяет** ||
-|| [`isDisabled(element)`](#проверить-отключенное-состояние) | Возвращает `true`, если у элемента есть атрибут `disabled` или `aria-disabled="true"` ||
-|| [`isVisible(element)`](#проверить-видимость) | Возвращает `true`, если элемент находится в DOM и видим на странице ||
-|| [`hasNegativeTabIndex(element)`](#проверить-отрицательный-tabindex) | Возвращает `true`, если у элемента задан отрицательный `tabindex` ||
-|| [`isFocusable(element)`](#проверить-фокусируемость) | Возвращает `true`, если элемент может получить фокус программно или через клавиатурный сценарий ||
-|| [`isTabbable(element)`](#отличить-фокусируемый-элемент-от-доступного-по-tab) | Возвращает `true`, если элемент может получить фокус и доступен в обычном переходе по `Tab` ||
+|| [`isDisabled(element)`](#proverit-otklyuchennoe-sostoyanie) | Возвращает `true`, если у элемента есть атрибут `disabled` или `aria-disabled="true"` ||
+|| [`isVisible(element)`](#proverit-vidimost) | Возвращает `true`, если элемент находится в DOM и видим на странице ||
+|| [`hasNegativeTabIndex(element)`](#proverit-otricatelnyj-tabindex) | Возвращает `true`, если у элемента задан отрицательный `tabindex` ||
+|| [`isFocusable(element)`](#proverit-fokusiruemost) | Возвращает `true`, если элемент может получить фокус программно или через клавиатурный сценарий ||
+|| [`isTabbable(element)`](#otlichit-fokusiruemyj-element-ot-dostupnogo-po-tab) | Возвращает `true`, если элемент может получить фокус и доступен в обычном переходе по `Tab` ||
 |#
 
 ## Контракты методов
@@ -49,7 +49,7 @@ import { InteractivityChecker } from 'ui.a11y';
 
 Используйте результат проверки перед действием: вызовом `focus()`, `click()`, изменением ARIA-атрибутов или выбором элемента для навигации.
 
-## Проверить фокусируемость
+## Проверить фокусируемость {#proverit-fokusiruemost}
 
 Перед вызовом `focus()` проверьте, что элемент найден и может получить фокус. Так код не будет пытаться сфокусировать скрытый, удаленный из DOM или недоступный для фокуса элемент.
 
@@ -70,7 +70,7 @@ if (InteractivityChecker.isFocusable(submitButton))
 
 Метод `isFocusable()` возвращает `true`, если элемент подходит для фокуса, находится в DOM, видим и не расположен внутри контейнера с атрибутом `inert`.
 
-## Отличить фокусируемый элемент от доступного по Tab
+## Отличить фокусируемый элемент от доступного по Tab {#otlichit-fokusiruemyj-element-ot-dostupnogo-po-tab}
 
 Элемент с `tabindex="-1"` может получить фокус программно, но не участвует в обычном переходе по `Tab`.
 
@@ -101,7 +101,7 @@ const canReachByTab = InteractivityChecker.isTabbable(panel);
 
 -  `canReachByTab` будет `false`, потому что отрицательный `tabindex` исключает элемент из обычной последовательности `Tab`.
 
-## Проверить отключенное состояние
+## Проверить отключенное состояние {#proverit-otklyuchennoe-sostoyanie}
 
 Метод `isDisabled()` помогает отличить доступный элемент от отключенного перед обработкой действия. Проверка учитывает стандартный атрибут `disabled` и ARIA-состояние `aria-disabled="true"`.
 
@@ -122,7 +122,7 @@ if (!InteractivityChecker.isDisabled(saveButton))
 
 Метод `isDisabled()` возвращает `true` для `aria-disabled="true"`. Значение `aria-disabled="false"` не считается отключенным состоянием. Метод `isFocusable()` может вернуть `true`, потому что ARIA-состояние само по себе не исключает элемент из фокуса.
 
-## Проверить видимость
+## Проверить видимость {#proverit-vidimost}
 
 Метод `isVisible()` возвращает `false`, если элемент не подключен к DOM или скрыт. Например, скрытым считается элемент без видимой геометрии, с `visibility: hidden` или с `opacity: 0` в браузерах, где доступна такая проверка.
 
@@ -141,7 +141,7 @@ if (InteractivityChecker.isVisible(popup))
 }
 ```
 
-## Проверить отрицательный tabindex
+## Проверить отрицательный tabindex {#proverit-otricatelnyj-tabindex}
 
 Метод `hasNegativeTabIndex()` возвращает `true`, если у элемента есть атрибут `tabindex` с отрицательным значением. Метод проверяет только атрибут `tabindex` и не определяет, видим ли элемент или может ли он получить фокус.
 

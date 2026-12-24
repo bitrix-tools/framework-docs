@@ -120,7 +120,7 @@ catch (LoaderException $e)
 
 - `Loader::setRequireThrowException(true)` снова включает исключение.
 
-Подробнее о подключении модулей читайте в разделе [Подключить модуль](../modules/architecture.md#подключить-модуль) статьи «Архитектура модулей».
+Подробнее о подключении модулей читайте в разделе [Подключить модуль](../modules/architecture.md#podklyuchit-modul) статьи «Архитектура модулей».
 
 ### Как модули зависят друг от друга {#module-dependencies}
 

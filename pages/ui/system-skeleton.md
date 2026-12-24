@@ -23,6 +23,8 @@ description: 'Скелетон загрузки ui.system.skeleton. UI Bitrix Fr
 import { Line, Circle, renderSkeleton } from 'ui.system.skeleton';
 ```
 
+В скрипте на странице без сборки после `Extension::load()` те же функции доступны в глобальном объекте `BX.UI.System`.
+
 ## Создать скелетон
 
 Функция `Line(width, height, radius)` создает линию скелетона. Функция `Circle(size)` создает круглый скелетон.
@@ -75,7 +77,7 @@ const avatarSkeleton = Circle(48);
 
 ## Убрать скелетон после загрузки
 
-Скелетон не хранит состояние загрузки и не заменяет данные автоматически. После получения данных удалите созданные узлы или замените контейнер содержимым.
+Скелетон не хранит состояние загрузки и не заменяет данные автоматически. После получения данных удалите созданные узлы или замените контейнер содержимым. Убирайте скелетон и при ошибке запроса, иначе он останется на странице.
 
 ```js
 import { Line } from 'ui.system.skeleton';
@@ -86,23 +88,71 @@ const skeleton = Line(200, 16, 8);
 container.append(skeleton);
 
 fetch('/local/ajax/task-title.php')
-    .then((response) => response.text())
+    .then((response) => {
+        if (!response.ok)
+        {
+            throw new Error('Task title was not loaded.');
+        }
+
+        return response.text();
+    })
     .then((title) => {
-        skeleton.remove();
         container.textContent = title;
+    })
+    .catch(() => {
+        container.textContent = 'Не удалось загрузить название';
+    })
+    .finally(() => {
+        skeleton.remove();
     });
 ```
 
 ## Отрисовать скелетон из шаблона
 
-Функция `renderSkeleton(path, root)` асинхронно загружает HTML-шаблон по адресу `path` и вставляет его в контейнер `root`. В `path` передайте путь к HTML-шаблону, доступный браузеру. `Promise` можно не обрабатывать, если дальнейший код не зависит от завершения отрисовки.
+Функция `renderSkeleton(path, root)` асинхронно загружает HTML-шаблон по адресу `path` и вставляет его в контейнер `root`. В `path` передайте путь к HTML-шаблону, доступный браузеру.
+
+Функция возвращает `Promise`. После отрисовки он передает контейнер `root`, а при ошибке сети отклоняется. Код ответа сервера функция не проверяет. Если файла шаблона нет, `Promise` может отклониться, или в контейнер попадет текст страницы ошибки. Убедитесь, что шаблон открывается в браузере по адресу из `path`.
+
+После вызова `renderSkeleton()` не записывайте содержимое в `root`, на странице оно не появится. Чтобы показать данные или сообщение, замените сам контейнер методом `root.replaceWith()`.
+
+**Пример.** Код отрисовывает скелетон, а если `Promise` отклонен, показывает вместо контейнера текст.
 
 ```javascript
 import { renderSkeleton } from 'ui.system.skeleton';
 
 const root = document.getElementById('deal-card-skeleton');
 
-renderSkeleton('/local/js/deal-card-skeleton.html?v=1', root);
+renderSkeleton('/local/js/deal-card-skeleton.html?v=1', root).catch(() => {
+    root.replaceWith('Загрузка данных');
+});
+```
+
+**Пример.** Код получает название сделки и показывает его вместо скелетона из шаблона.
+
+```js
+import { renderSkeleton } from 'ui.system.skeleton';
+
+const root = document.getElementById('deal-card-skeleton');
+
+const showCard = async () => {
+    // Если шаблон не загрузился, данные все равно нужно показать
+    renderSkeleton('/local/js/deal-card-skeleton.html?v=1', root).catch(() => {});
+
+    // Обработчик возвращает название сделки обычным текстом
+    const response = await fetch('/local/ajax/deal-title.php');
+    if (!response.ok)
+    {
+        throw new Error('Deal title was not loaded.');
+    }
+
+    const card = document.createElement('div');
+    card.textContent = await response.text();
+    root.replaceWith(card);
+};
+
+showCard().catch(() => {
+    root.replaceWith('Не удалось загрузить данные');
+});
 ```
 
 В шаблоне можно использовать записи `Line()` и `Circle()`. При загрузке шаблона компонент заменит их на HTML соответствующих скелетонов.
@@ -131,15 +181,26 @@ HTML-шаблон кешируется браузером и в памяти п�
 
 Стили скелетона прописывайте в `<style>` внутри HTML-шаблона. Компонент отрисовывает содержимое в изолированной области, поэтому CSS основной страницы туда не доходит.
 
-## Подставить сохраненные данные
+Каждое CSS-правило записывайте в несколько строк, как в примере выше. Если правило записано в одну строку, например `.row { gap: 12px; }`, функция примет текст в фигурных скобках за ключ [сохраненных данных](#saved-data), и стиль не применится.
 
-В HTML-шаблоне можно указать ключ в фигурных скобках, например `{dealTitle}`. При отрисовке `renderSkeleton()` заменит такую запись значением из `localStorage` модуля `main.core`. Сохраните значение через `localStorage.set()` до вызова `renderSkeleton()`:
+## Подставить сохраненные данные {#saved-data}
 
+В HTML-шаблоне можно указать ключ в фигурных скобках, например `{dealTitle}`. При отрисовке `renderSkeleton()` заменит такую запись значением из `localStorage` модуля `main.core`. Сохраните значение через `localStorage.set(key, value, ttl)` до вызова `renderSkeleton()`. В `ttl` передайте срок хранения в секундах, по умолчанию `60`. Если значения с таким ключом нет или срок истек, в скелетоне появится текст `null`.
+
+{% note warning "" %}
+
+Функция `renderSkeleton()` вставляет значение как HTML-разметку. Перед сохранением обработайте строку методом `Text.encode()`, иначе HTML из пользовательских данных попадет на страницу.
+
+{% endnote %}
+
+**Пример.** Код экранирует название сделки и сохраняет его для шаблона на сутки.
 
 ```javascript
-import { localStorage } from 'main.core';
+import { localStorage, Text } from 'main.core';
 
-localStorage.set('dealTitle', 'Сделка №42');
+const dealTitle = 'Сделка №42';
+
+localStorage.set('dealTitle', Text.encode(dealTitle), 86400);
 ```
 
 **Пример.** HTML-шаблон выводит вместо `{dealTitle}` значение, сохраненное в предыдущем фрагменте.
@@ -177,7 +238,7 @@ export const UserCardPlaceholder = {
 };
 ```
 
-`BLine` принимает свойства `width`, `height` и `radius`. Переданные значения применяются в пикселях. Если `width` не передан, линия занимает `100%` ширины контейнера.
+`BLine` принимает свойства `width`, `height` и `radius`. Все свойства необязательные, значения применяются в пикселях. Если `width` не передан, линия занимает `100%` ширины контейнера. По умолчанию `height` равен `12px`, а `radius` — `8px`.
 
 `BCircle` принимает свойство `size` в пикселях. По умолчанию используется `18px`.
 

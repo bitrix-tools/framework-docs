@@ -36,7 +36,7 @@ public function initSettings()
 - Опция `mail_additional_parameters` задает дополнительные параметры отправки, если их не передали в [setAdditionalParameters](set-additional-parameters.md).
 - Опции `track_outgoing_emails_read` и `track_outgoing_emails_click` разрешают отслеживание.
 
-Полный список опций и значений по умолчанию — в разделе [Опции модуля](index.md#опции-модуля).
+Полный список опций и значений по умолчанию — в разделе [Опции модуля](index.md#opcii-modulya).
 
 Метод также запоминает корень сайта, который нужен для поиска картинок из тела письма.
 
@@ -80,4 +80,4 @@ bool(true)
 
 - [__construct](construct.md)
 - [setAdditionalParameters](set-additional-parameters.md)
-- [Опции модуля](index.md#опции-модуля)
+- [Опции модуля](index.md#opcii-modulya)

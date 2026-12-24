@@ -5,7 +5,7 @@ description: 'Cookie-файлы. Документация по Bitrix Framework:
 
 Для работы с файлами cookie предназначен класс `Bitrix\Main\Web\Cookie`. Он позволяет создавать cookie с такими параметрами, как имя, значение, срок действия и путь.
 
-## Как установить cookie
+## Как установить cookie {#kak-ustanovit-cookie}
 
 Чтобы задать cookie, используйте класс [`Bitrix\Main\HttpResponse`](../api-reference/main/http-response/index.md).
 
@@ -104,7 +104,7 @@ $request->getCookieRaw('BITRIX_SM_example_cookie'); // полное имя пр�
 
 ## Методы для работы с cookie
 
-В примерах ниже `$cookie` — объект `Bitrix\Main\Web\Cookie`, созданный в разделе [Как установить cookie](#как-установить-cookie). Методы `set*()` меняют параметры этого объекта, а соответствующие `get*()` возвращают их текущие значения. После настройки добавьте cookie в ответ через `addCookie()`.
+В примерах ниже `$cookie` — объект `Bitrix\Main\Web\Cookie`, созданный в разделе [Как установить cookie](#kak-ustanovit-cookie). Методы `set*()` меняют параметры этого объекта, а соответствующие `get*()` возвращают их текущие значения. После настройки добавьте cookie в ответ через `addCookie()`.
 
 ### Домен
 

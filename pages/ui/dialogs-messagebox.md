@@ -27,6 +27,12 @@ description: 'Окно сообщения ui.dialogs.messagebox. UI Bitrix Frame
 import { MessageBox, MessageBoxButtons } from 'ui.dialogs.messagebox';
 ```
 
+В скрипте на странице без сборки после `Extension::load()` используйте пространство имен `BX.UI.Dialogs`.
+
+```js
+const { MessageBox, MessageBoxButtons } = BX.UI.Dialogs;
+```
+
 ## Показать сообщение
 
 Метод `MessageBox.alert()` открывает окно с одной кнопкой `OK`. В первый аргумент передайте строку или DOM-узел, обработчик кнопки `OK` укажите следующим аргументом.
@@ -53,11 +59,11 @@ MessageBox.alert(message, title, onOk, okCaption);
 
 Аргументы метода:
 
--  `message` — обязательный аргумент. Сообщение в виде строки или DOM-узла.
+-  `message` — обязательный аргумент. Сообщение в виде строки или DOM-узла. Строка выводится как [HTML-разметка](#options).
 
 -  `title` — заголовок окна. Не передавайте аргумент, если заголовок не нужен.
 
--  `onOk` — обработчик кнопки `OK`.
+-  `onOk` — обработчик кнопки `OK`. Что он должен вернуть, описано в разделе [Обработать нажатие на кнопку](#handle-button-click).
 
 -  `okCaption` — текст кнопки `OK`.
 
@@ -85,6 +91,8 @@ MessageBox.alert(
 `MessageBox.confirm()` открывает окно с кнопками `OK` и `Отмена`. В первый аргумент передайте строку или DOM-узел, обработчики кнопок `OK` и `Отмена` укажите следующими аргументами.
 
 Метод подходит для удаления, отмены действия или другого сценария, где пользователь должен подтвердить операцию.
+
+**Пример.** Окно запрашивает подтверждение и удаляет элемент через [контроллер](../framework/controllers.md). Замените `example.Item.delete` действием своего контроллера. Формат вызова описан в разделе [Вызвать действие контроллера](./main-core.md#vyzvat-dejstvie-kontrollera).
 
 ```js
 import { MessageBox } from 'ui.dialogs.messagebox';
@@ -118,19 +126,21 @@ MessageBox.confirm(message, title, onOk, okCaption, onCancel, cancelCaption, use
 
 Аргументы метода:
 
--  `message` — обязательный аргумент. Сообщение в виде строки или DOM-узла.
+-  `message` — обязательный аргумент. Сообщение в виде строки или DOM-узла. Строка выводится как [HTML-разметка](#options).
 
 -  `title` — заголовок окна. Не передавайте аргумент, если заголовок не нужен.
 
--  `onOk` — обработчик кнопки `OK`.
+-  `onOk` — обработчик кнопки `OK`. Что он должен вернуть, описано в разделе [Обработать нажатие на кнопку](#handle-button-click).
 
 -  `okCaption` — текст кнопки `OK`.
 
--  `onCancel` — обработчик кнопки `Отмена`.
+-  `onCancel` — обработчик кнопки `Отмена`. Возвращает те же значения, что и `onOk`.
 
 -  `cancelCaption` — текст кнопки `Отмена`.
 
 -  `useAirDesign` — оформление Air Design для окна и кнопок. По умолчанию оформление включено. Чтобы отключить его, передайте `false`.
+
+**Пример.** Окно с заголовком и своими подписями кнопок. Обе кнопки закрывают окно.
 
 ```js
 import { MessageBox } from 'ui.dialogs.messagebox';
@@ -140,7 +150,7 @@ MessageBox.confirm(
     'Несохраненные данные',
     () => true,
     'Отменить изменения',
-    () => false,
+    () => true,
     'Вернуться',
     true,
 );
@@ -165,7 +175,7 @@ MessageBox.show({
 
 ![](./_images/dialogs-messagebox-4.png){width=604px height=297px}
 
-Метод `MessageBox.show(options)` возвращает экземпляр `MessageBox`, как и `MessageBox.alert()`. Через него после открытия можно вызвать `close()`, `setMessage()`, `setTitle()` или изменить кнопки.
+Метод `MessageBox.show(options)` возвращает экземпляр `MessageBox`, как и `MessageBox.alert()`. Через него после открытия можно вызвать `close()`, `setMessage()`, `setTitle()` или `setButtons()`.
 
 Если окно нужно создать заранее и показать позже, создайте экземпляр `MessageBox` и вызовите `show()`.
 
@@ -179,8 +189,8 @@ const messageBox = new MessageBox({
     okCaption: 'Удалить',
     cancelCaption: 'Отмена',
     onOk: () => {
-        messageBox.close();
-        return false;
+        // Здесь удалите контакт
+        return true;
     },
 });
 
@@ -191,7 +201,7 @@ messageBox.show();
 
 После создания вызовите `show()`.
 
-## Передать параметры
+## Передать параметры {#options}
 
 Конструктор `MessageBox` и метод `MessageBox.show()` принимают объект `options`. Все параметры `options` необязательные. Без сообщения `message` окно откроется без содержимого.
 
@@ -203,21 +213,22 @@ messageBox.show();
 
 #|
 || **Параметр** | **Тип данных** | **Описание** ||
-|| `message` | `string`, `Element`, `Node` | Содержимое окна. Передайте короткий текст или DOM-узел. По умолчанию `null` ||
-|| `title` | `string` | Заголовок окна. Если заголовок передан, компонент включает увеличенный размер кнопок и показывает кнопку закрытия в заголовке, если `popupOptions.closeIcon` не задан явно. По умолчанию `null` ||
+|| `message` | `string`, `Element`, `Node` | Содержимое окна. Передайте короткий текст или DOM-узел. Строка выводится как HTML-разметка. Данные пользователя перед подстановкой обработайте методом `Text.encode()` из `main.core`. По умолчанию `null` ||
+|| `title` | `string` | Заголовок окна. Выводится как текст. Если заголовок передан, компонент включает увеличенный размер кнопок и показывает кнопку закрытия в заголовке, если `popupOptions.closeIcon` не задан явно. По умолчанию `null` ||
 || `buttons` | `string`, `Array` | Набор кнопок из `MessageBoxButtons` или массив готовых кнопок `BX.UI.Button`. По умолчанию `[]` ||
 || `modal` | `boolean` | Затемнение страницы под окном. Передайте `false`, чтобы открыть окно без затемнения. По умолчанию `true` ||
-|| `popupOptions` | `object` | Дополнительные настройки окна. Используйте их для параметров контейнера, например `zIndex` или `closeByEsc`. По умолчанию `{}`. Имеет приоритет над внутренними настройками окна ||
+|| `popupOptions` | `object` | Дополнительные настройки окна, например `closeIcon` — кнопка закрытия, `closeByEsc` — закрытие по клавише `Esc`. Все ключи описаны в разделе [Передать параметры Popup](./main-popup.md#popup-options). Значения из `popupOptions` имеют приоритет над остальными параметрами окна. По умолчанию `{}` ||
 || `minWidth` | `number` | Минимальная ширина окна в пикселях. По умолчанию `300`. При увеличенном размере кнопок — `400` ||
 || `minHeight` | `number` | Минимальная высота окна в пикселях. По умолчанию `130`. При увеличенном размере кнопок — `200`. Параметр действует только при `useAirDesign: false` ||
 || `maxWidth` | `number` | Максимальная ширина окна в пикселях. По умолчанию `400`. При увеличенном размере кнопок — `420` ||
 || `cacheable` | `boolean` | Режим кеширования окна. Передайте `true`, если окно должно сохранять созданную разметку между открытиями. По умолчанию `false` ||
-|| `mediumButtonSize` | `boolean` | Размер кнопок. Если параметр не передан и есть `title`, используется увеличенный размер. Если `title` не передан, увеличенный размер не включается ||
+|| `mediumButtonSize` | `boolean` | Увеличенный размер кнопок. Передайте `true`, чтобы включить его, или `false`, чтобы отключить. По умолчанию включен, если передан `title` ||
 || `useAirDesign` | `boolean` | Включает вариант оформления Air Design для окна и кнопок. Передайте `false`, чтобы отключить оформление. По умолчанию `true` ||
 || `okCaption` | `string` | Текст кнопки `OK`. По умолчанию `OK` ||
 || `cancelCaption` | `string` | Текст кнопки `Отмена`. По умолчанию `Отмена` ||
 || `yesCaption` | `string` | Текст кнопки `Да`. По умолчанию `Да` ||
 || `noCaption` | `string` | Текст кнопки `Нет`. По умолчанию `Нет` ||
+|| `onOk`, `onCancel`, `onYes`, `onNo` | `function` | Обработчики кнопок. Что они должны вернуть, описано в разделе [Обработать нажатие на кнопку](#handle-button-click). По умолчанию `null` ||
 |#
 
 ## Выбрать кнопки
@@ -236,21 +247,39 @@ messageBox.show();
 | `MessageBoxButtons.YES_NO_CANCEL` | `Да`, `Нет`, `Отмена` | Выбор ответа с отдельной отменой сценария |
 | `MessageBoxButtons.NONE` | Нет кнопок | Окно без стандартных кнопок |
 
-В модульном JavaScript импортируйте `MessageBoxButtons` из `ui.dialogs.messagebox`, как в примерах статьи. Во встроенном скрипте страницы, где `import` недоступен, тот же объект доступен как `BX.UI.Dialogs.MessageBoxButtons`.
+Если выбран `MessageBoxButtons.NONE`, в окне нет стандартных кнопок. Обработчики `onOk`, `onCancel`, `onYes` и `onNo` не вызываются.
 
-Если выбран `MessageBoxButtons.NONE`, в окне нет стандартных кнопок. Обработчики `onOk`, `onCancel`, `onYes` и `onNo` не сработают при нажатии на стандартную кнопку.
+Для окна без кнопок задайте другой способ закрытия. Кнопка закрытия появится, если передать заголовок `title` или `closeIcon: true` в `popupOptions`. Клавиша `Esc` закрывает окно только с параметром `closeByEsc: true`. Без этих параметров пользователь не сможет закрыть окно.
 
-Если стандартного набора недостаточно, передайте массив кнопок [BX.UI.Button](./ui-buttons.md).
+**Пример.** Окно без стандартных кнопок закрывается кнопкой в углу и клавишей `Esc`.
+
+```js
+import { MessageBox, MessageBoxButtons } from 'ui.dialogs.messagebox';
+
+MessageBox.show({
+    message: 'Документ отправлен на согласование.',
+    buttons: MessageBoxButtons.NONE,
+    popupOptions: {
+        closeIcon: true,
+        closeByEsc: true,
+    },
+});
+```
+
+Если стандартного набора недостаточно, передайте массив кнопок [Button](./ui-buttons.md). Расширение `ui.buttons` подключается вместе с `ui.dialogs.messagebox`, загружать его отдельно из PHP не нужно. На странице без сборки классы доступны как `BX.UI.Button` и `BX.UI.ButtonColor`.
+
+Обработчик нажатия задайте в самой кнопке, в `events.click`. Чтобы закрыть окно, вызовите в нем метод `close()` экземпляра `MessageBox`. Параметры `onOk`, `onCancel`, `onYes` и `onNo` на свои кнопки не действуют.
 
 ```js
 import { MessageBox } from 'ui.dialogs.messagebox';
+import { Button, ButtonColor } from 'ui.buttons';
 
 const messageBox = new MessageBox({
     message: 'Выберите действие.',
     buttons: [
-        new BX.UI.Button({
+        new Button({
             text: 'Архивировать',
-            color: BX.UI.Button.Color.PRIMARY,
+            color: ButtonColor.PRIMARY,
             events: {
                 click: () => messageBox.close(),
             },
@@ -263,7 +292,7 @@ messageBox.show();
 
 ![](./_images/dialogs-messagebox-5.png){width=450px height=207px}
 
-## Обработать нажатие на кнопку
+## Обработать нажатие на кнопку {#handle-button-click}
 
 Для `new MessageBox` и `MessageBox.show` обработчики задаются в объекте параметров. Укажите обработчик для кнопки, на нажатие которой нужно отреагировать:
 
@@ -308,18 +337,99 @@ messageBox.show();
 
 -  если обработчик возвращает `Promise` или `BX.Promise`, кнопка переходит в состояние ожидания.
 
-Если асинхронная операция завершится успешно, окно закроется. Если операция завершится с ошибкой, окно останется открытым.
+Если асинхронная операция завершится успешно, окно закроется. Если операция завершится с ошибкой, окно останется открытым, а кнопка снова станет доступна.
+
+Чтобы показать пользователю ошибку, обработайте ее в `catch()` и передайте дальше через `throw`. Без `throw` результат будет неверным. С обычным `Promise` окно закроется, как после успешной операции. С `BX.Promise`, который возвращает `BX.ajax.runAction()`, кнопка останется в состоянии ожидания.
+
+**Пример.** При ошибке удаления окно остается открытым и показывает сообщение.
+
+```js
+import { MessageBox, MessageBoxButtons } from 'ui.dialogs.messagebox';
+
+MessageBox.show({
+    message: 'Удалить элемент?',
+    buttons: MessageBoxButtons.OK_CANCEL,
+    onOk: (box) => {
+        return BX.ajax.runAction('example.Item.delete', {
+            data: {
+                id: 42,
+            },
+        }).catch((response) => {
+            box.setMessage('Не удалось удалить элемент. Повторите попытку.');
+
+            throw response;
+        });
+    },
+});
+```
+
+{% note warning "" %}
+
+Возвращайте из обработчика `true`, `false` или промис. Если обработчик ничего не вернет или вернет другое значение, окно останется открытым, а кнопка — заблокированной.
+
+{% endnote %}
+
+**Пример.** Обработчик меняет статус документа на странице и возвращает `true`, чтобы окно закрылось.
+
+```js
+import { MessageBox, MessageBoxButtons } from 'ui.dialogs.messagebox';
+
+MessageBox.show({
+    message: 'Отправить документ на согласование?',
+    buttons: MessageBoxButtons.OK_CANCEL,
+    onOk: () => {
+        document.getElementById('document-status').textContent = 'На согласовании';
+
+        return true;
+    },
+});
+```
 
 На время выполнения обработчика кнопка блокируется. Это защищает сценарий от повторного нажатия до завершения текущего действия.
 
+Если пользователь закрыл окно кнопкой в углу или клавишей `Esc`, обработчики `onOk`, `onCancel`, `onYes` и `onNo` не вызываются. Чтобы узнать о любом закрытии окна, передайте обработчик `onPopupClose` в `popupOptions.events`.
+
+**Пример.** Кнопка отправки отключена, пока окно открыто, и снова включается при любом закрытии.
+
+```js
+import { MessageBox, MessageBoxButtons } from 'ui.dialogs.messagebox';
+
+const submitButton = document.getElementById('submit-button');
+submitButton.disabled = true;
+
+MessageBox.show({
+    title: 'Согласование',
+    message: 'Отправить документ на согласование?',
+    buttons: MessageBoxButtons.OK_CANCEL,
+    popupOptions: {
+        events: {
+            onPopupClose: () => {
+                submitButton.disabled = false;
+            },
+        },
+    },
+});
+```
+
 ## Изменить окно после создания
 
-Экземпляр `MessageBox` хранит состояние окна. После создания измените сообщение, заголовок, кнопки и подписи стандартных кнопок.
+Экземпляр `MessageBox` хранит состояние окна. После создания его меняют методы экземпляра.
+
+-  `setMessage(message)` — меняет сообщение. Принимает строку или DOM-узел. Строка выводится как [HTML-разметка](#options).
+
+-  `setTitle(title)` — меняет заголовок. В открытом окне работает, только если окно создано с параметром `title`.
+
+-  `setButtons(buttons)` — меняет набор кнопок. Принимает значение `MessageBoxButtons` или массив кнопок.
+
+-  `setOkCaption(caption)`, `setCancelCaption(caption)`, `setYesCaption(caption)`, `setNoCaption(caption)` — меняют подпись стандартной кнопки.
+
+**Пример.** Код меняет заголовок, сообщение и подпись кнопки в открытом окне.
 
 ```js
 import { MessageBox, MessageBoxButtons } from 'ui.dialogs.messagebox';
 
 const messageBox = new MessageBox({
+    title: 'Проверка',
     message: 'Идет проверка данных.',
     buttons: MessageBoxButtons.OK,
 });
@@ -328,7 +438,6 @@ messageBox.show();
 messageBox.setTitle('Готово');
 messageBox.setMessage('Данные проверены.');
 messageBox.setOkCaption('Закрыть');
-// Подписи остальных кнопок меняют `setCancelCaption()`, `setYesCaption()` и `setNoCaption()`.
 ```
 
 Для закрытия окна вызовите `close()`.
@@ -338,3 +447,13 @@ messageBox.close();
 ```
 
 Методы `MessageBox.alert()`, `MessageBox.confirm()` и `MessageBox.show(options)` тоже возвращают экземпляр, через который окно можно закрыть или изменить после открытия. Создавайте экземпляр конструктором, когда окно нужно подготовить заранее и показать позже.
+
+## Связанные материалы
+
+-  [Системный диалог](./system-dialog.md)
+
+-  [Всплывающие окна и меню main.popup](./main-popup.md)
+
+-  [Кнопки ui.buttons](./ui-buttons.md)
+
+-  [Алерты ui.alerts](./ui-alerts.md)
