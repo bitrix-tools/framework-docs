@@ -55,7 +55,7 @@ public function __construct(int $userId)
    }
    ```
 
-2. Добавьте атрибуты валидации: `#[PositiveNumber]`, `#[Email]` и `#[Phone]`.
+2. Добавьте атрибуты валидации свойствам: `#[PositiveNumber]`, `#[Email]` и `#[Phone]`. Добавьте классу атрибут `#[AtLeastOnePropertyNotEmpty(['email', 'phone'])]`, тогда хотя бы одно из свойств `email` и `phone` должно быть заполнено. Готовые атрибуты перечислены в разделе [Доступные атрибуты и валидаторы](#доступные-атрибуты-и-валидаторы).
 
    ```php
    use Bitrix\Main\Validation\Rule\AtLeastOnePropertyNotEmpty;
@@ -75,13 +75,25 @@ public function __construct(int $userId)
        #[Phone]
        private ?string $phone;
 
-       // getters & setters...
+       public function setEmail(string $email): void
+       {
+           $this->email = $email;
+       }
+
+       public function setPhone(string $phone): void
+       {
+           $this->phone = $phone;
+       }
+
+       // getters ...
    }
    ```
 
-3. Проверьте валидацию. Объект можно проверить через `\Bitrix\Main\Validation\ValidationService` по ключу `main.validation.service`.
+3. Проверьте валидацию. Сервис [`ValidationService`](../api-reference/main/validation/validation-service/index.md) зарегистрирован в [сервис-локаторе](./service-locator.md) по ключу `main.validation.service`. Получите его строкой `ServiceLocator::getInstance()->get('main.validation.service')`.
 
-   `ValidationService` предоставляет метод `validate()`, который возвращает `ValidationResult`. Результат валидации содержит ошибки всех сработавших валидаторов.
+   Метод [`validate()`](../api-reference/main/validation/validation-service/validate.md) сервиса проверяет объект и возвращает `ValidationResult`. Класс `ValidationResult` наследует `Bitrix\Main\Result`, работа с ним описана в статье [Результат работы и ошибки](./results-and-errors.md).
+
+   Результат содержит ошибки всех свойств, которые не прошли проверку. Если у одного свойства ошибку нашли несколько атрибутов, ошибка следующего атрибута заменяет ошибку предыдущего. Например, для пустой строки с атрибутами `#[NotEmpty]` и `#[Length(min: 3)]` в результате останется только ошибка `Length`. Если предыдущий атрибут нашел больше ошибок, чем следующий, лишние ошибки остаются в результате. Например, `#[Range]` для нечислового значения находит две ошибки. После исправления значения проверьте объект снова.
 
    ```php
    use Bitrix\Main\DI\ServiceLocator;
@@ -118,27 +130,83 @@ public function __construct(int $userId)
            // save logic ...
            return $result;
        }
-    }
+   }
    ```
 
-Валидация работает через рефлексию, поэтому модификаторы доступа не влияют на проверку свойств.
+Валидация работает через рефлексию, поэтому проверяет свойства класса с любым модификатором доступа: `public`, `protected` и `private`.
+
+Если класс объекта наследует другой класс, сервис проверяет не все правила родителя:
+
+-  унаследованные свойства `public` и `protected` — проверяет,
+
+-  свойства `private` родительского класса — не проверяет,
+
+-  атрибуты, которые указаны у родительского класса, — не проверяет. Повторите их у класса-наследника,
+
+-  свойство, которое наследник объявил заново, — проверяет только по атрибутам наследника.
 
 {% note warning "" %}
 
 -  Если свойство с типом `nullable` не инициализировано, валидация пропускает его.
 
--  Если свойству явно присвоено значение `null`, оно считается инициализированным. Сервис передает `null` валидаторам этого свойства.
+-  Если не инициализировано свойство с типом, который не допускает `null`, сервис возвращает ошибку «Не установлено значение обязательного поля». Код ошибки — имя свойства.
+
+-  Свойство без типа, которое не инициализировано, валидация пропускает.
+
+-  Если свойству присвоено значение `null`, оно считается инициализированным. Сервис передает `null` валидаторам этого свойства.
 
 {% endnote %}
 
-### Вложенные объекты
+### Необязательные свойства {#optional-properties}
 
-Используйте атрибут `#[Validatable]` для вложенных объектов.
+Готовые атрибуты свойств, кроме `Validatable`, проверяют и значение `null`. Для `null` они возвращают ошибку, например `Email` — «Значение поля не является адресом электронной почты». Исключение — `InArray`: он пропускает `null`, если значение есть в списке `validValues` или равно элементу списка при нестрогом сравнении.
+
+Чтобы свойство было необязательным, объявите его с типом `nullable` без значения по умолчанию и не присваивайте ему `null`. Валидация пропустит неинициализированное свойство.
 
 ```php
-use Bitrix\Main\Validation\Rule\Recursive\Validatable;
+use Bitrix\Main\Validation\Rule\Email;
+
+final class ContactDto
+{
+    #[Email]
+    public ?string $email;
+
+    public function __construct(?string $email = null)
+    {
+        // null не присваиваем: свойство останется неинициализированным, и валидация его пропустит
+        if ($email !== null)
+        {
+            $this->email = $email;
+        }
+    }
+
+    public function getEmail(): ?string
+    {
+        return $this->email ?? null;
+    }
+}
+```
+
+Не объявляйте такое свойство в конструкторе, например `public ?string $email = null` в списке параметров. PHP присвоит ему `null`, и проверка завершится ошибкой.
+
+### Вложенные объекты
+
+Используйте атрибут `#[Validatable]` для вложенных объектов. Сервис проверяет вложенный объект по его атрибутам и добавляет к коду ошибки имя свойства через точку, например `order.payment.status`.
+
+Атрибут `#[Validatable]` обрабатывает значения так:
+
+-  `null` — проверку пропускает,
+
+-  объект — проверяет по атрибутам его класса,
+
+-  другое значение, например массив или строка, — выбрасывает исключение `Bitrix\Main\ArgumentException`.
+
+```php
+use Bitrix\Main\DI\ServiceLocator;
 use Bitrix\Main\Validation\Rule\NotEmpty;
 use Bitrix\Main\Validation\Rule\PositiveNumber;
+use Bitrix\Main\Validation\Rule\Recursive\Validatable;
+
 class Buyer
 {
     #[PositiveNumber]
@@ -164,15 +232,14 @@ class Payment
 }
 
 // validation
-/** @var \Bitrix\Main\Validation\ValidationService $validationService */
-$validationService = \Bitrix\Main\DI\ServiceLocator::getInstance()->get('main.validation.service');
+$validationService = ServiceLocator::getInstance()->get('main.validation.service');
 $buyer = new Buyer();
 $buyer->id = 0;
 $result1 = $validationService->validate($buyer);
 // "id: Значение поля должно быть не меньше, чем 1"
 foreach ($result1->getErrors() as $error)
 {
-    echo $error->getCode() . ': ' . $error->getMessage(). PHP_EOL;
+    echo $error->getCode() . ': ' . $error->getMessage() . PHP_EOL;
 }
 echo PHP_EOL;
 
@@ -184,7 +251,7 @@ $result2 = $validationService->validate($buyer);
 // "order.id: Значение поля должно быть не меньше, чем 1"
 foreach ($result2->getErrors() as $error)
 {
-    echo $error->getCode() . ': ' . $error->getMessage(). PHP_EOL;
+    echo $error->getCode() . ': ' . $error->getMessage() . PHP_EOL;
 }
 echo PHP_EOL;
 
@@ -198,7 +265,7 @@ $result3 = $validationService->validate($buyer);
 // "order.payment.systemCode: Custom message error"
 foreach ($result3->getErrors() as $error)
 {
-    echo $error->getCode() . ': ' . $error->getMessage(). PHP_EOL;
+    echo $error->getCode() . ': ' . $error->getMessage() . PHP_EOL;
 }
 ```
 
@@ -215,6 +282,7 @@ foreach ($result3->getErrors() as $error)
 -  `Type::Numeric` — число или строка с числом, для которой `is_numeric()` возвращает `true`.
 
 ```php
+use Bitrix\Main\DI\ServiceLocator;
 use Bitrix\Main\Validation\Rule\ElementsType;
 use Bitrix\Main\Validation\Rule\Enum\Type;
 use Bitrix\Main\Validation\Rule\NotEmpty;
@@ -232,6 +300,8 @@ final class UserSettingsDto
 }
 
 // Пример использования
+$validationService = ServiceLocator::getInstance()->get('main.validation.service');
+
 $settings = new UserSettingsDto([1, 2, 3]);
 $result = $validationService->validate($settings); // Успешно
 
@@ -246,9 +316,12 @@ $result = $validationService->validate($invalidSettings); // Ошибка
 
 {% endnote %}
 
-Если элементы требуют нескольких правил, создайте для элемента отдельный объект передачи данных (DTO). Атрибут `#[ElementsType]` проверит класс каждого элемента, а `#[Validatable(iterable: true)]` запустит валидацию вложенных объектов.
+Атрибут `#[ElementsType]` останавливает проверку на первом неподходящем элементе и возвращает одну ошибку. В атрибут передайте один из двух параметров: `typeEnum` с элементом перечисления `Type` или `className` с именем класса. Если не передать ни один, атрибут выбросит исключение `Bitrix\Main\ArgumentException`.
+
+Если элементы требуют нескольких правил, создайте для элемента отдельный объект передачи данных (DTO). Атрибут `#[ElementsType]` проверит класс каждого элемента, а `#[Validatable(iterable: true)]` запустит валидацию вложенных объектов. С параметром `iterable: true` значение свойства должно быть массивом или другим набором, который можно обойти в цикле, а каждый элемент — объектом. Иначе сервис выбросит исключение `Bitrix\Main\ArgumentException`. Код ошибки элемента содержит его индекс, например `tags.2.name`.
 
 ```php
+use Bitrix\Main\DI\ServiceLocator;
 use Bitrix\Main\Validation\Rule\ElementsType;
 use Bitrix\Main\Validation\Rule\Length;
 use Bitrix\Main\Validation\Rule\Recursive\Validatable;
@@ -283,6 +356,7 @@ $article->tags = [
     new TagDto('Invalid Tag!'), // Вызовет ошибку: не соответствует RegExp
 ];
 
+$validationService = ServiceLocator::getInstance()->get('main.validation.service');
 $result = $validationService->validate($article);
 if (!$result->isSuccess())
 {
@@ -302,9 +376,17 @@ if (!$result->isSuccess())
 
 ### Валидация в контроллерах
 
-В контроллерах система валидации проверяет данные из запроса до их обработки.
+В [контроллерах](./controllers.md) система валидации проверяет данные из запроса до их обработки.
 
 Для скалярного значения добавьте правило непосредственно к параметру действия. Механизм привязки аргументов проверяет значение до вызова действия.
+
+Укажите у параметра тип, например `int`, `string` или `array`. Контроллер не проверяет по атрибутам:
+
+-  параметр без типа,
+
+-  параметр с типом-перечислением `enum`,
+
+-  значение по умолчанию, если параметр не передан в запросе.
 
 ```php
 use Bitrix\Main\Engine\Controller;
@@ -318,6 +400,8 @@ class UserController extends Controller
     }
 }
 ```
+
+Если значение не прошло проверку, контроллер не вызывает действие и возвращает ответ со статусом `error`. В ответе одна ошибка — первая из найденных, с сообщением вида `Invalid value to match parameter: [id] Значение поля должно быть не меньше, чем 1.` Формат ответа с ошибками описан в разделе [Обработать ошибки](./controllers.md#обработать-ошибки). [Группы валидации](#groups) для параметров действия не применяются.
 
 Для набора связанных значений создайте DTO.
 
@@ -412,17 +496,18 @@ final class CreateUserDto
 }
 ```
 
-Класс `Bitrix\Main\Validation\Engine\AutoWire\ValidationParameter` создает DTO через указанную фабрику и проверяет его перед передачей в действие.
+Класс `Bitrix\Main\Validation\Engine\AutoWire\ValidationParameter` создает DTO через указанную фабрику и проверяет его перед передачей в действие. Фабрику регистрирует метод `getAutoWiredParameters()` контроллера — механизм описан в разделе [Автоваринг](./controllers.md#autowiring).
 
 ```php
 use Bitrix\Main\Engine\Controller;
+use Bitrix\Main\Validation\Engine\AutoWire\ValidationParameter;
 
 class UserController extends Controller
 {
     public function getAutoWiredParameters()
     {
         return [
-            new \Bitrix\Main\Validation\Engine\AutoWire\ValidationParameter(
+            new ValidationParameter(
                 CreateUserDto::class,
                 fn() => CreateUserDto::createFromRequest($this->getRequest()),
             ),
@@ -437,7 +522,9 @@ class UserController extends Controller
 }
 ```
 
-При ошибке валидации контроллер не вызывает метод `createAction` и возвращает ошибку.
+При ошибке валидации контроллер не вызывает метод `createAction` и возвращает ошибки проверки DTO.
+
+**Пример.** Ответ, если поле `password` пустое, а остальные поля заполнены:
 
 ```json
 {
@@ -473,6 +560,7 @@ if (!$result->isSuccess())
 В параметре `errorMessage` можно указать текст, который валидатор вернет при ошибке.
 
 ```php
+use Bitrix\Main\DI\ServiceLocator;
 use Bitrix\Main\Validation\Rule\PositiveNumber;
 
 class User
@@ -484,7 +572,7 @@ class User
     {}
 }
 $user = new User(-150);
-/** @var \Bitrix\Main\Validation\ValidationService $service */
+$service = ServiceLocator::getInstance()->get('main.validation.service');
 $result = $service->validate($user);
 foreach ($result->getErrors() as $error)
 {
@@ -515,7 +603,9 @@ class User
 **Пример.** Без параметра `errorMessage` валидатор возвращает стандартное сообщение:
 
 ```php
+use Bitrix\Main\DI\ServiceLocator;
 use Bitrix\Main\Validation\Rule\PositiveNumber;
+
 class User
 {
     public function __construct(
@@ -525,7 +615,7 @@ class User
     {}
 }
 $user = new User(-150);
-/** @var \Bitrix\Main\Validation\ValidationService $service */
+$service = ServiceLocator::getInstance()->get('main.validation.service');
 $result = $service->validate($user);
 foreach ($result->getErrors() as $error)
 {
@@ -536,9 +626,27 @@ foreach ($result->getErrors() as $error)
 
 ### Получить сработавший валидатор
 
-Результат валидации хранит ошибки `\Bitrix\Main\Validation\ValidationError`. Каждая ошибка содержит свойство `failedValidator`.
+Результат валидации хранит ошибки [`\Bitrix\Main\Validation\ValidationError`](../api-reference/main/validation/validation-error/index.md). Класс наследует `Bitrix\Main\Error` и добавляет валидатор, который не пропустил значение.
 
 ```php
+new ValidationError($message, $code = 0, $customData = null, ?ValidatorInterface $failedValidator = null)
+```
+
+-  `$message` — текст ошибки: строка или объект `LocalizableMessage`.
+
+-  `$code` — код ошибки. Для ошибок атрибутов свойств сервис записывает в код путь к свойству. Это имя свойства, а для вложенных объектов и элементов массива — путь через точку, например `order.payment.status` или `tags.2.name`. Если валидатор сам задал код, сервис добавляет путь перед ним, например `email.MY_CODE`. Ошибки атрибутов корневого класса путь не получают. Их код задает атрибут, у готовых атрибутов класса код равен `0`. Ошибки атрибутов класса вложенного объекта получают путь к свойству, например `order` или `tags.2`. Исключение — элемент массива с ключом `0`: код ошибки атрибута его класса будет `tags`, а не `tags.0`.
+
+-  `$customData` — дополнительные данные ошибки.
+
+-  `$failedValidator` — объект валидатора, который вернул ошибку. Метод `getFailedValidator()` возвращает его или `null`.
+
+**Пример.** Код получает валидатор, который не пропустил значение.
+
+```php
+use Bitrix\Main\DI\ServiceLocator;
+
+$service = ServiceLocator::getInstance()->get('main.validation.service');
+// $dto — объект с атрибутами валидации
 $errors = $service->validate($dto)->getErrors();
 foreach ($errors as $error)
 {
@@ -551,63 +659,94 @@ foreach ($errors as $error)
 
 Bitrix Framework предоставляет готовые атрибуты и валидаторы для самых частых сценариев проверки данных.
 
-Атрибуты свойств:
+Атрибуты находятся в пространстве имен `Bitrix\Main\Validation\Rule`, атрибут `Validatable` — в `Bitrix\Main\Validation\Rule\Recursive`. Кроме параметров из таблиц, каждый атрибут, кроме `Validatable`, принимает два необязательных параметра:
 
--  `ElementsType` — проверка типа элементов массива,
+-  `errorMessage` — текст ошибки вместо стандартного: строка или `LocalizableMessage`, по умолчанию `null`,
 
--  `Email` — валидация email с отключением предварительной обработки адреса через параметр `strict` и проверкой домена через параметр `domainCheck`,
+-  `groups` — массив [групп валидации](#groups), в которых действует атрибут, по умолчанию пустой массив — атрибут действует во всех группах.
 
--  `InArray` — значение входит в массив допустимых значений,
+Параметры передают по порядку или по имени, например `#[Length(max: 20)]`. Параметры без значения по умолчанию обязательны. У большинства атрибутов `errorMessage` и `groups` идут последними. Исключения — `InArray` и `AtLeastOnePropertyNotEmpty`: в них `errorMessage` стоит перед `showValues` и `showPropertyNames`. Поэтому `showValues` и `showPropertyNames` передавайте только по имени, например `#[InArray(['new', 'done'], showValues: true)]`.
 
--  `Length` — проверка длины строки,
+*Обязательные параметры обозначены \*.*
 
--  `Max` — максимальное значение,
+**Атрибуты свойств и параметров действий:**
 
--  `Min` — минимальное значение,
+| Атрибут | Параметры | Что проверяет |
+|---|---|---|
+| `ElementsType` | `?Type typeEnum = null`, `?string className = null` | Все элементы массива имеют тип из перечисления `Type` или являются объектами класса `className`. Нужен один из двух параметров |
+| `Email` | `bool strict = false`, `bool domainCheck = false` | Значение — адрес email. `strict` отключает предварительную обработку адреса, `domainCheck` проверяет домен |
+| `InArray` | `array validValues`\*, `bool strict = false`, `bool showValues = false` | Значение входит в массив `validValues`. `strict` включает строгое сравнение типов, `showValues` добавляет допустимые значения в текст ошибки |
+| `Json` | — | Значение — корректная строка JSON |
+| `Length` | `?int min = null`, `?int max = null` | Длина строки не меньше `min` и не больше `max`. Нужен хотя бы один из двух параметров, иначе валидатор выбросит исключение `Bitrix\Main\ArgumentException` |
+| `Max` | `int max`\* | Значение не больше `max` |
+| `Min` | `int min`\* | Значение не меньше `min` |
+| `NotEmpty` | `bool allowZero = false`, `bool allowSpaces = false` | Значение не пустое. `allowZero` разрешает ноль, `allowSpaces` разрешает строку из пробелов |
+| `Phone` | — | Значение — номер телефона |
+| `PhoneOrEmail` | `bool strict = false`, `bool domainCheck = false` | Значение — номер телефона или адрес email. Параметры относятся к проверке email |
+| `PositiveNumber` | — | Значение — число не меньше `1` |
+| `Range` | `int min`\*, `int max`\* | Значение не меньше `min` и не больше `max` |
+| `RegExp` | `string pattern`\*, `int flags = 0`, `int offset = 0` | Значение соответствует регулярному выражению. `flags` и `offset` передаются в `preg_match()` |
+| `Url` | — | Значение — корректный URL |
+| `Validatable` | `bool iterable = false` | Запускает проверку вложенного объекта, а с `iterable: true` — каждого объекта набора |
 
--  `NotEmpty` — проверка непустого значения с разрешением нуля через параметр `allowZero` и строки из пробелов через параметр `allowSpaces`,
+**Атрибуты классов:**
 
--  `Phone` — валидация телефона,
+| Атрибут | Параметры | Что проверяет |
+|---|---|---|
+| `AtLeastOnePropertyNotEmpty` | `array propertyNames`\*, `bool allowZero = false`, `bool allowEmptyString = false`, `bool showPropertyNames = false` | Хотя бы одно свойство из `propertyNames` не пустое. `showPropertyNames` добавляет имена свойств в текст ошибки |
+| `OnlyOneOfPropertyRequired` | `array propertyNames`\* | Ровно одно свойство из `propertyNames` не пустое |
 
--  `PhoneOrEmail` — телефон или email,
+**Валидаторы** находятся в пространстве имен `Bitrix\Main\Validation\Validator`. Параметры конструкторов приведены в таблице. У валидатора нет параметров `errorMessage` и `groups`.
 
--  `PositiveNumber` — положительное число,
+| Валидатор | Параметры конструктора | Что проверяет |
+|---|---|---|
+| `AtLeastOneNotEmptyValidator` | `bool allowZero = false`, `bool allowEmptyString = false`, `array propertyNames = []`, `bool showPropertyNames = false` | Хотя бы один элемент массива не пустой |
+| `EmailValidator` | `bool strict = false`, `bool domainCheck = false` | Значение — адрес email |
+| `InArrayValidator` | `array validValues`\*, `bool strict = false`, `bool showValues = false` | Значение входит в массив допустимых значений |
+| `JsonValidator` | — | Значение — корректная строка JSON |
+| `LengthValidator` | `?int min = null`, `?int max = null` | Длина строки в заданных границах |
+| `MaxValidator` | `int max`\* | Значение не больше `max` |
+| `MinValidator` | `int min`\* | Значение не меньше `min` |
+| `NotEmptyValidator` | `bool allowZero = false`, `bool allowSpaces = false` | Значение не пустое |
+| `PhoneValidator` | — | Значение — номер телефона |
+| `RegExpValidator` | `string pattern`\*, `int flags = 0`, `int offset = 0` | Значение соответствует регулярному выражению |
+| `UrlValidator` | — | Значение — корректный URL |
 
--  `Range` — значение в диапазоне,
+### Группы валидации {#groups}
 
--  `RegExp` — проверка по регулярному выражению с параметрами `flags` и `offset`, которые передаются в `preg_match()`,
+Группы включают разные наборы правил для одного объекта, например при создании и при изменении записи. Атрибут с параметром `groups` действует только в перечисленных группах. Атрибут без параметра `groups` действует всегда.
 
--  `Url` — валидный URL,
+Группу передают вторым аргументом метода `validate()`: строкой, элементом перечисления `enum` или объектом `Stringable`. Если группу не передать, сервис проверяет все атрибуты. Подробнее о сравнении групп — в описании метода [`ValidationService::validate()`](../api-reference/main/validation/validation-service/validate.md).
 
--  `Json` — валидный JSON.
+**Пример.** Поле `id` проверяется только в группе `update`, поле `title` — всегда.
 
-Атрибуты классов:
+```php
+use Bitrix\Main\DI\ServiceLocator;
+use Bitrix\Main\Validation\Rule\NotEmpty;
+use Bitrix\Main\Validation\Rule\PositiveNumber;
 
--  `AtLeastOnePropertyNotEmpty` — хотя бы одно свойство не пусто,
+final class ArticleDto
+{
+    public function __construct(
+        #[PositiveNumber(groups: ['update'])]
+        public ?int $id = null,
 
--  `OnlyOneOfPropertyRequired` — ровно одно из перечисленных свойств не пусто.
+        #[NotEmpty]
+        public string $title = '',
+    )
+    {}
+}
 
-Валидаторы:
+$service = ServiceLocator::getInstance()->get('main.validation.service');
 
--  `EmailValidator` — валидация email,
+$dto = new ArticleDto(title: 'News');
+$service->validate($dto, 'create')->isSuccess(); // true, правило для id не действует
+$service->validate($dto, 'update')->isSuccess(); // false, id не прошел PositiveNumber
+```
 
--  `InArrayValidator` — проверка вхождения в массив,
+Вложенные объекты с атрибутом `#[Validatable]` проверяются с той же группой. Параметры действий контроллера проверяются без групп. Сервис применяет все атрибуты и к правилам на параметрах, и к DTO из `ValidationParameter`.
 
--  `LengthValidator` — проверка длины строки,
-
--  `MaxValidator` — максимальное значение,
-
--  `MinValidator` — минимальное значение,
-
--  `NotEmptyValidator` — не пустое значение,
-
--  `PhoneValidator` — валидация телефона,
-
--  `RegExpValidator` — проверка по регулярному выражению,
-
--  `UrlValidator` — валидация URL,
-
--  `JsonValidator` — валидация JSON.
+Чтобы собственный атрибут учитывал группы, реализуйте в нем интерфейс `Bitrix\Main\Validation\Rule\ValidateByGroupInterface` с методом `getGroups(): array`. Метод возвращает список групп атрибута, пустой массив означает все группы. Атрибут без этого интерфейса действует во всех группах, даже если в нем есть параметр `groups`.
 
 ## Как создать собственные валидаторы
 
@@ -677,6 +816,8 @@ final class MinValueValidator implements ValidatorInterface
 **Пример.** Атрибут проверяет, что значение не равно `1`:
 
 ```php
+namespace Vendor\Module\Validation\Rule;
+
 use Attribute;
 use Bitrix\Main\Validation\Rule\PropertyValidationAttributeInterface;
 use Bitrix\Main\Validation\ValidationError;
@@ -701,9 +842,13 @@ class NotOne implements PropertyValidationAttributeInterface
 
 Если для проверки нужно несколько валидаторов, используйте абстрактный класс `\Bitrix\Main\Validation\Rule\AbstractPropertyValidationAttribute`. Реализуйте метод `getValidators(): array`, чтобы вернуть список валидаторов.
 
-**Пример.** Атрибут `Range` проверяет, что значение находится в заданном диапазоне:
+Абстрактный класс вызывает валидаторы по очереди и собирает их ошибки. Если в свойстве `$errorMessage` задан текст, класс заменяет все ошибки одной ошибкой с этим текстом.
+
+**Пример.** Собственный атрибут `Between` проверяет, что значение находится в заданном диапазоне. Он повторяет готовый атрибут `Range` и показывает, как собрать атрибут из нескольких валидаторов:
 
 ```php
+namespace Vendor\Module\Validation\Rule;
+
 use Attribute;
 use Bitrix\Main\Localization\LocalizableMessageInterface;
 use Bitrix\Main\Validation\Rule\AbstractPropertyValidationAttribute;
@@ -711,7 +856,7 @@ use Bitrix\Main\Validation\Validator\MaxValidator;
 use Bitrix\Main\Validation\Validator\MinValidator;
 
 #[Attribute(Attribute::TARGET_PROPERTY | Attribute::TARGET_PARAMETER)]
-final class Range extends AbstractPropertyValidationAttribute
+final class Between extends AbstractPropertyValidationAttribute
 {
     public function __construct(
         private readonly int $min,
@@ -737,14 +882,23 @@ final class Range extends AbstractPropertyValidationAttribute
 **Пример.** Атрибут `MaximumProperties` проверяет количество свойств:
 
 ```php
-use Bitrix\Main\Validation\ValidationResult;
-use Bitrix\Main\Validation\ValidationError;
+namespace Vendor\Module\Validation\Rule;
+
+use Attribute;
+use Bitrix\Main\Localization\LocalizableMessageInterface;
 use Bitrix\Main\Validation\Rule\AbstractClassValidationAttribute;
+use Bitrix\Main\Validation\ValidationError;
+use Bitrix\Main\Validation\ValidationResult;
 use ReflectionClass;
 
 #[Attribute(Attribute::TARGET_CLASS)]
 class MaximumProperties extends AbstractClassValidationAttribute
 {
+    public function __construct(
+        protected string|LocalizableMessageInterface|null $errorMessage = null
+    )
+    {}
+
     public function validateObject(object $object): ValidationResult
     {
         $result = new ValidationResult();
@@ -754,7 +908,8 @@ class MaximumProperties extends AbstractClassValidationAttribute
         {
             $result->addError(new ValidationError('Класс содержит слишком много свойств'));
         }
-        return $result;
+
+        return $this->replaceWithCustomError($result);
     }
 }
 ```
@@ -763,11 +918,19 @@ class MaximumProperties extends AbstractClassValidationAttribute
 
 ### Сообщение об ошибке для атрибута
 
-Если атрибут наследуется от `AbstractClassValidationAttribute` или `AbstractPropertyValidationAttribute`, задайте сообщение об ошибке через свойство `$errorMessage`. Абстрактный класс заменяет стандартные ошибки валидаторов одной ошибкой с указанным текстом.
+Абстрактные классы `AbstractPropertyValidationAttribute` и `AbstractClassValidationAttribute` хранят сообщение об ошибке в свойстве `$errorMessage`. Они по-разному применяют его:
 
-**Пример.** Передайте сообщение в конструктор атрибута `Range`:
+-  `AbstractPropertyValidationAttribute` заменяет ошибки валидаторов текстом из `$errorMessage` автоматически,
+
+-  `AbstractClassValidationAttribute` сам ошибки не заменяет. Примите `errorMessage` в конструкторе и верните из `validateObject()` результат метода `replaceWithCustomError($result)`, как в примере `MaximumProperties`.
+
+Готовые атрибуты принимают сообщение в параметре `errorMessage`.
+
+**Пример.** Сообщение передается в конструктор готового атрибута `Range`:
 
 ```php
+use Bitrix\Main\Validation\Rule\Range;
+
 final class ProductDto
 {
     public function __construct(
