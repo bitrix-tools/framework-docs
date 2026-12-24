@@ -22,6 +22,9 @@ title: Что нового
 
 #### 24 декабря
 
+- Обновили статьи [Результат работы и ошибки](./pages/framework/results-and-errors.md), [Типы и компоненты пользовательских полей в главном модуле](./pages/cms-basics/userfields-main-types.md) и [Отношения между сущностями](./pages/orm/entity-relations.md).
+- Обновили статьи [Кассы и чеки](./pages/modules/sale/cashbox-checks.md) и [Оплаты и платежные системы](./pages/modules/sale/payments.md).
+- Обновили статью [Ранжирование, теги и поисковые подсказки](./pages/modules/search/search-quality.md).
 - Обновили статью [Роутинг](./pages/framework/routing.md) — исправили [настройку Nginx](./pages/framework/routing.md#enable-routing), описали HTTP-методы и результаты метода `route()`. В [переносе страницы на контроллер](./pages/framework/routing.md#migrate-page-to-controller) добавили предупреждение: права доступа к файлам для такого маршрута не проверяются.
 - Обновили статью [Валидация](./pages/framework/validation.md) — добавили параметры готовых атрибутов и валидаторов, раздел [Необязательные свойства](./pages/framework/validation.md#optional-properties), правила для классов-наследников и параметров действий контроллера.
 - Обновили статью [Дата и время](./pages/advanced/datetime.md) — исправили таблицу масок формата, добавили раздел [Сравнить даты](./pages/advanced/datetime.md#compare) и пример [строгой проверки строки](./pages/advanced/datetime.md#is-correct), уточнили запись интервалов в методе `add()`.

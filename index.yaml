@@ -37,7 +37,7 @@ blocks:
       - text: 'Docker'
         theme: 'outlined-contrast'
         size: 'promo'
-        url: 'https://docs.1c-bitrix.ru/pages/get-started/install-env.html#docker-obrazy'
+        url: 'https://docs.1c-bitrix.ru/pages/get-started/install-env.html#docker-images'
 
   - type: 'card-layout-block'
     title: Продукты

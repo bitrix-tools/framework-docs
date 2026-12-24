@@ -5,7 +5,7 @@
 &nbsp;&nbsp;[Документация по Bitrix Framework](https://docs.1c-bitrix.ru/) &nbsp;&nbsp;|
 &nbsp;&nbsp;[Битрикс24](https://www.bitrix24.ru/) &nbsp;&nbsp;|
 &nbsp;&nbsp;[1С-Битрикс: Управление сайтом](https://www.1c-bitrix.ru/products/cms/) &nbsp;&nbsp;|
-&nbsp;&nbsp;[Быстрый старт](https://docs.1c-bitrix.ru/pages/get-started/install-env.html#docker-obrazy) &nbsp;&nbsp;|
+&nbsp;&nbsp;[Быстрый старт](https://docs.1c-bitrix.ru/pages/get-started/install-env.html#docker-images) &nbsp;&nbsp;|
 
 ---
 
