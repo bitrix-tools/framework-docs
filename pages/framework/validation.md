@@ -55,7 +55,7 @@ public function __construct(int $userId)
    }
    ```
 
-2. Добавьте атрибуты валидации свойствам: `#[PositiveNumber]`, `#[Email]` и `#[Phone]`. Добавьте классу атрибут `#[AtLeastOnePropertyNotEmpty(['email', 'phone'])]`, тогда хотя бы одно из свойств `email` и `phone` должно быть заполнено. Готовые атрибуты перечислены в разделе [Доступные атрибуты и валидаторы](#доступные-атрибуты-и-валидаторы).
+2. Добавьте атрибуты валидации свойствам: `#[PositiveNumber]`, `#[Email]` и `#[Phone]`. Добавьте классу атрибут `#[AtLeastOnePropertyNotEmpty(['email', 'phone'])]`, тогда хотя бы одно из свойств `email` и `phone` должно быть заполнено. Готовые атрибуты перечислены в разделе [Доступные атрибуты и валидаторы](#available-rules).
 
    ```php
    use Bitrix\Main\Validation\Rule\AtLeastOnePropertyNotEmpty;
@@ -307,7 +307,7 @@ $result = $validationService->validate($settings); // Успешно
 
 $invalidSettings = new UserSettingsDto([1, 'текст', 3]);
 $result = $validationService->validate($invalidSettings); // Ошибка
-// Сообщение: "favoriteIds: Неправильный тип аргумента"
+// Код ошибки: favoriteIds, сообщение: «Неправильный тип аргумента»
 ```
 
 {% note info "" %}
@@ -318,7 +318,7 @@ $result = $validationService->validate($invalidSettings); // Ошибка
 
 Атрибут `#[ElementsType]` останавливает проверку на первом неподходящем элементе и возвращает одну ошибку. В атрибут передайте один из двух параметров: `typeEnum` с элементом перечисления `Type` или `className` с именем класса. Если не передать ни один, атрибут выбросит исключение `Bitrix\Main\ArgumentException`.
 
-Если элементы требуют нескольких правил, создайте для элемента отдельный объект передачи данных (DTO). Атрибут `#[ElementsType]` проверит класс каждого элемента, а `#[Validatable(iterable: true)]` запустит валидацию вложенных объектов. С параметром `iterable: true` значение свойства должно быть массивом или другим набором, который можно обойти в цикле, а каждый элемент — объектом. Иначе сервис выбросит исключение `Bitrix\Main\ArgumentException`. Код ошибки элемента содержит его индекс, например `tags.2.name`.
+Если элементы требуют нескольких правил, создайте для элемента отдельный объект передачи данных (DTO). Атрибут `#[ElementsType]` проверит класс каждого элемента, а `#[Validatable(iterable: true)]` запустит валидацию вложенных объектов. С параметром `iterable: true` значение свойства должно быть массивом или другим набором, который можно обойти в цикле, а каждый элемент — объектом. Иначе сервис выбросит исключение `Bitrix\Main\ArgumentException`. Если значение свойства — `null`, сервис пропустит проверку. Код ошибки элемента содержит его индекс, например `tags.2.name`.
 
 ```php
 use Bitrix\Main\DI\ServiceLocator;
@@ -401,7 +401,7 @@ class UserController extends Controller
 }
 ```
 
-Если значение не прошло проверку, контроллер не вызывает действие и возвращает ответ со статусом `error`. В ответе одна ошибка — первая из найденных, с сообщением вида `Invalid value to match parameter: [id] Значение поля должно быть не меньше, чем 1.` Формат ответа с ошибками описан в разделе [Обработать ошибки](./controllers.md#обработать-ошибки). [Группы валидации](#groups) для параметров действия не применяются.
+Если значение не прошло проверку, контроллер не вызывает действие и возвращает ответ со статусом `error`. В ответе одна ошибка — первая из найденных, с сообщением вида `Invalid value to match parameter: [id] Значение поля должно быть не меньше, чем 1.` Формат ответа с ошибками описан в разделе [Обработать ошибки](./controllers.md#obrabotat-oshibki). [Группы валидации](#groups) для параметров действия не применяются.
 
 Для набора связанных значений создайте DTO.
 
@@ -424,6 +424,8 @@ final class CreateUserDto
     {}
 }
 ```
+
+Атрибуты проверяют каждое поле отдельно и не сравнивают `password` с `passwordRepeat`. Сравните их в действии или создайте [атрибут класса](#class-attributes).
 
 Проверьте DTO в действии контроллера.
 
@@ -581,7 +583,7 @@ foreach ($result->getErrors() as $error)
 // output: 'Invalid ID!'
 ```
 
-Если сообщение должно зависеть от языка, передайте в параметр `errorMessage` объект `LocalizableMessage`. Параметр `phraseSrcFile` задает PHP-файл, которому принадлежит фраза. Создайте для него языковой файл в каталоге `lang/<код языка>` с сохранением относительного пути и определите в нем элемент массива `$MESS` с указанным кодом.
+Если сообщение должно зависеть от языка, передайте в параметр `errorMessage` объект `LocalizableMessage`. Параметр `phraseSrcFile` задает PHP-файл, которому принадлежит фраза. Создайте для него языковой файл в каталоге `lang/<код языка>` с сохранением относительного пути и определите в нем элемент массива `$MESS` с указанным кодом. Где размещать языковые файлы, описано в статье [Локализация](../advanced/localization.md).
 
 ```php
 use Bitrix\Main\Localization\LocalizableMessage;
@@ -655,7 +657,7 @@ foreach ($errors as $error)
 }
 ```
 
-### Доступные атрибуты и валидаторы
+### Доступные атрибуты и валидаторы {#available-rules}
 
 Bitrix Framework предоставляет готовые атрибуты и валидаторы для самых частых сценариев проверки данных.
 
@@ -674,13 +676,13 @@ Bitrix Framework предоставляет готовые атрибуты и �
 | Атрибут | Параметры | Что проверяет |
 |---|---|---|
 | `ElementsType` | `?Type typeEnum = null`, `?string className = null` | Все элементы массива имеют тип из перечисления `Type` или являются объектами класса `className`. Нужен один из двух параметров |
-| `Email` | `bool strict = false`, `bool domainCheck = false` | Значение — адрес email. `strict` отключает предварительную обработку адреса, `domainCheck` проверяет домен |
+| `Email` | `bool strict = false`, `bool domainCheck = false` | Значение — адрес email. Без `strict` валидатор отбрасывает пробелы по краям и принимает адрес в скобках, например `Иван <ivan@example.com>`. С `strict` допустим только сам адрес. `domainCheck` проверяет, что у домена есть DNS-запись `MX` или `A` |
 | `InArray` | `array validValues`\*, `bool strict = false`, `bool showValues = false` | Значение входит в массив `validValues`. `strict` включает строгое сравнение типов, `showValues` добавляет допустимые значения в текст ошибки |
 | `Json` | — | Значение — корректная строка JSON |
 | `Length` | `?int min = null`, `?int max = null` | Длина строки не меньше `min` и не больше `max`. Нужен хотя бы один из двух параметров, иначе валидатор выбросит исключение `Bitrix\Main\ArgumentException` |
 | `Max` | `int max`\* | Значение не больше `max` |
 | `Min` | `int min`\* | Значение не меньше `min` |
-| `NotEmpty` | `bool allowZero = false`, `bool allowSpaces = false` | Значение не пустое. `allowZero` разрешает ноль, `allowSpaces` разрешает строку из пробелов |
+| `NotEmpty` | `bool allowZero = false`, `bool allowSpaces = false` | Значение не пустое. Пустые значения — `null`, `false`, `0`, `'0'`, пустая строка, строка из пробелов и пустой массив. `allowZero` разрешает `0` и `'0'`, `allowSpaces` — строку из пробелов |
 | `Phone` | — | Значение — номер телефона |
 | `PhoneOrEmail` | `bool strict = false`, `bool domainCheck = false` | Значение — номер телефона или адрес email. Параметры относятся к проверке email |
 | `PositiveNumber` | — | Значение — число не меньше `1` |
@@ -693,14 +695,14 @@ Bitrix Framework предоставляет готовые атрибуты и �
 
 | Атрибут | Параметры | Что проверяет |
 |---|---|---|
-| `AtLeastOnePropertyNotEmpty` | `array propertyNames`\*, `bool allowZero = false`, `bool allowEmptyString = false`, `bool showPropertyNames = false` | Хотя бы одно свойство из `propertyNames` не пустое. `showPropertyNames` добавляет имена свойств в текст ошибки |
-| `OnlyOneOfPropertyRequired` | `array propertyNames`\* | Ровно одно свойство из `propertyNames` не пустое |
+| `AtLeastOnePropertyNotEmpty` | `array propertyNames`\*, `bool allowZero = false`, `bool allowEmptyString = false`, `bool showPropertyNames = false` | Хотя бы одно свойство из `propertyNames` не пустое. `allowZero` считает заполненным число `0`, `allowEmptyString` — пустую строку. `showPropertyNames` добавляет имена свойств в текст ошибки |
+| `OnlyOneOfPropertyRequired` | `array propertyNames`\* | Ровно одно свойство из `propertyNames` не пустое. Пустые значения — `null`, `false`, `0`, `'0'`, пустая строка и пустой массив |
 
 **Валидаторы** находятся в пространстве имен `Bitrix\Main\Validation\Validator`. Параметры конструкторов приведены в таблице. У валидатора нет параметров `errorMessage` и `groups`.
 
 | Валидатор | Параметры конструктора | Что проверяет |
 |---|---|---|
-| `AtLeastOneNotEmptyValidator` | `bool allowZero = false`, `bool allowEmptyString = false`, `array propertyNames = []`, `bool showPropertyNames = false` | Хотя бы один элемент массива не пустой |
+| `AtLeastOneNotEmptyValidator` | `bool allowZero = false`, `bool allowEmptyString = false`, `array propertyNames = []`, `bool showPropertyNames = false` | Хотя бы один элемент массива не пустой. `propertyNames` не влияет на проверку: эти имена попадают в текст ошибки, если `showPropertyNames` равен `true` |
 | `EmailValidator` | `bool strict = false`, `bool domainCheck = false` | Значение — адрес email |
 | `InArrayValidator` | `array validValues`\*, `bool strict = false`, `bool showValues = false` | Значение входит в массив допустимых значений |
 | `JsonValidator` | — | Значение — корректная строка JSON |
@@ -746,7 +748,7 @@ $service->validate($dto, 'update')->isSuccess(); // false, id не прошел 
 
 Вложенные объекты с атрибутом `#[Validatable]` проверяются с той же группой. Параметры действий контроллера проверяются без групп. Сервис применяет все атрибуты и к правилам на параметрах, и к DTO из `ValidationParameter`.
 
-Чтобы собственный атрибут учитывал группы, реализуйте в нем интерфейс `Bitrix\Main\Validation\Rule\ValidateByGroupInterface` с методом `getGroups(): array`. Метод возвращает список групп атрибута, пустой массив означает все группы. Атрибут без этого интерфейса действует во всех группах, даже если в нем есть параметр `groups`.
+Чтобы собственный атрибут учитывал группы, реализуйте в нем интерфейс `Bitrix\Main\Validation\Rule\ValidateByGroupInterface` с методом `getGroups(): array`. Метод возвращает список групп атрибута, пустой массив означает все группы. Атрибут без этого интерфейса действует во всех группах, даже если в нем есть параметр `groups`. Пример атрибута с группами — в описании интерфейса [`ValidateByGroupInterface`](../api-reference/main/validation/rule/validate-by-group-interface/index.md).
 
 ## Как создать собственные валидаторы
 
@@ -875,9 +877,9 @@ final class Between extends AbstractPropertyValidationAttribute
 }
 ```
 
-### Атрибуты класса
+### Атрибуты класса {#class-attributes}
 
-Атрибуты класса реализуют интерфейс `\Bitrix\Main\Validation\Rule\ClassValidationAttributeInterface`. Они используют метод `validateObject(object $object): ValidationResult` для проверки объектов.
+Атрибуты класса реализуют интерфейс `\Bitrix\Main\Validation\Rule\ClassValidationAttributeInterface`. Они используют метод `validateObject(object $object): ValidationResult` для проверки объектов. Метод получает объект целиком, в том числе с неинициализированными свойствами. Перед чтением свойства проверьте его через `ReflectionProperty::isInitialized()`, иначе PHP выбросит ошибку.
 
 **Пример.** Атрибут `MaximumProperties` проверяет количество свойств:
 

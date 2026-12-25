@@ -3,7 +3,7 @@ title: Роутинг
 description: 'Роутинг в Bitrix Framework: включение через routing_index.php, файлы маршрутов и RoutingConfigurator, типы обработчиков, HTTP-методы, параметры и группы маршрутов, генерация URL, публичные страницы на контроллерах, миграция с urlrewrite.php.'
 ---
 
-Роутинг связывает URL-адреса с обработчиками — функциями или контроллерами. Маршруты описывают в PHP-файлах `/local/routes/*.php`, а точкой входа для запросов служит файл `/bitrix/routing_index.php`.
+Роутинг связывает URL-адреса с обработчиками — функциями или контроллерами. Маршруты описывают в PHP-файлах папки `/local/routes/`, например `/local/routes/web.php`. Имена файлов перечисляют в [настройках](#configuration). Точкой входа для запросов служит файл `/bitrix/routing_index.php`.
 
 Используйте роутинг в двух случаях:
 
@@ -120,6 +120,7 @@ return static function (RoutingConfigurator $routes) {
 use Bitrix\Main\Routing\Controllers\PublicPageController;
 use Bitrix\Main\Routing\RoutingConfigurator;
 use My\Blog\Controller\Action\BlogIndexAction;
+use My\Blog\Controller\Action\PostViewAction;
 use My\Blog\Controller\BlogController;
 use My\Blog\Controller\PostController;
 
@@ -145,7 +146,7 @@ return static function (RoutingConfigurator $routes)
 
    -  массив — система отправляет его как JSON,
 
-   -  объект `Bitrix\Main\HttpResponse` — система отправляет его без изменений,
+   -  объект [`Bitrix\Main\HttpResponse`](../api-reference/main/http-response/index.md) — система отправляет его без изменений,
 
    -  `null` — система не формирует ответ и завершает работу приложения.
 
@@ -227,11 +228,17 @@ return static function (RoutingConfigurator $routes)
    }
    ```
 
+   Действия контроллера, в том числе отдельные классы действий, по умолчанию принимают запросы только от авторизованных пользователей и с CSRF-токеном. Как открыть действие гостям, показано в шаге 2 раздела [Как перенести страницу на контроллер](#migrate-page-to-controller).
+
 4. Статический файл — физический файл для подключения.
 
    ```php
-   $routes->any('/blog', new \Bitrix\Main\Routing\Controllers\PublicPageController('/blog/index.php'));
+   $routes->any('/blog/{ELEMENT_ID}/', new PublicPageController('/blog/detail.php'));
    ```
+
+   Файл `/blog/detail.php` получит значение параметра в `$_GET['ELEMENT_ID']`.
+
+   Адрес маршрута не должен совпадать с папкой на диске. Например, маршрут `/blog/` не сработает, пока есть папка `/blog/`: веб-сервер обработает такой запрос сам и не передаст его в роутинг.
 
    {% note warning "" %}
 
@@ -282,7 +289,7 @@ $routes->options('/blog/post/{code}', [PostController::class, 'options']);
 
 Роутер сопоставляет маршрут с любым из перечисленных методов, но действия контроллера по умолчанию принимают только `GET` и `POST`. Это ограничение задает фильтр `HttpMethod` из [набора фильтров по умолчанию](./pre-post-filters.md#default-filters). Запросы `PUT`, `PATCH`, `DELETE`, `OPTIONS` и `HEAD` к действию без изменения фильтров вернут ошибку фильтра. Для маршрутов на замыкание это ограничение не действует: замыкание выполняется без фильтров.
 
-**Пример.** Действие `update` принимает запросы `PUT` и `PATCH`. Контроллер удаляет фильтр `HttpMethod` по умолчанию и добавляет фильтр с нужными методами. Фильтры `Authentication` и [`Csrf`](../api-reference/main/engine/action-filter/csrf/index.md) остаются в наборе, поэтому запрос должен передавать CSRF-токен.
+**Пример.** Действие `update` принимает запросы `PUT` и `PATCH`. Контроллер удаляет фильтр `HttpMethod` по умолчанию и добавляет фильтр с нужными методами. Фильтры `Authentication` и [`Csrf`](../api-reference/main/engine/action-filter/csrf/index.md) остаются в наборе, поэтому пользователь должен быть авторизован, а запрос — передавать [CSRF-токен](../security/csrf-ssrf.md) в заголовке `X-Bitrix-Csrf-Token` или в параметре адреса `sessid`. Из тела запросов `PUT` и `PATCH` фильтр токен не читает.
 
 ```php
 namespace My\Blog\Controller;
@@ -331,15 +338,21 @@ $routes
 
 ```php
 $routes->get('/blog/post/{code}', static function(string $code) {
-    return 'Post for code ' . $code;
+    return 'Post for code ' . htmlspecialcharsbx($code);
 });
 ```
 
 При переходе по адресу `/blog/post/my-first-article` в переменной `$code` будет строка `my-first-article`.
 
+Значение параметра приходит из адреса, поэтому в нем может быть HTML-код. Строку из замыкания система отправляет как HTML. Экранируйте в ней параметры функцией `htmlspecialcharsbx()`, подробнее в статье [XSS](../security/xss.md).
+
 В контроллерах параметры передаются в аргументы метода действия с теми же именами.
 
 ```php
+<?php
+
+namespace My\Blog\Controller;
+
 class PostController extends \Bitrix\Main\Engine\Controller
 {
     public function viewAction(string $code)
@@ -351,13 +364,21 @@ class PostController extends \Bitrix\Main\Engine\Controller
 
 В отдельных классах действий параметры передаются в метод `run`. Такой класс используйте вместо метода `viewAction()`, а не вместе с ним: если в контроллере есть метод с тем же именем действия, система выполнит метод.
 
-Укажите класс в маршруте и подключите его в методе `configureActions()` контроллера.
+Укажите класс действия в маршруте.
 
 ```php
 $routes->get('/blog/post/{code}', PostViewAction::class);
 ```
 
+Подключите класс в методе `configureActions()` контроллера `/local/modules/my.blog/lib/Controller/PostController.php`.
+
 ```php
+<?php
+
+namespace My\Blog\Controller;
+
+use My\Blog\Controller\Action\PostViewAction;
+
 class PostController extends \Bitrix\Main\Engine\Controller
 {
     public function configureActions()
@@ -369,6 +390,16 @@ class PostController extends \Bitrix\Main\Engine\Controller
         ];
     }
 }
+```
+
+Создайте класс действия в файле `/local/modules/my.blog/lib/Controller/Action/PostViewAction.php`.
+
+```php
+<?php
+
+namespace My\Blog\Controller\Action;
+
+use My\Blog\Controller\PostController;
 
 class PostViewAction extends \Bitrix\Main\Engine\Action implements \Bitrix\Main\Engine\Contract\RoutableAction
 {
@@ -389,9 +420,9 @@ class PostViewAction extends \Bitrix\Main\Engine\Action implements \Bitrix\Main\
 }
 ```
 
-Где разместить класс действия и какие директивы `use` добавить, показано в разделе [Типы обработчиков маршрутов](#route-handlers).
+Действие контроллера, которое возвращает строку или массив, отвечает JSON вида `{"status":"success","data":...,"errors":[]}`. В примерах выше строка `Post with code ...` придет в поле `data`, если запрос пройдет [фильтры по умолчанию](./pre-post-filters.md#default-filters): пользователь авторизован и в запросе есть CSRF-токен. Если просто открыть адрес в браузере, токена в запросе не будет, и контроллер вернет ответ со статусом `error`. Чтобы действие, которое только читает данные, отвечало без авторизации и токена, удалите для него фильтры `Authentication` и `Csrf`, как в шаге 2 раздела [Как перенести страницу на контроллер](#migrate-page-to-controller).
 
-Действие контроллера, которое возвращает строку или массив, отвечает JSON вида `{"status":"success","data":...,"errors":[]}`. В примерах выше строка `Post with code ...` придет в поле `data`. Чтобы отдать HTML, верните из действия результат `renderView()` или `renderComponent()` либо объект `Bitrix\Main\HttpResponse`, подробнее в разделе [Публичные страницы на контроллерах](#controller-public-pages).
+Чтобы отдать HTML, верните из действия результат `renderView()` или `renderComponent()` либо объект `Bitrix\Main\HttpResponse`, подробнее в разделе [Публичные страницы на контроллерах](#controller-public-pages).
 
 Для любого найденного маршрута система записывает параметры в глобальные переменные `$_GET` и `$_REQUEST`. Через них параметры получает физический файл, который подключает [`PublicPageController`](../api-reference/main/routing/controllers/public-page-controller/index.md).
 
@@ -504,7 +535,9 @@ $routes
 
 -  паттерны параметров — метод `where()`,
 
--  начало имени — метод `name()`.
+-  начало имени — метод `name()`,
+
+-  промежуточные обработчики — метод [`middleware()`](../api-reference/main/routing/options/middleware.md). В него передают функцию или массив функций, которые система вызовет перед обработчиком маршрута. Функция получает объект `Bitrix\Main\HttpRequest`.
 
 Методы `default()` и `methods()`, вызванные перед `group()`, на маршруты группы не действуют. Задавайте их у каждого маршрута отдельно.
 
@@ -535,7 +568,7 @@ $routes
 
 #### Параметры группы {#group-parameters}
 
-Выносите однотипные параметры на уровень группы методом `where`. В обоих примерах паттерн `[\w\d\-]+` принимает непустой код из букв, цифр, знаков подчеркивания и дефисов. Знак `+` после квадратных скобок означает один или более символов.
+Выносите однотипные параметры на уровень группы методом `where`. В обоих примерах паттерн `[\w\d\-]+` принимает непустой код из латинских букв, цифр, знаков подчеркивания и дефисов. Знак `+` после квадратных скобок означает один или более символов.
 
 -  Без группировки. У маршрута `/blog/post/` нет параметра `{code}`, поэтому `where()` ему не нужен.
 
@@ -803,7 +836,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php';
 
    Если в папке есть другие страницы, сначала перенесите их на маршруты или выберите для новой страницы адрес, которому не соответствует папка на диске.
 
-Если страница состоит из одного компонента, представление не нужно. Верните компонент прямо из действия.
+Если страница состоит из одного компонента, представление не нужно. Верните компонент прямо из действия. Метод `configureActions()` из шага 2 оставьте в контроллере, иначе гость вместо страницы получит ошибку фильтра.
 
 ```php
 public function indexAction(): \Bitrix\Main\Engine\Response\Render\Component
@@ -873,6 +906,8 @@ $routes
     ->where('ELEMENT_ID', '\d+')
 ;
 ```
+
+Правило `urlrewrite.php` в примере проверяет только начало адреса, а маршрут — адрес целиком. Поэтому адрес с продолжением, например `/blog/1/2/comments/`, под маршрут не подойдет. Для таких адресов объявите отдельные маршруты.
 
 Контроллер [`Bitrix\Main\Routing\Controllers\PublicPageController`](../api-reference/main/routing/controllers/public-page-controller/index.md) подключит нужный физический файл. Это переходный вариант: после миграции правил переведите страницы на контроллеры по сценарию из раздела [Публичные страницы на контроллерах](#controller-public-pages).
 
