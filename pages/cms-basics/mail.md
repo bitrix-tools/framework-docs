@@ -50,9 +50,20 @@ Bitrix Framework обрабатывает входящие и исходящие
 
    -  Хранить журнал работы (дней) — срок хранения записей в журнале работы модуля.
 
-   -  Срок хранения писем в днях — автоматически удаляет письма старше указанного срока. Значение `0` отключает удаление. На установках с базой данных PostgreSQL поле недоступно: письма по сроку хранения не удаляются.
+   -  Срок хранения писем в днях — автоматически удаляет письма старше указанного срока. Значение `0` отключает удаление.
 
-   В коде настройки хранятся в опциях модуля `mail`: `embed_local_id_in_outgoing_message_header`, `save_src`, `save_attachments`, `connect_timeout`, `spam_check`, `time_keep_log`, `sync_old_limit2` — в порядке списка выше.
+   В коде настройки хранятся в опциях модуля `mail`:
+
+   #|
+   || **Опция** | **Настройка** | **Значения** | **По умолчанию** ||
+   || `embed_local_id_in_outgoing_message_header` | Встраивать локальный идентификатор | `Y` или `N` | `Y` ||
+   || `save_src` | Сохранять исходный текст письма | `Y` или `N` | `N` ||
+   || `save_attachments` | Сохранять вложенные файлы | `Y` или `N` | `Y` ||
+   || `connect_timeout` | Таймаут соединения | Секунды | `30` ||
+   || `spam_check` | Проверять сообщения на спам | `Y` или `N` | `Y` ||
+   || `time_keep_log` | Хранить журнал работы | Дни | `7` ||
+   || `sync_old_limit2` | Срок хранения писем | Дни. Письма удаляются, только если значение больше `0` | Не задан, письма не удаляются ||
+   |#
 
    ![](./_images/mail-10.png){width=645px height=467px}
 
@@ -124,7 +135,7 @@ Bitrix Framework обрабатывает входящие и исходящие
 
 -  Имя входа и пароль — введите учетные данные для доступа к ящику.
 
--  Проверять с периодом — укажите интервал автоматической проверки новых писем. Для ручной проверки оставьте поле пустым или укажите `0`.
+-  Проверять с периодом — укажите интервал автоматической проверки новых писем в минутах. Для ручной проверки оставьте поле пустым или укажите `0`.
 
 Чтобы добавить правила обработки писем, в секции *Добавить ящик и перейти к созданию правила* укажите тип правила и нажмите Добавить. Подробнее читайте в разделе [Правила обработки](#rules).
 
@@ -281,7 +292,7 @@ Bitrix Framework обрабатывает входящие и исходящие
 
 ## Как отправлять письма {#how-to-send-mail}
 
-Модуль Почта не отправляет письма. Отправка исходящих сообщений происходит через механизм почтовых событий.
+Письма сайта отправляет не модуль Почта, а механизм почтовых событий.
 
 Чтобы отправлять письма, необходимо выполнить три этапа настроек.
 
@@ -303,7 +314,7 @@ Bitrix Framework обрабатывает входящие и исходящие
 
 Чтобы создавать локальные SMTP-подключения для отдельных отправителей, включите секцию `smtp` в файле `/bitrix/.settings.php`. Порядок настройки описан в разделе [Отправка писем](../framework/settings.md#smtp).
 
-На Windows укажите SMTP-сервер в файле `php.ini`. На сервере, например MS Exchange, разрешите прием сообщений с IP-адреса сайта без авторизации.
+На Windows укажите SMTP-сервер в файле `php.ini`: адрес — в директиве `SMTP`, порт — в `smtp_port`, адрес отправителя — в `sendmail_from`. На сервере, например MS Exchange, разрешите прием сообщений с IP-адреса сайта без авторизации.
 
 #### Настройка на Linux
 
@@ -387,6 +398,8 @@ BitrixVM отправляет письма через `msmtp`, который в
 Если в `dbconn.php` определена константа `BX_CRONTAB_SUPPORT` со значением `true`, обычные хиты не обрабатывают очередь почтовых событий. Письма уходят, только когда запускается скрипт с константой `BX_CRONTAB`, например `/bitrix/modules/main/tools/cron_events.php`.
 
 Чтобы письма уходили на обычных хитах, отключите cron в файле `dbconn.php`. Система подключает `/local/php_interface/dbconn.php`, а если его нет — `/bitrix/php_interface/dbconn.php`. Найдите в файле строку `define('BX_CRONTAB_SUPPORT', true);` и замените значение на `false` или удалите строку. Не добавляйте второй `define` ниже: PHP не меняет значение уже определенной константы, и cron останется включенным.
+
+Константа влияет и на агентов: если опция `agents_use_crontab` не равна `Y`, вместе с письмами на хиты вернутся непериодические агенты. Подробнее — в разделе [Запустить агента](../framework/background-jobs.md#run-agent).
 
 ```php
 define('BX_CRONTAB_SUPPORT', false);
@@ -484,6 +497,8 @@ define('BX_CRONTAB_SUPPORT', false);
    Текущая дата: <?= date('d.m.Y') ?>
    ```
 
+   Сохранить PHP-код через форму может только пользователь с правом на редактирование PHP-кода.
+
    В параметре Тема оформления можно выбрать вариант оформления письма. Подробнее о темах читайте в подразделе [Темы оформления](#themes).
 
    ![](./_images/mail-25.png){width=654px height=352px}
@@ -538,6 +553,14 @@ define('BX_CRONTAB_SUPPORT', false);
    <?= $arParams['DELIVERY_TYPE'] ?>
    ```
 
+{% note warning "" %}
+
+Макрос `#ИМЯ#` и `$arParams['ИМЯ']` выводят значение без экранирования. Если значение ввел пользователь, например имя или текст обращения, в него можно вставить чужую ссылку или разметку. В теле HTML-письма выводите такие данные с префиксом `HTML_`: `#HTML_USER_NAME#` или `$arParams['HTML_USER_NAME']`. Система экранирует теги и заменит переводы строк на `<br />`.
+
+Префикс `HTML_` действует только в теле писем формата HTML. В теме, в полях адресов и в текстовых письмах используйте обычный макрос.
+
+{% endnote %}
+
 #### Компоненты {#mail-components}
 
 В тело письма можно вставлять компоненты. Они позволяют добавить динамические данные, например, список товаров или информацию по заказу.
@@ -558,7 +581,7 @@ define('BX_CRONTAB_SUPPORT', false);
 
 -  Компоненты подключают с помощью метода [`EventMessageThemeCompiler::includeComponent()`](../api-reference/main/mail/event-message-theme-compiler/include-component.md), а не `CMain::IncludeComponent()`. Метод статический. Его пять аргументов совпадают с первыми пятью аргументами `CMain::IncludeComponent()`: `$componentName`, `$componentTemplate`, `$arParams`, `$parentComponent`, `$arFunctionParams`. Шестого аргумента `$returnResult` у него нет.
 
--  В редакторе отображаются компоненты, у которых в файле `.description.php` указан тип `'TYPE' => 'mail'`.
+-  В редакторе отображаются компоненты, у которых в файле `.description.php` указан тип `'TYPE' => 'mail'`. Фразы из примера задайте в языковом файле компонента `lang/ru/.description.php`.
 
    ```php
    <?php
@@ -609,9 +632,9 @@ define('BX_CRONTAB_SUPPORT', false);
 
 1. Откройте форму почтового шаблона.
 
-2. В поле Кому укажите собственный email.
+2. В поле Кому укажите собственный email и сохраните шаблон.
 
-3. Отправьте письмо и проверьте внешний вид.
+3. Вызовите событие шаблона: выполните действие на сайте, которое его запускает, или отправьте письмо из кода методом [`Event::sendImmediate()`](#send-immediate). Чтобы письмо ушло только по этому шаблону, передайте его ID в параметре `MESSAGE_ID`. Проверьте внешний вид письма.
 
 4. Если все правильно, заполните поля нужными адресами.
 
@@ -642,6 +665,8 @@ $arTemplate = [
 ?>
 ```
 
+В папке темы обязательно создайте оба файла: `header.php` выводится перед текстом письма, `footer.php` — после него. Если одного из них нет, система не применит тему.
+
 Если берете за основу шаблон штатной темы, скопируйте его из `/bitrix/templates/` в `/local/templates/` и отредактируйте копию.
 
 {% note tip "" %}
@@ -660,38 +685,34 @@ $arTemplate = [
 
 Тема оформления, как и шаблон сайта, может содержать PHP-код.
 
-**Пример.** Шапка темы, которая выводит название сайта из опций:
+**Пример.** Файл `header.php` темы, который выводит название сайта из опции Главного модуля `site_name`. Если опция пустая, шапка берет значение системного макроса `#SITE_NAME#` из `$arParams['SITE_NAME']`:
 
 ```php
 <div style="padding: 41px 0 24px;max-width: 732px;margin: 0 auto;">
 <?php
-    $str24 = '<span style="color: #c2d1d6;">24</span>';
-
-    $companyName = (
-        IsModuleInstalled('bitrix24')
-            ? \Bitrix\Main\Config\Option::get('bitrix24', 'site_title', '')
-            : \Bitrix\Main\Config\Option::get('main', 'site_name', '')
-    );
+    $companyName = \Bitrix\Main\Config\Option::get('main', 'site_name', '');
 
     if (empty($companyName))
     {
         $companyName = $arParams['SITE_NAME'];
     }
-
-    $companyName .= (
-        IsModuleInstalled('bitrix24')
-            ? (\Bitrix\Main\Config\Option::get('bitrix24', 'logo24show', 'Y') == 'Y' ? $str24 : '')
-            : $str24
-    );
-
     ?>
-    <h1 style="color: #ffffff;font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size: 35px;font-weight: bold;margin: 0;padding: 0;"><?= $companyName ?></h1>
+    <h1 style="color: #ffffff;font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;font-size: 35px;font-weight: bold;margin: 0;padding: 0;"><?= htmlspecialcharsbx($companyName) ?></h1>
 </div>
 ```
 
 ## API почтовой системы {#api}
 
 Работу по отправке писем можно выполнять через API, без участия административной части.
+
+Примеры раздела выполняйте там, где ядро уже подключено: на странице сайта, в компоненте, в обработчике события или в агенте. В отдельном PHP-файле сначала подключите ядро:
+
+```php
+<?php
+require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
+```
+
+Тип события и шаблон создают один раз, например в установщике модуля или в разовом скрипте. Не размещайте их создание в коде, который выполняется на каждом хите.
 
 ### Создать тип события
 
@@ -707,7 +728,7 @@ $arTemplate = [
 
 -  `DESCRIPTION` — список макросов с пояснениями.
 
-Если не передать `LID`, запись не создается: метод вернет пустой `ID`, а `$APPLICATION->GetException()` вернет `null`. Проверяйте результат по возвращаемому значению, а не только через исключение.
+Если не передать `LID`, запись не создается, а `$APPLICATION->GetException()` может вернуть `null`. Проверяйте результат по возвращаемому значению, а не только через исключение.
 
 **Пример.** Регистрация типа события и вывод ошибки:
 
@@ -716,13 +737,11 @@ $arTemplate = [
 global $APPLICATION;
 
 $eventTypeId = CEventType::Add([
-    'EVENT_NAME'  => 'ADV_BANNER_STATUS_CHANGE',
-    'NAME'        => 'Изменился статус баннера',
+    'EVENT_NAME'  => 'MY_REQUEST_STATUS_CHANGE',
+    'NAME'        => 'Изменился статус обращения',
     'LID'         => 'ru',
     'DESCRIPTION' => '
-        #ID# - ID баннера
-        #CONTRACT_ID# - ID контракта
-        #TYPE_SID# - ID типа
+        #ID# - ID обращения
         #EMAIL_TO# - email получателя
         #STATUS# - текущий статус
     ',
@@ -756,21 +775,34 @@ if (!$eventTypeId)
 
 -  `ACTIVE` — флаг активности шаблона, `'Y'` или `'N'`. Любое значение, кроме `'Y'`, метод сохраняет как `'N'`. Если параметр не передан, шаблон создается активным.
 
-**Пример.** Шаблон для типа события из предыдущего раздела с привязкой к двум сайтам:
+Дополнительные поля:
+
+-  `LANGUAGE_ID` — язык шаблона, например `ru`. Если не передан, шаблон подходит для событий на любом языке.
+
+-  `SITE_TEMPLATE_ID` — идентификатор [темы оформления](#themes).
+
+-  `CC` — адреса для копии письма.
+
+-  `REPLY_TO` — адрес для ответа.
+
+-  `PRIORITY` — важность письма, строка для заголовка `X-Priority`. Например, `1 (Highest)` — высокая.
+
+-  `ATTACHMENT_FILE` — идентификатор файла или массив идентификаторов. Файлы система приложит к каждому письму по этому шаблону.
+
+**Пример.** Шаблон для типа события из предыдущего раздела с привязкой к двум сайтам. Если сайта `s2` в системе нет, оставьте только `s1`:
 
 ```php
 <?php
 $em = new CEventMessage();
 $messageId = $em->Add([
     'ACTIVE'     => 'Y',
-    'EVENT_NAME' => 'ADV_BANNER_STATUS_CHANGE',
+    'EVENT_NAME' => 'MY_REQUEST_STATUS_CHANGE',
     'LID'        => ['s1', 's2'],
     'EMAIL_FROM' => '#DEFAULT_EMAIL_FROM#',
     'EMAIL_TO'   => '#EMAIL_TO#',
-    'BCC'        => '#BCC#',
-    'SUBJECT'    => 'Тема сообщения',
+    'SUBJECT'    => 'Изменился статус обращения #ID#',
     'BODY_TYPE'  => 'text',
-    'MESSAGE'    => 'Текст сообщения',
+    'MESSAGE'    => 'Новый статус обращения #ID#: #STATUS#',
 ]);
 
 if (!$messageId)
@@ -782,12 +814,12 @@ if (!$messageId)
 
 Чтобы добавить в письмо дополнительный заголовок, используйте массив `ADDITIONAL_FIELD`. Каждый элемент массива содержит ключи `NAME` — имя заголовка и `VALUE` — значение. В значении можно использовать макросы.
 
-**Пример.** Шаблон с заголовком `envelope-from`:
+**Пример.** Шаблон с заголовком `envelope-from`. Тип события `MY_EVENT` должен быть создан заранее:
 
 ```php
 <?php
 $em = new CEventMessage();
-$em->Add([
+$messageId = $em->Add([
     'ACTIVE'       => 'Y',
     'EVENT_NAME'   => 'MY_EVENT',
     'LID'          => ['s1'],
@@ -803,6 +835,11 @@ $em->Add([
         ],
     ],
 ]);
+
+if (!$messageId)
+{
+    echo $em->LAST_ERROR;
+}
 ?>
 ```
 
@@ -838,19 +875,19 @@ $em->Add([
 
 Подробнее об объекте результата читайте в статье [Результаты и ошибки](../framework/results-and-errors.md).
 
-**Пример.** Событие `NEW_USER` для сайта `s1` с проверкой результата:
+**Пример.** Событие `MY_REQUEST_STATUS_CHANGE` для сайта `s1` с проверкой результата. Тип события и шаблон созданы в предыдущих разделах, письмо придет на адрес из `EMAIL_TO`:
 
 ```php
 <?php
 use Bitrix\Main\Mail\Event;
 
 $result = Event::send([
-    'EVENT_NAME' => 'NEW_USER',
+    'EVENT_NAME' => 'MY_REQUEST_STATUS_CHANGE',
     'LID'        => 's1',
     'C_FIELDS'   => [
-        'EMAIL'   => 'user@example.ru', // макрос #EMAIL# → ключ 'EMAIL'
-        'LOGIN'   => 'user',
-        'USER_ID' => 42,
+        'ID'       => 42,
+        'EMAIL_TO' => 'user@example.ru', // макрос #EMAIL_TO# → ключ 'EMAIL_TO'
+        'STATUS'   => 'В работе',
     ],
 ]);
 
@@ -884,10 +921,10 @@ CEvent::Send($event, $lid, $arFields, $Duplicate = 'Y', $message_id = '', $files
 
 ```php
 <?php
-$eventId = CEvent::Send('NEW_USER', 's1', [
-    'EMAIL'   => 'user@example.ru',
-    'LOGIN'   => 'user',
-    'USER_ID' => 42,
+$eventId = CEvent::Send('MY_REQUEST_STATUS_CHANGE', 's1', [
+    'ID'       => 42,
+    'EMAIL_TO' => 'user@example.ru',
+    'STATUS'   => 'В работе',
 ]);
 ?>
 ```
@@ -914,13 +951,15 @@ $eventId = CEvent::Send('NEW_USER', 's1', [
 
    -  `0` — шаблоны не найдены,
 
-   -  `N` — событие еще не обрабатывалось,
+   -  `N` — событие еще не обрабатывалось или его пропустил обработчик `OnBeforeEventSend` с ключом `Skip`,
 
    -  `E` — при обработке возникло исключение. Система записывает его в журнал ошибок и прекращает обработку очереди до следующего запуска.
 
+Событие, пропущенное с ключом `Skip`, остается в очереди, и система выбирает его при каждом запуске. Если таких событий наберется столько, сколько задано в опции `mail_event_bulk`, новые письма перестанут уходить. Чтобы отменить письмо окончательно, верните из обработчика `false` и не заполняйте `Skip`.
+
 Обычный хит не обрабатывает очередь в трех случаях:
 
--  опция Главного модуля `check_events` равна `N`,
+-  опция Главного модуля `check_events` равна `N`. Вместе с хитами она отключает отправку и в стандартном скрипте `/bitrix/modules/main/tools/cron_events.php`. Чтобы письма отправлял только cron, оставьте значение `Y` и определите константу `BX_CRONTAB_SUPPORT`,
 
 -  определена константа `DisableEventsCheck` со значением `true`,
 
@@ -928,7 +967,7 @@ $eventId = CEvent::Send('NEW_USER', 's1', [
 
 #### Отправить письмо без очереди {#send-immediate}
 
-Метод [`\Bitrix\Main\Mail\Event::sendImmediate()`](../api-reference/main/mail/event/send-immediate.md) формирует и отправляет письма в текущем запросе. Событие в очередь не записывается. Метод принимает тот же массив параметров, что и `Event::send()`. Необязательные второй и третий аргументы — объект отправителя `\Bitrix\Main\Mail\Sender\Identity` и контекст письма [`\Bitrix\Main\Mail\Context`](../api-reference/main/mail/context/index.md). Они действуют только в этом вызове.
+Метод [`\Bitrix\Main\Mail\Event::sendImmediate()`](../api-reference/main/mail/event/send-immediate.md) формирует и отправляет письма в текущем запросе. Событие в очередь не записывается. Метод принимает тот же массив параметров, что и `Event::send()`. Необязательные второй и третий аргументы — объект отправителя `\Bitrix\Main\Mail\Sender\Identity` и контекст письма [`\Bitrix\Main\Mail\Context`](../api-reference/main/mail/context/index.md). Объект отправителя возвращает метод [`Sender::resolveIdentityForOwner()`](../api-reference/main/mail/sender/resolve-identity-for-owner.md). Оба аргумента действуют только в этом вызове.
 
 Метод возвращает строку со статусом отправки. Значения совпадают с полем `SUCCESS_EXEC` и константами класса `Event`:
 
@@ -938,13 +977,17 @@ $eventId = CEvent::Send('NEW_USER', 's1', [
 
 -  `F` — `Event::SEND_RESULT_ERROR`, ни одно письмо не отправлено,
 
--  `0` — `Event::SEND_RESULT_TEMPLATE_NOT_FOUND`, активные шаблоны не найдены или сайт из `LID` не найден,
+-  `0` — `Event::SEND_RESULT_TEMPLATE_NOT_FOUND`, активные шаблоны не найдены, сайт из `LID` не найден или обработчик `OnBeforeEventSend` вернул `false` для всех шаблонов и не заполнил ключ `Skip`,
 
--  `N` — `Event::SEND_RESULT_NONE`, обработчик `OnBeforeEventAdd` отменил отправку или обработчик `OnBeforeEventSend` записал `true` в ключ `Skip` массива результата, переданного четвертым аргументом, и ни одно письмо не ушло.
+-  `N` — `Event::SEND_RESULT_NONE`, отправку отменил обработчик события:
+
+   -  обработчик `OnBeforeEventAdd` вернул `false`,
+
+   -  обработчик `OnBeforeEventSend` записал `true` в ключ `Skip` массива результата и вернул `false`. Обработчик получает аргументы по порядку: `&$arFields`, `&$eventMessage`, `$messageContext`, `&$arResult`.
 
 Из массива `FILE` метод `sendImmediate()` прикладывает только идентификаторы файлов. Пути к файлам он не обрабатывает.
 
-Метод классического API `CEvent::SendImmediate()` принимает аргументы в том же порядке, что и `CEvent::Send()`, и еще три необязательных: `$filesContent`, `$senderIdentity`, `$context`. Вместо статуса `N` он возвращает `false`.
+Метод классического API `CEvent::SendImmediate()` принимает аргументы в том же порядке, что и `CEvent::Send()`, и еще три необязательных: `$filesContent`, `$senderIdentity`, `$context`. Вместо статуса `N` он возвращает `false`. Аргумент `$Duplicate` по умолчанию равен `'Y'`, поэтому, в отличие от `Event::sendImmediate()`, метод добавляет в скрытую копию адреса из опции `all_bcc`. Чтобы отключить копию, передайте `'N'`.
 
 **Пример.** Немедленная отправка с проверкой статуса:
 
@@ -953,12 +996,12 @@ $eventId = CEvent::Send('NEW_USER', 's1', [
 use Bitrix\Main\Mail\Event;
 
 $status = Event::sendImmediate([
-    'EVENT_NAME' => 'NEW_USER',
+    'EVENT_NAME' => 'MY_REQUEST_STATUS_CHANGE',
     'LID'        => 's1',
     'C_FIELDS'   => [
-        'EMAIL'   => 'user@example.ru',
-        'LOGIN'   => 'user',
-        'USER_ID' => 42,
+        'ID'       => 42,
+        'EMAIL_TO' => 'user@example.ru',
+        'STATUS'   => 'В работе',
     ],
 ]);
 
@@ -971,7 +1014,20 @@ if ($status !== Event::SEND_RESULT_SUCCESS)
 
 #### Отправить файл во вложении
 
-**Пример.** Событие с файлом, который пользователь загрузил через форму:
+**Пример.** Авторизованный пользователь отправляет обращение с файлом через форму. Тип события `MY_SERVICE_REQUEST` и шаблон для него создайте заранее. В поле «Кому» шаблона укажите макрос `#EMAIL#`.
+
+Форма передает токен защиты от CSRF, текст и файл:
+
+```php
+<form method="post" enctype="multipart/form-data">
+    <?= bitrix_sessid_post() ?>
+    <textarea name="MESSAGE" required></textarea>
+    <input type="file" name="file" accept=".pdf,.docx">
+    <button type="submit">Отправить</button>
+</form>
+```
+
+Обработчик проверяет метод запроса, токен и авторизацию, а затем размер и расширение файла. Только после этого он сохраняет файл и создает событие:
 
 ```php
 <?php
@@ -981,27 +1037,70 @@ use Bitrix\Main\Mail\Event;
 global $USER;
 
 $request = Context::getCurrent()->getRequest();
-$file = $request->getFile('file');
 
-$fileId = false;
-if (is_array($file) && $file['error'] === UPLOAD_ERR_OK)
+if ($request->isPost() && (!check_bitrix_sessid() || !$USER->IsAuthorized()))
 {
-    $fileId = \CFile::SaveFile($file, 'mailatt');
+    echo 'Обращение не отправлено: авторизуйтесь и обновите страницу';
 }
+elseif ($request->isPost())
+{
+    $file = $request->getFile('file');
+    $fileIds = [];
+    $error = '';
 
-Event::send([
-    'EVENT_NAME' => 'VM_SERVICE_REQUEST',
-    'LID'        => 's2',
-    'C_FIELDS'   => [
-        'EMAIL'      => 'support@example.ru',
-        'MESSAGE'    => $request->getPost('MESSAGE'),
-        'USER_NAME'  => $USER->GetFullName(),
-        'USER_EMAIL' => $USER->GetEmail(),
-    ],
-    'FILE' => $fileId ? [$fileId] : [],
-]);
+    // файл необязателен: если его не выбрали, код ошибки равен UPLOAD_ERR_NO_FILE
+    if (is_array($file) && $file['error'] !== UPLOAD_ERR_NO_FILE)
+    {
+        if ($file['error'] !== UPLOAD_ERR_OK)
+        {
+            $error = 'Файл не загружен';
+        }
+        else
+        {
+            // не больше 5 МБ, только PDF и DOCX
+            $error = \CFile::CheckFile($file, 5 * 1024 * 1024, false, 'pdf,docx');
+        }
+
+        if ($error === '')
+        {
+            $fileId = \CFile::SaveFile($file, 'mailatt');
+            if ($fileId)
+            {
+                $fileIds[] = $fileId;
+            }
+            else
+            {
+                $error = 'Файл не сохранен';
+            }
+        }
+    }
+
+    if ($error === '')
+    {
+        $result = Event::send([
+            'EVENT_NAME' => 'MY_SERVICE_REQUEST',
+            'LID'        => 's1',
+            'C_FIELDS'   => [
+                'EMAIL'      => 'support@example.ru',
+                'MESSAGE'    => (string)$request->getPost('MESSAGE'),
+                'USER_NAME'  => $USER->GetFullName(),
+                'USER_EMAIL' => $USER->GetEmail(),
+            ],
+            'FILE' => $fileIds,
+        ]);
+
+        if (!$result->isSuccess())
+        {
+            $error = implode('; ', $result->getErrorMessages());
+        }
+    }
+
+    echo $error === '' ? 'Обращение отправлено' : htmlspecialcharsbx($error);
+}
 ?>
 ```
+
+В HTML-шаблоне выводите текст обращения макросом [`#HTML_MESSAGE#`](#macros), чтобы разметка из формы не попала в письмо. Подробнее о проверках — в разделе [Безопасная загрузка файлов](../security/csrf-ssrf.md#file-upload).
 
 {% note warning "" %}
 
@@ -1097,7 +1196,7 @@ EventManager::getInstance()->addEventHandler(
 
 -  отправители, которых нет в параметрах события, отбрасываются.
 
-**Пример.** Обработчик добавляет всем отправителям общую подпись компании и делает ее подписью по умолчанию.
+**Пример.** Обработчик добавляет всем отправителям общую подпись компании и делает ее подписью по умолчанию, если подпись по умолчанию не задал другой обработчик раньше. Обработчик регистрируйте в `/local/php_interface/init.php`.
 
 ```php
 <?php
@@ -1129,8 +1228,12 @@ EventManager::getInstance()->addEventHandler(
         ]);
     }
 );
+```
 
-$result = Sender::prepareUserMailboxesWithSignatures();
+Получите отправителей в коде страницы или компонента:
+
+```php
+$result = \Bitrix\Main\Mail\Sender::prepareUserMailboxesWithSignatures();
 ```
 
 ### Настроить поведение почтовой системы
@@ -1147,11 +1250,13 @@ $result = Sender::prepareUserMailboxesWithSignatures();
 
 -  `send_mid` — `'Y'` добавляет в конец тела письма строку `MID #` с идентификаторами почтового события и шаблона. По умолчанию `'N'`.
 
+-  `max_file_size` — лимит для вложений одного письма в байтах, `0` — без ограничений. Файл, который не укладывается в лимит, система заменяет текстовым файлом с сообщением о превышении. По умолчанию `20000000`. Размер система считает после кодирования в base64, поэтому при значении по умолчанию проходят файлы из `FILE` и из шаблона общим размером примерно до 15 млн байт.
+
 -  `mail_event_bulk` — сколько событий очереди система обрабатывает за один запуск. По умолчанию `5`.
 
 -  `mail_event_period` — сколько дней система хранит обработанные события. По умолчанию `14`.
 
--  `check_events` — `'N'` отключает обработку очереди на обычных хитах. По умолчанию `'Y'`.
+-  `check_events` — `'N'` отключает автоматическую обработку очереди: и на обычных хитах, и в стандартном скрипте `cron_events.php`. Письма останутся в очереди, пока собственный скрипт не вызовет `CEvent::CheckEvents()`. По умолчанию `'Y'`.
 
 **Пример.** Копия всех писем, отправленных с `DUPLICATE` равным `'Y'`, на служебный адрес:
 

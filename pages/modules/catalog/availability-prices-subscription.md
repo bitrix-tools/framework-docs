@@ -40,20 +40,9 @@ if (!\Bitrix\Main\Loader::includeModule('catalog'))
 
 -  `CAN_BUY_ZERO` — разрешить покупку при нулевом остатке: `Y`, `N` или `D`.
 
+У элемента инфоблока уже должна быть товарная запись. Если ее нет, `update()` вернет успешный результат, но ничего не сохранит. Как создать запись методом `Product::add()`, описано в разделе [Создать товар](./products-and-offers.md#create-product).
+
 Значение `D` берет правило из настроек модуля `catalog`: для `QUANTITY_TRACE` — из опции `default_quantity_trace`, для `CAN_BUY_ZERO` — из `default_can_buy_zero`. Подробнее — в разделе [Разрешить отрицательный остаток](#negative-amount).
-
-```php
-use Bitrix\Catalog\Config\State;
-
-if (State::isUsedInventoryManagement())
-{
-    // Складской учет включен: меняйте остаток складским документом
-}
-else
-{
-    // Складской учет выключен: обновите QUANTITY через Product::update()
-}
-```
 
 {% note warning "" %}
 
@@ -62,6 +51,13 @@ else
 {% endnote %}
 
 ```php
+use Bitrix\Catalog\Config\State;
+
+if (State::isUsedInventoryManagement())
+{
+    throw new \RuntimeException('Складской учет включен: меняйте остаток складским документом');
+}
+
 $result = \Bitrix\Catalog\Model\Product::update($productId, [
     'QUANTITY'       => 20,
     'QUANTITY_TRACE' => 'Y',
@@ -82,17 +78,19 @@ if (!$result->isSuccess())
 
 -  предложение становится недоступным по тем же условиям, но по своим полям `QUANTITY`, `QUANTITY_TRACE` и `CAN_BUY_ZERO`,
 
--  товар с предложениями доступен, если у него есть хотя бы одно активное доступное предложение. Неактивные предложения не учитываются. Исключение описано в разделе [Работать с торговыми предложениями](#offers-stock).
+-  товар с предложениями доступен, если у него есть хотя бы одно активное доступное предложение. Неактивные предложения не учитываются. Исключение описано в разделе [Работать с торговыми предложениями](#offers-stock),
+
+-  [услуга](./products-and-offers.md#create-service) при передаче `QUANTITY` становится доступной, если количество больше нуля, и недоступной в остальных случаях. Поля `QUANTITY_TRACE` и `CAN_BUY_ZERO` на нее не влияют.
 
 {% note warning "" %}
 
-Флаг доступности не гарантирует покупку. Родительский товар с торговыми предложениями нельзя добавить в корзину напрямую, даже если `AVAILABLE = 'Y'`: покупатель выбирает предложение. Исключение — режим с опцией `show_catalog_tab_with_offers`, подробнее — в статье [Схема работы торгового каталога и основные объекты](./architecture.md#sku-recalculation). Провайдер корзины модуля Торговый каталог проверяет активность элемента, даты публикации, права пользователя и доступность цен для текущей группы.
+Флаг доступности не гарантирует покупку. Родительский товар с торговыми предложениями нельзя добавить в корзину напрямую, даже если `AVAILABLE = 'Y'`: покупатель выбирает предложение. Исключение — режим с опцией `show_catalog_tab_with_offers`, подробнее — в разделе [Работать с торговыми предложениями](#offers-stock). Провайдер корзины модуля Торговый каталог проверяет активность элемента, даты публикации, права пользователя и доступность цен для текущей группы.
 
 {% endnote %}
 
 #### Работать с торговыми предложениями {#offers-stock}
 
-Товары с торговыми предложениями хранят остаток и доступность на уровне каждого варианта. Используйте `$offerId` вместо `$productId`.
+Товары с торговыми предложениями хранят остаток и доступность на уровне каждого варианта. Используйте `$offerId` вместо `$productId`. Перед обновлением проверьте режим складского учета, как в разделе [Обновить остаток и доступность](#update-stock-availability).
 
 ```php
 $result = \Bitrix\Catalog\Model\Product::update($offerId, [
@@ -121,9 +119,9 @@ if (!$result->isSuccess())
 
 -  `NEGATIVE_AMOUNT_TRACE` — разрешить отрицательный остаток: `Y`, `N` или `D`.
 
-Значение `D` означает, что товар берет правило из настроек модуля Торговый каталог. Для `NEGATIVE_AMOUNT_TRACE` это опция `allow_negative_amount`. Если нужно зафиксировать поведение для конкретного товара, задайте `Y` или `N` явно.
+Значение `D` означает, что товар берет правило из настроек модуля Торговый каталог. Для `NEGATIVE_AMOUNT_TRACE` это опция `allow_negative_amount`. Если нужно зафиксировать поведение для конкретного товара, задайте в `QUANTITY_TRACE` и `CAN_BUY_ZERO` значение `Y` или `N` явно.
 
-Поля `CAN_BUY_ZERO` и `NEGATIVE_AMOUNT_TRACE` связаны: если передать в `Product::add()` или `Product::update()` поле `CAN_BUY_ZERO`, метод запишет то же значение в `NEGATIVE_AMOUNT_TRACE` и переданное значение `NEGATIVE_AMOUNT_TRACE` заменит. Задавать для них разные значения бесполезно.
+Полем `NEGATIVE_AMOUNT_TRACE` управляет `CAN_BUY_ZERO`. Методы `Product::add()` и `Product::update()` всегда отбрасывают переданное значение `NEGATIVE_AMOUNT_TRACE` без ошибки и записывают в это поле значение `CAN_BUY_ZERO`. Если передать в `update()` только `NEGATIVE_AMOUNT_TRACE`, метод вернет успешный результат, но поле не изменится.
 
 Чтобы товар можно было купить при нуле и увести остаток в минус, включите учет количества и разрешите покупку при нулевом остатке: `CAN_BUY_ZERO = 'Y'` разрешит и отрицательный остаток.
 
@@ -170,11 +168,13 @@ if (!$productRow)
 
 -  `QUANTITY` — хранит актуальный остаток,
 
--  `SUBSCRIBE` — разрешена ли подписка на поступление: `Y`, `N` или `D` — по настройке модуля, подробнее — в разделе [Отправить уведомления о поступлении](#send-notifications).
+-  `SUBSCRIBE` — разрешена ли подписка на поступление: `Y` или `N`. Если у товара сохранено значение `D`, метод вернет вместо него значение из настройки модуля. Исходное значение хранит поле `SUBSCRIBE_ORIG`. Подробнее — в разделе [Когда подписка разрешена](#subscribe-permission).
 
 ## Цены
 
 Цены товаров хранятся в отдельной таблице и привязаны к типу цены. Один товар может содержать розничную, оптовую и валютную цены одновременно.
+
+Если у товара есть торговые предложения, цены хранятся у предложений. В примерах раздела передавайте `$offerId` вместо `$productId`.
 
 {% note warning "" %}
 
@@ -256,13 +256,13 @@ if (!$result->isSuccess())
 }
 ```
 
-Метод `add()` или `update()` возвращает объект `Result`. Операция создает или обновляет цену для выбранной пары товара и типа цены.
+Метод `add()` или `update()` возвращает объект `Result`. Операция создает или обновляет цену для выбранной пары товара и типа цены. Идентификатор записи цены возвращает `$result->getId()`.
 
 ### Создать диапазонные цены {#create-quantity-prices}
 
 Используйте диапазонные цены для оптовых продаж и акций, когда сумма зависит от количества. Каждый диапазон — отдельная запись в таблице цен.
 
-Для каждого диапазона вызовите метод `\Bitrix\Catalog\Model\Price::add()` с параметрами:
+Для каждого диапазона найдите существующую запись с теми же границами. Если она есть, обновите ее методом `\Bitrix\Catalog\Model\Price::update()`. Если нет, вызовите метод `\Bitrix\Catalog\Model\Price::add()` с параметрами:
 
 -  `PRODUCT_ID` — идентификатор товара,
 
@@ -270,39 +270,65 @@ if (!$result->isSuccess())
 
 -  `PRICE` и `CURRENCY` — сумма и валюта цены,
 
--  `QUANTITY_FROM` и `QUANTITY_TO` — границы диапазона, целые числа больше нуля. Передавайте оба поля вместе: если передать только одно, метод вернет ошибку. `QUANTITY_FROM` не может быть больше `QUANTITY_TO`. `null` в `QUANTITY_TO` означает диапазон без ограничения сверху.
+-  `QUANTITY_FROM` и `QUANTITY_TO` — границы диапазона, целые числа больше нуля. `QUANTITY_FROM` не может быть больше `QUANTITY_TO`. `null` в `QUANTITY_FROM` означает диапазон без ограничения снизу, `null` в `QUANTITY_TO` — без ограничения сверху. Передавайте оба поля вместе. Если передать только одно, `Price::update()` вернет ошибку, а `Price::add()` создаст цену без второй границы.
 
 ```php
-$result = \Bitrix\Catalog\Model\Price::add([
-    'PRODUCT_ID'       => $productId,
-    'CATALOG_GROUP_ID' => $basePriceTypeId,
-    'PRICE'            => 1350.00,
-    'CURRENCY'         => 'RUB',
-    'QUANTITY_FROM'    => 1,
-    'QUANTITY_TO'      => 9,
-]);
+use Bitrix\Catalog\Model\Price;
 
-if (!$result->isSuccess())
+$ranges = [
+    ['QUANTITY_FROM' => 1, 'QUANTITY_TO' => 9, 'PRICE' => 1350.00],
+    ['QUANTITY_FROM' => 10, 'QUANTITY_TO' => null, 'PRICE' => 1200.00],
+];
+
+// Собрать существующие цены этого типа. Ключ — границы диапазона, пустая граница превращается в 0
+$existing = [];
+$iterator = Price::getList([
+    'select' => ['ID', 'QUANTITY_FROM', 'QUANTITY_TO'],
+    'filter' => [
+        '=PRODUCT_ID' => $productId,
+        '=CATALOG_GROUP_ID' => $basePriceTypeId,
+    ],
+]);
+while ($row = $iterator->fetch())
 {
-    throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
+    $key = (int)$row['QUANTITY_FROM'] . '-' . (int)$row['QUANTITY_TO'];
+    $existing[$key] = (int)$row['ID'];
 }
 
-$result = \Bitrix\Catalog\Model\Price::add([
-    'PRODUCT_ID'       => $productId,
-    'CATALOG_GROUP_ID' => $basePriceTypeId,
-    'PRICE'            => 1200.00,
-    'CURRENCY'         => 'RUB',
-    'QUANTITY_FROM'    => 10,
-    'QUANTITY_TO'      => null,
-]);
-
-if (!$result->isSuccess())
+foreach ($ranges as $range)
 {
-    throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
+    $key = (int)$range['QUANTITY_FROM'] . '-' . (int)$range['QUANTITY_TO'];
+
+    if (isset($existing[$key]))
+    {
+        $result = Price::update($existing[$key], [
+            'PRICE'    => $range['PRICE'],
+            'CURRENCY' => 'RUB',
+        ]);
+        unset($existing[$key]);
+    }
+    else
+    {
+        $result = Price::add([
+            'PRODUCT_ID'       => $productId,
+            'CATALOG_GROUP_ID' => $basePriceTypeId,
+            'PRICE'            => $range['PRICE'],
+            'CURRENCY'         => 'RUB',
+            'QUANTITY_FROM'    => $range['QUANTITY_FROM'],
+            'QUANTITY_TO'      => $range['QUANTITY_TO'],
+        ]);
+    }
+
+    if (!$result->isSuccess())
+    {
+        throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
+    }
 }
 ```
 
-`Price::add()` не проверяет пересечение диапазонов одного типа цены. Следите за этим сами: при пересечении для одного количества подойдет несколько записей.
+`Price::add()` не проверяет пересечение диапазонов одного типа цены: при пересечении для одного количества подойдет несколько записей. Цена без границ пересекается с любым диапазоном.
+
+После выполнения примера в `$existing` остаются ID прежних цен этого типа, которых нет в `$ranges`, в том числе обычной цены без диапазона. Если их границы пересекаются с новыми диапазонами, удалите такие записи методом `\Bitrix\Catalog\Model\Price::delete()`, который принимает ID цены.
 
 ### Найти количество, для которого есть цена {#get-quantity-price}
 
@@ -323,7 +349,7 @@ if (!$result->isSuccess())
 
 -  ближайшую границу диапазона, если не попадает: `QUANTITY_FROM` диапазона выше или `QUANTITY_TO` диапазона ниже — та, что ближе к переданному количеству. При равном расстоянии порядок выбора не определен.
 
-Метод возвращает `false`, если ID товара или количество не больше нуля — ошибка с кодом `NO_PRODUCT_ID` или `NO_QUANTITY` доступна через `$APPLICATION->GetException()`, — а также если группам недоступен ни один тип цены, у товара нет цен доступных типов или обработчик события `OnGetNearestQuantityPriceResult` вернул `false`.
+Метод возвращает `false`, если ID товара или количество не больше нуля — ошибка с кодом `NO_PRODUCT_ID` или `NO_QUANTITY` доступна через `$APPLICATION->GetException()`, — а также если группам недоступен ни один тип цены, у товара нет цен доступных типов или `false` вернул обработчик события `OnGetNearestQuantityPrice` либо `OnGetNearestQuantityPriceResult`. Обработчик `OnGetNearestQuantityPrice` срабатывает до расчета: если он вернет не `true`, метод отдаст его значение как результат.
 
 Пример подбирает количество для заказа 12 штук и рассчитывает цену для него на сайте `s1`:
 
@@ -405,13 +431,15 @@ else
 
 #|
 || Ключ | Значение ||
-|| `BASE_PRICE` | Цена до скидок ||
-|| `DISCOUNT_PRICE` | Цена со скидками ||
-|| `DISCOUNT` | Размер скидки ||
-|| `PERCENT` | Скидка в процентах ||
-|| `CURRENCY` | Валюта результата ||
+|| `BASE_PRICE` | Цена до скидок, число ||
+|| `DISCOUNT_PRICE` | Цена со скидками, число ||
+|| `DISCOUNT` | Размер скидки, число ||
+|| `PERCENT` | Скидка в процентах, число ||
+|| `CURRENCY` | Валюта результата, строка с кодом, например `RUB` ||
 || `PRICE_TYPE_ID` | ID типа цены, который дал минимальную цену ||
 |#
+
+По умолчанию метод возвращает цены в базовой валюте, даже если цена товара записана в другой, и включает в них НДС. Цены в `RESULT_PRICE` уже округлены по [правилам типа цены](#round-price-rules). Вызывать `roundPrice()` еще раз не нужно.
 
 Метод возвращает `false`, если:
 
@@ -423,7 +451,7 @@ else
 
 -  скидки к цене применить не удалось. Ошибки в `GetException()` нет,
 
--  обработчик события `OnGetOptimalPriceResult` вернул `false`.
+-  `false` вернул обработчик события `OnGetOptimalPrice` или `OnGetOptimalPriceResult`. Обработчик `OnGetOptimalPrice` срабатывает до расчета и может заменить результат метода: значения `true` и `null` продолжают стандартный расчет.
 
 ### Округлить цену по правилам {#round-price-rules}
 
@@ -481,6 +509,18 @@ $rules = \Bitrix\Catalog\Product\Price::getRoundRules($basePriceTypeId);
 
 С помощью подписок покупатели получают уведомления, когда отсутствующий товар снова появляется на складе.
 
+### Когда подписка разрешена {#subscribe-permission}
+
+Подписку разрешает поле `SUBSCRIBE` товара или предложения. Правило действует при создании подписки и когда `Product::update()` ставит уведомления в очередь:
+
+-  `Y` — подписка разрешена,
+
+-  `N` — подписка запрещена,
+
+-  `D` — решает опция `default_subscribe` модуля `catalog`: `Y` разрешает подписку, `N` запрещает. Для значений `Y` и `N` в самом товаре опция не учитывается.
+
+Как изменить поле, описано в разделе [Изменить товарные параметры](./products-and-offers.md#update-product-parameters).
+
 ### Подписать пользователя на наличие товара {#subscribe-product-availability}
 
 Чтобы оформить подписку, создайте экземпляр `\Bitrix\Catalog\Product\SubscribeManager` и вызовите метод `addSubscribe()`. Поля `USER_CONTACT`, `ITEM_ID`, `SITE_ID` и `CONTACT_TYPE` обязательны, `USER_ID` — нет. Передайте массив с параметрами:
@@ -491,26 +531,34 @@ $rules = \Bitrix\Catalog\Product\Price::getRoundRules($basePriceTypeId);
 
 -  `SITE_ID` — код сайта,
 
--  `CONTACT_TYPE` — тип контакта. Штатно модуль поддерживает только `\Bitrix\Catalog\SubscribeTable::CONTACT_TYPE_EMAIL`. Другие типы, например телефон, добавляют обработчиком события `onAddContactType` модуля `catalog`,
+-  `CONTACT_TYPE` — тип контакта. Штатно модуль поддерживает только `\Bitrix\Catalog\SubscribeTable::CONTACT_TYPE_EMAIL`. Другие типы, например телефон, добавляют обработчиком события `onAddContactType` модуля `catalog`. Обработчик получает массив типов по ссылке и добавляет элемент с ключами `ID`, `NAME`, `RULE` — регулярное выражение для проверки контакта — и `HANDLER` — функция отправки. Тип без любого из ключей система отбросит,
 
--  `USER_ID` — идентификатор авторизованного пользователя.
+-  `USER_ID` — идентификатор авторизованного пользователя. Для гостей поле не передавайте.
 
-{% note info "" %}
+{% note warning "" %}
 
-Для гостей не передавайте поле `USER_ID`.
+Метод не проверяет, существует ли товар: для несуществующего `ITEM_ID` он создаст подписку и вернет ее идентификатор. Если идентификатор пришел из запроса, сначала найдите товар, как в разделе [Проверить доступность товара](#check-product-availability). Идентификатор пользователя берите из текущей сессии, а не из запроса: иначе подписку можно оформить на чужую учетную запись.
 
 {% endnote %}
 
 ```php
-$subscribeManager = new \Bitrix\Catalog\Product\SubscribeManager;
+global $USER;
 
-$subscribeId = $subscribeManager->addSubscribe([
+$fields = [
     'USER_CONTACT' => 'client@example.ru',
     'ITEM_ID'      => $productId,
     'SITE_ID'      => 's1',
     'CONTACT_TYPE' => \Bitrix\Catalog\SubscribeTable::CONTACT_TYPE_EMAIL,
-    'USER_ID'      => 15,
-]);
+];
+
+if ($USER->IsAuthorized())
+{
+    $fields['USER_ID'] = (int)$USER->GetID();
+}
+
+$subscribeManager = new \Bitrix\Catalog\Product\SubscribeManager;
+
+$subscribeId = $subscribeManager->addSubscribe($fields);
 
 if (!$subscribeId)
 {
@@ -525,9 +573,7 @@ if (!$subscribeId)
 
 -  не передано обязательное поле,
 
--  товар не найден,
-
--  подписка для товара запрещена: `SUBSCRIBE = 'N'` или `SUBSCRIBE = 'D'` при выключенной подписке по умолчанию в настройках модуля,
+-  подписка для товара [запрещена](#subscribe-permission),
 
 -  тип контакта не зарегистрирован или `USER_CONTACT` не соответствует его формату,
 
@@ -579,13 +625,15 @@ if (!$subscribeManager->deactivateSubscription([$subscribeId]))
 }
 ```
 
-Если подписку нужно удалить, используйте `deleteManySubscriptions()`. Метод проверяет доступ к подписке: администратор может удалить любую запись, авторизованный пользователь — свою, а гость — запись, доступную по токену в сессии. Параметры метода:
+Чтобы возобновить подписку, вызовите `activateSubscription()` с массивом ID подписок. Метод очищает `DATE_TO`. Во втором параметре можно передать срок действия подписки в секундах. Доступ к подписке метод тоже не проверяет.
+
+Если подписку нужно удалить, используйте `deleteManySubscriptions()`. Метод проверяет доступ к подписке: администратор может удалить любую запись, авторизованный пользователь — свою, а гость — запись, доступную по токену в сессии. Как получить токен, описано в разделе [Подтвердить контакт гостя](#guest-token). Параметры метода:
 
 -  `$listSubscribeId` — массив ID подписок. Обязательный параметр,
 
 -  `$itemId` — ID товара, по умолчанию `0`. Если передать, метод уберет товар из списка подписанных товаров текущего посетителя в сессии.
 
-Метод возвращает `true` или `false`, если к одной из подписок нет доступа или удаление не удалось. Текст ошибки — в `$subscribeManager->getErrors()`.
+Метод возвращает `true` или `false`, если к одной из подписок нет доступа или удаление не удалось. Записи удаляются по одной до первой ошибки, поэтому при `false` часть подписок уже может быть удалена. Текст ошибки — в `$subscribeManager->getErrors()`.
 
 ```php
 $subscribeManager = new \Bitrix\Catalog\Product\SubscribeManager;
@@ -599,7 +647,36 @@ if (!$subscribeManager->deleteManySubscriptions([$subscribeId], $productId))
 }
 ```
 
-Для ссылки отписки из письма используйте `unSubscribe()`. Передайте массив, все ключи обязательны:
+#### Подтвердить контакт гостя {#guest-token}
+
+Метод `addSubscribe()` не создает токен, поэтому сразу после подписки гость не сможет удалить ее методом `deleteManySubscriptions()`. Сначала гость подтверждает контакт.
+
+1. Вызовите `runSubscriberIdentification()`. Метод создаст токен и отправит его на контакт гостя почтовым событием `CATALOG_PRODUCT_SUBSCRIBE_LIST_CONFIRM`.
+
+   ```php
+   $subscribeManager = new \Bitrix\Catalog\Product\SubscribeManager;
+
+   $isSent = $subscribeManager->runSubscriberIdentification([
+       'contactType' => \Bitrix\Catalog\SubscribeTable::CONTACT_TYPE_EMAIL,
+       'userContact' => 'client@example.ru',
+       'siteId'      => 's1',
+   ]);
+   ```
+
+2. Когда гость введет токен из письма или перейдет по ссылке, вызовите `authorizeSubscriber()`. Метод проверит токен и запишет его в сессию. `$token` — значение, которое прислал гость.
+
+   ```php
+   $isAuthorized = $subscribeManager->authorizeSubscriber([
+       'userContact'    => 'client@example.ru',
+       'subscribeToken' => $token,
+   ]);
+   ```
+
+Оба метода возвращают `true` или `false`, текст ошибки — в `$subscribeManager->getErrors()`. После успешной проверки гость может удалить подписки, оформленные на этот контакт.
+
+#### Отписать по ссылке из письма {#unsubscribe-link}
+
+Для ссылки отписки из письма используйте `unSubscribe()`. Токен этому методу не нужен. Передайте массив, все ключи обязательны:
 
 -  `unSubscribe` — признак отписки, `'Y'`,
 
@@ -632,11 +709,11 @@ if (!$unsubscribed)
 
 ### Отправить уведомления о поступлении {#send-notifications}
 
-Когда `Product::update()` меняет доступность товара с `N` на `Y`, метод сам вызывает `runAgentToSendNotice()`: помечает активные подписки флагом `NEED_SENDING = 'Y'` и запускает агент отправки. Это происходит, только если у товара разрешена подписка: `SUBSCRIBE = 'Y'` или `SUBSCRIBE = 'D'` и в настройках модуля `catalog` включена подписка по умолчанию — опция `default_subscribe` равна `Y`. При смене доступности с `Y` на `N` метод так же вызывает `runAgentToSendRepeatedNotice()`.
+Когда `Product::update()` меняет доступность товара с `N` на `Y`, метод сам вызывает `runAgentToSendNotice()`: помечает активные подписки флагом `NEED_SENDING = 'Y'` и запускает агент отправки. Это происходит, только если подписка для товара [разрешена](#subscribe-permission). При смене доступности с `Y` на `N` метод так же вызывает `runAgentToSendRepeatedNotice()`.
 
 Агент отправляет уведомление по подписке, если:
 
--  у товара `SUBSCRIBE` не равно `N`,
+-  у товара сохранено значение `SUBSCRIBE`, отличное от `N`. Опцию `default_subscribe` агент не проверяет: при значении `D` он отправит уведомление, которое уже стоит в очереди, даже если опция равна `N`,
 
 -  подписка активна: `DATE_TO` не заполнена или дата окончания больше текущей даты,
 
@@ -655,7 +732,7 @@ if (!\Bitrix\Catalog\SubscribeTable::runAgentToSendNotice($productId))
 
 Метод устанавливает `NEED_SENDING = 'Y'` для активных подписок товара и добавляет агент `\Bitrix\Catalog\SubscribeTable::sendNotice()`. Агент отправляет письма пакетами, использует почтовое событие `CATALOG_PRODUCT_SUBSCRIBE_NOTIFY` и после обработки сбрасывает `NEED_SENDING` обратно в `N`.
 
-Повторные уведомления ставит в очередь метод `\Bitrix\Catalog\SubscribeTable::runAgentToSendRepeatedNotice($productId)`. `Product::update()` вызывает его сам, когда товар становится недоступным; вручную вызывайте метод, если доступность меняется не через `Product::update()`. Метод так же ставит `NEED_SENDING = 'Y'` активным подпискам товара, но добавляет агент `sendRepeatedNotice()`, который использует почтовое событие `CATALOG_PRODUCT_SUBSCRIBE_NOTIFY_REPEATED`. Метод возвращает `false`, если ID товара не больше нуля или опция `subscribe_repeated_notify` модуля `catalog` не равна `Y`, иначе `true`.
+Повторные уведомления ставит в очередь метод `\Bitrix\Catalog\SubscribeTable::runAgentToSendRepeatedNotice($productId)`. `Product::update()` вызывает его сам, когда товар становится недоступным; вручную вызывайте метод, если записываете доступность в таблицу напрямую. Для комплектов система вызывает его сама. Метод так же ставит `NEED_SENDING = 'Y'` активным подпискам товара, но добавляет агент `sendRepeatedNotice()`, который использует почтовое событие `CATALOG_PRODUCT_SUBSCRIBE_NOTIFY_REPEATED`. Метод возвращает `false`, если ID товара не больше нуля или опция `subscribe_repeated_notify` модуля `catalog` не равна `Y`, иначе `true`.
 
 ## Продолжить изучение
 

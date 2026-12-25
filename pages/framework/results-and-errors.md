@@ -188,7 +188,7 @@ $failedResult = updateUserWithTypedResult(123, []);
 echo PHP_EOL . $failedResult->getError()->getCode();
 ```
 
-Исключение пример записывает в журнал методом `writeToLog()` [обработчика исключений](../api-reference/main/application/get-exception-handler.md), а в `Error` передает понятный текст и код `UPDATE_FAILED`. Не передавайте в `Error` текст исключения: в исключении базы данных он содержит ответ СУБД. Метод `writeToLog()` пишет в журнал, только если журнал настроен в секции `exception_handling` файла `.settings.php`. Подробнее читайте в статье [Конфигурация ядра](./settings.md#exception-handling).
+Исключение пример записывает в журнал методом `writeToLog()` [обработчика исключений](../api-reference/main/application/get-exception-handler.md), а в `Error` передает понятный текст и код `UPDATE_FAILED`. Не передавайте в `Error` текст исключения: в исключении базы данных он содержит ответ СУБД. По той же причине не используйте для ответа клиенту `Error::createFromThrowable()`: метод берет текст исключения. Метод `writeToLog()` пишет в журнал, только если в секции `exception_handling` файла `.settings.php` задан ключ `log`. Подробнее читайте в разделе [Настройка логирования](./settings.md#exception-log).
 
 Код выведет `Данные обновлены, поля: ID, NAME`, затем код `UPDATE_FAILED`.
 
@@ -202,22 +202,49 @@ echo PHP_EOL . $failedResult->getError()->getCode();
 
 Передавайте объекты ошибок из `getErrors()`. Метод `getErrorMessages()` возвращает строки, которые не подходят для `Controller::addErrors()`.
 
-**Пример.** Действие контроллера возвращает данные результата или передает его ошибки в ответ. Функция `updateUserData()` взята из раздела [Пример использования Result](#result-example).
+**Пример.** Действие контроллера возвращает данные результата или передает его ошибки в ответ. Функция `updateUserData()` взята из раздела [Пример использования Result](#result-example). Вынесите ее вместе с `updateUserFields()` и строками `use` для `Result` и `Error` в отдельный файл или сервис модуля без подключения пролога и вывода на экран и подключите этот файл. Как создать контроллер и вызвать действие, описано в разделе [Настроить AJAX-контроллер](./controllers.md#http-ajax).
 
 ```php
-public function updateAction(int $userId, array $fields): ?array
-{
-    $result = updateUserData($userId, $fields);
+use Bitrix\Main\Engine\ActionFilter\HttpMethod;
+use Bitrix\Main\Engine\Controller;
+use Bitrix\Main\Engine\CurrentUser;
 
-    if (!$result->isSuccess())
+final class Profile extends Controller
+{
+    public function configureActions(): array
     {
-        $this->addErrors($result->getErrors());
-        return null;
+        return [
+            'update' => [
+                '+prefilters' => [
+                    new HttpMethod([HttpMethod::METHOD_POST]),
+                ],
+            ],
+        ];
     }
 
-    return $result->getData();
+    public function updateAction(CurrentUser $user, array $fields): ?array
+    {
+        // Оставляем только поля, которые пользователь вправе менять
+        $allowedFields = array_intersect_key(
+            $fields,
+            array_flip(['NAME', 'LAST_NAME'])
+        );
+
+        $result = updateUserData((int)$user->getId(), $allowedFields);
+
+        if (!$result->isSuccess())
+        {
+            $this->addErrors($result->getErrors());
+
+            return null;
+        }
+
+        return $result->getData();
+    }
 }
 ```
+
+Действие меняет данные только текущего пользователя: идентификатор приходит из `CurrentUser`, а не из запроса. Стандартные фильтры контроллера проверяют авторизацию и CSRF-токен, но не права на чужие данные. Если действие принимает идентификатор пользователя из запроса, сначала проверьте, что текущий пользователь вправе менять эту запись. Как настроить фильтры, описано в статье [Пре- и постфильтры](./pre-post-filters.md#default-filters).
 
 Пример передачи ошибок результата в действие находится в разделе [Валидация в контроллерах](./validation.md#validaciya-v-kontrollerah). Формат ответа показан в разделе [Обработать ошибки](./controllers.md#obrabotat-oshibki).
 
@@ -231,7 +258,7 @@ public function updateAction(int $userId, array $fields): ?array
 
 -  `delete()` возвращает `Bitrix\Main\ORM\Data\DeleteResult` для удаления записи.
 
-Классы [`AddResult`](../api-reference/main/orm/data/add-result/index.md) и [`UpdateResult`](../api-reference/main/orm/data/update-result/index.md) описаны в справочнике. Все три класса наследуют `Bitrix\Main\Result` через `Bitrix\Main\ORM\Data\Result`. Проверяйте `isSuccess()`, получайте объекты ошибок через `getErrors()` или их сообщения через `getErrorMessages()`. Ошибки ORM-результата также можно передать в контроллер через `addErrors()`.
+Классы [`AddResult`](../api-reference/main/orm/data/add-result/index.md) и [`UpdateResult`](../api-reference/main/orm/data/update-result/index.md) описаны в справочнике. Все три класса наследуют `Bitrix\Main\Result` через [`Bitrix\Main\ORM\Data\Result`](../api-reference/main/orm/data/result/index.md). Проверяйте `isSuccess()`, получайте объекты ошибок через `getErrors()` или их сообщения через `getErrorMessages()`. Ошибки ORM-результата также можно передать в контроллер через `addErrors()`.
 
 После успешного добавления метод `AddResult::getId()` возвращает идентификатор созданной записи. Если первичный ключ составной, метод возвращает массив значений ключа.
 
@@ -278,12 +305,14 @@ public function __construct($message, $code = 0, $customData = null)
 | Метод | Возвращает | Что делает |
 | --- | --- | --- |
 | [`add(array $errors)`](../api-reference/main/error-collection/add.md) | ничего не возвращает | Добавляет несколько ошибок |
-| [`getErrorByCode($code)`](../api-reference/main/error-collection/get-error-by-code.md) | `Error` или `null` | Возвращает первую ошибку с указанным кодом, сравнивает код строго и возвращает `null`, если ошибки нет |
+| [`getErrorByCode($code)`](../api-reference/main/error-collection/get-error-by-code.md) | `Error` или `null` | Возвращает первую ошибку с указанным кодом или `null`, если ошибки нет. Сравнивает код строго: `'10'` и `10` — разные коды |
 | [`setError(Error $error, $offset = null)`](../api-reference/main/error-collection/set-error.md) | ничего не возвращает | Добавляет одну ошибку. Без `$offset` ставит ее в конец коллекции, а если ключ `$offset` уже занят, заменяет ошибку |
 
 Коллекцию из результата используйте для чтения и поиска. Ошибка, добавленная прямо в коллекцию, не меняет `isSuccess()`, результат останется успешным. Чтобы результат стал неуспешным, добавляйте ошибки методами `addError()` или `addErrors()`.
 
-Коллекцию можно перебрать в `foreach` и получить объекты `Error`. Метод `toArray()`, унаследованный от класса `Bitrix\Main\Type\Dictionary`, возвращает массив ошибок.
+Коллекцию можно перебрать в `foreach` и получить объекты `Error`. Метод `toArray()`, унаследованный от класса `Bitrix\Main\Type\Dictionary`, возвращает массив ошибок. Метод `isEmpty()` того же класса показывает, пуста ли коллекция, а функция `count($errorCollection)` возвращает число ошибок.
+
+Коллекцию можно создать сразу с ошибками: `new ErrorCollection([new Error('Текст', 'CODE')])`.
 
 ### Пример работы с ErrorCollection
 
