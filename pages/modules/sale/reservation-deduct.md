@@ -17,7 +17,7 @@ description: "Резервирование товара, списание при
 
 #|
 || **Объект** | **Роль в сценарии** ||
-|| `Bitrix\Sale\ReserveQuantity` | Хранит одну строку резерва позиции корзины: количество, склад, дату резерва, дату окончания резерва и пользователя, который создал резерв ||
+|| `Bitrix\Sale\ReserveQuantity` | Хранит одну строку резерва позиции корзины: количество, склад, дату резерва, дату окончания резерва и пользователя. Пользователя `RESERVED_BY` задает код, который создает резерв ||
 || `Bitrix\Sale\ReserveQuantityCollection` | Хранит строки резерва одной позиции корзины, создает новые строки, возвращает общее количество резерва и количество по складу ||
 || `Bitrix\Sale\Reservation\BasketReservationService` | Добавляет, обновляет и удаляет строки резерва в таблице резервирования, а также пишет историю резерва. Возвращает доступное к списанию количество по заказу или позиции корзины ||
 || `Bitrix\Sale\Reservation\AvailableQuantityCalculator` | Рассчитывает доступное количество по складам на основе остатков и истории резервов ||
@@ -81,7 +81,7 @@ description: "Резервирование товара, списание при
 
 -  `getProductReserveClearPeriod()` — возвращает период хранения резерва в днях. Период нужен для расчета даты окончания резерва и очистки устаревших резервов.
 
-### Модуль Торговый каталог
+### Модуль Торговый каталог {#catalog-settings}
 
 Настройки модуля `catalog` влияют на остатки, складской учет и доступность товара. При работе с заказами их можно читать через методы `Bitrix\Sale\Configuration`.
 
@@ -92,6 +92,8 @@ description: "Резервирование товара, списание при
 -  `getDefaultStoreId()` — возвращает идентификатор склада по умолчанию из настроек складов модуля `catalog`. Если складской учет не используется, возвращает `0`.
 
 Резервирование считается выключенным, только когда одновременно выполнены три условия. Настройка `enable_reservation` равна `N`, условие резервирования `sale` не равно `ON_SHIP` и складской учет выключен. В этом случае при резерве уменьшается поле `QUANTITY` товара, а `QUANTITY_RESERVED` не растет. Складов в таком режиме нет, поэтому строки резерва относятся к товару целиком.
+
+В этом режиме резервируйте товар только через `Shipment::tryReserve()`. После ручного резерва через `ReserveQuantity` списание уменьшит `QUANTITY` второй раз. Ручной резерв сразу уменьшает `QUANTITY`, а списание вычитает количество еще раз, потому что `RESERVED_QUANTITY` позиции отгрузки после ручного резерва равен `0`.
 
 Если складской учет включен, резерв и списание работают по складам. Склад резерва задают в строке `ReserveQuantity`, склады списания — в коллекции `ShipmentItemStore` позиции отгрузки. Метод `Shipment::setStoreId()` хранит склад самовывоза и на списание не влияет. После операции проверяйте складские остатки через ORM-класс `StoreProductTable`.
 
@@ -123,6 +125,8 @@ description: "Резервирование товара, списание при
 
 Не сохраняйте отдельно отгрузку, позицию отгрузки и строки резерва. После изменений сохраняйте заказ.
 
+Промежуточное сохранение после резервирования не обязательно. Остатки товара и склада, резерв позиции отгрузки и `QUANTITY_RESERVED` после одного сохранения совпадают с результатом двух сохранений, отдельно для резерва и для списания.
+
 Успешный результат операции может содержать предупреждения. Например, заказ сохранен, а отгрузка или корзина — нет. В примерах ниже для краткости проверяются только ошибки, проверка предупреждений показана в примере списания. Правила описаны в разделе [Что учитывать при интеграции](#check-result).
 
 ## Подготовить заказ и отгрузку
@@ -145,7 +149,11 @@ description: "Резервирование товара, списание при
 
 -  `$productId` — идентификатор товара этой позиции.
 
+Идентификаторы передавайте целыми числами `int` больше нуля. Для значения `0` и меньше метод `getItemById()` выбросит исключение `Bitrix\Main\ArgumentNullException`.
+
 Примеры используют классы модулей `sale` и `catalog`, поэтому подключите оба модуля и проверьте, что отгрузка несистемная.
+
+Если идентификаторы приходят из запроса, до изменения отгрузки проверьте права на заказ. Метод `Order::load()` права пользователя не проверяет. Правила доступа описаны в статье [Права доступа и ограничения](./permissions.md).
 
 **Пример.**
 
@@ -239,18 +247,18 @@ echo sprintf(
 Позиция отгрузки хранит свое зарезервированное количество в поле `RESERVED_QUANTITY`. Метод `ShipmentItem::getReservedQuantity()` возвращает это значение для конкретной позиции отгрузки. Метод `getQuantity()` в этом же примере показывает количество товара, которое входит в отгрузку.
 
 ```php
-foreach ($shipment->getShipmentItemCollection() as $shipmentItem)
+foreach ($shipment->getShipmentItemCollection() as $itemInShipment)
 {
     echo sprintf(
         'Позиция корзины %d: в отгрузке %F, зарезервировано %F',
-        $shipmentItem->getBasketId(),
-        $shipmentItem->getQuantity(),
-        $shipmentItem->getReservedQuantity()
+        $itemInShipment->getBasketId(),
+        $itemInShipment->getQuantity(),
+        $itemInShipment->getReservedQuantity()
     );
 }
 ```
 
-Чтобы проверить резерв всей отгрузки, используйте метод `Shipment::isReserved()`. Он вернет `true`, если у каждой позиции отгрузки зарезервированное количество `RESERVED_QUANTITY` равно количеству в отгрузке `QUANTITY`.
+Чтобы проверить резерв всей отгрузки, используйте метод `Shipment::isReserved()`. Он вернет `true`, если у каждой позиции отгрузки зарезервированное количество `RESERVED_QUANTITY` равно количеству в отгрузке `QUANTITY`. Для отгрузки без позиций метод тоже вернет `true`, поэтому сначала проверьте `Shipment::isEmpty()`.
 
 Метод `isReserved()` проверяет все позиции отгрузки, включая услуги и другие позиции без резерва. Если в отгрузке есть такие позиции, `isReserved()` вернет `false` даже при полном резерве товаров. В смешанной отгрузке сравнивайте `getReservedQuantity()` и `getQuantity()` только у позиций, для которых метод `BasketItem::isReservableItem()` вернул `true`.
 
@@ -267,6 +275,8 @@ if ($shipment->isReserved())
 
 Успешный результат `tryReserve()` не значит, что резерв создан полностью. Если количественный учет включен, покупка при нулевом остатке запрещена и остатка не хватает, провайдер урезает количество до доступного и не возвращает ошибку. При остатке 3 и потребности 5 метод вернет успех с резервом 3. После вызова сравните `getReservedQuantity()` и `getQuantity()` у позиций отгрузки.
 
+Так метод работает, если у позиции еще нет резерва. Если часть количества уже в резерве, `tryReserve()` может показать полный резерв, хотя остатка не хватает. Провайдер каталога вычитает имеющийся резерв из остатка повторно, поэтому урезание срабатывает, только когда свободный остаток меньше разности «недостающее количество минус уже зарезервированное». Проверку остатка для такого случая рассмотрим в разделе [Изменить резерв при изменении отгрузки](#change-reserve).
+
 Метод `tryReserve()` сверяет потребность с общим остатком товара `QUANTITY`, а не с остатком конкретного склада. Поэтому полный резерв не гарантирует, что товар есть на нужном складе: нехватка на складе проявится ошибкой при списании. При складском учете заранее проверьте остаток склада через `StoreProductTable`. Если склады позиции отгрузки не заданы, резерв создается на складе по умолчанию.
 
 Метод `tryReserve()` пропускает услуги и позиции без резерва, метод `isReserved()` их учитывает. Для смешанной отгрузки проверяйте только резервируемые позиции, как в примере.
@@ -280,21 +290,20 @@ if (!$result->isSuccess())
     throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
 }
 
-foreach ($shipment->getShipmentItemCollection() as $shipmentItem)
+foreach ($shipment->getShipmentItemCollection() as $itemToReserve)
 {
-    $basketItem = $shipmentItem->getBasketItem();
-    if (!$basketItem->isReservableItem())
+    if (!$itemToReserve->getBasketItem()->isReservableItem())
     {
         continue;
     }
 
-    if ($shipmentItem->getReservedQuantity() < $shipmentItem->getQuantity())
+    if ($itemToReserve->getReservedQuantity() < $itemToReserve->getQuantity())
     {
         echo sprintf(
             'Позиция корзины %d зарезервирована частично: %F из %F',
-            $shipmentItem->getBasketId(),
-            $shipmentItem->getReservedQuantity(),
-            $shipmentItem->getQuantity()
+            $itemToReserve->getBasketId(),
+            $itemToReserve->getReservedQuantity(),
+            $itemToReserve->getQuantity()
         );
     }
 }
@@ -306,17 +315,23 @@ if (!$saveResult->isSuccess())
 }
 ```
 
+Успешное сохранение может содержать предупреждения, поэтому кроме ошибок проверяйте и их. Правила проверки результата собраны в разделе [Что учитывать при интеграции](#check-result).
+
 При условии резервирования `ON_SHIP` метод `tryReserve()` ничего не резервирует и возвращает успех, поэтому товар списывается без резерва. Поле `RESERVED_QUANTITY` позиции отгрузки остается прежним.
 
-Если нужно зарезервировать конкретную позицию корзины вручную, работайте через `ReserveQuantityCollection`. Сначала задайте склад, затем количество. Менять склад у строки с положительным количеством нельзя.
+Если нужно зарезервировать конкретную позицию корзины вручную, работайте через `ReserveQuantityCollection`. Сначала задайте склад, затем количество. Менять склад у строки с положительным количеством нельзя: метод `setStoreId()` выбросит исключение `Bitrix\Main\SystemException`.
 
 Ручной резерв не обновляет позиции отгрузки. Метод `isReserved()` после такого резерва вернет `false`, а последующий `tryReserve()` посчитает потребность заново. Если ручной резерв создан на другом складе, резерв задвоится. На том же складе строка резерва не превысит количество позиции корзины, но `RESERVED_QUANTITY` останется меньше количества в отгрузке. Не используйте ручной резерв и `tryReserve()` для одной позиции.
+
+Метод `ReserveQuantityCollection::create()` всегда добавляет новую строку. Повторный вызов на том же складе оставит в коллекции две строки этого склада, а `getQuantityByStoreId()` вернет их сумму. Чтобы изменить резерв на складе, который уже есть в коллекции, найдите строку перебором по `getStoreId()` и вызовите у нее `setQuantity()`. Метод `create()` используйте только для нового склада.
 
 Пример подходит для позиций, которые не зарезервированы автоматически или через `tryReserve()`. При условии `ON_CREATE` резерв обычно появляется уже при создании заказа, поэтому код сначала учитывает существующий резерв позиции.
 
 ```php
+use Bitrix\Catalog\ProductTable;
+
 // $basketItem — позиция корзины
-// $storeId — идентификатор склада
+// $storeId — идентификатор склада, целое число int, при выключенном складском учете 0
 // $quantityToReserve — количество к резервированию
 
 if ($quantityToReserve <= 0)
@@ -336,14 +351,56 @@ if ($reserveCollection->getQuantity() + $quantityToReserve > $basketItem->getQua
     throw new \RuntimeException('Резерв не может быть больше количества позиции корзины');
 }
 
-$reserve = $reserveCollection->create();
-$result = $reserve->setStoreId($storeId);
-if (!$result->isSuccess())
+// Если в строке уже есть резерв, setQuantity() может не заметить нехватку остатка
+$product = ProductTable::getList([
+    'select' => [
+        'QUANTITY',
+        'QUANTITY_TRACE',
+        'CAN_BUY_ZERO',
+    ],
+    'filter' => [
+        '=ID' => $basketItem->getProductId(),
+    ],
+    'limit' => 1,
+])
+    ->fetch()
+;
+
+if (
+    $product
+    && $product['QUANTITY_TRACE'] === 'Y'
+    && $product['CAN_BUY_ZERO'] === 'N'
+    && $quantityToReserve > (float)$product['QUANTITY']
+)
 {
-    throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
+    throw new \RuntimeException('Свободного остатка не хватает для резерва');
 }
 
-$result = $reserve->setQuantity($quantityToReserve);
+// Строка резерва на этом складе могла быть создана раньше
+$reserve = null;
+foreach ($reserveCollection as $collectionItem)
+{
+    if ($collectionItem->getStoreId() === $storeId)
+    {
+        $reserve = $collectionItem;
+        break;
+    }
+}
+
+if ($reserve)
+{
+    $result = $reserve->setQuantity($reserve->getQuantity() + $quantityToReserve);
+}
+else
+{
+    $reserve = $reserveCollection->create();
+    $result = $reserve->setStoreId($storeId);
+    if ($result->isSuccess())
+    {
+        $result = $reserve->setQuantity($quantityToReserve);
+    }
+}
+
 if (!$result->isSuccess())
 {
     throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
@@ -356,80 +413,208 @@ if (!$saveResult->isSuccess())
 }
 ```
 
-При изменении количества `ReserveQuantity::setQuantity()` проверяет, что суммарный резерв коллекции не превышает количество позиции корзины, и вызывает провайдер каталога для проверки резерва.
+При изменении количества `ReserveQuantity::setQuantity()` проверяет, что суммарный резерв коллекции не превышает количество позиции корзины, и вызывает провайдер каталога для проверки резерва. Если в строке еще нет сохраненного резерва и остатка не хватает, `setQuantity()` вернет ошибку `SALE_PROVIDER_RESERVE_WRONG_AVAILABLE_QUANTITY` и не изменит количество.
 
-## Изменить резерв при изменении отгрузки
+Если в строке уже есть сохраненный резерв, метод может принять количество больше остатка без ошибки. Например, при резерве 3 и остатке `0` можно добавить еще 2. Поэтому пример до вызова `setQuantity()` сравнивает добавляемое количество с полем `QUANTITY` из `ProductTable`.
+
+## Изменить резерв при изменении отгрузки {#change-reserve}
 
 Когда количество в отгрузке меняется, резерв нужно привести к новому количеству.
 
-Объектная модель может синхронизировать резерв при изменении количества, если автоматическое резервирование включено и условие резервирования уже выполнено. Чтобы вручную привести резерв к новому количеству отгрузки, вызовите метод `tryReserve()`.
+Объектная модель может синхронизировать резерв при изменении количества, если автоматическое резервирование включено и условие резервирования уже выполнено. Чтобы вручную привести резерв к новому количеству, вызовите метод `ShipmentItem::tryReserve()`. Он резервирует только одну позицию. Метод `Shipment::tryReserve()` резервирует все позиции отгрузки. Если соседняя позиция зарезервирована частично, он может записать ей резерв больше остатка.
 
-При нехватке остатка `tryReserve()` добавит к резерву только доступное количество и вернет успех. Сверьте `getReservedQuantity()` с `getQuantity()` после вызова, как в примере из раздела [Зарезервировать товар](#reserve).
+Если у позиции уже есть резерв, сравнения `getReservedQuantity()` с `getQuantity()` недостаточно. До изменения отгрузки найдите недостающее количество и сравните его с полем `QUANTITY` из `ProductTable`. Недостающее количество — это новое количество минус `getReservedQuantity()` позиции и минус резерв, который перейдет из системной отгрузки. Из нее переходит не больше количества, на которое увеличивается отгрузка. Проверка нужна товарам с `QUANTITY_TRACE = 'Y'` и `CAN_BUY_ZERO = 'N'`. Если поле `QUANTITY` меньше недостающего количества, остатка не хватает. В этом случае задайте отгрузке меньшее количество. После вызова `tryReserve()` сверьте `getReservedQuantity()` с `getQuantity()`, как в примере из раздела [Зарезервировать товар](#reserve).
 
-При складском учете приведите к новому количеству и склады списания в коллекции `ShipmentItemStore`:
+Увеличить отгрузку можно только на товар, который не распределен по другим отгрузкам. Иначе `setQuantity()` вернет ошибку `SALE_SHIPMENT_ITEM_LESS_AVAILABLE_QUANTITY`. Сначала увеличьте количество в корзине или уменьшите другую отгрузку. Повторный вызов в том же запросе ошибку для этой позиции уже не вернет, поэтому пример заранее сравнивает увеличение с количеством в системной отгрузке.
 
--  при увеличении количества строки складов не меняются. После `ShipmentItem::setQuantity()` измените количество у существующей строки методом `ShipmentItemStore::setField('QUANTITY', ...)` или добавьте строку для другого склада,
+При складском учете приведите к новому количеству и склады списания в коллекции `ShipmentItemStore`. Не меняйте количество в отгрузке и в строке склада одним сохранением. Изменение строки склада само переносит резерв между складом по умолчанию и складом строки, и при одном сохранении резерв может посчитаться дважды. Разделите операцию на три сохранения и после первых двух загружайте заказ заново:
 
--  при уменьшении количества объектная модель сама исправит единственную строку склада без штрихкода. Если строк несколько, сначала уменьшите количество в них, иначе `ShipmentItem::setQuantity()` вернет ошибку `BARCODE_MORE_ITEM_QUANTITY`.
+1. Удалите строки складов позиции. Резерв вернется на склад по умолчанию.
+
+2. Измените количество в отгрузке и вызовите `tryReserve()`.
+
+3. Создайте строку склада с новым количеством. Резерв перейдет на этот склад.
+
+Если у товара `QUANTITY_TRACE = 'Y'` и `CAN_BUY_ZERO = 'N'`, для переноса резерва нужен свободный остаток `QUANTITY` не меньше переносимого количества. Пример сравнивает резерв до и после переноса и останавливается, если перенос не выполнился. В этом случае задайте склад и установите `DEDUCTED = 'Y'` в одном сохранении, когда отгрузка готова к списанию.
+
+Пример рассчитан на один склад списания и товар без маркировки и штрихкодов в строках складов: при удалении строк эти данные теряются. Если у позиции есть строки складов, а резерв создан частично, пример останавливается: при удалении строки переносится все ее количество, и на складе по умолчанию может появиться лишний резерв. В этом случае снимите резерв методом `Shipment::tryUnreserve()`, сохраните заказ и запустите пример снова. Если выключен складской учет, выполняется только второй шаг.
 
 ```php
-// $basketItem — позиция корзины
-// $newShipmentQuantity — новое количество в отгрузке
+use Bitrix\Catalog\ProductTable;
+use Bitrix\Sale\Configuration;
+use Bitrix\Sale\Order;
+use Bitrix\Sale\Result;
 
-$shipmentItem = $shipment
+// $orderId — идентификатор заказа
+// $shipmentId — идентификатор несистемной отгрузки
+// $basketId — идентификатор позиции корзины
+// $newShipmentQuantity — новое количество в отгрузке, больше нуля
+// $storeId — склад списания, целое число int
+
+$assertSuccess = static function (Result $result): void
+{
+    $messages = array_merge($result->getErrorMessages(), $result->getWarningMessages());
+    if ($messages)
+    {
+        throw new \RuntimeException(implode('; ', $messages));
+    }
+};
+
+$loadItems = static function () use ($orderId, $shipmentId, $basketId): array
+{
+    $order = Order::load($orderId);
+    $shipment = $order?->getShipmentCollection()->getItemById($shipmentId);
+    $basketItem = $order?->getBasket()->getItemById($basketId);
+
+    if (!$shipment || !$basketItem)
+    {
+        throw new \RuntimeException('Заказ, отгрузка или позиция корзины не найдены');
+    }
+
+    $shipmentItem = $shipment
+        ->getShipmentItemCollection()
+        ->getItemByBasketCode($basketItem->getBasketCode())
+    ;
+
+    return [$order, $shipment, $basketItem, $shipmentItem];
+};
+
+[$order, $shipment, $basketItem, $shipmentItem] = $loadItems();
+
+if ($shipment->isSystem() || $shipment->isShipped())
+{
+    throw new \RuntimeException('Состав системной или списанной отгрузки менять нельзя');
+}
+
+if (!$basketItem->isReservableItem())
+{
+    throw new \RuntimeException('Позиция корзины не поддерживает резервирование');
+}
+
+// Системная отгрузка хранит нераспределенный товар и его резерв
+$systemItem = $shipment
+    ->getCollection()
+    ->getSystemShipment()
     ->getShipmentItemCollection()
     ->getItemByBasketCode($basketItem->getBasketCode())
 ;
+$addedQuantity = max(0.0, $newShipmentQuantity - ($shipmentItem?->getQuantity() ?? 0.0));
 
-if (!$shipmentItem)
+if ($addedQuantity > ($systemItem?->getQuantity() ?? 0.0))
 {
-    $shipmentItem = $shipment
-        ->getShipmentItemCollection()
-        ->createItem($basketItem)
-    ;
+    throw new \RuntimeException('Нераспределенного товара не хватает для увеличения отгрузки');
 }
 
+// Проверьте остаток до изменения количества: setQuantity() может сам изменить резерв
+$transferredReserve = min($systemItem?->getReservedQuantity() ?? 0.0, $addedQuantity);
+$missingQuantity = $newShipmentQuantity
+    - ($shipmentItem?->getReservedQuantity() ?? 0.0)
+    - $transferredReserve
+;
+$product = ProductTable::getList([
+    'select' => [
+        'QUANTITY',
+        'QUANTITY_TRACE',
+        'CAN_BUY_ZERO',
+    ],
+    'filter' => [
+        '=ID' => $basketItem->getProductId(),
+    ],
+    'limit' => 1,
+])
+    ->fetch()
+;
+
+if (
+    $missingQuantity > 0
+    && $product
+    && $product['QUANTITY_TRACE'] === 'Y'
+    && $product['CAN_BUY_ZERO'] === 'N'
+    && $missingQuantity > (float)$product['QUANTITY']
+)
+{
+    // Без этой остановки tryReserve() может записать резерв больше остатка
+    throw new \RuntimeException(sprintf(
+        'Свободного остатка не хватает: нужно %F, доступно %F',
+        $missingQuantity,
+        (float)$product['QUANTITY']
+    ));
+}
+
+$useStores = Configuration::useStoreControl();
+
+// Шаг 1. Удалите строки складов, резерв вернется на склад по умолчанию
+$storeCollection = $useStores ? $shipmentItem?->getShipmentItemStoreCollection() : null;
+if ($storeCollection && $storeCollection->count() > 0)
+{
+    $itemReserve = $shipmentItem->getReservedQuantity();
+    if ($itemReserve > 0 && $itemReserve < $shipmentItem->getQuantity())
+    {
+        // Удаление строки перенесет больше, чем зарезервировано
+        throw new \RuntimeException('Позиция зарезервирована частично, сначала снимите резерв');
+    }
+
+    $reservedBefore = $basketItem->getReserveQuantityCollection()->getQuantity();
+
+    foreach ($storeCollection as $shipmentItemStore)
+    {
+        $assertSuccess($shipmentItemStore->delete());
+    }
+
+    if ($basketItem->getReserveQuantityCollection()->getQuantity() < $reservedBefore)
+    {
+        throw new \RuntimeException('Не хватает свободного остатка для переноса резерва');
+    }
+
+    $assertSuccess($order->save());
+    [$order, $shipment, $basketItem, $shipmentItem] = $loadItems();
+}
+
+// Шаг 2. Измените количество и зарезервируйте недостающее
+$shipmentItem ??= $shipment->getShipmentItemCollection()->createItem($basketItem);
 if (!$shipmentItem)
 {
     throw new \RuntimeException('Не удалось создать позицию отгрузки');
 }
 
-$result = $shipmentItem->setQuantity($newShipmentQuantity);
-if (!$result->isSuccess())
+$assertSuccess($shipmentItem->setQuantity($newShipmentQuantity));
+$assertSuccess($shipmentItem->tryReserve());
+
+if ($shipmentItem->getReservedQuantity() < $shipmentItem->getQuantity())
 {
-    throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
+    echo sprintf(
+        'Позиция %d не зарезервирована полностью, нужно %F, в резерве %F',
+        $shipmentItem->getBasketId(),
+        $shipmentItem->getQuantity(),
+        $shipmentItem->getReservedQuantity()
+    );
 }
 
-$result = $shipment->tryReserve();
-if (!$result->isSuccess())
-{
-    throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
-}
+$assertSuccess($order->save());
 
-foreach ($shipment->getShipmentItemCollection() as $shipmentItem)
+// Шаг 3. Создайте строку склада, резерв перейдет на этот склад
+if ($useStores)
 {
-    if (!$shipmentItem->getBasketItem()->isReservableItem())
+    [$order, $shipment, $basketItem, $shipmentItem] = $loadItems();
+
+    $shipmentItemStore = $shipmentItem
+        ->getShipmentItemStoreCollection()
+        ->createItem($basketItem)
+    ;
+    $assertSuccess($shipmentItemStore->setField('STORE_ID', $storeId));
+    $assertSuccess($shipmentItemStore->setField('QUANTITY', $newShipmentQuantity));
+
+    $reservedOnStore = $basketItem->getReserveQuantityCollection()->getQuantityByStoreId($storeId);
+    if ($reservedOnStore < $shipmentItem->getReservedQuantity())
     {
-        continue;
+        throw new \RuntimeException('Не хватает свободного остатка для переноса резерва на склад списания');
     }
 
-    if ($shipmentItem->getReservedQuantity() < $shipmentItem->getQuantity())
-    {
-        echo sprintf(
-            'Позиция %d не зарезервирована полностью, нужно %F, в резерве %F',
-            $shipmentItem->getBasketId(),
-            $shipmentItem->getQuantity(),
-            $shipmentItem->getReservedQuantity()
-        );
-    }
-}
-
-$saveResult = $order->save();
-if (!$saveResult->isSuccess())
-{
-    throw new \RuntimeException(implode('; ', $saveResult->getErrorMessages()));
+    $assertSuccess($order->save());
 }
 ```
+
+Если пример остановился на третьем шаге, отгрузка уже сохранена с новым количеством, а резерв лежит на складе по умолчанию. Строки склада у позиции нет, поэтому задайте ее при списании.
 
 Нельзя менять состав отгрузки после списания. Метод `ShipmentItemCollection::createItem()` вернет `null`, а метод `ShipmentItem::setQuantity()` — результат с ошибкой.
 
@@ -443,6 +628,10 @@ if (!$saveResult->isSuccess())
 
 Если позиции зарезервированы вручную через `ReserveQuantityCollection`, уберите из примера блок с `tryReserve()`. Метод `isReserved()` после ручного резерва возвращает `false`, и повторное резервирование может задвоить резерв. Подробнее — в разделе [Зарезервировать товар](#reserve).
 
+При складском учете до списания создайте для такой позиции строки `ShipmentItemStore` на тех же складах и с тем же количеством, что в строках `ReserveQuantity`. Как заполнить склад, показано ниже в этом разделе. Если склад списания отличается от склада резерва, списание пройдет без ошибки, но строка резерва останется в заказе, а `QUANTITY_RESERVED` склада не уменьшится. То же может произойти, если склад не задан и провайдер выбрал его сам.
+
+Если резервирование выключено по настройкам модулей, ручной резерв сразу уменьшает `QUANTITY` товара, а списание вычитает количество второй раз. В таком режиме резервируйте только через `Shipment::tryReserve()`, как описано в разделе [Модуль Торговый каталог](#catalog-settings).
+
 **Пример.**
 
 ```php
@@ -454,6 +643,8 @@ if ($shipment->isEmpty())
 // При условии резервирования ON_SHIP вызов tryReserve() ничего не меняет, товар спишется без резерва
 if (!$shipment->isReserved())
 {
+    // При частичном резерве до вызова tryReserve() сравните недостающее количество со свободным остатком,
+    // как в разделе «Изменить резерв при изменении отгрузки»
     $reserveResult = $shipment->tryReserve();
     if (!$reserveResult->isSuccess())
     {
@@ -487,7 +678,15 @@ if ($saveResult->hasWarnings())
 
 При изменении `DEDUCTED` отгрузка заполняет дату списания и пользователя списания, а также ставит в очередь событие изменения списания. Метод `setField()` проверяет количество, резерв, складские данные и настройки товара, а `Order::save()` применяет результат к остаткам.
 
-Если включен складской учет, списание зависит от склада. Склады списания хранит коллекция `ShipmentItemStore` позиции отгрузки. Задайте ее до резервирования и списания. Метод `ShipmentItem::getShipmentItemStoreCollection()` возвращает коллекцию или `null`, если позиция не резервируется.
+Если включен складской учет, списание зависит от склада. Склады списания хранит коллекция `ShipmentItemStore` позиции отгрузки. Когда ее заполнять, зависит от резерва:
+
+-  позиция еще не зарезервирована — задайте склады до резервирования и списания,
+
+-  позиция уже зарезервирована, например при условии `ON_CREATE` — задайте склады и установите `DEDUCTED = 'Y'` в одном сохранении заказа. Если заказ новый и еще не сохранен, сначала сохраните его и загрузите заново. Иначе резерв на складе посчитается дважды.
+
+Заполнение склада у зарезервированной позиции переносит резерв со склада по умолчанию на указанный. Для товаров с `QUANTITY_TRACE = 'Y'` и `CAN_BUY_ZERO = 'N'` нужен свободный остаток `QUANTITY` не меньше переносимого количества. Если его не хватает, резерв снимется со старого склада и не появится на новом, но `setField()` ошибку не вернет, а `isReserved()` вернет `true`. При списании в том же сохранении остатки сходятся. Если списание будет позже, до сохранения сверьте `ReserveQuantityCollection::getQuantityByStoreId($storeId)` с количеством в строке. При расхождении не сохраняйте заказ.
+
+Метод `ShipmentItem::getShipmentItemStoreCollection()` возвращает коллекцию или `null`, если позиция не резервируется.
 
 **Пример.**
 
@@ -520,7 +719,110 @@ if ($storeCollection->count() === 0)
 }
 ```
 
+Пример заполняет склад, только если строк еще нет. Существующие строки он не меняет, для них используйте раздел [Изменить резерв при изменении отгрузки](#change-reserve).
+
+После изменения строк склада сохраните заказ методом `Order::save()`. Коллекцию складов отдельно не сохраняйте.
+
 Сумма количеств по складам должна быть равна количеству позиции отгрузки. Если сумма больше, `ShipmentItemStore::setField('QUANTITY', ...)` вернет ошибку `SALE_SHIPMENT_ITEM_STORE_QUANTITY_LARGER_ALLOWED`. Если сумма меньше, ошибки не будет, но спишется только количество, указанное по складам.
+
+Если метод `BasketItem::isSupportedMarkingCode()` вернул `true`, создайте отдельную строку `ShipmentItemStore` на каждую единицу товара. В строке `QUANTITY` равно `1`, код маркировки хранится в поле `MARKING_CODE`. Это нужно и при выключенном складском учете. В этом случае передайте в `STORE_ID` значение `0`, его возвращает `Configuration::getDefaultStoreId()`. С другим складом резерв для списания не найдется, и `QUANTITY` товара уменьшится второй раз. Если строк меньше, чем единиц товара, или код пустой, `setField('DEDUCTED', 'Y')` вернет ошибку. Строки складов и поле `DEDUCTED` сохраняйте вместе, одним вызовом `Order::save()`.
+
+При включенном складском учете сначала снимите резерв отгрузки. Если у зарезервированной позиции несколько строк одного склада, списание уменьшит резерв не полностью: часть останется в заказе и в поле `QUANTITY_RESERVED` склада. Ошибки при этом не будет. Разделите операцию на два сохранения:
+
+1. Снимите резерв методом `Shipment::tryUnreserve()`, сохраните заказ и загрузите его заново. Без сохранения снятый резерв не вернется в поле `QUANTITY` товара, и списание может завершиться ошибкой `SALE_PROVIDER_SHIPMENT_QUANTITY_NOT_ENOUGH`.
+
+2. Создайте строки складов и установите `DEDUCTED = 'Y'`. Не вызывайте перед этим `tryReserve()`: товар спишется без резерва.
+
+Между двумя сохранениями товар может занять другой заказ. Если списание вернуло ошибку, резерв уже снят. Загрузите заказ заново и зарезервируйте товар методом `tryReserve()`.
+
+Пример рассчитан на отгрузку с одной позицией, у которой еще нет строк складов. Если позиций несколько, до списания задайте склады и для остальных.
+
+**Пример.**
+
+```php
+use Bitrix\Sale\Configuration;
+use Bitrix\Sale\Order;
+use Bitrix\Sale\Result;
+
+// $orderId — идентификатор заказа
+// $shipmentId — идентификатор несистемной отгрузки
+// $basketId — идентификатор позиции корзины с маркируемым товаром
+// $storeId — склад списания, при выключенном складском учете 0
+// $markingCodes — коды маркировки по числу единиц товара
+
+$assertSuccess = static function (Result $result): void
+{
+    $messages = array_merge($result->getErrorMessages(), $result->getWarningMessages());
+    if ($messages)
+    {
+        throw new \RuntimeException(implode('; ', $messages));
+    }
+};
+
+$loadItems = static function () use ($orderId, $shipmentId, $basketId): array
+{
+    $order = Order::load($orderId);
+    $shipment = $order?->getShipmentCollection()->getItemById($shipmentId);
+    $basketItem = $order?->getBasket()->getItemById($basketId);
+
+    if (!$shipment || !$basketItem)
+    {
+        throw new \RuntimeException('Заказ, отгрузка или позиция корзины не найдены');
+    }
+
+    $shipmentItem = $shipment
+        ->getShipmentItemCollection()
+        ->getItemByBasketCode($basketItem->getBasketCode())
+    ;
+    if (!$shipmentItem)
+    {
+        throw new \RuntimeException('Позиции нет в отгрузке');
+    }
+
+    return [$order, $shipment, $shipmentItem];
+};
+
+[$order, $shipment, $shipmentItem] = $loadItems();
+
+if ($shipment->isSystem() || $shipment->isShipped())
+{
+    throw new \RuntimeException('Системную или уже списанную отгрузку списать нельзя');
+}
+
+// Проверьте данные до снятия резерва
+$storeCollection = $shipmentItem->getShipmentItemStoreCollection();
+if (!$storeCollection || $storeCollection->count() > 0)
+{
+    throw new \RuntimeException('Позиция не поддерживает склады, или строки складов уже созданы');
+}
+
+if (count($markingCodes) !== (int)$shipmentItem->getQuantity())
+{
+    throw new \RuntimeException('Число кодов маркировки не равно количеству в отгрузке');
+}
+
+// Шаг 1. Снимите резерв и сохраните заказ, чтобы резерв вернулся в остаток
+if (Configuration::useStoreControl())
+{
+    $assertSuccess($shipment->tryUnreserve());
+    $assertSuccess($order->save());
+    [$order, $shipment, $shipmentItem] = $loadItems();
+}
+
+// Шаг 2. Создайте строку на каждую единицу товара и спишите отгрузку
+$storeCollection = $shipmentItem->getShipmentItemStoreCollection();
+foreach ($markingCodes as $markingCode)
+{
+    $shipmentItemStore = $storeCollection->createItem($shipmentItem->getBasketItem());
+
+    $assertSuccess($shipmentItemStore->setField('STORE_ID', $storeId));
+    $assertSuccess($shipmentItemStore->setField('QUANTITY', 1));
+    $assertSuccess($shipmentItemStore->setField('MARKING_CODE', $markingCode));
+}
+
+$assertSuccess($shipment->setField('DEDUCTED', 'Y'));
+$assertSuccess($order->save());
+```
 
 Если склады позиции отгрузки не заданы, провайдер выбирает склад сам. Автоматический выбор работает, только когда остаток `AMOUNT` больше нуля есть ровно на одном складе. Если остаток есть на нескольких складах, провайдер вернет ошибку с кодом `DEDUCTION_STORE_ERROR1`. Такая же ошибка будет, если в каталоге несколько активных складов и ни на одном нет остатка.
 
@@ -528,11 +830,30 @@ if ($storeCollection->count() === 0)
 
 Списание меняет остатки через провайдер товара во время `Order::save()`, до записи самого заказа. При складском учете провайдер обновляет поля `AMOUNT` и `QUANTITY_RESERVED` через ORM-класс `StoreProductTable`.
 
-## Снять резерв
+## Снять резерв {#unreserve}
 
 Для снятия резерва в отгрузке используйте метод `Shipment::tryUnreserve()`. Метод снимает резерв по позициям отгрузки через провайдер товара.
 
-Метод пропускает позиции, у которых резерв меньше единицы. У весового товара с резервом `0.5` снятие резерва не выполнится, поэтому снимайте такой резерв через строку `ReserveQuantity`. Поле `RESERVED_QUANTITY` позиции отгрузки при этом не изменится.
+Метод пропускает позиции, у которых резерв меньше единицы. У весового товара с резервом `0.5` снятие резерва на уровне отгрузки не выполнится. Такой резерв снимайте через позицию отгрузки, метод `ShipmentItem::tryUnreserve()`. Он снимает резерв строки и обновляет `RESERVED_QUANTITY` позиции отгрузки.
+
+При складском учете `ShipmentItem::tryUnreserve()` уменьшает `QUANTITY_RESERVED` склада по умолчанию, даже если резерв лежит на другом складе. Строка резерва удалится, а товар на своем складе останется зарезервированным. Используйте метод, только если складской учет выключен или весь резерв позиции находится на складе по умолчанию. Резерв на другом складе снимайте через строку `ReserveQuantity`, метод `delete()`.
+
+```php
+// $shipmentItem — позиция отгрузки с резервом 0.5.
+// Складской учет выключен, или весь резерв лежит на складе по умолчанию
+
+$result = $shipmentItem->tryUnreserve();
+if (!$result->isSuccess())
+{
+    throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
+}
+
+$saveResult = $order->save();
+if (!$saveResult->isSuccess())
+{
+    throw new \RuntimeException(implode('; ', $saveResult->getErrorMessages()));
+}
+```
 
 Снять резерв со списанной отгрузки нельзя. Сначала отмените списание методом `setField('DEDUCTED', 'N')` и сохраните заказ, затем вызывайте `tryUnreserve()`.
 
@@ -590,7 +911,7 @@ if (!$saveResult->isSuccess())
 
 ## Проверить доступное количество и остатки
 
-Метод `BasketReservationService::getAvailableCountForBasketItem($basketId, $storeId)` возвращает доступное к списанию количество для позиции корзины и склада с учетом истории резервов.
+Метод `BasketReservationService::getAvailableCountForBasketItem($basketId, $storeId)` возвращает доступное к списанию количество для позиции корзины и склада с учетом истории резервов. Возвращаемое значение — число с плавающей точкой `float`. Если позиции корзины с таким идентификатором нет или на складе нет записи остатка товара, метод возвращает `0.0`.
 
 ```php
 // $basketItem — позиция корзины с сохраненным идентификатором
@@ -606,7 +927,7 @@ $availableQuantity = \Bitrix\Sale\Reservation\BasketReservationService::getInsta
 echo 'Доступно к списанию: ' . $availableQuantity;
 ```
 
-Для проверки нескольких позиций заказа используйте `getAvailableCountForOrder($orderId)`.
+Для проверки нескольких позиций заказа используйте `getAvailableCountForOrder($orderId)`. Метод возвращает массив вида `[basketId => [storeId => количество]]`, где `basketId` — идентификатор позиции корзины, `storeId` — идентификатор склада.
 
 ```php
 $availableByOrder = \Bitrix\Sale\Reservation\BasketReservationService::getInstance()
@@ -717,7 +1038,7 @@ if ($product)
 
 Поле `QUANTITY` хранит количество товара без резерва, поле `QUANTITY_RESERVED` — зарезервированное количество. При включенном количественном учете резервирование переносит количество из `QUANTITY` в `QUANTITY_RESERVED`: первое поле уменьшается, второе увеличивается. Списание зарезервированного товара уменьшает `QUANTITY_RESERVED`. Поле `QUANTITY` уменьшается, только если резерва не хватило или его не было.
 
-Поля `QUANTITY_TRACE` и `CAN_BUY_ZERO` влияют на проверку доступного количества. Если количественный учет включен и покупка при нулевом остатке запрещена, провайдер не должен списывать больше доступного количества.
+Поля `QUANTITY_TRACE` и `CAN_BUY_ZERO` влияют на проверку доступного количества. Если количественный учет включен и покупка при нулевом остатке запрещена, провайдер не должен списывать больше доступного количества. Значение `D` в этих полях означает, что используется настройка модуля `catalog`. При чтении через `ProductTable` значение `D` уже заменено значением настройки, поэтому сравнение с `'Y'` верно. Подробнее о значении `D` — в разделе [Разрешить отрицательный остаток](../catalog/availability-prices-subscription.md#negative-amount).
 
 ## Очистить устаревшие резервы
 
@@ -725,7 +1046,7 @@ if ($product)
 
 При сохранении система заполняет дату окончания резерва у новой строки. Для расчета она берет период из `Configuration::getProductReserveClearPeriod()` и добавляет его к текущей дате.
 
-Обычно очистку запускает механизм пошаговых задач продукта. Если нужно выполнить ее в своем служебном сценарии, используйте метод `execute()`.
+Обычно очистку запускает механизм пошаговых задач продукта. Если нужно выполнить ее в своем служебном сценарии, используйте метод `execute()`. Метод снимает резервы всех подходящих заказов, а не только вашего, поэтому на рабочих данных запускайте его только в том случае, когда очистка нужна всем заказам.
 
 Метод `execute()` работает, только если настройка `product_reserve_clear_period` больше нуля. При значении `0` метод ничего не делает. Установщик модуля записывает значение `3`, а запасное значение настройки равно `0`.
 
@@ -778,6 +1099,8 @@ else
 -  код проверяет результат вызовов `tryReserve()`, `tryUnreserve()`, `setField('DEDUCTED', 'Y')` и `Order::save()` через `isSuccess()`, а также предупреждения через `hasWarnings()` и `getWarningMessages()`.
 
 Ошибки сохранения вложенных объектов заказ возвращает предупреждениями. Ошибки корзины, отгрузок и оплат метод `Order::save()` добавляет в результат через `addWarnings()`, поэтому `isSuccess()` вернет `true`. Ошибкой `Order::save()` возвращает отказ обработчика `OnSaleOrderBeforeSaved`, ошибку провайдера товара и отказ записи самого заказа.
+
+Нехватку остатка при записи резерва `Order::save()` может не вернуть ни ошибкой, ни предупреждением. Например, товар занял другой заказ между вызовами `tryReserve()` и `save()`. После сохранения сверьте резерв с остатками.
 
 Пометку `MARKED = 'Y'` отгрузке ставят `setField('DEDUCTED', 'Y')` и автоматическое резервирование при изменении поля отгрузки. Они передают предупреждения провайдера в заказ и помечают отгрузку. Прямой вызов `tryReserve()` или `tryUnreserve()` только возвращает результат, пометку ставит код интеграции. Текст последнего предупреждения сохраняется в поле `REASON_MARKED` заказа. Добавьте этот текст в лог интеграции и покажите менеджеру причину проблемы.
 
