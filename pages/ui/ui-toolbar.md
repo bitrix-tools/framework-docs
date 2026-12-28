@@ -17,15 +17,17 @@ description: 'Панель инструментов ui.toolbar. UI Bitrix Framew
 
 Все панели страницы хранит менеджер `Bitrix\UI\Toolbar\Manager`. Панель по умолчанию имеет идентификатор `default-toolbar` — его же возвращает константа `Toolbar::DEFAULT_ID`. Фасад передает статические вызовы этой панели и создает ее при первом обращении.
 
-Компонент откладывает отрисовку до конца сборки страницы. Поэтому фасад можно вызывать в любом месте кода после подключения пролога: в файле страницы, в классе или шаблоне компонента, который подключен ниже панели. Порядок вызовов влияет только на порядок кнопок внутри одной группы.
+Компонент откладывает отрисовку до конца сборки страницы. Поэтому фасад можно вызывать в любом месте кода после подключения пролога `/bitrix/header.php`: в файле страницы, в классе или шаблоне компонента, который подключен ниже панели. Порядок вызовов определяет порядок кнопок внутри одной группы. Если метод заменяет значение, например `setTitle()` или `addFilter()`, действует последний вызов.
+
+Шаблон компонента с кешем не выполняется при выводе из кеша. В таком компоненте вызывайте фасад в файле [`component_epilog.php`](../framework/components.md#component-epilog-file).
 
 {% note warning "" %}
 
-Подключите модуль `ui` методом `Loader::includeModule('ui')` до первого вызова фасада, иначе автозагрузчик не найдет классы панели.
+Подключите модуль `ui` методом `Loader::requireModule('ui')` до первого обращения к классам панели и кнопок, иначе автозагрузчик их не найдет. Это нужно и для фасада `Toolbar`, и для менеджера `Manager`. Если модуль не установлен, метод выбросит исключение `LoaderException`.
 
 {% endnote %}
 
-**Пример.** Страница задает заголовок и добавляет кнопку в правую группу.
+**Пример.** Страница в шаблоне Битрикс24 задает заголовок и добавляет кнопку в правую группу. Панель выводит сам шаблон.
 
 ```php
 <?php
@@ -35,10 +37,9 @@ use Bitrix\UI\Buttons\Button;
 use Bitrix\UI\Buttons\Color;
 use Bitrix\UI\Toolbar\Facade\Toolbar;
 
-if (!Loader::includeModule('ui'))
-{
-    return;
-}
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/header.php';
+
+Loader::requireModule('ui');
 
 Toolbar::setTitle('Заказы');
 
@@ -49,7 +50,11 @@ Toolbar::addButton(
         'link' => '/orders/edit/0/',
     ])
 );
+
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php';
 ```
+
+Остальные фрагменты с вызовами фасада размещайте там же: между прологом и эпилогом, после подключения модуля `ui`.
 
 Панель размещает элементы в фиксированном порядке слева направо: блок заголовка, кнопки после заголовка, фильтр вместе со своими кнопками, правые кнопки, произвольный HTML справа.
 
@@ -66,16 +71,16 @@ Toolbar::addButton(
 #|
 || **Метод** | **Описание** ||
 || `setTitle(string $title)` | Задает заголовок панели ||
-|| `getTitle($propertyName = false, $stripTags = false)` | Возвращает заголовок панели. Параметр `$propertyName` задает свойство страницы, из которого брать заголовок вместо заголовка документа. Параметр `$stripTags` со значением `true` удаляет HTML-теги из результата ||
+|| `getTitle($propertyName = false, $stripTags = false)` | Возвращает заголовок панели, тип `string`. Параметр `$propertyName` принимает имя свойства страницы (`string`), из которого брать заголовок, если он не задан методом `setTitle()`. Со значением `false` метод берет заголовок страницы. Параметр `$stripTags` типа `bool` со значением `true` удаляет HTML-теги из результата ||
 || `hideTitle()` | Скрывает блок заголовка со всеми его элементами ||
 || `hasTitle()` | Возвращает `true`, если блок заголовка выводится ||
 || `setTitleMinWidth(int $width)` | Задает минимальную ширину заголовка в пикселях. Принимает только положительное целое число, другие значения игнорирует ||
 || `getTitleMinWidth()` | Возвращает минимальную ширину заголовка или `null`, если она не задана ||
 || `setTitleMaxWidth(int $width)` | Задает максимальную ширину заголовка в пикселях. Принимает только положительное целое число, другие значения игнорирует ||
 || `getTitleMaxWidth()` | Возвращает максимальную ширину заголовка или `null`, если она не задана ||
-|| `setTitleNoShrink(bool $flag = true)` | Запрещает сжимать блок заголовка, когда остальным элементам не хватает места ||
+|| `setTitleNoShrink(bool $flag = true)` | Запрещает сжимать блок заголовка, когда остальным элементам не хватает места. По умолчанию сжатие разрешено ||
 || `isTitleNoShrink()` | Возвращает `true`, если блок заголовка запрещено сжимать ||
-|| `enableMultiLineTitle()` | Разрешает переносить длинный заголовок на несколько строк ||
+|| `enableMultiLineTitle()` | Разрешает переносить длинный заголовок на несколько строк. По умолчанию перенос выключен ||
 || `disableMultiLineTitle()` | Выключает перенос: заголовок остается в одну строку ||
 || `isMultiLineTitleEnabled()` | Возвращает `true`, если перенос заголовка включен ||
 |#
@@ -98,13 +103,13 @@ Toolbar::enableMultiLineTitle();
 ```php
 use Bitrix\UI\Toolbar\Facade\Toolbar;
 
-Toolbar::setTitle($report->getName());
-Toolbar::addEditableTitle('Новый отчет');
+Toolbar::setTitle('Отчет по заказам');
+Toolbar::addEditableTitle();
 ```
 
-Необязательный аргумент метода передает редактору заголовок по умолчанию.
+В поле ввода попадает текущий заголовок панели. Необязательный аргумент метода типа `string` не меняет ни заголовок, ни поле ввода: это значение только возвращает метод `getDefaultEditableTitle()`.
 
-Метод `getDefaultEditableTitle()` возвращает этот заголовок или `null`, если редактирование не включено.
+Метод `getDefaultEditableTitle()` возвращает пустую строку, если аргумент не передан, и `null`, если редактирование не включено.
 
 Метод `hasEditableTitle()` возвращает `true`, когда редактирование заголовка включено.
 
@@ -118,19 +123,25 @@ Toolbar::addEditableTitle('Новый отчет');
 
 Метод `addButton()` принимает объект [`Bitrix\UI\Buttons\Button`](./ui-buttons.md) или массив его параметров. Вторым аргументом метод принимает место в панели.
 
+**Пример.** Первая кнопка открывает страницу в [слайдере](./main-sidepanel.md), вторая — переходит по ссылке.
+
 ```php
+use Bitrix\Main\UI\Extension;
 use Bitrix\UI\Buttons\Button;
 use Bitrix\UI\Buttons\Color;
 use Bitrix\UI\Buttons\JsCode;
 use Bitrix\UI\Toolbar\ButtonLocation;
 use Bitrix\UI\Toolbar\Facade\Toolbar;
 
+// расширение нужно для BX.SidePanel в обработчике клика
+Extension::load('main.sidepanel');
+
 // объект кнопки
 Toolbar::addButton(
     new Button([
         'text' => 'Создать',
         'color' => Color::PRIMARY,
-        'onclick' => new JsCode('openCreateSlider();'),
+        'onclick' => new JsCode('BX.SidePanel.Instance.open("/orders/edit/0/");'),
     ]),
     ButtonLocation::AFTER_TITLE
 );
@@ -163,7 +174,7 @@ Toolbar::addButton([
 
 Панель сравнивает свою ширину с шириной содержимого. Если кнопки не помещаются, панель сворачивает их до иконок, начиная с самой правой, и разворачивает обратно, когда окно становится шире.
 
-Свернуть можно только кнопку с иконкой. Для кнопки без иконки задайте иконку свернутого состояния ключом `toolbar-collapsed-icon` в наборе `dataset` — панель подставит ее вместо текста.
+Свернуть можно только кнопку с иконкой. Для кнопки без иконки задайте иконку свернутого состояния ключом `toolbar-collapsed-icon` в наборе `dataset` — панель подставит ее вместо текста. Расширение с иконками `ui.buttons.icons` панель подключает сама.
 
 ```php
 use Bitrix\UI\Buttons\Button;
@@ -185,7 +196,7 @@ Toolbar::addButton(
 
 ### Изменить состав кнопок
 
-Кнопки страницы часто добавляет чужой код: компонент списка, шаблон или обработчик события. Для таких случаев панель дает два метода.
+Кнопки страницы часто добавляет чужой код: компонент списка, шаблон или обработчик события. Для таких случаев панель дает два метода. Оба выполняются сразу и видят только уже добавленные кнопки, поэтому вызывайте их после кода, который добавляет кнопки.
 
 Метод `deleteButtons()` принимает функцию-фильтр. Панель вызывает ее для каждой кнопки и передает саму кнопку и место, в котором она стоит. Если функция вернет `true`, панель удалит кнопку.
 
@@ -202,7 +213,7 @@ Toolbar::deleteButtons(
 );
 ```
 
-Метод `shuffleButtons()` меняет порядок кнопок. Он принимает функцию и место в панели. Функция получает массив кнопок этого места и должна вернуть новый массив, иначе метод выбросит `ArgumentTypeException`. Метод работает только для мест `RIGHT` и `AFTER_FILTER`.
+Метод `shuffleButtons()` меняет порядок кнопок. Он принимает функцию и место в панели. Функция получает массив кнопок этого места и должна вернуть новый массив, иначе метод выбросит `ArgumentTypeException`. Метод работает только для мест `RIGHT` и `AFTER_FILTER`. Для других мест и для места без кнопок он ничего не делает и функцию не вызывает.
 
 ```php
 use Bitrix\UI\Toolbar\ButtonLocation;
@@ -235,7 +246,16 @@ Toolbar::addFilter([
     'FILTER_ID' => 'orders_grid',
     'GRID_ID' => 'orders_grid',
     'FILTER' => [
-        ['id' => 'STATUS', 'name' => 'Статус', 'type' => 'list'],
+        [
+            'id' => 'STATUS',
+            'name' => 'Статус',
+            'type' => 'list',
+            'items' => [
+                '' => 'Любой',
+                'new' => 'Новый',
+                'done' => 'Выполнен',
+            ],
+        ],
     ],
     'ENABLE_LABEL' => true,
 ]);
@@ -251,10 +271,15 @@ Toolbar::addFilter([
 
 Метод `getFilter()` возвращает текущую разметку фильтра или `null`, если фильтра в панели нет.
 
+**Пример.** Страница собирает вывод своего компонента фильтра в буфер и передает его в панель.
+
 ```php
 use Bitrix\UI\Toolbar\Facade\Toolbar;
 
-Toolbar::setFilter($filterHtml);
+ob_start();
+$APPLICATION->IncludeComponent('mycompany:orders.filter', '', []);
+
+Toolbar::setFilter(ob_get_clean());
 ```
 
 Чтобы поставить кнопку рядом с фильтром, передайте место `ButtonLocation::AFTER_FILTER`.
@@ -277,8 +302,11 @@ Toolbar::setFilter($filterHtml);
 ```php
 use Bitrix\UI\Toolbar\Facade\Toolbar;
 
-Toolbar::addUnderTitleHtml('<span class="orders-subtitle">Обновлено ' . htmlspecialcharsbx($updateTime) . '</span>');
-Toolbar::addRightCustomHtml($counterHtml, ['align' => 'right']);
+$updateTime = '12:30';
+$newOrdersCount = 5;
+
+Toolbar::addUnderTitleHtml('<span class="orders-subtitle">Обновлено в ' . htmlspecialcharsbx($updateTime) . '</span>');
+Toolbar::addRightCustomHtml('<span class="orders-counter">Новых: ' . $newOrdersCount . '</span>', ['align' => 'right']);
 ```
 
 Панель выводит переданную строку как есть. Экранируйте пользовательские данные, чтобы не получить [XSS-уязвимость](../security/xss.md).
@@ -295,7 +323,7 @@ Toolbar::addRightCustomHtml($counterHtml, ['align' => 'right']);
 
 ### Звезда избранного
 
-Звезда добавляет текущую страницу в левое меню Битрикс24. Панель показывает ее по умолчанию, но только когда заголовок не пустой.
+Звезда добавляет текущую страницу в левое меню Битрикс24. Панель показывает ее по умолчанию.
 
 Звездой управляют три метода:
 
@@ -305,7 +333,7 @@ Toolbar::addRightCustomHtml($counterHtml, ['align' => 'right']);
 
 -  `hasFavoriteStar()` — возвращает `true`, если звезда включена.
 
-Адрес страницы и название пункта меню задают [параметры компонента](#component-params) или свойства страницы `FavoriteUrl` и `FavoriteTitleTemplate`.
+Адрес страницы и название пункта меню задают [параметры компонента](#component-params) или свойства страницы `FavoriteUrl` и `FavoriteTitleTemplate`. Задайте их методом `$APPLICATION->SetPageProperty()`.
 
 ### Кнопка копирования ссылки
 
@@ -340,7 +368,7 @@ Toolbar::setCopyLinkButton([
 
 Кнопка переключает шаблон сайта в полноэкранный режим и обратно.
 
-Панель показывает кнопку, если в модуле `ui` включена опция `toolbar_fullscreen_button`. По умолчанию опция выключена, поэтому кнопки на странице нет.
+Панель показывает кнопку, если в модуле `ui` опция `toolbar_fullscreen_button` равна `'Y'`. По умолчанию значение `'N'`, и кнопки на странице нет. Чтобы включить кнопку на всех страницах, выполните один раз `\Bitrix\Main\Config\Option::set('ui', 'toolbar_fullscreen_button', 'Y')`.
 
 Метод `addFullscreenButton()` показывает кнопку на текущей странице независимо от опции.
 
@@ -359,6 +387,8 @@ Toolbar::addFullscreenButton();
 {% note info "" %}
 
 Переключение режима работает в шаблоне Битрикс24: кнопка вызывает метод этого шаблона. В других шаблонах сайта клик по кнопке ничего не изменит.
+
+В слайдере кнопки нет: компонент `bitrix:ui.sidepanel.wrapper` убирает ее, даже если страница до него вызвала `addFullscreenButton()`.
 
 {% endnote %}
 
@@ -394,12 +424,12 @@ $APPLICATION->IncludeComponent('bitrix:ui.toolbar', '', []);
 
 #|
 || **Параметр** | **Тип** | **Описание** ||
-|| `TOOLBAR_ID` | `string` | Идентификатор панели, которую нужно вывести. По умолчанию `default-toolbar` — панель фасада ||
+|| `TOOLBAR_ID` | `string` | Идентификатор панели, которую нужно вывести. По умолчанию `default-toolbar` — панель фасада. Другую панель создайте до вывода страницы, иначе компонент завершится ошибкой PHP ||
 || `FAVORITES_URL` | `string` | Адрес страницы для звезды избранного. По умолчанию свойство страницы `FavoriteUrl`, а без него — адрес текущей страницы ||
-|| `FAVORITES_TITLE_TEMPLATE` | `string` | Шаблон названия пункта в левом меню. По умолчанию свойство страницы `FavoriteTitleTemplate` ||
+|| `FAVORITES_TITLE_TEMPLATE` | `string` | Шаблон названия пункта в левом меню. Вместо `#page_title#` панель подставляет заголовок страницы. По умолчанию свойство страницы `FavoriteTitleTemplate`, а без него — заголовок страницы ||
 |#
 
-Для страниц административного раздела подключайте шаблон `admin`. Шаблон выводит ту же панель по умолчанию, а звезду избранного берет из административного раздела.
+Для страниц административного раздела подключайте шаблон `admin`. Он всегда выводит панель по умолчанию и не учитывает параметры компонента. Шаблон показывает только заголовок, звезду избранного, фильтр и кнопки. Редактирование заголовка, свой HTML, копирование ссылки и фокус-режим в нем не работают.
 
 ```php
 <?php
@@ -407,33 +437,49 @@ $APPLICATION->IncludeComponent('bitrix:ui.toolbar', '', []);
 $APPLICATION->IncludeComponent('bitrix:ui.toolbar', 'admin', []);
 ```
 
-Страницу в слайдере оборачивает компонент `bitrix:ui.sidepanel.wrapper`. Панель он выводит по умолчанию, поэтому внутри слайдера настраивайте ее так же, как на обычной странице.
+Страницу в слайдере оборачивает компонент `bitrix:ui.sidepanel.wrapper`. Панель он выводит по умолчанию, поэтому внутри слайдера настраивайте ее так же, как на обычной странице. Вызывайте фасад до подключения обертки или во вложенном компоненте: в слайдере код страницы после обертки не выполняется.
 
 На панель в слайдере влияют параметры компонента-обертки.
 
 #|
-|| **Параметр** | **Описание** ||
-|| `HIDE_TOOLBAR` | Убирает панель из слайдера. Принимает `true` или `'Y'` ||
-|| `PLAIN_VIEW` | Выводит слайдер без отступов и без панели ||
-|| `USE_UI_TOOLBAR` | Со значением `'Y'` включает панель принудительно, даже вместе с `HIDE_TOOLBAR` и `PLAIN_VIEW`. Параметр оставлен для совместимости: без него панель тоже выводится ||
-|| `USE_UI_TOOLBAR_MARGIN` | Со значением `false` убирает левый отступ панели в слайдере. По умолчанию отступ равен восьми пикселям ||
-|| `UI_TOOLBAR_FAVORITES_URL` и `UI_TOOLBAR_FAVORITES_TITLE_TEMPLATE` | Задают адрес и название страницы для звезды избранного ||
+|| **Параметр** | **Тип** | **Описание** ||
+|| `HIDE_TOOLBAR` | `bool` | Со значением `true` убирает панель из слайдера. По умолчанию `false`. Не передавайте строку `'N'`: любая непустая строка, кроме `'0'`, тоже убирает панель ||
+|| `PLAIN_VIEW` | `bool` | Со значением `true` выводит слайдер без отступов и без панели. По умолчанию `false`. Строка `'N'` действует как `true` ||
+|| `USE_UI_TOOLBAR` | `string` | Со значением `'Y'` включает панель принудительно, даже вместе с `HIDE_TOOLBAR` и `PLAIN_VIEW`. Другие значения не действуют. Параметр оставлен для совместимости: без него панель тоже выводится ||
+|| `USE_UI_TOOLBAR_MARGIN` | `bool` | Со значением `false` убирает левый отступ панели в слайдере. По умолчанию `true` — отступ равен восьми пикселям ||
+|| `UI_TOOLBAR_FAVORITES_URL` | `string` | Адрес страницы для звезды избранного. Обертка передает его в параметр `FAVORITES_URL` компонента панели. По умолчанию не задан ||
+|| `UI_TOOLBAR_FAVORITES_TITLE_TEMPLATE` | `string` | Шаблон названия пункта в левом меню. Обертка передает его в параметр `FAVORITES_TITLE_TEMPLATE` компонента панели. По умолчанию не задан ||
 |#
 
-Когда компонент выводит панель, он убирает у нее кнопку фокус-режима.
+**Пример.** Обертка выводит в слайдере компонент `mycompany:order.edit` без панели.
+
+```php
+$APPLICATION->IncludeComponent('bitrix:ui.sidepanel.wrapper', '', [
+    'POPUP_COMPONENT_NAME' => 'mycompany:order.edit',
+    'POPUP_COMPONENT_TEMPLATE_NAME' => '',
+    'POPUP_COMPONENT_PARAMS' => [],
+    'HIDE_TOOLBAR' => true,
+]);
+```
+
+Страница-обработчик слайдера целиком и остальные параметры обертки — в разделе [Сделать страницу для слайдера](./main-sidepanel.md#slider-page).
 
 ### Вывести несколько панелей
 
-Вторую панель создайте через менеджер и выведите компонентом с ее идентификатором. Фасад по-прежнему работает только с панелью по умолчанию, поэтому дополнительную панель настраивайте через объект.
+Вторую панель создайте через менеджер и выведите компонентом с ее идентификатором. Фасад по-прежнему работает только с панелью по умолчанию, поэтому дополнительную панель настраивайте через объект с теми же методами.
+
+Звезда избранного на странице должна быть одна. Отключите ее у дополнительной панели, иначе звезда основной панели сработает дважды на один клик, а вторая не ответит на клик.
 
 ```php
-<?php
-
+use Bitrix\Main\Loader;
 use Bitrix\UI\Toolbar\ButtonLocation;
 use Bitrix\UI\Toolbar\Manager;
 
+Loader::requireModule('ui');
+
 $toolbar = Manager::getInstance()->createToolbar('orders_report_toolbar', []);
 $toolbar->setTitle('Отчет по заказам');
+$toolbar->deleteFavoriteStar();
 $toolbar->addButton(
     [
         'text' => 'Выгрузить',
@@ -449,18 +495,19 @@ $APPLICATION->IncludeComponent('bitrix:ui.toolbar', '', [
 
 Менеджер панелей дает два метода:
 
--  `createToolbar($id, $options)` — создает панель с заданным идентификатором. Идентификатор обязателен: с пустой строкой метод выбрасывает `ArgumentException`. Массив `$options` поддерживает ключ `filter` — с ним панель сразу подключит фильтр с этими параметрами.
+-  `createToolbar($id, $options)` — создает панель с заданным идентификатором. Идентификатор обязателен: с пустой строкой метод выбрасывает `ArgumentException`. Массив `$options` поддерживает ключ `filter` — с ним панель сразу подключит фильтр с этими параметрами. Повторный вызов с тем же идентификатором заменяет панель новой, без прежних настроек и кнопок.
 
 -  `getToolbarById($id)` — возвращает уже созданную панель или `null`, если панели с таким идентификатором нет.
 
 ### Собрать панель для страницы со списком
 
-**Пример.** Типовая страница списка собирает панель целиком.
+**Пример.** Типовая страница списка в шаблоне Битрикс24 собирает панель целиком.
 
 ```php
 <?php
 
 use Bitrix\Main\Loader;
+use Bitrix\Main\UI\Extension;
 use Bitrix\UI\Buttons\Button;
 use Bitrix\UI\Buttons\Color;
 use Bitrix\UI\Buttons\Icon;
@@ -468,10 +515,10 @@ use Bitrix\UI\Buttons\JsCode;
 use Bitrix\UI\Toolbar\ButtonLocation;
 use Bitrix\UI\Toolbar\Facade\Toolbar;
 
-if (!Loader::includeModule('ui'))
-{
-    return;
-}
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/header.php';
+
+Loader::requireModule('ui');
+Extension::load('main.sidepanel');
 
 Toolbar::setTitle('Заказы');
 
@@ -488,7 +535,16 @@ Toolbar::addFilter([
     'FILTER_ID' => 'orders_grid',
     'GRID_ID' => 'orders_grid',
     'FILTER' => [
-        ['id' => 'STATUS', 'name' => 'Статус', 'type' => 'list'],
+        [
+            'id' => 'STATUS',
+            'name' => 'Статус',
+            'type' => 'list',
+            'items' => [
+                '' => 'Любой',
+                'new' => 'Новый',
+                'done' => 'Выполнен',
+            ],
+        ],
     ],
 ]);
 
@@ -504,6 +560,10 @@ Toolbar::addButton(
 );
 
 Toolbar::setCopyLinkButton();
+
+// здесь страница выводит список orders_grid
+
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/footer.php';
 ```
 
 Панель выведет заголовок «Заказы» со звездой избранного и кнопкой копирования ссылки, кнопку создания сразу после заголовка, фильтр по центру и кнопку экспорта справа. При нехватке ширины кнопка экспорта свернется до иконки.
@@ -512,10 +572,14 @@ Toolbar::setCopyLinkButton();
 
 Панель регистрирует себя в объекте `BX.UI.ToolbarManager`. Через него страница получает объект панели и работает с ее кнопками после загрузки.
 
+Скрипт с `BX.UI.ToolbarManager` подключает сам компонент `bitrix:ui.toolbar`, отдельное расширение загружать не нужно. Обращайтесь к панели внутри `BX.ready()`: к этому моменту она уже зарегистрирована.
+
 ```js
-const toolbar = BX.UI.ToolbarManager.getDefaultToolbar();
-// или по идентификатору
-const reportToolbar = BX.UI.ToolbarManager.get('orders_report_toolbar');
+BX.ready(() => {
+    const toolbar = BX.UI.ToolbarManager.getDefaultToolbar();
+    // или по идентификатору
+    const reportToolbar = BX.UI.ToolbarManager.get('orders_report_toolbar');
+});
 ```
 
 Если панели нет, оба метода возвращают `null`.
@@ -529,8 +593,8 @@ const reportToolbar = BX.UI.ToolbarManager.get('orders_report_toolbar');
 || `getButton(id)` | Возвращает объект кнопки из `ui.buttons` по уникальному идентификатору или `null` ||
 || `setTitle(title)` | Меняет текст заголовка на странице ||
 || `getContainer()` | Возвращает корневой DOM-элемент панели ||
-|| `getRightButtonsContainer()` | Возвращает контейнер правой группы кнопок ||
-|| `getTitleEditor()` | Возвращает редактор заголовка или `null`, если редактирование не включено ||
+|| `getRightButtonsContainer()` | Возвращает DOM-элемент правой группы кнопок или `null`, если правых кнопок нет ||
+|| `getTitleEditor()` | Возвращает редактор заголовка или `undefined`, если редактирование не включено ||
 |#
 
 Чтобы получить кнопку в JavaScript, задайте ей уникальный идентификатор в PHP.
@@ -548,13 +612,15 @@ Toolbar::addButton($button);
 **Пример.** Скрипт страницы получает кнопку по идентификатору и переводит ее в состояние ожидания.
 
 ```js
-const toolbar = BX.UI.ToolbarManager.getDefaultToolbar();
-const button = toolbar?.getButton('orders-refresh');
+BX.ready(() => {
+    const toolbar = BX.UI.ToolbarManager.getDefaultToolbar();
+    const button = toolbar?.getButton('orders-refresh');
 
-if (button)
-{
-    button.setWaiting(true);
-}
+    if (button)
+    {
+        button.setWaiting(true);
+    }
+});
 ```
 
 ### Обработать редактирование заголовка {#toolbar-events}
@@ -565,27 +631,37 @@ if (button)
 || **Событие** | **Когда срабатывает** ||
 || `beforeStartEditing` | При клике по кнопке редактирования, до перехода в режим ввода. Вызов `preventDefault()` отменяет редактирование ||
 || `startEditing` | При переходе заголовка в режим ввода ||
-|| `finishEditing` | При сохранении нового заголовка по кнопке, клавише Enter или потере фокуса. Данные события содержат поле `updatedTitle` с новым текстом ||
+|| `finishEditing` | При сохранении нового заголовка по кнопке, клавише Enter или потере фокуса. Данные события содержат поле `updatedTitle` с новым текстом. Событие срабатывает, даже если заголовок не изменился или пустой ||
 |#
 
 Кнопка отмены возвращает прежний заголовок и не вызывает `finishEditing`.
 
-**Пример.** Обработчик отправляет новый заголовок на сервер после завершения редактирования.
+**Пример.** Обработчик отправляет новый заголовок отчета на сервер после завершения редактирования.
 
 ```js
-const toolbar = BX.UI.ToolbarManager.getDefaultToolbar();
+BX.ready(() => {
+    const reportId = 42; // идентификатор отчета, который открыт на странице
+    const toolbar = BX.UI.ToolbarManager.getDefaultToolbar();
 
-toolbar.subscribe('finishEditing', (event) => {
-    const { updatedTitle } = event.getData();
+    toolbar?.subscribe('finishEditing', (event) => {
+        const { updatedTitle } = event.getData();
 
-    BX.ajax.runAction('mycompany:report.rename', {
-        data: {
-            id: reportId,
-            title: updatedTitle,
-        },
+        BX.ajax.runAction('mycompany:reports.Report.rename', {
+            data: {
+                id: reportId,
+                title: updatedTitle,
+            },
+        }).catch((response) => {
+            // заголовок не сохранен, сообщите об этом пользователю
+            console.error(response.errors);
+        });
     });
 });
 ```
+
+Действие `rename` контроллера `Report` напишите в своем модуле `mycompany.reports`. В нем проверьте, что текущий пользователь может менять этот отчет и что заголовок не пустой, затем сохраните значение. Как создать контроллер для `BX.ajax.runAction()`, описано в разделе [Настроить AJAX-контроллер](../framework/controllers.md#http-ajax).
+
+Если сервер вернул ошибку, на странице остается новый заголовок. Чтобы вернуть прежний, сохраните его заранее, например передайте из PHP вместе с `reportId`, и вызовите `toolbar.setTitle()`. Метод вставляет заголовок как текст, HTML-теги не сработают.
 
 Подписка на объекте панели работает с коротким именем события. Для глобальной подписки через `BX.Event.EventEmitter.subscribe()` используйте полное имя с пространством имен, например `BX.UI.Toolbar:finishEditing`.
 

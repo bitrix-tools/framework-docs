@@ -49,6 +49,18 @@ import {
 } from 'ui.buttons';
 ```
 
+В скрипте на странице без сборки после `Extension::load()` все классы и наборы значений из статьи, которые экспортирует `ui.buttons`, доступны в глобальном объекте `BX.UI`. Чтобы запустить примеры без сборки, замените строку `import` на обращение к `BX.UI`.
+
+```js
+const { Button, SplitButton, ButtonColor, ButtonManager } = BX.UI;
+```
+
+{% note warning "" %}
+
+Стили стандартных иконок `ButtonIcon` лежат в отдельном расширении `ui.buttons.icons`. Без него кнопка создается, но иконка не видна. В PHP загрузите оба расширения через `Extension::load(['ui.buttons', 'ui.buttons.icons'])`, в модульном JavaScript добавьте `import 'ui.buttons.icons';`.
+
+{% endnote %}
+
 ## Создать кнопку
 
 Класс `Button` создает одну кнопку. Передайте текст, оформление и обработчик клика, затем добавьте кнопку в DOM через `renderTo()`.
@@ -77,7 +89,9 @@ if (container)
 В JavaScript метод `render()` возвращает DOM-элемент кнопки. Используйте его, если компонент принимает готовый элемент.
 
 ```js
-const buttonNode = saveButton.render();
+import { Button } from 'ui.buttons';
+
+const buttonNode = new Button({ text: 'Сохранить' }).render();
 ```
 
 ## Передать параметры Button {#button-parameters}
@@ -93,7 +107,7 @@ const buttonNode = saveButton.render();
 || `context` | `any` | Пользовательский контекст. Его можно сохранить в кнопке и получить через `getContext()`. По умолчанию `null` ||
 || `disabled` | `boolean` | Отключает кнопку при создании. По умолчанию `false` ||
 || `onclick` | `Function` | Обработчик клика. Получает объект кнопки и событие. По умолчанию не задан ||
-|| `events` | `object` | Обработчики DOM-событий. Ключ — имя события, значение — функция. По умолчанию пустой объект ||
+|| `events` | `object` | Обработчики DOM-событий. Ключ — имя события, значение — функция. Как и `onclick`, функция получает объект кнопки и событие: `(button, event) => {}`. По умолчанию пустой объект ||
 || `menu` | `MenuOptions` | Параметры [меню из `main.popup`](./main-popup.md). Если передать пункты меню, кнопка откроет меню по клику. По умолчанию `null` ||
 || `props` | `object` | HTML-атрибуты кнопки. Ключ — имя атрибута, значение — его значение. По умолчанию пустой объект ||
 || `dataset` | `object` | `data-*`\-атрибуты кнопки. Ключ передается без префикса `data-`. Значение `null` удаляет атрибут. По умолчанию пустой объект ||
@@ -111,12 +125,12 @@ const buttonNode = saveButton.render();
 || **Параметр** | **Тип данных** | **Описание** ||
 || `size` | `ButtonSize` | Размер кнопки. Значения доступны в `ButtonSize`: `EXTRA_LARGE`, `LARGE`, `MEDIUM`, `SMALL`, `EXTRA_SMALL`, `EXTRA_EXTRA_SMALL`. По умолчанию `null` ||
 || `color` | `ButtonColor` | Цветовой вариант кнопки. Значения описаны в разделе [Цвет кнопки без Air Design](#color-without-air-design). По умолчанию `null` ||
-|| `icon` | `ButtonIcon` или строка | Иконка кнопки. Для стандартных иконок используйте `ButtonIcon`. Для иконок из расширения [`ui.icon-set.api.core`](./icons.md) передайте строковый идентификатор. По умолчанию `null` ||
-|| `collapsedIcon` | `ButtonIcon` | Иконка для свернутой кнопки. По умолчанию `null` ||
+|| `icon` | `ButtonIcon` или строка | Иконка кнопки. Стандартные иконки описаны в разделе [Стандартные иконки](#button-icon). Для иконок из расширения [`ui.icon-set.api.core`](./icons.md) передайте строковый идентификатор. По умолчанию `null` ||
+|| `collapsedIcon` | `ButtonIcon` | Иконка для свернутой кнопки из набора [стандартных иконок](#button-icon). По умолчанию `null` ||
 || `iconPosition` | `ButtonIconPosition` | Положение иконки относительно текста. Значение `LEFT` ставит иконку перед текстом, `RIGHT` — после текста. Значение `RIGHT` работает только с `useAirDesign: true`, у кнопки без Air Design иконка остается перед текстом. По умолчанию `LEFT` ||
 || `state` | `ButtonState` | Задает [состояние кнопки](#button-states). По умолчанию `null` ||
 || `maxWidth` | `number` | Максимальная ширина кнопки в пикселях. По умолчанию `null` ||
-|| `noCaps` | `boolean` | Отключает автоматическое преобразование текста в верхний регистр. По умолчанию `false`, для Air-кнопки — `true`. Air-кнопка всегда сохраняет регистр текста, даже если передать `noCaps: false` ||
+|| `noCaps` | `boolean` | Отключает автоматическое преобразование текста в верхний регистр. По умолчанию `false`. На Air-кнопку параметр не влияет, при создании она сохраняет регистр текста даже со значением `false`. Чтобы включить верхний регистр у Air-кнопки, вызовите `setNoCaps(false)` после создания ||
 || `round` | `boolean` | Делает кнопку круглой. По умолчанию `false` ||
 || `dependOnTheme` | `boolean` | Включает оформление, зависящее от темы интерфейса. По умолчанию `false` ||
 |#
@@ -138,15 +152,15 @@ const buttonNode = saveButton.render();
 
 #|
 || **Параметр** | **Тип данных** | **Описание** ||
-|| `value` | `number` | Значение счетчика. По умолчанию `0` ||
-|| `maxValue` | `number` | Максимальное отображаемое значение. По умолчанию `99` ||
-|| `style` | `ButtonCounterStyle` | Вариант оформления счетчика. Значения описаны в разделе [Стиль счетчика](#counter-style). По умолчанию `FILLED_ALERT` ||
-|| `color` | `ButtonCounterColor` | Цвет счетчика. Значения описаны в разделе [Цвет счетчика](#counter-color). По умолчанию `DANGER` ||
-|| `useSymbolPercent` | `boolean` | Добавляет знак процента к значению. По умолчанию `false` ||
+|| `value` | `number` | Значение счетчика. Счетчик со значением `0` остается на кнопке. Чтобы удалить счетчик, передайте `null` в метод `setLeftCounter()` или `setRightCounter()`. По умолчанию `0` ||
+|| `maxValue` | `number` | Максимальное отображаемое значение. Если `value` больше, счетчик показывает максимум со знаком плюс, например `99+`. По умолчанию `99` ||
+|| `style` | `ButtonCounterStyle` | Вариант оформления счетчика. Задает фон и цвет текста. Значения описаны в разделе [Стиль счетчика](#counter-style). По умолчанию `FILLED_ALERT` ||
+|| `color` | `ButtonCounterColor` | Цвет счетчика. Фон счетчика Air-кнопки не меняет, для этого используйте `style`. Значения описаны в разделе [Цвет счетчика](#counter-color). По умолчанию `DANGER` ||
+|| `useSymbolPercent` | `boolean` | Добавляет знак процента к значению. Со значением `true` ограничение `maxValue` не действует. По умолчанию `false` ||
 |#
 
 
-Кнопка строит счетчик на классе `Counter` из `ui.cnt`, а `ButtonCounterStyle` и `ButtonCounterColor` — те же наборы значений под другими именами. Отдельный счетчик, его PHP-класс и обновление значения описаны в статье [Счетчик ui.counter](./ui-counter.md).
+Счетчик Air-кнопки — объект класса `ButtonCounter`. Он использует класс `Counter` из `ui.cnt`, но методы у них различаются: `ButtonCounter.setValue()` сразу обновляет число на странице, а `Counter.setValue()` — нет. Наборы `ButtonCounterStyle` и `ButtonCounterColor` содержат те же значения, что `CounterStyle` и `CounterColor`. Отдельный счетчик и его PHP-класс описаны в статье [Счетчик ui.counter](./ui-counter.md).
 
 Для кнопки-ссылки передайте `link`. Класс сам установит тег ссылки. Если вызвать `setLink()` у кнопки с другим тегом, JavaScript-класс выбросит ошибку.
 
@@ -156,6 +170,8 @@ const buttonNode = saveButton.render();
 
 {% endnote %}
 
+**Пример.** Кнопка-ссылка открывает карточку сделки.
+
 ```js
 import { Button, ButtonColor } from 'ui.buttons';
 
@@ -164,6 +180,12 @@ const openButton = new Button({
     color: ButtonColor.LINK,
     link: '/crm/deal/details/42/',
 });
+
+const container = document.getElementById('actions-container');
+if (container)
+{
+    openButton.renderTo(container);
+}
 ```
 
 ![](./_images/ui-buttons-2.png){width=216px height=86px}
@@ -187,6 +209,12 @@ const button = new Button({
         console.log('Согласование');
     },
 });
+
+const container = document.getElementById('actions-container');
+if (container)
+{
+    button.renderTo(container);
+}
 ```
 
 ![](./_images/ui-buttons-3.png){width=211px height=52px}
@@ -244,13 +272,17 @@ const button = new Button({
 || `FILLED_SUCCESS` | Плотная заливка для успешного действия ||
 || `FILLED_ALERT` | Плотная заливка для критичного действия ||
 || `FILLED_COPILOT` | Плотная заливка для сценариев BitrixGPT ||
+|| `FILLED_BITRIX_GPT` | Многоцветная градиентная заливка для сценариев BitrixGPT ||
 || `FILLED_BOOST` | Акцентная градиентная заливка ||
+|| `FILLED_WHITE` | Почти белая заливка с темным текстом ||
 || `TINTED` | Светлая заливка для вторичного действия ||
 || `TINTED_ALERT` | Светлая заливка для критичного действия или предупреждения ||
+|| `TINTED_BITRIX_GPT` | Светлая заливка с градиентным текстом для сценариев BitrixGPT ||
 || `OUTLINE` | Контурный стиль с основным акцентом ||
 || `OUTLINE_ACCENT_1` | Контурный стиль с первым акцентным вариантом оформления ||
 || `OUTLINE_ACCENT_2` | Контурный стиль со вторым акцентным вариантом оформления ||
 || `OUTLINE_NO_ACCENT` | Нейтральный контурный стиль без акцентного цвета ||
+|| `OUTLINE_BITRIX_GPT` | Контурный стиль с градиентными рамкой и текстом для сценариев BitrixGPT ||
 || `PLAIN` | Стиль без заливки и видимой рамки ||
 || `PLAIN_ACCENT` | Стиль без заливки с акцентным цветом содержимого ||
 || `PLAIN_NO_ACCENT` | Нейтральный стиль без заливки и акцентного цвета ||
@@ -262,7 +294,9 @@ const button = new Button({
 
 ### Цвет счетчика {#counter-color}
 
-Цвет счетчика задается значением `ButtonCounterColor`.
+Значения `ButtonCounterColor` принимает параметр `color` в `leftCounter` и `rightCounter`. На вид счетчика Air-кнопки они не влияют: чтобы изменить фон и цвет текста, передайте `style` со значением из раздела [Стиль счетчика](#counter-style). У кнопки без Air Design счетчик красный, параметра для выбора цвета нет.
+
+Цвета из таблицы видны у отдельного счетчика [`ui.counter`](./ui-counter.md) без Air Design.
 
 #|
 || **Значение** | **Описание** ||
@@ -273,12 +307,9 @@ const button = new Button({
 || `GRAY` | Серый нейтральный цвет для второстепенной информации ||
 || `LIGHT` | Светлый нейтральный цвет для темного или насыщенного фона ||
 || `WHITE` | Белый цвет для контрастного отображения на темном фоне ||
-|| `DARK` | Темный цвет для светлого фона ||
+|| `DARK` | Полупрозрачная светлая подложка для темного фона ||
 || `THEME` | Цвет, который зависит от текущей темы интерфейса ||
 |#
-
-
-![](./_images/ui-buttons-6.png){width=1123px height=184px}
 
 ### Стиль счетчика {#counter-style}
 
@@ -349,9 +380,26 @@ const button = new Button({
 
 -  `ButtonTag` задает тег: `BUTTON`, `LINK`, `SUBMIT`, `INPUT` или `DIV`. Значение `SPAN` экспортируется, но в текущей реализации не создает отдельный тег `span`.
 
--  `ButtonIcon` содержит стандартные иконки для действий, статусов, навигации, связи, файлов и бизнес-процессов. Строковый идентификатор добавляет иконку из расширения `ui.icon-set.api.core`. Полный набор описан в статье [Иконки](./icons.md).
+-  `ButtonIcon` содержит [стандартные иконки](#button-icon). Вместо них можно передать строковый идентификатор иконки из расширения `ui.icon-set.api.core`, этот набор описан в статье [Иконки](./icons.md).
 
 -  `ButtonIconPosition` содержит значения `LEFT` и `RIGHT` для параметра `iconPosition` и метода `setIcon()`. Значения — строки `'left'` и `'right'`. Перечисление доступно также как `Button.IconPosition`.
+
+### Стандартные иконки {#button-icon}
+
+Стандартные иконки задают значением `ButtonIcon`. Чтобы они отображались, загрузите расширение `ui.buttons.icons`.
+
+#|
+|| **Группа** | **Значения** ||
+|| Действия | `ADD`, `ADD_M`, `OUTLINE_ADD`, `ADD_FOLDER`, `EDIT`, `COPY`, `REMOVE`, `SEARCH`, `SHARE`, `DOWNLOAD`, `PRINT`, `PRINT2`, `REFRESH`, `RELOAD`, `SETTING`, `FOLLOW`, `UNFOLLOW`, `FUNNEL`, `FUNNEL_FILTER` ||
+|| Запуск и остановка | `START`, `PAUSE`, `STOP` ||
+|| Статусы и доступ | `DONE`, `CHECK`, `CANCEL`, `SUCCESS`, `FAIL`, `ALERT`, `EXCLAMATION`, `INFO`, `HELP`, `LOCK`, `KEY`, `EYE_OPENED`, `EYE_CLOSED` ||
+|| Навигация и меню | `BACK`, `FORWARD`, `ANGLE_UP`, `ANGLE_DOWN`, `CHEVRON_LEFT_S`, `CHEVRON_RIGHT_S`, `DOTS`, `LIST`, `APPS` ||
+|| Связь | `MAIL`, `MAIL_PLUS`, `CHAT`, `CHATS`, `PHONE_UP`, `PHONE_DOWN`, `PHONE_CALL`, `CAMERA` ||
+|| Файлы и документы | `DISK`, `CLOUD`, `PAGE`, `IMAGE`, `NOTE`, `SCRIPT` ||
+|| Задачи и процессы | `TASK`, `PLAN`, `BUSINESS`, `BUSINESS_NEW`, `BUSINESS_CONFIRM`, `BUSINESS_WARNING`, `WORKFLOW`, `WORKFLOW_STOP`, `ROBOTS`, `CALENDAR_WITH_SLOTS`, `CALENDAR_WITH_CHECKS` ||
+|| Люди и сервисы | `PERSON`, `TWO_PERSONS`, `CITY`, `MARKET`, `TARIFF`, `DEMO`, `AI`, `COPILOT`, `VIBECODE` ||
+|| Заряд батареи | `BATTERY`, `HALF_BATTERY`, `LOW_BATTERY`, `CRIT_BATTERY`, `NO_BATTERY` ||
+|#
 
 ## Добавить меню
 
@@ -418,7 +466,7 @@ if (container)
 || `getSize()` | Возвращает текущее значение из `ButtonSize` или `null` ||
 || `setIcon(icon, iconPosition)` | Меняет иконку. Параметр `iconPosition` принимает значение из `ButtonIconPosition`, по умолчанию `LEFT`. Значение `RIGHT` работает только у кнопки с Air Design ||
 || `setCollapsedIcon(icon)` | Задает иконку для свернутой кнопки ||
-|| `getIcon()` | Возвращает текущую иконку или `null` ||
+|| `getIcon()` | Возвращает текущее значение из `ButtonIcon` или `null`. Для иконки из `ui.icon-set.api.core` тоже возвращает `null` ||
 || `setState(state)` | Устанавливает [состояние кнопки](#button-states) или очищает его, если передать `null` ||
 || `getState()` | Возвращает текущее [состояние кнопки](#button-states) или `null` ||
 || `setActive(flag)` | Включает или выключает активное состояние ||
@@ -462,10 +510,10 @@ if (container)
 || **Метод** | **Что делает** ||
 || `setCounter(counter)` | Меняет счетчик кнопки без `Air Design` ||
 || `getCounter()` | Возвращает значение счетчика или `null` ||
-|| `setLeftCounter(options)` | Создает или удаляет левый счетчик Air-кнопки ||
-|| `getLeftCounter()` | Возвращает объект левого счетчика ||
-|| `setRightCounter(options)` | Создает или удаляет правый счетчик Air-кнопки ||
-|| `getRightCounter()` | Возвращает объект правого счетчика ||
+|| `setLeftCounter(options)` | Создает левый счетчик Air-кнопки или удаляет его, если передать `null`. Созданный счетчик повторный вызов с параметрами не меняет ||
+|| `getLeftCounter()` | Возвращает объект левого счетчика. Если счетчика нет, возвращает `null` или `undefined`. Метод объекта `setValue(value)` меняет число на кнопке, `setStyle(style)` — оформление ||
+|| `setRightCounter(options)` | Создает правый счетчик Air-кнопки заново или удаляет его, если передать `null` ||
+|| `getRightCounter()` | Возвращает объект правого счетчика. Если счетчика нет, возвращает `null` или `undefined`. Метод объекта `setValue(value)` меняет число на кнопке, `setStyle(style)` — оформление ||
 || `setAirDesign(flag)` | Включает или выключает `Air Design` ||
 || `hasAirDesign()` | Возвращает `true`, если `Air Design` включен ||
 || `setStyle(style)` | Устанавливает [стиль Air-кнопки](#air-button-style) ||
@@ -480,9 +528,9 @@ if (container)
 #|
 || **Метод** | **Что делает** ||
 || `getMenuWindow()` | Возвращает объект меню `Menu` или `null` ||
-|| `bindEvent(eventName, fn)` | Добавляет обработчик DOM-события ||
+|| `bindEvent(eventName, fn)` | Устанавливает обработчик DOM-события. Функция получает объект кнопки и событие: `(button, event) => {}`. Прежний обработчик этого события, в том числе `onclick`, метод заменяет ||
 || `unbindEvent(eventName)` | Удаляет обработчик DOM-события ||
-|| `bindEvents(events)` | Добавляет обработчики из объекта, где ключ — имя DOM-события ||
+|| `bindEvents(events)` | Устанавливает обработчики из объекта, где ключ — имя DOM-события, а значение — функция с теми же аргументами, что в `bindEvent()` ||
 || `unbindEvents(eventNames)` | Удаляет обработчики событий из массива имен ||
 |#
 
@@ -506,28 +554,35 @@ if (container)
 || `stopShimmer()` | Удаляет эффект перелива ||
 |#
 
-**Пример.** Кнопка показывает ожидание на время запроса экспорта. После ответа она меняет текст на «Файл готов» и переходит в активное состояние, а при ошибке только снимает ожидание.
+**Пример.** По клику кнопка отправляет запрос экспорта и показывает ожидание, пока не придет ответ. После ответа она меняет текст на «Файл готов» и переходит в активное состояние, а при ошибке только снимает ожидание. Имя `my:content.Export.start` условное, замените его именем действия своего [AJAX-контроллера](../framework/controllers.md#http-ajax).
 
 ```js
 import { Button, ButtonColor, ButtonState } from 'ui.buttons';
 
-const button = new Button({
+const exportButton = new Button({
     text: 'Экспорт',
     color: ButtonColor.PRIMARY,
+    onclick: (button) => {
+        button.setWaiting(true);
+
+        BX.ajax.runAction('my:content.Export.start')
+            .then(() => {
+                button.setWaiting(false);
+                button.setText('Файл готов');
+                button.setState(ButtonState.ACTIVE);
+            })
+            .catch(() => {
+                button.setWaiting(false);
+            })
+        ;
+    },
 });
 
-button.setWaiting(true);
-
-BX.ajax.runAction('example.Export.start')
-    .then(() => {
-        button.setWaiting(false);
-        button.setText('Файл готов');
-        button.setState(ButtonState.ACTIVE);
-    })
-    .catch(() => {
-        button.setWaiting(false);
-    })
-;
+const container = document.getElementById('actions-container');
+if (container)
+{
+    exportButton.renderTo(container);
+}
 ```
 
 ## Создать разделенную кнопку
@@ -579,11 +634,11 @@ if (container)
 
 ![](./_images/ui-buttons-11.png){width=221px height=211px}
 
-`SplitButton` принимает параметры `Button`, кроме `tag`, `round` и `ButtonState`. Для него используйте [состояния `SplitButton`](#split-button-states).
+`SplitButton` принимает параметры `Button`, кроме `tag` и `round`. В `state` передавайте [состояния `SplitButton`](#split-button-states).
 
 #|
 || **Параметр** | **Тип данных** | **Описание** ||
-|| `mainButton` | `object` | Параметры основной части. Можно передать `onclick`, `events`, `link`, `disabled`, `props`, `dataset` и `className`. По умолчанию пустой объект ||
+|| `mainButton` | `object` | Параметры основной части. Можно передать `onclick`, `events`, `link`, `disabled`, `props`, `dataset` и `className`. Обработчики получают объект этой части и событие. По умолчанию пустой объект ||
 || `menuButton` | `object` | Параметры правой части, которая открывает меню. Принимает тот же набор параметров, что и `mainButton`. По умолчанию пустой объект ||
 || `menuTarget` | `SplitSubButtonType` | Определяет элемент привязки меню. `MAIN` привязывает меню ко всей разделенной кнопке, `MENU` — к правой части. По умолчанию `MAIN` ||
 || `switcher` | `true`, `object` | Заменяет правую кнопку переключателем. Объект принимает параметры [переключателя ui.switcher](./ui-switcher.md). Размер и `Air Design` компонент определяет по разделенной кнопке. По умолчанию не задан ||
@@ -597,11 +652,11 @@ if (container)
 
 #|
 || **Метод** | **Что делает** ||
-|| `getMainButton()` | Возвращает основную часть кнопки ||
-|| `getMenuButton()` | Возвращает часть, которая открывает меню ||
-|| `getSwitcherButton()` | Возвращает часть с переключателем, если она создана ||
-|| `getSwitcher()` | Возвращает объект переключателя или `null` ||
-|| `getMenuTarget()` | Возвращает часть кнопки, к которой привязано меню ||
+|| `getMainButton()` | Возвращает объект основной части, `SplitSubButton`. У него есть методы `setText()`, `setDisabled()`, `bindEvent()`, `getContainer()` и `getSplitButton()` ||
+|| `getMenuButton()` | Возвращает объект части, которая открывает меню, `SplitSubButton`. У него есть методы `setDisabled()`, `bindEvent()`, `getContainer()` и `getSplitButton()`. Метод `setText()` со строкой выбросит ошибку ||
+|| `getSwitcherButton()` | Возвращает объект части с переключателем, `SplitSubButton`, или `undefined`, если она не создана ||
+|| `getSwitcher()` | Возвращает объект переключателя или `undefined`, если он не создан ||
+|| `getMenuTarget()` | Возвращает значение `SplitSubButtonType`: `MAIN` или `MENU` ||
 || `setText(text)` | Меняет текст основной части ||
 || `getText()` | Возвращает текст основной части ||
 || `setCounter(counter)` | Меняет счетчик основной части ||
@@ -628,7 +683,7 @@ if (container)
 || `CreateButton` | Текст «Создать», цвет `SUCCESS` ||
 || `SaveButton` | Текст «Сохранить», цвет `SUCCESS` ||
 || `SendButton` | Текст «Отправить», цвет `SUCCESS` ||
-|| `SettingsButton` | Иконка `SETTING`, цвет `LIGHT_BORDER`, без признака выпадающего меню ||
+|| `SettingsButton` | Иконка `SETTING`, цвет `LIGHT_BORDER`, без признака выпадающего меню. Для иконки загрузите расширение `ui.buttons.icons` ||
 |#
 
 
@@ -673,6 +728,8 @@ import {
 } from 'ui.vue3.components.button';
 ```
 
+На странице без сборки эти экспорты доступны в объекте `BX.Vue3.Components`. Для стандартных иконок `ButtonIcon` дополнительно загрузите расширение `ui.buttons.icons`.
+
 ### Передать свойства и обработать клик
 
 Основные свойства Vue-компонента соответствуют параметрам `Button`.
@@ -681,22 +738,24 @@ import {
 || **Свойство** | **Тип данных** | **Описание** ||
 || `id` | `string` | Задает HTML-атрибут `id`. Если `idKey` не передан, это же значение становится внутренним идентификатором объекта `Button`. По умолчанию пустая строка ||
 || `idKey` | `string` | Задает внутренний идентификатор объекта `Button` отдельно от HTML-атрибута `id`. По умолчанию пустая строка ||
-|| `class` | `string` | Добавляет CSS-классы кнопки при создании компонента. По умолчанию \`\` ||
+|| `class` | `string` | Добавляет CSS-классы кнопки при создании компонента. По умолчанию не задан ||
 || `text` | `string` | Задает текст кнопки. По умолчанию пустая строка ||
 || `link` | `string` | Создает кнопку-ссылку с указанным адресом. По умолчанию пустая строка ||
-|| `size` | `ButtonSize` | Задает размер кнопки. По умолчанию \`\` ||
-|| `state` | `ButtonState` | Задает [состояние кнопки](#button-states). По умолчанию \`\` ||
+|| `tag` | `ButtonTag` | Задает HTML-тег кнопки. Если передан `link`, тег становится ссылкой. По умолчанию пустая строка, при этом создается `BUTTON` ||
+|| `size` | `ButtonSize` | Задает размер кнопки. По умолчанию не задан ||
+|| `state` | `ButtonState` | Задает [состояние кнопки](#button-states). По умолчанию не задано ||
 || `style` | `AirButtonStyle` | Задает [стиль Air-кнопки](#air-button-style). По умолчанию `null`, при этом используется `FILLED` ||
 || `disabled` | `boolean` | Отключает кнопку. По умолчанию `false` ||
 || `loading` | `boolean` | Показывает состояние ожидания и блокирует кнопку. По умолчанию `false` ||
 || `type` | `string` | Задает HTML-атрибут `type`. Допустимые значения: `button`, `submit`, `reset`. По умолчанию `button` ||
-|| `leftIcon` | `ButtonIcon` или строка | Добавляет иконку слева. Можно передать значение из `ButtonIcon` или наборов `Set` и `Outline` расширения [`ui.icon-set.api.core`](./icons.md). По умолчанию `null` ||
+|| `leftIcon`, `rightIcon` | `ButtonIcon` или строка | Добавляют иконку слева или справа от текста. Можно передать значение из `ButtonIcon` или наборов `Set` и `Outline` расширения [`ui.icon-set.api.core`](./icons.md). По умолчанию `null` ||
 || `collapsedIcon` | `ButtonIcon` | Задает стандартную иконку для свернутой кнопки. По умолчанию `null` ||
 || `leftCounterValue`, `rightCounterValue` | `number` | Задают значения счетчиков слева и справа. Положительное значение показывает счетчик, `0` удаляет его. По умолчанию `0` ||
+|| `leftCounterColor`, `rightCounterColor` | `ButtonCounterStyle` | Задают [стиль счетчика](#counter-style) слева и справа. Значения `ButtonCounterColor` не подходят. По умолчанию `null`, при этом используется `FILLED_ALERT` ||
 || `dropdown` | `boolean` | Добавляет визуальный признак выпадающего меню. Компонент не создает меню. По умолчанию `false` ||
 || `wide` | `boolean` | Растягивает кнопку по доступной ширине. По умолчанию `false` ||
 || `collapsed` | `boolean` | Сворачивает кнопку до компактного вида. По умолчанию `false` ||
-|| `noCaps` | `boolean` | Управляет преобразованием текста в верхний регистр. По умолчанию `true` ||
+|| `noCaps` | `boolean` | Отключает преобразование текста в верхний регистр. Значение `false`, переданное при создании, не действует, кнопка сохраняет регистр текста. Если изменить свойство на `false` после создания, текст перейдет в верхний регистр. По умолчанию `true` ||
 || `removeLeftCorners`, `removeRightCorners` | `boolean` | Убирают скругления с соответствующей стороны. По умолчанию `false` ||
 || `shimmer` | `boolean` | Включает или выключает эффект перелива. По умолчанию `false` ||
 || `dataset` | `object` | Добавляет `data-*`\-атрибуты к кнопке. По умолчанию пустой объект ||
@@ -707,13 +766,13 @@ import {
 
 Компонент обновляет кнопку при изменении свойств:
 
--  содержимое и состояние — `text`, `state`, `disabled`, `loading`, `leftIcon`, `collapsedIcon` и значения счетчиков,
+-  содержимое и состояние — `text`, `state`, `disabled`, `loading`, `leftIcon`, `rightIcon`, `collapsedIcon`, значения и стили счетчиков,
 
 -  оформление — `size`, `style`, `dropdown`, `wide`, `collapsed`, `noCaps`, `removeLeftCorners`, `removeRightCorners`, `shimmer` и `type`.
 
-Свойства `id`, `idKey`, `class`, `link` и `dataset` применяются только при создании кнопки.
+Свойства `id`, `idKey`, `class`, `link`, `tag` и `dataset` применяются только при создании кнопки.
 
-Vue-компонент всегда включает `Air Design`. Для основного оформления используйте `AirButtonStyle`, а не `ButtonColor`. Расширение также экспортирует `ButtonColor`, `ButtonIcon`, `ButtonState`, `ButtonTag` и `ButtonCounterColor`.
+Vue-компонент всегда включает `Air Design`. Для основного оформления используйте `AirButtonStyle`, а не `ButtonColor`. Расширение также экспортирует `ButtonColor`, `ButtonIcon`, `ButtonState`, `ButtonTag`, `ButtonCounterColor` и `ButtonCounterStyle`.
 
 ```js
 import {
@@ -770,31 +829,63 @@ export const SaveButton = {
 
 PHP-классы `Bitrix\UI\Buttons` нужны, когда кнопку формирует серверный код. Метод `render()` возвращает HTML и по умолчанию добавляет JavaScript-инициализацию через `ButtonManager.createFromNode()`.
 
-Класс `Bitrix\UI\Buttons\Button` по умолчанию создает кнопку с цветом `Color::SUCCESS`. Передайте `color`, если нужен другой вариант оформления.
+Перед созданием кнопки подключите модуль `ui` методом `Loader::includeModule('ui')`, иначе автозагрузчик не найдет классы.
 
-Основные параметры совпадают с [параметрами `Button`](#button-parameters). PHP-классы дополнительно принимают настройки серверной разметки.
+Для кнопки без Air Design передайте `color`. Если цвет не задан ни параметром, ни методом `setColor()`, кнопка выводится серой.
+
+Из [параметров `Button`](#button-parameters) конструктор PHP-класса принимает `text`, `id`, `tag`, `link`, `onclick`, `events`, `menu`, `dropdown`, `dataset`, `className`, `size`, `color`, `style`, `icon`, `collapsedIcon`, `state`, `counter`, `noCaps` и `round`. Параметр `disabled` класс не обрабатывает, отключайте кнопку методом `setDisabled()`.
+
+Значения параметров задают константы классов из пространства имен `Bitrix\UI\Buttons`. Имена констант совпадают с JavaScript-наборами, но PHP-наборы меньше. Значение, которого нет в PHP-классе, кнопка игнорирует.
+
+#|
+|| **Класс** | **Для чего** | **Значения** ||
+|| `Color` | Параметр `color` | `PRIMARY`, `PRIMARY_DARK`, `SUCCESS`, `SUCCESS_LIGHT`, `DANGER`, `DANGER_DARK`, `DANGER_LIGHT`, `SECONDARY`, `LINK`, `LIGHT`, `LIGHT_BORDER`. Описаны в разделе [Цвет кнопки без Air Design](#color-without-air-design) ||
+|| `Size` | Параметр `size` | `LARGE`, `MEDIUM`, `SMALL`, `EXTRA_SMALL` ||
+|| `AirButtonStyle` | Параметр `style` | `FILLED`, `FILLED_SUCCESS`, `FILLED_ALERT`, `FILLED_COPILOT`, `TINTED`, `OUTLINE`, `OUTLINE_ACCENT_1`, `OUTLINE_ACCENT_2`, `OUTLINE_NO_ACCENT`, `PLAIN`, `PLAIN_ACCENT`, `PLAIN_NO_ACCENT`, `SELECTION`. Описаны в разделе [Стиль Air-кнопки](#air-button-style) ||
+|| `State` | Параметр `state` | `HOVER`, `ACTIVE`, `DISABLED`, `CLOCKING`, `WAITING`. Описаны в разделе [Состояния Button](#button-states) ||
+|| `Icon` | Параметры `icon` и `collapsedIcon` | Все [стандартные иконки](#button-icon). Для вывода загрузите расширение `ui.buttons.icons` ||
+|| `Tag` | Параметр `tag` | `BUTTON`, `LINK`, `SUBMIT`, `INPUT` ||
+|| `Split\Type` | Параметр `menuTarget` разделенной кнопки | `MAIN` привязывает меню ко всей кнопке, `MENU` — к правой части ||
+|#
+
+PHP-классы дополнительно принимают настройки серверной разметки.
 
 #|
 || **Параметр** | **Описание** ||
 || `air` | Включает `Air Design`, если определена константа `AIR_SITE_TEMPLATE`. По умолчанию `false` ||
-|| `counterStyle` | Задает [стиль счетчика](#counter-style) из `Bitrix\UI\Counter\CounterStyle`. По умолчанию `null` ||
+|| `collapsed` | Сворачивает кнопку до компактного вида, если передать `true`. По умолчанию `false` ||
+|| `counterStyle` | Задает [стиль счетчика](#counter-style) Air-кнопки из `Bitrix\UI\Counter\CounterStyle`. По умолчанию `null`, при этом используется `FILLED_ALERT`. Число передайте в параметре `counter`: в PHP он работает и для Air-кнопки, счетчик выводится справа ||
 || `target` | Задает `target` для кнопки-ссылки: `_blank`, `_self`, `_parent` или `_top`. По умолчанию не задан ||
 || `click` | Альтернативное имя обработчика клика. Принимает значения в формате параметра `onclick`. По умолчанию не задан ||
 || `className` | Добавляет CSS-классы из строки, разделенной пробелами. По умолчанию пустая строка ||
 || `classList` | Добавляет CSS-классы из массива. По умолчанию пустой массив ||
-|| `styles` | Добавляет встроенные стили из массива. По умолчанию пустой массив ||
+|| `styles` | Добавляет встроенные стили из массива, где ключ — CSS-свойство, а значение — его значение, например `['margin-left' => '12px']`. По умолчанию пустой массив ||
 |#
 
 
-Для обработчиков используйте `JsCode`, если нужно передать готовый JavaScript-код, или `JsHandler`, если обработчик уже объявлен как JavaScript-функция.
+Обработчики передавайте объектами из пространства имен `Bitrix\UI\Buttons`:
+
+-  `new JsCode('код')` — готовый JavaScript-код.
+
+-  `new JsHandler('BX.My.save', 'BX.My')` — глобальная JavaScript-функция. Второй аргумент задает объект для `this`, его можно не передавать. Функция получает объект кнопки и событие.
+
+Не вставляйте в `JsCode` данные от пользователя, браузер выполнит эту строку как код.
 
 В PHP доступны готовые классы `AddButton`, `ApplyButton`, `CancelButton`, `CloseButton`, `CreateButton`, `SaveButton`, `SendButton` и `SettingsButton`. Для всех перечисленных классов, кроме `SettingsButton`, есть разделенные варианты в пространстве имен `Bitrix\UI\Buttons\Split`.
 
+**Пример.** Страница выводит кнопку с обработчиком клика и задает ей идентификатор для поиска из JavaScript.
+
 ```php
+use Bitrix\Main\Loader;
 use Bitrix\UI\Buttons\Button;
 use Bitrix\UI\Buttons\Color;
 use Bitrix\UI\Buttons\JsCode;
 use Bitrix\UI\Buttons\Size;
+
+if (!Loader::includeModule('ui'))
+{
+    return;
+}
 
 \Bitrix\Main\UI\Extension::load('ui.buttons');
 
@@ -810,7 +901,7 @@ $button->setUniqId('uibtn-example');
 echo $button->render();
 ```
 
-Если нужно получить JavaScript-объект кнопки, которую уже отрисовал PHP-класс, используйте `ButtonManager.createFromNode(node)` или `ButtonManager.createByUniqId(id)`.
+Если нужно получить JavaScript-объект кнопки, которую уже отрисовал PHP-класс, используйте `ButtonManager.createFromNode(node)` или `ButtonManager.createByUniqId(id)`. Второй метод ищет кнопку по значению из `setUniqId()` и возвращает `null`, если кнопки на странице нет. Вызывайте его после вывода кнопки.
 
 ```js
 import { ButtonManager } from 'ui.buttons';
@@ -826,8 +917,14 @@ if (button)
 Кнопку можно настроить цепочкой методов.
 
 ```php
+use Bitrix\Main\Loader;
 use Bitrix\UI\Buttons\Button;
 use Bitrix\UI\Buttons\Color;
+
+if (!Loader::includeModule('ui'))
+{
+    return;
+}
 
 \Bitrix\Main\UI\Extension::load('ui.buttons');
 
@@ -844,14 +941,22 @@ echo $button->render();
 Для разделенной кнопки используйте `Bitrix\UI\Buttons\Split\Button`.
 
 ```php
+use Bitrix\Main\Loader;
+use Bitrix\UI\Buttons\Color;
 use Bitrix\UI\Buttons\JsCode;
 use Bitrix\UI\Buttons\Split\Button as SplitButton;
 use Bitrix\UI\Buttons\Split\Type;
+
+if (!Loader::includeModule('ui'))
+{
+    return;
+}
 
 \Bitrix\Main\UI\Extension::load('ui.buttons');
 
 $button = new SplitButton([
     'text' => 'Создать',
+    'color' => Color::PRIMARY,
     'mainButton' => [
         'onclick' => new JsCode("console.log('Создать объект');"),
     ],

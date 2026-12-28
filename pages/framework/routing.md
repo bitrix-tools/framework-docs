@@ -19,7 +19,13 @@ description: 'Роутинг в Bitrix Framework: включение через 
 
 ## Как включить роутинг {#enable-routing}
 
-Чтобы включить роутинг, перенаправьте обработку несуществующих файлов на `routing_index.php`.
+Запросы к несуществующим файлам веб-сервер передает в одну из двух точек входа:
+
+-  `/bitrix/urlrewrite.php` — сначала применяет правила из файла `/urlrewrite.php` в корне сайта, а маршруты проверяет, только если ни одно правило не подошло,
+
+-  `/bitrix/routing_index.php` — сначала проверяет маршруты, а правила из `/urlrewrite.php` применяет, только если ни один маршрут не подошел.
+
+Маршруты работают с любой точкой входа, если [настроена секция `routing`](#configuration). Чтобы старые правила не перехватывали адреса маршрутов, перенаправьте обработку несуществующих файлов на `routing_index.php`.
 
 Для Apache измените файл `.htaccess` в корне сайта. Замените только две строки с `urlrewrite.php`, условия `!-f`, `!-l` и `!-d` для существующих файлов, ссылок и папок оставьте.
 
@@ -53,7 +59,7 @@ location / {
 
 {% note info "" %}
 
-В [Docker-окружении](./../get-started/install-env.md#docker-images) роутинг по умолчанию выключен. Чтобы включить его до первого запуска, закомментируйте строки с `urlrewrite.php` и раскомментируйте строки с `routing_index.php` в файле `confs/nginx/conf.d/default.conf` репозитория `env-docker`. Для запущенного сайта внесите те же изменения в файл `/etc/nginx/conf.d/default.conf` контейнера `nginx` и перезапустите контейнер.
+В [Docker-окружении](./../get-started/install-env.md#docker-images) запросы по умолчанию обрабатывает `urlrewrite.php`. Чтобы переключить их на `routing_index.php` до первого запуска, закомментируйте строки с `urlrewrite.php` и раскомментируйте строки с `routing_index.php` в файле `confs/nginx/conf.d/default.conf` репозитория `env-docker`. Для запущенного сайта внесите те же изменения в файл `/etc/nginx/conf.d/default.conf` контейнера `nginx` и перезапустите контейнер.
 
 Пошаговая инструкция — в [разделе Роутинг README env-docker](https://github.com/bitrix-tools/env-docker#phproutingbeforestart).
 

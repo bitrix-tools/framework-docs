@@ -49,9 +49,9 @@ $fields = $provider->getFields();
 
 #### Получить значение поля
 
-Метод `getValue($placeholder)` возвращает подготовленное значение поля: строку, число, объект `Value`, вложенный провайдер, список или `false`.
+Метод `getValue($name)` возвращает подготовленное значение поля: строку, число, объект `Value`, вложенный провайдер, список, `null` или `false`.
 
--  `$placeholder` — внутренний код поля.
+-  `$name` — внутренний код поля.
 
 ```php
 $number = $provider->getValue('NUMBER');
@@ -61,7 +61,7 @@ $number = $provider->getValue('NUMBER');
 
 #### Проверить загрузку объекта
 
-Метод `isLoaded(): bool` возвращает `true`, если провайдер загрузил исходный объект. Параметров нет.
+Метод `isLoaded(): bool` возвращает `true`, если провайдер загрузил исходный объект. Параметров нет. Базовая реализация проверяет, что свойство `$data` не равно `null`, поэтому не заполняйте его, если объект не найден. Если признак загрузки другой, переопределите метод.
 
 ```php
 if (!$provider->isLoaded())
@@ -126,6 +126,8 @@ $provider = $manager->getDataProvider(
 
 Менеджер повторно использует провайдер для одинакового класса, исходного значения и опций. Кеш действует до конца PHP-скрипта, поэтому после изменения исходного объекта не читайте его через уже созданный провайдер.
 
+Для наследников `ArrayDataProvider` и `HashDataProvider` менеджер учитывает в кеше и родительский провайдер. Для остальных классов два родителя с одинаковым исходным значением получат один дочерний провайдер, связанный с первым родителем. Поэтому данные в виде массива передавайте в наследник `HashDataProvider`, иначе проверка доступа может обратиться к чужому родителю.
+
 #### Получить значение по пути
 
 Метод `getDataProviderValue(DataProvider $dataProvider, $placeholder)` возвращает значение простого или составного поля либо `false`, если путь нельзя разрешить.
@@ -147,17 +149,23 @@ $clientName = $manager->getDataProviderValue(
 
 -  `$providerClassName` — полное имя класса провайдера,
 
--  `$placeholders` — начальный список плейсхолдеров. По умолчанию пустой массив,
+-  `$placeholders` — коды плейсхолдеров, которые нужно оставить в результате, например `['ClientName']`. По умолчанию пустой массив, метод возвращает все поля,
 
--  `$options` — опции технического экземпляра провайдера. По умолчанию пустой массив,
+-  `$options` — опции, которые метод передаст в конструктор провайдера. По умолчанию пустой массив,
 
--  `$isCopyFields` — признак копирования полей. По умолчанию `false`.
+-  `$isCopyFields` — `true`, чтобы включить в результат поля-копии. У такого поля в `OPTIONS` задан ключ `COPY` с кодом исходного поля. По умолчанию `false`.
 
 ```php
 $placeholders = $manager->getProviderPlaceholders(
     OrderDataProvider::class
 );
 ```
+
+Ключ результата — код плейсхолдера без точек и подчеркиваний, например `ClientName`. Значение — описание поля с ключами из `getFields()`, в котором метод заменяет и добавляет два ключа:
+
+-  `VALUE` — путь к полю от провайдера, например `CLIENT.NAME`. Этот путь принимает `getDataProviderValue()`, если в нем нет элемента списка,
+
+-  `GROUP` — массив названий полей от корня до текущего поля.
 
 #### Проверить доступ к данным
 
@@ -171,7 +179,7 @@ $placeholders = $manager->getProviderPlaceholders(
 $hasAccess = $manager->checkDataProviderAccess($provider, 7);
 ```
 
-## Описать поля провайдера
+## Описать поля провайдера {#describe-fields}
 
 Метод `getFields()` возвращает массив, где ключ — внутренний код поля, а значение — его описание. Используйте коды без точек. Точка разделяет уровни дерева провайдеров.
 
@@ -179,15 +187,23 @@ $hasAccess = $manager->checkDataProviderAccess($provider, 7);
 || **Ключ** | **Когда нужен** | **Назначение** ||
 || `TITLE` | Для поля, которое показывается в списке | Понятное название поля ||
 || `VALUE` | Для вычисляемого значения или связи | Имя другого поля либо вызываемый обработчик ||
-|| `TYPE` | Для специального представления | Тип `IMAGE`, `STAMP`, `DATE`, `TEXT`, `NAME`, `PHONE` или класс-наследник `Value` ||
-|| `FORMAT` | Если типу нужны исходные настройки | Массив параметров, который получает класс значения ||
+|| `TYPE` | Для специального представления | Тип `IMAGE`, `STAMP`, `DATE`, `TEXT`, `NAME`, `PHONE` или класс-наследник `Value`. Для `IMAGE` и `STAMP` верните строку с путем к файлу в папке `/upload/`, например результат `CFile::GetPath($fileId)`, или URL с протоколом `http` либо `https`. Файлы из других папок модуль не вставит ||
+|| `FORMAT` | Если формат по умолчанию не подходит | Массив настроек класса значения:
+
+-  `format` — формат для типов `DATE`, `NAME` и `PHONE`. Для даты используйте формат PHP, например `d.m.Y`,
+-  `case` — падеж для типа `NAME`,
+-  `mseparator` и `mfirst` — разделитель и вывод только первого элемента для списка простых значений.
+
+Допустимые значения приведены в разделе [Форматировать значения](./templates-and-fields.md#formatirovat-znacheniya). Логические настройки передавайте как `true` или `false` ||
 || `PROVIDER` | Для связанного объекта | Класс вложенного провайдера ||
-|| `OPTIONS` | Для настройки вложенного провайдера | Значения, параметры элемента списка и другие опции провайдера ||
-|| `REQUIRED` | Для обязательного поля | Значение `Y` включает проверку заполнения ||
+|| `OPTIONS` | Для настройки вложенного провайдера | Массив опций, который получит конструктор вложенного провайдера. Ключи для `ArrayDataProvider` перечислены в разделе [Добавить множественный провайдер](#add-array-provider) ||
+|| `REQUIRED` | Для обязательного поля | Значение `Y` включает проверку заполнения, если поле указано в шаблоне коротким кодом, например `{Number}` ||
 || `HIDE_ROW` | Для изображения, печати или множественного поля в DOCX | Значение `Y` разрешает удалить строку или абзац при пустом результате поля поддерживаемого типа ||
 |#
 
-Базовый класс `DataProvider` объявляет защищенное свойство `$data`. Наследник заполняет его данными исходного объекта, например в конструкторе. Если в `$data` есть значение с кодом запрошенного поля, метод `getValue()` возвращает его. Если значения нет, менеджер вычисляет его по `VALUE`. В качестве обработчика используйте метод текущего провайдера, объект с методом или замыкание.
+Базовый класс `DataProvider` объявляет защищенное свойство `$data`. Наследник заполняет его данными исходного объекта, например в конструкторе. Если в `$data` есть значение с кодом запрошенного поля, метод `getValue()` возвращает его. Если значения нет или оно равно `null`, менеджер вычисляет его по `VALUE`, а для поля без `VALUE` возвращает `false`. В качестве обработчика используйте метод текущего провайдера, объект с методом или замыкание. Обработчик получает код поля.
+
+Сохраняйте описание полей в защищенном свойстве `$fields`. Метод `getValue()` берет из него `TYPE` и `FORMAT`. Если вернуть массив из `getFields()` и не заполнить свойство, настройки формата не применятся.
 
 ```php
 public function getFields(): array
@@ -218,6 +234,8 @@ public function getFields(): array
 
 Чтобы создать провайдер и получить значения его полей, получите менеджер через `DataProviderManager::getInstance()`. Метод `getDataProvider()` проверяет имя класса, применяет зарегистрированную подмену провайдера и вызывает конструктор с исходным значением и опциями.
 
+В примере используется класс `OrderDataProvider` из раздела [Создать собственный провайдер](#create-own-provider). Он размещен в модуле `mycompany.orders`. Если модуля еще нет, вместо `Loader::requireModule()` подключите файл с классами через `require_once`.
+
 ```php
 <?php
 
@@ -230,6 +248,9 @@ if (!Loader::includeModule('documentgenerator'))
     throw new \RuntimeException('Модуль documentgenerator не установлен');
 }
 
+// Модуль с классом OrderDataProvider
+Loader::requireModule('mycompany.orders');
+
 $sourceId = 25;
 $manager = DataProviderManager::getInstance();
 $provider = $manager->getDataProvider(OrderDataProvider::class, $sourceId);
@@ -237,6 +258,12 @@ $provider = $manager->getDataProvider(OrderDataProvider::class, $sourceId);
 if ($provider === null || !$provider->isLoaded())
 {
     throw new \RuntimeException('Исходный объект не найден');
+}
+
+$userId = 7;
+if (!$manager->checkDataProviderAccess($provider, $userId))
+{
+    throw new \RuntimeException('Нет доступа к исходному объекту');
 }
 
 $number = $provider->getValue('NUMBER');
@@ -250,7 +277,7 @@ if ($number === false || $clientName === false)
 
 Поскольку `false` может быть как признаком ошибки при разрешении пути, так и значением самого поля, проверяйте результат с учетом типа поля. Пустая строка, `0` и `null` также могут быть корректными данными.
 
-Чтобы проверить, какие поля доступны, получите список плейсхолдеров. Каждый путь к полю представлен в нем отдельным элементом. Загружать реальный исходный объект для этого не нужно.
+Чтобы проверить, какие поля доступны, получите список плейсхолдеров. Каждое поле представлено в нем отдельным элементом с кодом плейсхолдера в ключе и путем в `VALUE`. Загружать реальный исходный объект для этого не нужно.
 
 ```php
 $fields = $manager->getProviderPlaceholders(OrderDataProvider::class);
@@ -258,7 +285,8 @@ $fields = $manager->getProviderPlaceholders(OrderDataProvider::class);
 foreach ($fields as $placeholder => $field)
 {
     $title = $field['TITLE'] ?? $placeholder;
-    echo $placeholder . ': ' . $title . PHP_EOL;
+    // Например, ClientName (CLIENT.NAME): Имя клиента
+    echo $placeholder . ' (' . $field['VALUE'] . '): ' . $title . PHP_EOL;
 }
 ```
 
@@ -276,7 +304,23 @@ foreach ($fields as $placeholder => $field)
 ],
 ```
 
-Если `VALUE` вернул массив вариантов с ключами `VALUE`, `TITLE` и `SELECTED`, менеджер выбирает элемент с признаком `SELECTED`. Если такого элемента нет, менеджер использует первый элемент. Такой список подходит, когда один из связанных объектов выбирается настройкой поля или дополнительным значением документа.
+Если `VALUE` вернул массив вариантов с ключами `VALUE`, `TITLE` и `SELECTED`, выбранным считается вариант, у которого `SELECTED` равен `true`. Если такого варианта нет, менеджер отмечает первый. Такой список подходит, когда связанный объект выбирают из нескольких.
+
+```php
+// Обработчик VALUE поля CLIENT
+return [
+    ['VALUE' => 7, 'TITLE' => 'Покупатель', 'SELECTED' => true],
+    ['VALUE' => 12, 'TITLE' => 'Плательщик', 'SELECTED' => false],
+];
+```
+
+Чтобы выбрать другой вариант для документа, передайте в [`Document::setValues()`](./document-generation.md#peredat-dopolnitelnye-znacheniya) код поля и `VALUE` варианта. Код укажите без `SOURCE`:
+
+```php
+$document->setValues(['CLIENT' => 12]);
+```
+
+При генерации документ создает вложенный провайдер по выбранному варианту. При прямом чтении менеджер возвращает весь список, поэтому `getDataProviderValue($provider, 'CLIENT.NAME')` для такого поля вернет `false`.
 
 Если исходное значение — массив, а вложенный класс не наследует `ArrayDataProvider` или `HashDataProvider`, менеджер не создает дочерний провайдер автоматически и возвращает массив. Сначала выберите один элемент или используйте класс, который принимает массив.
 
@@ -291,7 +335,7 @@ final class ContactDataProvider extends HashDataProvider
 {
     public function getFields(): array
     {
-        return [
+        return $this->fields ??= [
             'NAME' => ['TITLE' => 'Имя'],
             'EMAIL' => ['TITLE' => 'Электронная почта'],
         ];
@@ -301,9 +345,17 @@ final class ContactDataProvider extends HashDataProvider
 
 Передайте конструктору ассоциативный массив с ключами `NAME` и `EMAIL`. Метод `setData()` использует `isset()`, поэтому не сохраняет ключ со значением `null`. Если нужно различать отсутствующий ключ и значение `null`, не используйте базовый `setData()`. Реализуйте загрузку данных в собственном провайдере.
 
-### Добавить множественный провайдер
+### Добавить множественный провайдер {#add-array-provider}
 
-Для повторяемого набора используйте `ArrayDataProvider`. В `OPTIONS` задайте класс и код одного элемента, а обработчик `VALUE` должен вернуть массив объектов дочернего провайдера.
+Для повторяемого набора используйте `ArrayDataProvider`. Обработчик `VALUE` должен вернуть массив объектов дочернего провайдера, а в `OPTIONS` опишите один элемент:
+
+-  `ITEM_PROVIDER` — класс провайдера элемента, строка. Обязательный ключ. Если класс не наследует `DataProvider`, конструктор выбросит исключение `Bitrix\Main\ArgumentTypeException`,
+
+-  `ITEM_NAME` — код элемента в пути к полю, строка. Обязательный ключ. Со значением `ITEM` путь к названию позиции будет `ITEMS.ITEM.NAME`,
+
+-  `ITEM_TITLE` — название элемента для списка полей, строка. Передавайте ключ вместе с `ITEM_PROVIDER` и `ITEM_NAME`, иначе PHP выдаст предупреждение. Пустая строка допустима,
+
+-  `ITEM_OPTIONS` — массив опций, с которыми менеджер создает провайдер элемента при построении списка полей. Необязательный ключ. При создании элементов в обработчике `VALUE` передайте те же опции в `getDataProvider()`.
 
 ```php
 'ITEMS' => [
@@ -318,7 +370,7 @@ final class ContactDataProvider extends HashDataProvider
 ],
 ```
 
-Класс `ArrayDataProvider` реализует `Iterator` и `Countable`. Он также предоставляет поле `NUMBER` с количеством элементов и поле `INDEX` с номером текущего элемента. Нумерация начинается с единицы. Для каждого элемента списка создавайте дочерний провайдер через менеджер и передавайте текущий объект как родительский:
+Класс `ArrayDataProvider` реализует `Iterator` и `Countable`. Он также предоставляет поле `NUMBER` с количеством элементов и поле `INDEX` с номером текущего элемента. Номер в поле `INDEX` начинается с единицы. Для каждого элемента списка создавайте дочерний провайдер через менеджер и передавайте текущий объект как родительский:
 
 ```php
 public function getItems(): array
@@ -353,7 +405,17 @@ public function getItems(): array
 
 -  массив поля типа `NAME` обрабатывает как состав имени.
 
-Тело выводит подготовленные значения в одном плейсхолдере. Используйте `ArrayDataProvider`, когда у каждого элемента есть собственные поля и фрагмент шаблона должен повторяться. Правила маркеров повторяемого блока приведены в статье [Шаблоны, поля и форматирование](./templates-and-fields.md#repeat-block-for-object-list).
+Тело выводит подготовленные значения в одном плейсхолдере. Используйте `ArrayDataProvider`, когда у каждого элемента есть собственные поля и фрагмент шаблона должен повторяться.
+
+В шаблоне DOCX поставьте маркеры начала и конца блока с кодом списка без `SOURCE`. В плейсхолдерах полей укажите полный путь с кодом элемента из `ITEM_NAME`:
+
+```text
+{ITEMS.BLOCK_START}
+{SOURCE.ITEMS.ITEM.NAME} — {SOURCE.ITEMS.ITEM.PRICE}
+{ITEMS.BLOCK_END}
+```
+
+Вместо полного пути подходит код плейсхолдера, например `{ItemsItemName}`. Ограничения повторяемого блока описаны в статье [Шаблоны, поля и форматирование](./templates-and-fields.md#repeat-block-for-object-list).
 
 Получайте данные элементов одним запросом и передавайте подготовленные массивы дочерним провайдерам. В примере метод `getItems()` передает подготовленный массив `$itemData` в `LineDataProvider`. Не загружайте каждую строку списка отдельным запросом, если исходный модуль поддерживает пакетное чтение.
 
@@ -361,64 +423,93 @@ public function getItems(): array
 
 Измените содержимое `ArrayDataProvider`, если перед обработкой документа нужно отфильтровать, добавить или заменить элементы. Например, получите множественное поле в обработчике события `onBeforeProcessDocument` и измените созданный объект провайдера.
 
-Методы изменения списка:
+Методы изменения списка принимают индекс, который начинается с нуля:
 
 -  `getItemByIndex(int $index)` возвращает элемент с указанным индексом или `null`, если элемента нет,
 
--  `replaceItem(int $index, $item)` заменяет существующий элемент и возвращает текущий `ArrayDataProvider`. Если элемента нет, метод выбрасывает `OutOfRangeException`,
+-  `replaceItem(int $index, $item)` заменяет существующий элемент и возвращает текущий `ArrayDataProvider`. Если элемента нет, метод выбрасывает исключение PHP `\OutOfRangeException`,
 
 -  `addItem($item)` добавляет элемент в конец и возвращает новое количество элементов. Возвращенное число не является индексом добавленного элемента,
 
 -  `deleteItemByIndex(int $index)` удаляет элемент, заново нумерует оставшиеся индексы и возвращает текущий `ArrayDataProvider`.
 
-Следующий обработчик оставляет только первый элемент поля `ITEMS` и изменяет его название. Элементом служит описанный выше наследник `HashDataProvider`.
+Обработчик получает документ в параметре события `document`. Для доступа к данным используйте методы:
+
+-  `Document::getProvider()` возвращает корневой провайдер документа или `null`,
+
+-  `HashDataProvider::getData()` возвращает массив данных элемента,
+
+-  `HashDataProvider::setData(array $data)` заменяет данные элемента и оставляет только ключи из `getFields()`.
+
+**Пример.** Обработчик оставляет только первый элемент поля `ITEMS` и изменяет его название. Событие срабатывает для всех документов портала, поэтому обработчик сначала проверяет класс корневого провайдера. Классы `OrderDataProvider` и `LineDataProvider`, наследник `HashDataProvider`, приведены в разделе [Создать собственный провайдер](#create-own-provider).
 
 ```php
+namespace MyCompany\Orders;
+
 use Bitrix\DocumentGenerator\DataProvider\ArrayDataProvider;
 use Bitrix\DocumentGenerator\DataProvider\HashDataProvider;
 use Bitrix\DocumentGenerator\Document;
 use Bitrix\Main\Event;
+use MyCompany\Orders\Document\OrderDataProvider;
 
-function prepareDocumentItems(Event $event): void
+final class DocumentItemsHandler
 {
-    $document = $event->getParameter('document');
-
-    if (!$document instanceof Document)
+    public static function prepareItems(Event $event): void
     {
-        return;
-    }
+        $document = $event->getParameter('document');
 
-    $provider = $document->getProvider();
+        if (!$document instanceof Document)
+        {
+            return;
+        }
 
-    if ($provider === null)
-    {
-        return;
-    }
+        $provider = $document->getProvider();
 
-    $items = $provider->getValue('ITEMS');
+        if (!$provider instanceof OrderDataProvider)
+        {
+            return;
+        }
 
-    if (!$items instanceof ArrayDataProvider)
-    {
-        return;
-    }
+        $items = $provider->getValue('ITEMS');
 
-    $firstItem = $items->getItemByIndex(0);
+        if (!$items instanceof ArrayDataProvider)
+        {
+            return;
+        }
 
-    if ($firstItem instanceof HashDataProvider)
-    {
-        $data = $firstItem->getData();
-        $data['NAME'] = 'Основная позиция';
-        $firstItem->setData($data);
-    }
+        $firstItem = $items->getItemByIndex(0);
 
-    while (count($items) > 1)
-    {
-        $items->deleteItemByIndex(count($items) - 1);
+        if ($firstItem instanceof HashDataProvider)
+        {
+            $data = $firstItem->getData();
+            $data['NAME'] = 'Основная позиция';
+            $firstItem->setData($data);
+        }
+
+        while (count($items) > 1)
+        {
+            $items->deleteItemByIndex(count($items) - 1);
+        }
     }
 }
 ```
 
-Зарегистрируйте обработчик до генерации документа. Порядок вызова события и ограничение на повторную обработку документа описаны в разделе «Перед обработкой тела» статьи [События и расширение модуля](./events-and-extension.md#before-body-processing).
+Зарегистрируйте обработчик при установке своего модуля:
+
+```php
+use Bitrix\Main\EventManager;
+use MyCompany\Orders\DocumentItemsHandler;
+
+EventManager::getInstance()->registerEventHandler(
+    'documentgenerator',
+    'onBeforeProcessDocument',
+    'mycompany.orders',
+    DocumentItemsHandler::class,
+    'prepareItems'
+);
+```
+
+При удалении модуля снимите обработчик с теми же аргументами, как показано в разделе [Зарегистрировать корневой провайдер](#register-root-provider). Порядок вызова события и ограничение на повторную обработку документа описаны в разделе «Перед обработкой тела» статьи [События и расширение модуля](./events-and-extension.md#before-body-processing).
 
 ## Проверить доступ к данным
 
@@ -433,7 +524,7 @@ public function hasAccess($userId): bool
 }
 ```
 
-В этом примере доступ разрешен только покупателю заказа. Свойство `$order` и загрузка заказа показаны в разделе «Создать собственный провайдер» ниже. Если документы должны читать сотрудники, реализуйте проверку их прав отдельно.
+В этом примере доступ разрешен только покупателю заказа. Свойство `$order` и загрузка заказа показаны в разделе [Создать собственный провайдер](#create-own-provider). Если документы должны читать сотрудники, реализуйте проверку их прав отдельно.
 
 Для вложенного провайдера базовая реализация делегирует проверку родительскому, если дочерний объект загружен. Переопределите ее, когда у связанного объекта есть собственная модель доступа.
 
@@ -449,15 +540,15 @@ if (!$manager->checkDataProviderAccess($provider, $userId))
 $number = $provider->getValue('NUMBER');
 ```
 
-Во время генерации менеджер проверяет вложенный провайдер, только если в контексте документа включен флаг проверки доступа. Вызов `checkProviderName()` без идентификатора модуля подтверждает наследование, но не регистрацию и не права на конкретный исходный объект.
+Во время генерации менеджер проверяет вложенный провайдер, только если проверка доступа включена методом `Document::setIsCheckAccess(true)` или вызовом `Document::hasAccess()`. Порядок вызовов описан в разделе «Включить проверку данных при генерации» статьи [Права доступа](./permissions.md). Вызов `checkProviderName()` без идентификатора модуля подтверждает наследование, но не регистрацию и не права на конкретный исходный объект.
 
-## Создать собственный провайдер
+## Создать собственный провайдер {#create-own-provider}
 
 Собственный провайдер объединяет загрузку исходного объекта, описание полей и проверку доступа. В примере ниже заказ загружается через `Bitrix\Sale\Order`, данные клиента — через [`Bitrix\Main\UserTable`](../../api-reference/main/user-table/index.md), а позиции — из корзины заказа. Провайдер разрешает чтение только пользователю, чей идентификатор записан в заказе как `USER_ID`.
 
 Для запуска нужны установленные модули `documentgenerator` и `sale`, существующий заказ и авторизация под его покупателем. Поля клиента берутся из учетной записи пользователя, а не из свойств заказа.
 
-Сохраните оба блока с классами в одном файле `/local/php_interface/include/order-data-provider.php`: сначала `OrderDataProvider`, затем `ClientDataProvider` и `LineDataProvider`. Во втором блоке не добавляйте новый открывающий тег PHP. Пространство имен `MyCompany\Orders` используется только в примере.
+Для проверки сохраните оба блока с классами в одном файле `/local/php_interface/include/order-data-provider.php`: сначала `OrderDataProvider`, затем `ClientDataProvider` и `LineDataProvider`. Во втором блоке не добавляйте новый открывающий тег PHP. Чтобы использовать провайдер в шаблонах, перенесите классы в свой модуль, как описано в разделе [Зарегистрировать корневой провайдер](#register-root-provider).
 
 **Пример.** Провайдер принимает идентификатор заказа, загружает номер и дату, а данные клиента и позиции получает при чтении соответствующих полей.
 
@@ -468,6 +559,7 @@ namespace MyCompany\Orders\Document;
 
 use Bitrix\DocumentGenerator\DataProvider;
 use Bitrix\DocumentGenerator\DataProvider\ArrayDataProvider;
+use Bitrix\DocumentGenerator\DataProvider\HashDataProvider;
 use Bitrix\DocumentGenerator\DataProviderManager;
 use Bitrix\DocumentGenerator\Nameable;
 use Bitrix\Main\Loader;
@@ -599,7 +691,9 @@ class OrderDataProvider extends DataProvider implements Nameable
 
 Поля `NUMBER` и `DATE` читаются из `$data` по одноименным ключам. Для `CLIENT` обработчик возвращает идентификатор покупателя из `CLIENT_ID`, а для `ITEMS` — провайдеры позиций корзины. Не сохраняйте исходный массив позиций в `$data['ITEMS']`: иначе базовый `getValue()` вернет его напрямую вместо вызова обработчика.
 
-**Пример.** Вложенный провайдер клиента загружает имя и электронную почту пользователя. Провайдер строки принимает подготовленный массив и не выполняет отдельный запрос:
+Метод `isRootProvider()` возвращает `true` для провайдера, с которого документ начинает чтение данных. По этому признаку менеджер ограничивает глубину обхода, когда корневые провайдеры ссылаются друг на друга. В базовом классе метод возвращает `false`. На регистрацию провайдера и проверку прав он не влияет.
+
+**Пример.** Вложенный провайдер клиента загружает имя и электронную почту пользователя. Провайдер строки наследует `HashDataProvider`, поэтому принимает подготовленный массив без отдельного запроса:
 
 ```php
 final class ClientDataProvider extends DataProvider
@@ -620,24 +714,18 @@ final class ClientDataProvider extends DataProvider
 
     public function getFields(): array
     {
-        return [
+        return $this->fields ??= [
             'NAME' => ['TITLE' => 'Имя клиента'],
             'EMAIL' => ['TITLE' => 'Электронная почта'],
         ];
     }
 }
 
-final class LineDataProvider extends DataProvider
+final class LineDataProvider extends HashDataProvider
 {
-    public function __construct($source, array $options = [])
-    {
-        parent::__construct($source, $options);
-        $this->data = is_array($source) ? $source : null;
-    }
-
     public function getFields(): array
     {
-        return [
+        return $this->fields ??= [
             'NAME' => ['TITLE' => 'Название'],
             'QUANTITY' => ['TITLE' => 'Количество'],
             'PRICE' => ['TITLE' => 'Цена'],
@@ -687,13 +775,37 @@ var_dump(
 );
 ```
 
-Для этой проверки регистрация провайдера в реестре модуля не требуется. Перед использованием класса в шаблонах настройте его автозагрузку и зарегистрируйте корневой провайдер.
+Для этой проверки регистрация провайдера в реестре модуля не требуется. Перед использованием класса в шаблонах перенесите его в модуль и зарегистрируйте корневой провайдер.
 
 ### Зарегистрировать корневой провайдер {#register-root-provider}
 
-Чтобы провайдер появился в списке доступных классов, зарегистрируйте обработчик события `documentgenerator:onGetDataProviderList` при установке своего модуля. Обработчик возвращает массив, где ключ — имя класса, а описание содержит название, класс и идентификатор модуля.
+Чтобы провайдер появился в списке доступных классов, разместите его в своем модуле и зарегистрируйте обработчик события `documentgenerator:onGetDataProviderList`.
+
+Перенесите каждый класс в отдельный файл модуля `mycompany.orders`. Повторите в файле открывающий тег PHP, пространство имен и нужные `use`:
+
+```text
+/local/modules/mycompany.orders/lib/
+├── document/
+│   ├── orderdataprovider.php
+│   ├── clientdataprovider.php
+│   └── linedataprovider.php
+├── documentgeneratorhandlers.php
+└── documentitemshandler.php
+```
+
+Называйте папки и файлы в нижнем регистре. Генератор документов хранит имя класса провайдера в нижнем регистре, и на файловой системе с учетом регистра загрузчик не найдет по нему файл `OrderDataProvider.php`. Отдельно подключать файлы не нужно. Метод `Loader::includeModule()` связывает пространство имен `MyCompany\Orders` с папкой `lib/`, как описано в статье [Автозагрузка классов](../../framework/autoloading.md#lib-folder).
+
+Обработчик возвращает массив описаний. Ключ — полное имя класса. Реестр приводит его к нижнему регистру, поэтому в результате `getList()` ищите класс по имени в нижнем регистре. Описание содержит обязательные ключи:
+
+-  `NAME` — название провайдера для списка, строка,
+
+-  `CLASS` — полное имя класса провайдера, строка,
+
+-  `MODULE` — идентификатор модуля, строка. Он должен совпадать с `MODULE_ID` шаблона, иначе `Template::setSourceType()` не примет провайдер.
 
 ```php
+namespace MyCompany\Orders;
+
 use MyCompany\Orders\Document\OrderDataProvider;
 
 final class DocumentGeneratorHandlers
@@ -711,10 +823,11 @@ final class DocumentGeneratorHandlers
 }
 ```
 
-Реестр принимает только существующий класс, который наследует `DataProvider` и реализует `Bitrix\DocumentGenerator\Nameable`. Зарегистрируйте обработчик через [`EventManager`](../../api-reference/main/event-manager/index.md):
+Реестр принимает только существующий класс, который наследует `DataProvider` и реализует `Bitrix\DocumentGenerator\Nameable`. Зарегистрируйте обработчик через [`EventManager`](../../api-reference/main/event-manager/index.md). Вызов поместите в метод `DoInstall()` класса модуля после регистрации модуля. Порядок установки описан в статье [Архитектура модулей](../architecture.md#ustanovit-modul).
 
 ```php
 use Bitrix\Main\EventManager;
+use MyCompany\Orders\DocumentGeneratorHandlers;
 
 $eventManager = EventManager::getInstance();
 $eventManager->registerEventHandler(
@@ -729,8 +842,12 @@ $eventManager->registerEventHandler(
 После регистрации проверьте результат через менеджер:
 
 ```php
-use MyCompany\Orders\Document\OrderDataProvider;
 use Bitrix\DocumentGenerator\DataProviderManager;
+use Bitrix\Main\Loader;
+use MyCompany\Orders\Document\OrderDataProvider;
+
+Loader::requireModule('documentgenerator');
+Loader::requireModule('mycompany.orders');
 
 $providers = DataProviderManager::getInstance()->getList([
     'filter' => ['MODULE' => 'mycompany.orders'],
@@ -746,6 +863,7 @@ if (!isset($providers[mb_strtolower(OrderDataProvider::class)]))
 
 ```php
 use Bitrix\Main\EventManager;
+use MyCompany\Orders\DocumentGeneratorHandlers;
 
 $eventManager = EventManager::getInstance();
 $eventManager->unRegisterEventHandler(
@@ -767,7 +885,24 @@ $eventManager->unRegisterEventHandler(
 
 ## Добавить региональные фразы
 
-Провайдер может возвращать текст, который зависит от региона шаблона. Для этого переопределите `getLangPhrasesPath()` и верните каталог с файлами `phrase_<регион>.php`. Каждый файл должен возвращать массив «код — фраза».
+Провайдер может возвращать текст, который зависит от региона шаблона. Для этого переопределите `getLangPhrasesPath()` и верните каталог с файлами `phrase_<регион>.php`.
+
+В имени файла укажите код стандартного региона: `ru`, `by`, `kz`, `ua`, `de`, `uk`, `br`, `sp`, `mx`, `pl` или `fr`. Полный список вместе с регионами, которые добавил пользователь, возвращает `Driver::getInstance()->getRegionsList()`. Если регион шаблона не задан, менеджер использует код текущего языка, например `phrase_en.php`.
+
+**Пример.** Файл `phrases/phrase_ru.php` возвращает массив, где ключ — код фразы, а значение — текст:
+
+```php
+<?php
+
+return [
+    'MYCOMPANY_ORDERS_PAID' => 'Оплачен',
+    'MYCOMPANY_ORDERS_NOT_PAID' => 'Не оплачен',
+];
+```
+
+Фразы всех провайдеров одного региона попадают в общий список. Начинайте код с имени своего модуля, чтобы не заменить чужую фразу.
+
+Добавьте в класс `OrderDataProvider` путь к каталогу и обработчик, который возвращает фразу. В конструкторе запишите в `$data` ключ `IS_PAID` со значением `$this->order->isPaid()`, а в `getFields()` добавьте поле `PAYMENT_STATUS` с обработчиком `[$this, 'getPaymentStatus']` в `VALUE`.
 
 ```php
 public function getLangPhrasesPath(): string
@@ -778,14 +913,16 @@ public function getLangPhrasesPath(): string
 public function getPaymentStatus(): ?string
 {
     $code = !empty($this->data['IS_PAID'])
-        ? 'PAYMENT_STATUS_PAID'
-        : 'PAYMENT_STATUS_NOT_PAID';
+        ? 'MYCOMPANY_ORDERS_PAID'
+        : 'MYCOMPANY_ORDERS_NOT_PAID';
 
     return DataProviderManager::getInstance()->getLangPhraseValue($this, $code);
 }
 ```
 
-Если регион — числовой идентификатор, менеджер читает фразы из настроек региона модуля. Если регион строковый, он загружает соответствующий PHP-файл из каталога провайдера. При отсутствии каталога базовый метод возвращает `null`, а `getLangPhraseValue()` — пустую строку.
+Если регион — числовой идентификатор, менеджер читает фразы из настроек региона модуля. Если регион строковый, он загружает соответствующий PHP-файл из каталога провайдера.
+
+Метод `getLangPhraseValue($dataProvider, $code)` возвращает текст фразы. Если файла региона или кода в нем нет, результат — `null`. Если провайдер не переопределил `getLangPhrasesPath()`, результат — пустая строка.
 
 Региональные фразы предназначены для предметного текста, например статуса оплаты. Форматы дат, имен и телефонов задавайте типом поля и региональными настройками контекста.
 
@@ -800,7 +937,7 @@ public function getPaymentStatus(): ?string
 || Поле не описано | `getDataProviderValue()` возвращает `false` | Код поля и результат `getFields()` ||
 || Связь вернула пустое значение | Вложенный провайдер не создается | Обработчик `VALUE` и данные связи ||
 || Пользователь не имеет доступа | При включенной проверке составное значение становится `false` | `hasAccess()`, идентификатор пользователя и контекст документа ||
-|| Множественное поле пусто | `ArrayDataProvider` содержит ноль элементов | Запрос списка и создание дочерних провайдеров ||
+|| Множественное поле пусто | Если обработчик вернул пустой массив, `ArrayDataProvider` не создается. Если вернул `new ArrayDataProvider([])`, список создается без элементов | Запрос списка, создание дочерних провайдеров и [вывод пустого списка](./templates-and-fields.md#empty-list) ||
 || Путь образует цикл | Диагностический обход не входит повторно в уже встреченный класс | Направление связей и границы дерева ||
 |#
 
@@ -808,7 +945,7 @@ public function getPaymentStatus(): ?string
 
 -  метод `DataProviderManager::getArray()` ведет стек классов текущей ветви дерева и останавливает обход, когда доходит до класса, который уже есть в списке пройденных классов этой ветви,
 
--  построение списка плейсхолдеров ограничивает глубину цепочки корневых провайдеров.
+-  построение списка плейсхолдеров ограничивает глубину цепочки провайдеров, у которых `isRootProvider()` возвращает `true`. Цикл из остальных провайдеров этот способ не останавливает.
 
 Эти ограничения помогают при проверке, но не исправляют структуру данных. Если провайдеры ссылаются друг на друга, разорвите цикл. На обратной стороне связи оставьте только идентификатор и простые поля.
 

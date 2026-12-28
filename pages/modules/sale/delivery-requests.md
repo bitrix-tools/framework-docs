@@ -28,6 +28,27 @@ description: "Заявки в службы доставки. API-сценари�
 || `Bitrix\Sale\Delivery\Requests\ShipmentTable` | ORM-таблица связи транспортной заявки с отгрузками, внешним идентификатором отправления и текстом ошибки по отгрузке ||
 |#
 
+### Методы менеджера заявок
+
+Все методы `Requests\Manager` статические. Параметр `$requestId` — идентификатор заявки из `RequestTable`, `$shipmentIds` — массив идентификаторов отгрузок, `$additional` — массив значений для обработчика.
+
+| Вызов | Результат | Назначение |
+|---|---|---|
+| `createDeliveryRequest(int $deliveryId, array $shipmentIds, array $additional = [])` | `Requests\Result` | Создает заявку |
+| `addShipmentsToDeliveryRequest(int $requestId, array $shipmentIds, array $additional = [])` | `Requests\Result` | Добавляет отгрузки в заявку |
+| `deleteShipmentsFromDeliveryRequest(int $requestId, array $shipmentIds)` | `Requests\Result` | Удаляет отгрузки из заявки |
+| `updateShipmentsFromDeliveryRequest(int $requestId, array $shipmentIds)` | `Requests\Result` | Обновляет отгрузки по данным внешней службы. Для пустого `$shipmentIds` возвращает ошибку |
+| `updateDeliveryRequest(int $requestId, array $fields, bool $overwriteProperties = false)` | `Requests\Result` | Обновляет статусы и внешние свойства заявки |
+| `deleteDeliveryRequest(int $requestId)` | `Requests\Result` | Удаляет заявку |
+| `getDeliveryRequestFormFields(int $deliveryId, int $formFieldsType, array $shipmentIds, array $additional = [])` | Массив описаний полей | Возвращает поля, которые нужны обработчику |
+| `getDeliveryRequestActions(int $requestId)` | Массив, где ключ — код действия, значение — название | Возвращает действия над заявкой |
+| `getDeliveryRequestShipmentActions(Shipment $shipment)` | Массив, где ключ — код действия, значение — название | Возвращает действия над отгрузкой. Принимает объект `Bitrix\Sale\Shipment`, а не идентификатор |
+| `executeDeliveryRequestAction(int $requestId, string $actionType, array $additional = [])` | `Requests\Result` | Выполняет действие над заявкой |
+| `executeDeliveryRequestShipmentAction(int $requestId, int $shipmentId, string $actionType, array $additional = [])` | `Requests\Result` | Выполняет действие над отгрузкой |
+| `getRequestIdByShipmentId(int $shipmentId)` | Идентификатор заявки, `0` или `null` | Находит заявку по отгрузке |
+
+Если у службы доставки нет обработчика, методы `getDeliveryRequestFormFields()`, `getDeliveryRequestActions()` и `getDeliveryRequestShipmentActions()` возвращают пустой массив.
+
 ## Как работает транспортная заявка
 
 Транспортную заявку создает менеджер заявок `Bitrix\Sale\Delivery\Requests\Manager`. Он получает службу доставки по идентификатору, запрашивает у нее обработчик заявок и передает обработчику список отгрузок.
@@ -42,15 +63,32 @@ description: "Заявки в службы доставки. API-сценари�
 
 -  `ShipmentResult` описывает результат по одной отгрузке. Обработчик передает в нем идентификатор отгрузки, внешний идентификатор отправления, трек-номер, номер и дату документа доставки.
 
+`RequestResult` и `ShipmentResult` наследуют методы `Requests\Result` и добавляют свои.
+
+| Метод | Класс | Что возвращает |
+|---|---|---|
+| `isSuccess()` | Все классы результата | `bool`. Значение `false`, если ошибка есть в самом объекте. Ошибки вложенных результатов не учитывает |
+| `getErrorMessages()` | Все классы результата | Массив строк с текстами ошибок самого объекта |
+| `getMessagesMessages()` | Все классы результата | Массив строк с информационными сообщениями |
+| `getResults()` | Все классы результата | Массив всех вложенных результатов |
+| `getRequestResults()` | Все классы результата | Массив вложенных `RequestResult` |
+| `getShipmentResults()` | Все классы результата | Массив вложенных `ShipmentResult` только первого уровня. Отгрузки внутри заявки получайте из ее `RequestResult` |
+| `getInternalId()` | `RequestResult` | Идентификатор записи в `RequestTable` или `0`, если заявка не сохранена |
+| `getInternalId()` | `ShipmentResult` | Идентификатор отгрузки |
+| `getExternalId()` | `RequestResult`, `ShipmentResult` | Строка с внешним идентификатором заявки или отправления |
+| `getTrackingNumber()` | `ShipmentResult` | Строка с трек-номером |
+| `getDeliveryDocNum()` | `ShipmentResult` | Строка с номером документа доставки |
+| `getDeliveryDocDate()` | `ShipmentResult` | Дата документа доставки в том виде, в котором ее передал обработчик: строка или объект `Bitrix\Main\Type\Date`. Пустая строка, если даты нет. Перед выводом приведите к строке: `htmlspecialcharsbx((string)$shipmentResult->getDeliveryDocDate())` |
+
 ### Как менеджер создает заявку
 
 Метод `Requests\Manager::createDeliveryRequest()` выполняет такой сценарий:
 
 1. Получает обработчик заявок у службы доставки. Если служба доставки не поддерживает заявки, метод возвращает `Requests\Result` с ошибкой.
 
-2. Проверяет идентификаторы отгрузок. Каждый идентификатор должен быть положительным числом, отгрузка должна существовать и не должна входить в другую заявку.
+2. Проверяет идентификаторы отгрузок. Каждый идентификатор должен быть положительным числом, а отгрузка не должна входить в другую заявку. Существование отгрузки на этом шаге менеджер не проверяет.
 
-3. Передает обработчику идентификаторы отгрузок и дополнительные данные через `HandlerBase::create($shipmentIds, $additional)`. На этом шаге обработчик обращается во внешнюю транспортную службу.
+3. Передает обработчику идентификаторы отгрузок, прошедших проверку, и дополнительные данные через `HandlerBase::create($shipmentIds, $additional)`. На этом шаге обработчик обращается во внешнюю транспортную службу.
 
 4. Читает ответ обработчика из `Requests\Result`. Если обработчик создал общую заявку, он возвращает `RequestResult`. Если результат относится к отдельной отгрузке, обработчик возвращает `ShipmentResult`.
 
@@ -58,7 +96,7 @@ description: "Заявки в службы доставки. API-сценари�
 
 6. Сохраняет связь успешных отгрузок с заявкой в `ShipmentTable`. Если по отгрузке пришла ошибка, менеджер сохраняет текст ошибки в этой же таблице.
 
-7. Обновляет данные отгрузки, если обработчик вернул их в `ShipmentResult`. Менеджер записывает в отгрузку трек-номер, номер и дату документа доставки, затем сохраняет заказ.
+7. Записывает в отгрузку трек-номер, номер и дату документа доставки из успешного `ShipmentResult`, затем сохраняет заказ. Пустые значения тоже записываются и заменяют прежние данные отгрузки.
 
 Одна заявка может содержать одну отгрузку или несколько отгрузок. Несколько отгрузок объединяют, когда обработчик службы доставки поддерживает групповую передачу отправлений в одну внешнюю транспортную заявку. Например, менеджер выбирает несколько отгрузок одной службы доставки и отправляет их одной операцией.
 
@@ -86,6 +124,8 @@ description: "Заявки в службы доставки. API-сценари�
 
 ## Что подготовить для работы с транспортными заявками
 
+До обращения к классам модуля подключите его вызовом `\Bitrix\Main\Loader::includeModule('sale')`. Подключение показано в первом примере, остальные его не повторяют.
+
 Для выполнения сценариев заранее подготовьте данные магазина и объекты заказа:
 
 -  объект `$order` — загруженный заказ с сохраненной пользовательской отгрузкой,
@@ -100,7 +140,38 @@ description: "Заявки в службы доставки. API-сценари�
 
 Отгрузка должна быть сохранена в заказе, иметь положительный идентификатор и службу доставки. Системную отгрузку без доставки не передавайте в транспортные заявки.
 
-Конкретный набор данных зависит от обработчика. `Requests\Manager` проверяет только общие условия: существование отгрузок, связь с заявкой и наличие обработчика у службы доставки.
+Конкретный набор данных зависит от обработчика. `Requests\Manager` проверяет только общие условия: положительные идентификаторы отгрузок, связь с заявкой и наличие обработчика у службы доставки. Проверяйте до вызова, что отгрузка существует и относится к нужной службе доставки, иначе запрос может уйти во внешнюю службу с неверными данными.
+
+`Requests\Manager` не проверяет сессию и права пользователя. Если операцию запускает запрос из браузера, сначала вызовите `check_bitrix_sessid()` и проверьте право изменять заказ методом `\CSaleOrder::CanUserUpdateOrder($orderId, $userGroups)`. Пример приведен в разделе «Проверить изменение заказа» статьи [Права доступа и ограничения](./permissions.md).
+
+В заявку могут входить отгрузки разных заказов. Если известен только идентификатор заявки, получите все ее заказы и проверьте права на каждый:
+
+```php
+$shipmentIds = array_column(
+    \Bitrix\Sale\Delivery\Requests\ShipmentTable::getList([
+        'select' => ['SHIPMENT_ID'],
+        'filter' => ['=REQUEST_ID' => $requestId],
+    ])->fetchAll(),
+    'SHIPMENT_ID'
+);
+
+$orderIds = [];
+if ($shipmentIds)
+{
+    // Таблица отгрузок заказа, а не связей с заявкой
+    $orderIds = array_unique(array_column(
+        \Bitrix\Sale\Internals\ShipmentTable::getList([
+            'select' => ['ORDER_ID'],
+            'filter' => ['=ID' => $shipmentIds],
+        ])->fetchAll(),
+        'ORDER_ID'
+    ));
+}
+```
+
+Если известны идентификаторы отгрузок, выполните только второй запрос. Добавьте в `select` поля `ID` и `DELIVERY_ID`, чтобы проверить, что отгрузки существуют и относятся к нужной службе доставки.
+
+Примеры выводят результат в HTML, поэтому данные внешней службы и тексты ошибок экранирует функция `htmlspecialcharsbx()`. Тексты исключений из примеров экранируйте так же, если показываете их на странице. Некоторые ошибки `Requests\Manager` содержат готовую HTML-ссылку на службу доставки или заявку, после экранирования ее разметка выводится как текст.
 
 ## Создать транспортную заявку
 
@@ -141,6 +212,15 @@ $result = \Bitrix\Sale\Delivery\Requests\Manager::createDeliveryRequest(
     [$shipment->getId()]
 );
 
+// Ошибки отгрузок, которые не попали в заявку
+foreach ($result->getShipmentResults() as $shipmentResult)
+{
+    if (!$shipmentResult->isSuccess())
+    {
+        echo htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
+    }
+}
+
 if (!$result->isSuccess())
 {
     throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
@@ -148,12 +228,26 @@ if (!$result->isSuccess())
 
 foreach ($result->getRequestResults() as $requestResult)
 {
-    echo 'Транспортная заявка: ' . $requestResult->getInternalId();
-    echo 'Внешний номер: ' . $requestResult->getExternalId();
+    if (!$requestResult->isSuccess())
+    {
+        echo htmlspecialcharsbx(implode('; ', $requestResult->getErrorMessages()));
+        continue;
+    }
+
+    echo 'Транспортная заявка: ' . (int)$requestResult->getInternalId();
+    echo 'Внешний номер: ' . htmlspecialcharsbx($requestResult->getExternalId());
+
+    foreach ($requestResult->getShipmentResults() as $shipmentResult)
+    {
+        if (!$shipmentResult->isSuccess())
+        {
+            echo htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
+        }
+    }
 }
 ```
 
-После успешного вызова модуль создаст запись заявки и связь с отгрузкой. Если обработчик вернул трек-номер или документ доставки в `ShipmentResult`, `Requests\Manager` запишет эти данные в отгрузку и сохранит заказ.
+После успешного вызова модуль создаст запись заявки и связь с отгрузкой. `Requests\Manager` запишет в отгрузку трек-номер и данные документа доставки из `ShipmentResult` и сохранит заказ. Менеджер загружает и сохраняет свой экземпляр заказа, поэтому перед дальнейшими изменениями загрузите `$order` заново.
 
 ### По нескольким отгрузкам
 
@@ -179,8 +273,8 @@ foreach ($result->getShipmentResults() as $shipmentResult)
 {
     if (!$shipmentResult->isSuccess())
     {
-        echo 'Отгрузка ' . $shipmentResult->getInternalId() . ': ';
-        echo implode('; ', $shipmentResult->getErrorMessages());
+        echo 'Отгрузка ' . (int)$shipmentResult->getInternalId() . ': ';
+        echo htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
     }
 }
 
@@ -188,16 +282,21 @@ foreach ($result->getRequestResults() as $requestResult)
 {
     if (!$requestResult->isSuccess())
     {
-        echo implode('; ', $requestResult->getErrorMessages());
+        echo htmlspecialcharsbx(implode('; ', $requestResult->getErrorMessages()));
         continue;
     }
 
     foreach ($requestResult->getShipmentResults() as $shipmentResult)
     {
+        echo 'Отгрузка ' . (int)$shipmentResult->getInternalId();
+
         if ($shipmentResult->isSuccess())
         {
-            echo 'Отгрузка ' . $shipmentResult->getInternalId();
-            echo ' добавлена в заявку ' . $requestResult->getInternalId();
+            echo ' добавлена в заявку ' . (int)$requestResult->getInternalId();
+        }
+        else
+        {
+            echo ': ' . htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
         }
     }
 }
@@ -208,13 +307,21 @@ if (!$result->isSuccess())
 }
 ```
 
-`Requests\Manager` может вернуть ошибки верхнего уровня и ошибки по отдельным отгрузкам. Сначала разберите вложенные результаты, чтобы не потерять частично успешные операции.
+`Requests\Manager` может вернуть ошибки верхнего уровня и ошибки по отдельным отгрузкам. Если часть отгрузок не прошла проверку, а остальные попали в заявку, метод `isSuccess()` общего результата возвращает `true`. Сначала разберите вложенные результаты, чтобы не потерять ошибки и частично успешные операции.
 
 ### Передать дополнительные данные обработчику
 
 Некоторые службы доставки требуют передать дополнительные поля перед созданием заявки: дату забора, интервал, комментарий, тип упаковки или внутренние параметры интеграции. Набор полей определяет обработчик.
 
-Чтобы получить описание полей, вызовите `getDeliveryRequestFormFields()`. Для создания заявки используйте тип `FORM_FIELDS_TYPE_CREATE`.
+Чтобы получить описание полей, вызовите `getDeliveryRequestFormFields()`. Тип операции передайте вторым параметром:
+
+-  `FORM_FIELDS_TYPE_CREATE` — создание заявки,
+
+-  `FORM_FIELDS_TYPE_ADD` — добавление отгрузок в заявку,
+
+-  `FORM_FIELDS_TYPE_ACTION` — действие над заявкой или отгрузкой.
+
+**Пример.** Получить поля для создания заявки:
 
 ```php
 $fields = \Bitrix\Sale\Delivery\Requests\Manager::getDeliveryRequestFormFields(
@@ -225,13 +332,27 @@ $fields = \Bitrix\Sale\Delivery\Requests\Manager::getDeliveryRequestFormFields(
 
 foreach ($fields as $name => $field)
 {
-    echo $name . ': ' . $field['TITLE'];
+    echo htmlspecialcharsbx($name . ': ' . ($field['TITLE'] ?? ''));
 }
 ```
 
+Ключ `$name` — код поля. С этим же ключом передайте значение в `$additional`. Элемент `$field` описывает поле ввода:
+
+-  `TYPE` — тип поля, например `STRING`, `DATE` или `ENUM`,
+
+-  `TITLE` — название поля для формы,
+
+-  `REQUIRED` — обязательность, `Y` или `N`,
+
+-  `VALUE` — значение по умолчанию,
+
+-  `OPTIONS` — варианты для типа `ENUM`, где ключ — значение, а элемент — название.
+
+Обработчик заполняет только нужные ключи, поэтому проверяйте их наличие. Если дополнительных данных не требуется, метод возвращает пустой массив.
+
 Значения этих полей передайте третьим параметром в `createDeliveryRequest()`.
 
-В рабочем сценарии значения `$additional` получают из формы. Приложение или административный интерфейс строит ее по результату `getDeliveryRequestFormFields()`.
+В рабочем сценарии значения `$additional` получают из формы. Приложение или административный интерфейс строит ее по результату `getDeliveryRequestFormFields()`. HTML поля любого типа возвращает метод `\Bitrix\Sale\Internals\Input\Manager::getEditHtml($inputName, $field, $value)`. Передайте в него имя поля формы, описание `$field` и текущее значение или `null`. Список типов приведен в статье [Доставка и отгрузки](./delivery-shipments.md).
 
 **Пример.** Собранный массив значений:
 
@@ -248,11 +369,22 @@ $result = \Bitrix\Sale\Delivery\Requests\Manager::createDeliveryRequest(
     $additional
 );
 
+// Ошибки отгрузок, которые не попали в заявку
+foreach ($result->getShipmentResults() as $shipmentResult)
+{
+    if (!$shipmentResult->isSuccess())
+    {
+        echo htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
+    }
+}
+
 if (!$result->isSuccess())
 {
     throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
 }
 ```
+
+Результаты внутри созданных заявок разберите так же, как в примере раздела [Обработать ошибку внешней службы](#handle-service-error).
 
 Модуль не задает единый формат массива `$additional`. В примере переменные `$pickupDateFieldCode`, `$pickupIntervalFieldCode` и `$commentFieldCode` содержат коды полей, которые вернул обработчик этой службы доставки.
 
@@ -262,7 +394,7 @@ if (!$result->isSuccess())
 
 ### Добавить отгрузку
 
-Если служба доставки поддерживает добавление отправлений в существующую заявку, используйте метод `addShipmentsToDeliveryRequest()`.
+Если служба доставки поддерживает добавление отправлений в существующую заявку, используйте метод `addShipmentsToDeliveryRequest()`. Поля, полученные с типом `FORM_FIELDS_TYPE_ADD`, передайте третьим параметром `$additional`.
 
 ```php
 $result = \Bitrix\Sale\Delivery\Requests\Manager::addShipmentsToDeliveryRequest(
@@ -274,8 +406,8 @@ foreach ($result->getShipmentResults() as $shipmentResult)
 {
     if (!$shipmentResult->isSuccess())
     {
-        echo 'Отгрузка ' . $shipmentResult->getInternalId() . ': ';
-        echo implode('; ', $shipmentResult->getErrorMessages());
+        echo 'Отгрузка ' . (int)$shipmentResult->getInternalId() . ': ';
+        echo htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
     }
 }
 
@@ -283,15 +415,21 @@ foreach ($result->getRequestResults() as $requestResult)
 {
     if (!$requestResult->isSuccess())
     {
-        echo implode('; ', $requestResult->getErrorMessages());
+        echo htmlspecialcharsbx(implode('; ', $requestResult->getErrorMessages()));
         continue;
     }
 
     foreach ($requestResult->getShipmentResults() as $shipmentResult)
     {
+        echo 'Отгрузка ' . (int)$shipmentResult->getInternalId();
+
         if ($shipmentResult->isSuccess())
         {
-            echo 'Отгрузка добавлена: ' . $shipmentResult->getInternalId();
+            echo ' добавлена';
+        }
+        else
+        {
+            echo ': ' . htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
         }
     }
 }
@@ -302,7 +440,7 @@ if (!$result->isSuccess())
 }
 ```
 
-Метод проверяет, что заявка существует, отгрузка еще не входит в другую транспортную заявку и обработчик поддерживает операцию.
+Метод проверяет, что заявка существует, у ее службы доставки есть обработчик, а отгрузка еще не входит в транспортную заявку. Существование отгрузки и ее службу доставки проверьте до вызова.
 
 `Requests\Manager` может вернуть ошибки верхнего уровня и ошибки по отдельным отгрузкам. Сначала разберите вложенные результаты. Если обработчик не переопределил `HandlerBase::addShipments()`, метод вернет результат с ошибкой.
 
@@ -320,8 +458,8 @@ foreach ($result->getShipmentResults() as $shipmentResult)
 {
     if (!$shipmentResult->isSuccess())
     {
-        echo 'Отгрузка ' . $shipmentResult->getInternalId() . ': ';
-        echo implode('; ', $shipmentResult->getErrorMessages());
+        echo 'Отгрузка ' . (int)$shipmentResult->getInternalId() . ': ';
+        echo htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
     }
 }
 
@@ -343,7 +481,23 @@ if (!$result->isSuccess())
 
 ## Получить транспортную заявку и связанные отгрузки
 
-Для чтения сохраненной транспортной заявки используйте `RequestTable`. В таблице хранятся внутренний идентификатор, дата, служба доставки, статус, внешний идентификатор и внешний статус.
+Для чтения сохраненной транспортной заявки используйте `RequestTable`.
+
+| Поле | Тип | Описание |
+|---|---|---|
+| `ID` | `int` | Внутренний идентификатор заявки, его передают в параметр `$requestId` |
+| `DATE` | `Bitrix\Main\Type\DateTime` | Дата создания записи |
+| `DELIVERY_ID` | `int` | Идентификатор службы доставки, которая обрабатывает заявку |
+| `STATUS` | `int` | Внутренний статус, одна из констант `STATUS_*` класса `Requests\Manager` |
+| `CREATED_BY` | `int` или `null` | Идентификатор пользователя, который создал заявку |
+| `EXTERNAL_ID` | `string` | Идентификатор заявки во внешней системе |
+| `EXTERNAL_STATUS` | `string` или `null` | Статус внешней системы |
+| `EXTERNAL_STATUS_SEMANTIC` | `string` или `null` | Семантика внешнего статуса, `success` или `process` |
+| `EXTERNAL_PROPERTIES` | `array` | Внешние свойства, каждый элемент — массив с ключами `NAME` и `VALUE` |
+
+Метод `fetch()` может вернуть числовые поля строками, поэтому перед строгим сравнением приводите их к `int`.
+
+**Пример.** Прочитать заявку по идентификатору:
 
 ```php
 $request = \Bitrix\Sale\Delivery\Requests\RequestTable::getList([
@@ -371,6 +525,16 @@ if (!$request)
 
 Связанные отгрузки хранит `ShipmentTable`.
 
+| Поле | Тип | Описание |
+|---|---|---|
+| `ID` | `int` | Идентификатор записи о связи |
+| `SHIPMENT_ID` | `int` | Идентификатор отгрузки заказа |
+| `REQUEST_ID` | `int` или `null` | Идентификатор заявки. Значение `null`, если по отгрузке сохранена только ошибка |
+| `EXTERNAL_ID` | `string` или `null` | Идентификатор отправления во внешней системе |
+| `ERROR_DESCRIPTION` | `string` или `null` | Текст ошибки по отгрузке |
+
+**Пример.** Получить отгрузки заявки:
+
 ```php
 $requestShipments = \Bitrix\Sale\Delivery\Requests\ShipmentTable::getList([
     'select' => [
@@ -388,7 +552,7 @@ $requestShipments = \Bitrix\Sale\Delivery\Requests\ShipmentTable::getList([
 Чтобы быстро узнать заявку по отгрузке, используйте `Requests\Manager::getRequestIdByShipmentId()`.
 
 ```php
-$requestId = \Bitrix\Sale\Delivery\Requests\Manager::getRequestIdByShipmentId($shipmentId);
+$requestId = (int)\Bitrix\Sale\Delivery\Requests\Manager::getRequestIdByShipmentId($shipmentId);
 
 if ($requestId > 0)
 {
@@ -396,7 +560,7 @@ if ($requestId > 0)
 }
 ```
 
-Если отгрузка не связана с заявкой, метод возвращает пустое значение, которое при приведении к числу равно `0`.
+Если отгрузка не связана с заявкой, метод возвращает `0`. Если для отгрузки сохранена только ошибка отправки, метод возвращает `null`, поэтому приводите результат к `int`.
 
 ## Обновить данные отгрузки из транспортной заявки
 
@@ -419,14 +583,16 @@ foreach ($result->getResults() as $shipmentResult)
 {
     if (!$shipmentResult->isSuccess())
     {
-        echo implode('; ', $shipmentResult->getErrorMessages());
+        echo htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
         continue;
     }
 
-    echo 'Трек-номер: ' . $shipmentResult->getTrackingNumber();
-    echo 'Документ доставки: ' . $shipmentResult->getDeliveryDocNum();
+    echo 'Трек-номер: ' . htmlspecialcharsbx($shipmentResult->getTrackingNumber());
+    echo 'Документ доставки: ' . htmlspecialcharsbx($shipmentResult->getDeliveryDocNum());
 }
 ```
+
+Передавайте только отгрузки, связанные с заявкой. Если в списке есть и другие отгрузки, общий результат останется успешным, а в `getResults()` попадут только обновленные. Если связанных отгрузок нет, метод вернет ошибку.
 
 При успешном результате `Requests\Manager` сохраняет в отгрузку поля:
 
@@ -435,6 +601,8 @@ foreach ($result->getResults() as $shipmentResult)
 -  `DELIVERY_DOC_NUM` — номер документа доставки,
 
 -  `DELIVERY_DOC_DATE` — дата документа доставки.
+
+Менеджер перезаписывает все три поля. Если обработчик не вернул трек-номер или данные документа, прежние значения в отгрузке станут пустыми.
 
 Если отгрузка уже входит в заявку и разработчик меняет ее вручную, модуль добавляет маркер `DELIVERY_REQUEST_NOT_UPDATED`. Он показывает, что локальная отгрузка изменилась и данные заявки могут требовать обновления во внешней службе.
 
@@ -449,14 +617,21 @@ $actions = \Bitrix\Sale\Delivery\Requests\Manager::getDeliveryRequestActions($re
 
 foreach ($actions as $actionCode => $actionName)
 {
-    echo $actionCode . ': ' . $actionName;
+    echo htmlspecialcharsbx($actionCode . ': ' . $actionName);
 }
 ```
 
-Затем выполните нужное действие.
+Затем проверьте, что нужное действие есть в списке, и выполните его. Если передать код, которого нет в списке, обработчик может завершить работу с ошибкой PHP вместо `Result`.
+
+**Пример.** Отменить заявку:
 
 ```php
 $actionCode = \Bitrix\Sale\Delivery\Requests\HandlerBase::CANCEL_ACTION_CODE;
+
+if (!isset($actions[$actionCode]))
+{
+    throw new \RuntimeException('Обработчик не поддерживает отмену заявки');
+}
 
 $result = \Bitrix\Sale\Delivery\Requests\Manager::executeDeliveryRequestAction(
     $requestId,
@@ -469,40 +644,73 @@ if (!$result->isSuccess())
 }
 ```
 
-Если действию нужны дополнительные поля, получите их через `getDeliveryRequestFormFields()` с типом `FORM_FIELDS_TYPE_ACTION`. Передайте значения третьим параметром в `executeDeliveryRequestAction()`.
-
-Для формы действия обработчику может понадобиться код действия в `$additional`. В сценарии административного интерфейса модуль передает его в поле `ACTION_TYPE`.
+Действию могут понадобиться дополнительные поля. Чтобы их узнать, до выполнения действия вызовите `getDeliveryRequestFormFields()` с типом `FORM_FIELDS_TYPE_ACTION`. Код действия передайте четвертым параметром в ключе `ACTION_TYPE`. Для действия над заявкой список отгрузок оставьте пустым, для действия над отгрузкой передайте ее идентификатор.
 
 ```php
-$additional = [
-    'ACTION_TYPE' => $actionCode,
-    'REASON' => 'Покупатель отменил заказ',
-];
+// $deliveryId — значение DELIVERY_ID заявки из RequestTable
+$fields = \Bitrix\Sale\Delivery\Requests\Manager::getDeliveryRequestFormFields(
+    $deliveryId,
+    \Bitrix\Sale\Delivery\Requests\Manager::FORM_FIELDS_TYPE_ACTION,
+    [],
+    ['ACTION_TYPE' => $actionCode]
+);
+```
+
+Если массив `$fields` не пустой, запросите значения у пользователя и передайте их третьим параметром в `executeDeliveryRequestAction()`. Состав ключей зависит от обработчика и действия.
+
+```php
+// $fieldValues — проверенные значения из формы, ключи совпадают с ключами $fields
+$additional = array_intersect_key($fieldValues, $fields);
 
 $result = \Bitrix\Sale\Delivery\Requests\Manager::executeDeliveryRequestAction(
     $requestId,
     $actionCode,
     $additional
 );
+
+if (!$result->isSuccess())
+{
+    throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
+}
 ```
 
-Для действия над конкретной отгрузкой используйте `executeDeliveryRequestShipmentAction()`.
+Для действия над конкретной отгрузкой используйте `executeDeliveryRequestShipmentAction()`. Коды действий возвращает `getDeliveryRequestShipmentActions()`, в него передайте объект отгрузки.
+
+Действие печати может вернуть файл. В этом случае результат — объект `Requests\ResultFile`, наследник `Requests\Result`. Метод `getFileName()` возвращает имя файла, `getFileContent()` — его содержимое.
 
 **Пример.** Вызов действия над отгрузкой с условным кодом `PRINT_LABEL`:
 
 ```php
+// $shipment — объект отгрузки, которая входит в заявку $requestId
+$shipmentActionCode = 'PRINT_LABEL';
+$shipmentActions = \Bitrix\Sale\Delivery\Requests\Manager::getDeliveryRequestShipmentActions($shipment);
+
+if (!isset($shipmentActions[$shipmentActionCode]))
+{
+    throw new \RuntimeException('Обработчик не поддерживает это действие над отгрузкой');
+}
+
 $result = \Bitrix\Sale\Delivery\Requests\Manager::executeDeliveryRequestShipmentAction(
     $requestId,
-    $shipmentId,
-    'PRINT_LABEL'
+    $shipment->getId(),
+    $shipmentActionCode
 );
+
+if (!$result->isSuccess())
+{
+    throw new \RuntimeException(implode('; ', $result->getErrorMessages()));
+}
+
+if ($result instanceof \Bitrix\Sale\Delivery\Requests\ResultFile)
+{
+    $fileName = $result->getFileName();
+    $fileContent = $result->getFileContent();
+}
 ```
 
-Реальные коды действий возвращает обработчик в `getDeliveryRequestShipmentActions()`.
+## Обработать ошибку внешней службы {#handle-service-error}
 
-## Обработать ошибку внешней службы
-
-Ошибки могут быть общими для заявки или относиться к конкретной отгрузке. Общие ошибки возвращает сам `Requests\Result`, а ошибки отгрузок — вложенные `ShipmentResult`.
+Ошибки могут быть общими для заявки или относиться к конкретной отгрузке. Общие ошибки возвращает сам `Requests\Result`, ошибки сохранения заявки — вложенный `RequestResult`, а ошибки отгрузок — вложенные `ShipmentResult`.
 
 ```php
 $result = \Bitrix\Sale\Delivery\Requests\Manager::createDeliveryRequest(
@@ -515,7 +723,7 @@ if (!$result->isSuccess())
 {
     foreach ($result->getErrorMessages() as $message)
     {
-        echo 'Ошибка заявки: ' . $message;
+        echo 'Ошибка заявки: ' . htmlspecialcharsbx($message);
     }
 }
 
@@ -526,18 +734,23 @@ foreach ($result->getShipmentResults() as $shipmentResult)
         continue;
     }
 
-    echo 'Отгрузка ' . $shipmentResult->getInternalId() . ': ';
-    echo implode('; ', $shipmentResult->getErrorMessages());
+    echo 'Отгрузка ' . (int)$shipmentResult->getInternalId() . ': ';
+    echo htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
 }
 
 foreach ($result->getRequestResults() as $requestResult)
 {
+    if (!$requestResult->isSuccess())
+    {
+        echo 'Ошибка заявки: ' . htmlspecialcharsbx(implode('; ', $requestResult->getErrorMessages()));
+    }
+
     foreach ($requestResult->getShipmentResults() as $shipmentResult)
     {
         if (!$shipmentResult->isSuccess())
         {
-            echo 'Отгрузка ' . $shipmentResult->getInternalId() . ': ';
-            echo implode('; ', $shipmentResult->getErrorMessages());
+            echo 'Отгрузка ' . (int)$shipmentResult->getInternalId() . ': ';
+            echo htmlspecialcharsbx(implode('; ', $shipmentResult->getErrorMessages()));
         }
     }
 }
@@ -583,7 +796,7 @@ if (!$result->isSuccess())
 
 -  `EXTERNAL_PROPERTIES` — массив дополнительных внешних свойств заявки.
 
-Чтобы обновить эти поля через код, используйте метод `updateDeliveryRequest()`.
+Чтобы обновить эти поля через код, используйте метод `updateDeliveryRequest()`. Он сохраняет только `STATUS`, `EXTERNAL_STATUS`, `EXTERNAL_STATUS_SEMANTIC` и `EXTERNAL_PROPERTIES`, остальные ключи массива пропускает.
 
 ```php
 $result = \Bitrix\Sale\Delivery\Requests\Manager::updateDeliveryRequest(
@@ -595,7 +808,7 @@ $result = \Bitrix\Sale\Delivery\Requests\Manager::updateDeliveryRequest(
         'EXTERNAL_PROPERTIES' => [
             [
                 'NAME' => 'COURIER',
-                'VALUE' => 'Иван Петров',
+                'VALUE' => 'Курьер 12',
             ],
         ],
     ]
@@ -640,17 +853,19 @@ if (!$result->isSuccess())
 
 -  `RESULT` — результат операции,
 
--  `ADDRESSEE` — получатель сообщения,
+-  `DELIVERY_REQUEST_HANDLER` — объект обработчика заявок службы доставки,
 
--  `MESSAGE` — текст сообщения.
+-  `ADDRESSEE` — получатель сообщения, `MANAGER` или `RECIPIENT`,
+
+-  `MESSAGE` — объект `Requests\Message\Message`. Метод `getSubject()` возвращает тему, `getBody()` — текст, `getBodyForHtml()` — экранированный текст для вывода в HTML.
 
 События передают результат операции, но не заменяют проверку возвращаемого `Result` в вызывающем коде.
 
-В `OnDeliveryRequestUpdated` параметр `FIELDS` содержит итоговые поля, которые сохраняет менеджер. Например, если `updateDeliveryRequest()` объединяет новые `EXTERNAL_PROPERTIES` с существующими свойствами, в событие попадет объединенный массив.
+В `OnDeliveryRequestUpdated` параметр `FIELDS` содержит поля, подготовленные к сохранению. Например, если `updateDeliveryRequest()` объединяет новые `EXTERNAL_PROPERTIES` с существующими свойствами, в событие попадет объединенный массив.
 
-Метод `Requests\Manager::sendMessage()` только отправляет событие `OnDeliveryRequestMessageReceived`. Метод не сохраняет сообщение в заявке или заказе. Чтобы записать сообщение в журнал, уведомить менеджера или изменить заказ, добавьте обработчик события.
+Обработчик службы доставки вызывает метод `Requests\Manager::sendMessage()`, чтобы передать сообщение о доставке. Метод принимает получателя, объект сообщения, идентификатор заявки и идентификатор отгрузки. Он только отправляет событие `OnDeliveryRequestMessageReceived` и не сохраняет сообщение в заявке или заказе. Чтобы записать сообщение в журнал, уведомить менеджера или изменить заказ, добавьте обработчик события.
 
-**Пример.** Обработчик события создания заявки проверяет результат и записывает ошибки в журнал:
+**Пример.** Обработчик события создания заявки проверяет общий результат и записывает его ошибки в журнал. Ошибки отдельных отгрузок получайте из вложенных результатов. Функция `AddMessage2Log()` сохраняет сообщение, только если в проекте задана константа `LOG_FILENAME` с путем к файлу. Другие способы записи описаны в статье [Логгеры](../../advanced/logger.md).
 
 ```php
 \Bitrix\Main\EventManager::getInstance()->addEventHandler(

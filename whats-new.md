@@ -20,6 +20,13 @@ title: Что нового
 
 ### 2026
 
+#### 28 декабря
+
+- Обновили статью [Шаблоны, поля и форматирование](./pages/modules/documentgenerator/templates-and-fields.md) — исправили примеры [повторяемых блоков](./pages/modules/documentgenerator/templates-and-fields.md#repeat-block-for-object-list), путей к полям списков и формата дат. Если вы использовали прежние примеры, проверьте свои шаблоны. Описали, как [получить все поля провайдера](./pages/modules/documentgenerator/templates-and-fields.md#get-all-fields), [убрать пустую строку списка](./pages/modules/documentgenerator/templates-and-fields.md#empty-list) и добавить шаблон для своего модуля.
+- Обновили статьи [Провайдеры данных](./pages/modules/documentgenerator/data-providers.md) и [Файлы, форматы и преобразование](./pages/modules/documentgenerator/files-and-transformation.md) — дополнили описание полей, проверку доступа, чтение результата преобразования и защиту от повторных заданий.
+- Обновили статью [Транспортные заявки](./pages/modules/sale/delivery-requests.md) — добавили проверку прав на заказы и обработку ошибок отдельных отгрузок.
+- Обновили статьи [Кнопки ui.buttons](./pages/ui/ui-buttons.md) и [Панель инструментов ui.toolbar](./pages/ui/ui-toolbar.md) — уточнили параметры, работу счетчиков и порядок вызовов.
+
 #### 24 декабря
 
 - Обновили статьи [Результат работы и ошибки](./pages/framework/results-and-errors.md), [Типы и компоненты пользовательских полей в главном модуле](./pages/cms-basics/userfields-main-types.md) и [Отношения между сущностями](./pages/orm/entity-relations.md).
