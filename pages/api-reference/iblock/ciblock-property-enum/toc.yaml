@@ -1,0 +1,13 @@
+title: CIBlockPropertyEnum
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить список вариантов
+    href: get-list.md
+  - name: Добавить вариант
+    href: add.md
+  - name: Изменить вариант
+    href: update.md
+  - name: Удалить вариант
+    href: delete.md

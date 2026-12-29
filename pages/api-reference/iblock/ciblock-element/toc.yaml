@@ -1,0 +1,49 @@
+title: CIBlockElement
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить список элементов
+    href: get-list.md
+  - name: Получить элемент по идентификатору
+    href: get-by-id.md
+  - name: Построить подзапрос по привязке
+    href: sub-query.md
+  - name: Получить разделы элемента
+    href: get-element-groups.md
+  - name: Дополнить ORM-фильтр опубликованных элементов
+    href: get-public-elements-orm-filter.md
+  - name: Добавить элемент
+    href: add.md
+  - name: Изменить элемент
+    href: update.md
+  - name: Удалить элемент
+    href: delete.md
+  - name: Заменить разделы элемента
+    href: set-element-section.md
+  - name: Получить текст последней ошибки
+    href: get-last-error.md
+  - name: Прочитать свойства элемента
+    href: get-property.md
+  - name: Прочитать значения свойств по фильтру
+    href: get-property-values.md
+  - name: Заполнить значения свойств по ссылке
+    href: get-property-values-array.md
+  - name: Изменить переданные свойства
+    href: set-property-values-ex.md
+  - name: Заменить все значения свойств
+    href: set-property-values.md
+  - name: Записать значение свойства по коду
+    href: set-property-value-code.md
+  - name: Построить символьный код из названия
+    href: generate-mnemonic-code.md
+  - name: Построить уникальный символьный код
+    href: create-mnemonic-code.md
+  - name: Проверить занятость символьного кода
+    href: is-exists-mnemonic-code.md
+  - name: Получить свободный символьный код
+    href: get-unique-mnemonic-code.md
+  - name: Обновить поисковый индекс
+    href: update-search.md
+  - name: Увеличить счетчик просмотров
+    href: counter-inc.md

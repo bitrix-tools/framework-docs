@@ -1,0 +1,39 @@
+title: CIBlockSection
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить список разделов
+    href: get-list.md
+  - name: Получить раздел по идентификатору
+    href: get-by-id.md
+  - name: Получить дерево разделов
+    href: get-tree-list.md
+  - name: Получить цепочку разделов
+    href: get-nav-chain.md
+  - name: Получить разделы и элементы одним списком
+    href: get-mixed-list.md
+  - name: Получить путь из символьных кодов
+    href: get-section-code-path.md
+  - name: Посчитать разделы
+    href: get-count.md
+  - name: Посчитать элементы раздела
+    href: get-section-elements-count.md
+  - name: Добавить раздел
+    href: add.md
+  - name: Изменить раздел
+    href: update.md
+  - name: Удалить раздел
+    href: delete.md
+  - name: Получить текст последней ошибки
+    href: get-last-error.md
+  - name: Пересчитать дерево разделов
+    href: re-sort.md
+  - name: Обновить поисковый индекс
+    href: update-search.md
+  - name: Сгенерировать символьный код
+    href: generate-mnemonic-code.md
+  - name: Создать символьный код с проверкой уникальности
+    href: create-mnemonic-code.md
+  - name: Проверить символьный код на занятость
+    href: is-exists-mnemonic-code.md

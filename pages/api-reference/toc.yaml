@@ -13,3 +13,8 @@ items:
     include:
       path: highloadblock/toc.yaml
       mode: link
+  - name: Модуль Информационные блоки iblock
+    href: iblock/index.md
+    include:
+      path: iblock/toc.yaml
+      mode: link

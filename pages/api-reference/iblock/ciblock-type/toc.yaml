@@ -1,0 +1,17 @@
+title: CIBlockType
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить список типов
+    href: get-list.md
+  - name: Получить тип с названием на языке
+    href: get-by-id-lang.md
+  - name: Добавить тип
+    href: add.md
+  - name: Изменить тип
+    href: update.md
+  - name: Удалить тип
+    href: delete.md
+  - name: Получить текст последней ошибки
+    href: get-last-error.md

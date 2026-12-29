@@ -1,0 +1,49 @@
+title: CIBlock
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить список инфоблоков
+    href: get-list.md
+  - name: Получить инфоблок по идентификатору
+    href: get-by-id.md
+  - name: Получить поля и настройки инфоблока
+    href: get-array-by-id.md
+  - name: Получить настройки полей
+    href: get-fields.md
+  - name: Добавить инфоблок
+    href: add.md
+  - name: Изменить инфоблок
+    href: update.md
+  - name: Удалить инфоблок
+    href: delete.md
+  - name: Получить текст последней ошибки
+    href: get-last-error.md
+  - name: Заменить права групп
+    href: set-permission.md
+  - name: Получить право пользователя
+    href: get-permission.md
+  - name: Получить права всех групп
+    href: get-group-permissions.md
+  - name: Построить адрес страницы
+    href: replace-detail-url.md
+  - name: Построить адрес раздела
+    href: replace-section-url.md
+  - name: Сбросить кеш инфоблока
+    href: clear-iblock-tag-cache.md
+  - name: Отключить сброс кеша
+    href: disable-clear-tag-cache.md
+  - name: Включить сброс кеша
+    href: enable-clear-tag-cache.md
+  - name: Поставить тег инфоблока
+    href: register-with-tag-cache.md
+  - name: Исключить инфоблок из тегов
+    href: disable-tag-cache.md
+  - name: Вернуть инфоблок в теги
+    href: enable-tag-cache.md
+  - name: Получить кнопки панели
+    href: get-panel-buttons.md
+  - name: Получить меню компонента
+    href: get-component-menu.md
+  - name: Уменьшить картинку
+    href: resize-picture.md

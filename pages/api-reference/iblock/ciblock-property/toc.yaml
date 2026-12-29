@@ -1,0 +1,19 @@
+title: CIBlockProperty
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить список свойств
+    href: get-list.md
+  - name: Добавить свойство
+    href: add.md
+  - name: Изменить свойство
+    href: update.md
+  - name: Удалить свойство
+    href: delete.md
+  - name: Заменить варианты списка
+    href: update-enum.md
+  - name: Получить пользовательские типы
+    href: get-user-type.md
+  - name: Получить текст последней ошибки
+    href: get-last-error.md

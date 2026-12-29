@@ -1,0 +1,37 @@
+title: Модуль Информационные блоки iblock
+href: index.md
+items:
+  - name: Обзор модуля
+    href: index.md
+  - name: Классический API
+    items:
+      - name: CIBlockElement
+        href: ciblock-element/index.md
+        include:
+          path: ciblock-element/toc.yaml
+          mode: link
+      - name: CIBlockSection
+        href: ciblock-section/index.md
+        include:
+          path: ciblock-section/toc.yaml
+          mode: link
+      - name: CIBlock
+        href: ciblock/index.md
+        include:
+          path: ciblock/toc.yaml
+          mode: link
+      - name: CIBlockProperty
+        href: ciblock-property/index.md
+        include:
+          path: ciblock-property/toc.yaml
+          mode: link
+      - name: CIBlockPropertyEnum
+        href: ciblock-property-enum/index.md
+        include:
+          path: ciblock-property-enum/toc.yaml
+          mode: link
+      - name: CIBlockType
+        href: ciblock-type/index.md
+        include:
+          path: ciblock-type/toc.yaml
+          mode: link
