@@ -35,8 +35,8 @@ description: 'Работа с эмодзи. UI Bitrix Framework: класс Bitr
 | --- | --- | --- |
 | [`Emoji::encode($text)`](../api-reference/main/text/emoji/encode.md) | `string` — исходный текст | `string` — текст, в котором четырехбайтные символы заменены кодами `:код:` |
 | [`Emoji::decode($text)`](../api-reference/main/text/emoji/decode.md) | `string` — текст с кодами `:код:` | `string` или `null`. Строка — текст, в котором коды заменены исходными символами. `null` — если текст содержит некорректную последовательность байтов UTF-8 |
-| [`Emoji::getSaveModificator()`](../api-reference/main/text/emoji/get-save-modificator.md) | Нет | `array` — `[[Emoji::class, 'encode']]`, значение для параметра `save_data_modification` поля ORM |
-| [`Emoji::getFetchModificator()`](../api-reference/main/text/emoji/get-fetch-modificator.md) | Нет | `array` — `[[Emoji::class, 'decode']]`, значение для параметра `fetch_data_modification` поля ORM |
+| [`Emoji::getSaveModificator()`](../api-reference/main/text/emoji/get-save-modificator.md) | Нет | `array` — `[[Emoji::class, 'encode']]`, список модификаторов сохранения. В параметр `save_data_modification` поля ORM передайте сам метод `[Emoji::class, 'getSaveModificator']`, а не его результат, как в разделе [Описать поле массивом параметров](#array-params) |
+| [`Emoji::getFetchModificator()`](../api-reference/main/text/emoji/get-fetch-modificator.md) | Нет | `array` — `[[Emoji::class, 'decode']]`, список модификаторов чтения. В параметр `fetch_data_modification` поля ORM передайте сам метод `[Emoji::class, 'getFetchModificator']`, а не его результат |
 
 Если передать `null`, методы `encode` и `decode` возвращают пустую строку `''`. В PHP 8.1 и новее при этом появляется предупреждение уровня `Deprecated`. Как сохранить `NULL` в поле ORM, показано в разделе [Сохранить NULL в поле с эмодзи](#nullable).
 
@@ -90,9 +90,11 @@ $result = CommentTable::add([
 
 $row = CommentTable::getById($result->getId())->fetch();
 
-echo $row['COMMENT'];
+echo htmlspecialcharsbx($row['COMMENT']);
 // Задача выполнена 😊
 ```
+
+Комментарий приходит из базы, поэтому перед выводом в HTML его экранируют: в тексте может быть разметка, и без `htmlspecialcharsbx()` она выполнится на странице.
 
 В колонке `COMMENT` запись хранится как `Задача выполнена :f09f988a:`. Методы `fetch()`, `fetchAll()` и `fetchObject()` возвращают значение с восстановленными эмодзи. Вызывать `Emoji::encode` и `Emoji::decode` для этого поля вручную не нужно, ORM вызывает их при каждой записи и выборке.
 
@@ -209,9 +211,9 @@ $row = $connection->query(
     'SELECT COMMENT FROM ' . $helper->quote('my_module_comment') . ' WHERE ID = ' . (int)$id
 )->fetch();
 
-$comment = Emoji::decode((string)($row['COMMENT'] ?? ''));
+$comment = Emoji::decode((string)($row['COMMENT'] ?? '')) ?? '';
 
-echo $comment;
+echo htmlspecialcharsbx($comment);
 // Задача выполнена 😊
 ```
 

@@ -29,7 +29,11 @@ description: 'Работа с товарами и торговыми предл�
 
 -  `ACTIVE` — признак активности: `Y` или `N`,
 
--  `LID` — массив кодов сайтов для привязки, в примере используется сайт `s1`.
+-  `LID` — массив кодов сайтов для привязки, в примере используется сайт `s1`,
+
+-  `GROUP_ID` — права групп пользователей. В примере все пользователи, включая гостей, получают право на чтение. Без этого параметра покупатели не увидят товары. Другие права описаны в разделе [Назначить простые права](./../iblocks/setup.md#simple-rights),
+
+-  `WORKFLOW` — участие в документообороте. Передайте `N`, иначе документооборот включится и ORM-запросы будут возвращать копии элементов из истории.
 
 ```php
 $iblock = new \CIBlock;
@@ -40,6 +44,8 @@ $productIblockId = $iblock->Add([
     'API_CODE'       => 'Products',
     'ACTIVE'         => 'Y',
     'LID'            => ['s1'],
+    'GROUP_ID'       => [2 => \CIBlockRights::PUBLIC_READ], // 2 — группа «Все пользователи»
+    'WORKFLOW'       => 'N',
 ]);
 
 if (!$productIblockId)
@@ -64,7 +70,7 @@ if (!$productIblockId)
 
 -  `YANDEX_EXPORT` — использовать каталог в экспорте в Яндекс.Маркет: `Y` или `N`,
 
--  `SUBSCRIPTION` — разрешить подписку на поступление: `Y` или `N`,
+-  `SUBSCRIPTION` — использовать инфоблок для продажи контента: `Y` или `N`. Для обычных товаров передайте `N`. Инфоблок товаров с торговыми предложениями продавать контент не может. Подписку на поступление задает другое поле — `SUBSCRIBE` товара,
 
 -  `VAT_ID` — ставка НДС по умолчанию или `0`.
 
@@ -72,7 +78,7 @@ if (!$productIblockId)
 $result = \CCatalog::Add([
     'IBLOCK_ID'      => $productIblockId,
     'YANDEX_EXPORT'  => 'N',
-    'SUBSCRIPTION'   => 'Y',
+    'SUBSCRIPTION'   => 'N',
     'VAT_ID'         => 0,
     'PRODUCT_IBLOCK_ID' => 0,
     'SKU_PROPERTY_ID'   => 0,
@@ -102,13 +108,15 @@ if (!$result)
 
 -  `TYPE` — тип товара: `TYPE_PRODUCT` для простого товара,
 
--  `QUANTITY` — общий остаток,
+-  `QUANTITY` — общий остаток. Передавайте его, только если складской учет выключен. Если учет включен, остаток меняйте [складским документом](./inventory-management.md#update-stock-document),
 
--  `QUANTITY_TRACE` — вести количественный учет: `Y` или `N`,
+-  `QUANTITY_TRACE` — вести количественный учет: `Y`, `N` или `D`,
 
--  `CAN_BUY_ZERO` — разрешить покупку при нулевом остатке: `Y` или `N`,
+-  `CAN_BUY_ZERO` — разрешить покупку при нулевом остатке: `Y`, `N` или `D`,
 
--  `SUBSCRIBE` — разрешить подписку на поступление: `Y` или `N`.
+-  `SUBSCRIBE` — разрешить подписку на поступление: `Y`, `N` или `D`.
+
+Значение `D` берет правило из настроек модуля `catalog`.
 
 ```php
 $element = new \CIBlockElement;
@@ -277,6 +285,8 @@ $productIblockId = $iblock->Add([
     'API_CODE'       => 'Furniture',      // код для работы через ORM
     'ACTIVE'         => 'Y',              // признак активности
     'LID'            => ['s1'],           // массив кодов сайтов для привязки
+    'GROUP_ID'       => [2 => \CIBlockRights::PUBLIC_READ], // чтение для всех пользователей
+    'WORKFLOW'       => 'N',              // не включать документооборот
 ]);
 
 if (!$productIblockId)
@@ -291,6 +301,8 @@ $offerIblockId = $iblock->Add([
     'API_CODE'       => 'FurnitureOffers',
     'ACTIVE'         => 'Y',
     'LID'            => ['s1'],
+    'GROUP_ID'       => [2 => \CIBlockRights::PUBLIC_READ],
+    'WORKFLOW'       => 'N',
 ]);
 
 if (!$offerIblockId)
@@ -361,7 +373,7 @@ if (!$skuPropertyId)
 $productCatalogCreated = \CCatalog::Add([
     'IBLOCK_ID'      => $productIblockId,
     'YANDEX_EXPORT'  => 'N',
-    'SUBSCRIPTION'   => 'Y',
+    'SUBSCRIPTION'   => 'N',
     'VAT_ID'         => 0,
     'PRODUCT_IBLOCK_ID' => 0,
     'SKU_PROPERTY_ID'   => 0,
@@ -375,7 +387,7 @@ if (!$productCatalogCreated)
 $offerCatalogCreated = \CCatalog::Add([
     'IBLOCK_ID'      => $offerIblockId,
     'YANDEX_EXPORT'  => 'N',
-    'SUBSCRIPTION'   => 'Y',
+    'SUBSCRIPTION'   => 'N',
     'VAT_ID'         => 0,
     'PRODUCT_IBLOCK_ID' => $productIblockId,
     'SKU_PROPERTY_ID'   => $skuPropertyId,
@@ -418,7 +430,7 @@ if (!$result->isSuccess())
 }
 ```
 
-Метод `Product::add()` возвращает объект результата. После успешного выполнения товар `$productId` зарегистрирован как родительская карточка каталога.
+Метод `Product::add()` возвращает объект результата. Пока у товара нет предложений, в записи сохранится тип `TYPE_PRODUCT`, а сам товар будет недоступен для покупки. Когда вы добавите первое предложение, товар автоматически получит тип `TYPE_SKU`.
 
 Цену и остаток храните на предложениях. Родительская карточка обычно не участвует в расчете цены и остатка.
 
@@ -430,7 +442,7 @@ if (!$result->isSuccess())
 
 -  `TYPE` — тип `TYPE_OFFER` означает, что это вариант товара,
 
--  `QUANTITY` — остаток конкретного варианта,
+-  `QUANTITY` — остаток конкретного варианта. Как и для простого товара, передавайте его, только если складской учет выключен,
 
 -  `QUANTITY_TRACE`, `CAN_BUY_ZERO`, `SUBSCRIBE` — правила учета и подписки.
 
@@ -500,7 +512,7 @@ if (!$result->isSuccess())
 
 -  `productID` — идентификатор товара или массив идентификаторов,
 
--  `iblockID` — идентификатор инфоблока предложений или `0` для автоопределения,
+-  `iblockID` — идентификатор инфоблока товаров, а не предложений. Со значением `0` метод определит его по самим товарам,
 
 -  `skuFilter` — фильтр предложений,
 
@@ -543,7 +555,7 @@ $offersIterator = \CIBlockElement::GetList(
 
 while ($offer = $offersIterator->Fetch())
 {
-    echo $offer['ID'] . ': ' . $offer['NAME'] . "\n";
+    echo $offer['ID'] . ': ' . htmlspecialcharsbx($offer['NAME']) . '<br>';
 }
 ```
 

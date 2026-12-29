@@ -1,6 +1,6 @@
 ---
 title: Логгеры
-description: 'Логгеры. Продвинутые возможности Bitrix Framework: инструменты, сценарии и практические рекомендации.'
+description: 'Логгеры в Bitrix Framework по стандарту PSR-3: запись в файл, syslog и журнал событий, форматирование сообщений, настройка в .settings.php, внедрение через DI и логирование HTTP-клиента.'
 ---
 
 Bitrix Framework записывает события, ошибки и отладочную информацию с помощью логгеров. Система логирования следует общепринятому стандарту PSR-3.
@@ -13,7 +13,7 @@ Bitrix Framework предоставляет четыре логгера:
 
 -  `\Bitrix\Main\Diag\SysLogger` — отправляет сообщения в системный журнал,
 
--  `\Bitrix\Main\Diag\EventLogger` — записывает лог в таблицу  `b_event_log`.
+-  `\Bitrix\Main\Diag\EventLogger` — записывает сообщения в журнал событий.
 
 Все логгеры используют форматтер `\Bitrix\Main\Diag\LogFormatter`, который выполняет замены плейсхолдеров по стандарту PSR-3.
 
@@ -57,7 +57,9 @@ interface LoggerAwareInterface
 
 ### Файловый логгер
 
-Файловый логгер `\Bitrix\Main\Diag\FileLogger` записывает сообщения в файл `$logFile`, например, `/var/log/php/bitrix.log`. Если размер лога превышает `$maxLogSize`, логгер выполняет однократную ротацию файла. По умолчанию максимальный размер лога составляет 1 Мб. Чтобы отключить ротацию, укажите `$maxLogSize=0`.
+Файловый логгер `\Bitrix\Main\Diag\FileLogger` записывает сообщения в файл `$logFile`, например, `/var/log/php/bitrix.log`. Если размер лога превышает `$maxLogSize`, логгер выполняет однократную ротацию файла. По умолчанию максимальный размер лога составляет 1 Мб. Старый лог сохраняется рядом в файле с суффиксом `.old`. Чтобы отключить ротацию, укажите `$maxLogSize=0`.
+
+Логгер не добавляет перевод строки в конец сообщения. Поставьте `\n` в тексте сами, иначе записи сольются в одну строку.
 
 {% note warning "" %}
 
@@ -76,9 +78,9 @@ $logger = new FileLogger($logPath, $maxLogSize);
 $logger->setLevel(LogLevel::ERROR);
 
 // запишет в лог
-$logger->error($message, $context);
+$logger->error("Документ {id} не сохранен\n", ['id' => 15]);
 // не запишет в лог
-$logger->debug($message, $context);
+$logger->debug("Документ {id} проверен\n", ['id' => 15]);
 ```
 
 Пример кода создает файловый логгер, устанавливает уровень `ERROR` и записывает только сообщения этого уровня и выше.
@@ -93,14 +95,14 @@ use Bitrix\Main\Diag\SysLogger;
 $facility = LOG_USER;
 
 $logger = new SysLogger('Bitrix WAF', LOG_ODELAY, $facility);
-$logger->warning($message);
+$logger->warning('Подозрительный запрос');
 ```
 
 Пример кода отправляет предупреждение в системный журнал под именем `Bitrix WAF`.
 
 ### EventLogger
 
-Логгер `\Bitrix\Main\Diag\EventLogger` — надстройка над `CEventLog`, записывает лог в таблицу  `b_event_log`.
+Логгер `\Bitrix\Main\Diag\EventLogger` записывает сообщения в журнал событий.
 
 В конструкторе логгера можно передать:
 
@@ -108,7 +110,17 @@ $logger->warning($message);
 
 -  тип события,
 
--  `callback`, который изменяет поля для записи в таблицу на основе `$context`.
+-  `callback`, который изменяет поля записи. Функция принимает массив `$context` и исходный текст сообщения `$message`, а возвращает массив с нужными ключами:
+
+   -  `SEVERITY` — важность, по умолчанию уровень сообщения в верхнем регистре,
+
+   -  `AUDIT_TYPE_ID` — тип события, по умолчанию второй аргумент конструктора,
+
+   -  `MODULE_ID` — модуль, по умолчанию первый аргумент конструктора,
+
+   -  `ITEM_ID` — идентификатор объекта. Если его не передать, в журнал запишется `UNKNOWN`,
+
+   -  `DESCRIPTION` — текст записи, по умолчанию сообщение с подставленными значениями.
 
 ```php
 use Bitrix\Main\Diag;
@@ -158,7 +170,7 @@ interface LogFormatterInterface
 use Bitrix\Main\Diag\FileLogger;
 use Bitrix\Main\Diag\LogFormatter;
 
-$logger = new FileLogger(LOG_FILENAME, 0);
+$logger = new FileLogger('/var/log/php/bitrix.log', 0);
 
 $showArguments = true;
 $formatter = new LogFormatter($showArguments);
@@ -207,7 +219,7 @@ $logger->debug(
 
 -  передать его извне — подходит для новых классов,
 
--  получить через встроенную фабрику — когда нельзя изменять код проекта.
+-  получить через встроенную фабрику — когда логгер нужно менять в настройках, не изменяя код класса.
 
 ### Передать логгер объекту
 
@@ -233,7 +245,7 @@ class MyClass implements Log\LoggerAwareInterface
     {
         if ($this->logger)
         {
-            $this->logger->error('Error!');
+            $this->logger->error("Error!\n");
         }
     }
 }
@@ -252,6 +264,10 @@ $object->doSomething();
 
 2. Добавьте защищенный метод `getLogger()`, который инициализирует логгер по идентификатору, например, `myClassLogger`.
 
+3. Опишите логгер `myClassLogger` в секции `loggers`, как показано в разделе [Настройка в .settings.php](#loggers-settings). Без описания фабрика логгер не создаст, и сообщения не запишутся.
+
+Метод `createById()` принимает идентификатор, параметры для замыкания `constructor` и два флага. Третий аргумент по умолчанию равен `true`, и фабрика создает только логгеры, включенные методом `enable()` класса `\Bitrix\Main\Diag\LoggerRegistry`. Передайте `false`, чтобы создать логгер без этой проверки. Четвертый аргумент по умолчанию равен `true`, и вместо неописанного логгера фабрика создает логгер по умолчанию. С `false` она этого не делает. Метод `Logger::create()` устарел с версии 26.300.0.
+
 ```php
 use Bitrix\Main\Diag;
 use Psr\Log;
@@ -264,7 +280,7 @@ class MyClass implements Log\LoggerAwareInterface
     {
         if ($logger = $this->getLogger())
         {
-            $logger->error('Error!');
+            $logger->error("Error!\n");
         }
     }
 
@@ -272,9 +288,14 @@ class MyClass implements Log\LoggerAwareInterface
     {
         if ($this->logger === null)
         {
-            $logger = Diag\Logger::create('myClassLogger', [$this]);
-            $this->setLogger($logger);
+            // false в конструкторе — вернуть null, если логгер не описан
+            $logger = (new Diag\LoggerFactory(false))->createById('myClassLogger', [$this], false, false);
+            if ($logger !== null)
+            {
+                $this->setLogger($logger);
+            }
         }
+
         return $this->logger;
     }
 }
@@ -301,12 +322,12 @@ final class MyService
 
     public function test()
     {
-        $this->logger->info('My message');
+        $this->logger->info("My message\n");
     }
 }
 ```
 
-Если создать экземпляр класса без дополнительной конфигурации, система будет использовать `NullLogger`, и записи не попадут никуда.
+Если создать объект через `new MyService()`, он получит `NullLogger`, и записи не попадут никуда.
 
 Чтобы использовать конкретный логгер, в файле конфигурации модуля `/local/modules/[имя-модуля]/.settings.php` добавьте обработку создания класса:
 
@@ -330,6 +351,19 @@ return [
         'readonly' => true,
     ],
 ];
+```
+
+Подключите модуль и получите объект из [сервис-локатора](../framework/service-locator.md). Тогда он придет с логгером из конфигурации:
+
+```php
+use Bitrix\Main\DI\ServiceLocator;
+use Bitrix\Main\Loader;
+use My\Testing\MyService;
+
+Loader::requireModule('my.testing'); // Идентификатор вашего модуля
+
+$service = ServiceLocator::getInstance()->get(MyService::class);
+$service->test();
 ```
 
 Этот пример использует стандартный файловый логгер `\Bitrix\Main\Diag\FileLogger`. Чтобы подключить сторонний пакет, например `monolog`, в конфигурации модуля выполните аналогичные настройки.
@@ -380,6 +414,44 @@ return [
     ],
     'loggers' => [
         'value' => [
+            'myClassLogger' => [
+                'className' => '\Bitrix\Main\Diag\FileLogger',
+                'constructorParams' => ['/var/log/php/my-class.log'],
+                'level' => \Psr\Log\LogLevel::DEBUG,
+                'formatter' => 'formatter.Arguments',
+            ],
+        ],
+        'readonly' => true,
+    ],
+];
+```
+
+Каждый логгер может содержать:
+
+-  `className` — класс логгера,
+
+-  `constructorParams` — массив аргументов конструктора класса,
+
+-  `constructor` — замыкание, которое создает логгер вместо пары `className` и `constructorParams`,
+
+-  `level` — минимальный уровень логирования,
+
+-  `formatter` — идентификатор форматтера из секции `services`.
+
+В замыкание `constructor` передают дополнительные параметры через второй аргумент вызова фабрики. Они позволяют адаптировать логирование под конкретный объект. Например, включить отладку или передать URL запроса.
+
+```php
+(new \Bitrix\Main\Diag\LoggerFactory())->createById('logger.id', [$this], false);
+```
+
+Логгер с замыканием `constructor` размещайте только в файле `/bitrix/.settings_extra.php`. Основной файл `.settings.php` при сохранении настроек через API перезаписывается, замыкание в него записать нельзя, и конфигурация перестанет загружаться. Секция `loggers` из дополнительного файла полностью заменяет секцию из основного, поэтому перенесите в нее все логгеры проекта. Подробнее — в разделе [Дополнительный файл конфигурации](../framework/settings.md#extra-configuration-file).
+
+**Пример.** Файл `/bitrix/.settings_extra.php` с логгером HTTP-клиента. Форматтер `formatter.Arguments` описан в секции `services` основного файла:
+
+```php
+return [
+    'loggers' => [
+        'value' => [
             'main.HttpClient' => [
                 'constructor' => function (\Bitrix\Main\Web\Http\DebugInterface $debug, \Psr\Http\Message\RequestInterface $request)
                 {
@@ -395,31 +467,17 @@ return [
 ];
 ```
 
-Каждый логгер может содержать:
-
--  `constructor` — функцию, которая создает экземпляр логгера,
-
--  `level` — минимальный уровень логирования,
-
--  `formatter` — идентификатор форматтера из секции `services`.
-
-В замыкание `constructor` передают дополнительные параметры через второй аргумент вызова фабрики. Они позволяют адаптировать логирование под конкретный объект. Например, включить отладку или передать URL запроса.
-
-```php
-\Bitrix\Main\Diag\Logger::create('logger.id', [$this]);
-```
-
-Если в настройках используется замыкание `constructor`, его размещают в файле `.settings_extra.php`. Этот файл не перезаписывается при сохранении настроек через административную панель или API.
+С уровнем `HttpDebug::ALL` в лог попадают заголовки авторизации, cookie и тела запросов. Используйте его только на время отладки. Все уровни перечислены в статье [HTTP-клиент](./http-client.md).
 
 {% note warning "" %}
 
-Секция `loggers` управляет только PSR-3-совместимыми логгерами. Логирование необработанных исключений и фатальных ошибок настраивается в секции `exception_handling`. Подробно про параметр логирования `log` читайте в статье [Конфигурация ядра](./../framework/settings.md).
+Секция `loggers` управляет только PSR-3-совместимыми логгерами. Логирование необработанных исключений и фатальных ошибок настраивается в секции `exception_handling`. Подробно про параметр логирования `log` читайте в статье [Конфигурация ядра](./../framework/settings.md#exception-handling).
 
 {% endnote %}
 
 ## Логирование HTTP-клиента
 
-Класс [`\Bitrix\Main\Web\HttpClient`](../api-reference/main/web/http-client/index.md) поддерживает PSR-3 логгеры и позволяет настраивать их через секцию `loggers` в `/bitrix/.settings.php`. При обработке асинхронных запросов можно создавать отдельный логгер для каждого запроса. Например, записывать отладку в разные файлы и избегать смешивания логов.
+Класс [`\Bitrix\Main\Web\HttpClient`](../api-reference/main/web/http-client/index.md) поддерживает PSR-3 логгеры и позволяет настраивать их через секцию `loggers`. Примеры ниже используют замыкания, поэтому размещайте их в файле `/bitrix/.settings_extra.php`. При обработке асинхронных запросов можно создавать отдельный логгер для каждого запроса. Например, записывать отладку в разные файлы и избегать смешивания логов.
 
 Обработчик HTTP-запроса вызывает фабрику, которая передает в замыкание-конструктор два объекта.
 
@@ -437,9 +495,8 @@ return [
                 {
                     // Включаем полную отладку HTTP-клиента
                     $debug->setDebugLevel(\Bitrix\Main\Web\HttpDebug::ALL);
-                    // Генерируем уникальное имя файла на основе хеша объекта запроса
-                    // Создаем отдельный файловый логгер для текущего запроса
-                    return new \Bitrix\Main\Diag\FileLogger('/var/log/php/httplog' . spl_object_hash($request) . '.txt');
+                    // Создаем отдельный файл с уникальным именем для текущего запроса
+                    return new \Bitrix\Main\Diag\FileLogger('/var/log/php/httplog_' . uniqid('', true) . '.log');
                 },
                 // Записываем все сообщения уровня DEBUG и выше
                 'level' => \Psr\Log\LogLevel::DEBUG,
@@ -480,7 +537,7 @@ return [
                                     return '';
                                 }
 
-                                return $this->request->getUri() . " \t" . $_SERVER['REQUEST_URI'] . "\n";
+                                return $this->request->getUri() . " \t" . ($_SERVER['REQUEST_URI'] ?? '') . "\n";
                             }
                         }
                     );
@@ -506,14 +563,13 @@ return [
 
 {% endnote %}
 
-## Классы с поддержкой фабрики логгеров
+## Классы с поддержкой фабрики логгеров {#logger-factory-classes}
 
 -  Класс [`\Bitrix\Main\Web\HttpClient`](../api-reference/main/web/http-client/index.md):
 
    -  идентификатор логгера — `main.HttpClient`,
 
-   -  параметры замыкания — `\Bitrix\Main\Web\Http\DebugInterface $debug`, `\Psr\Http\Message\RequestInterface $request`. Фабрику вызывает обработчик запроса и передает `[$this, $this->request]`.
-
+   -  параметры замыкания — `\Bitrix\Main\Web\Http\DebugInterface $debug`, `\Psr\Http\Message\RequestInterface $request`.
 -  Класс [`\Bitrix\Main\Service\GeoIp\Manager`](./geolocation.md#api):
 
    -  идентификатор логгера — `main.GeoIpManager`,
@@ -524,4 +580,6 @@ return [
 
    -  идентификатор логгера — `main.Default`,
 
-   -  параметры — `LOG_FILENAME`, `$showArgs`.
+   -  параметры — путь к файлу из константы `LOG_FILENAME` и признак `$showArgs`, показывать ли аргументы в стеке вызовов.
+
+   Функция работает, только если задана константа `LOG_FILENAME`. Без нее функция ничего не запишет и не сообщит об ошибке. Задайте константу в [файле `init.php`](../framework/request-lifecycle.md#init-php), например `define('LOG_FILENAME', '/var/log/php/bitrix.log');`.

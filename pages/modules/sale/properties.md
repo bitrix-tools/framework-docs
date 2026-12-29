@@ -80,13 +80,15 @@ description: "Как настроить, прочитать и заполнит�
 
 Чтобы использовать другой тип, сначала зарегистрируйте его. Порядок описан в разделе [Создать пользовательский тип свойства](#sozdat-polzovatelskij-tip-svojstva). Если значение `TYPE` не зарегистрировано, проверка и вывод свойства завершатся исключением `Bitrix\Main\SystemException`.
 
-Для типа `ENUM` варианты хранятся в `OrderPropsVariantTable`. Флаг `MULTIPLE = Y` разрешает несколько значений. Модуль сериализует массивы при сохранении и восстанавливает их при чтении.
+Для типа `ENUM` варианты хранятся в `OrderPropsVariantTable`. Флаг `MULTIPLE = Y` разрешает несколько значений. Передавайте и читайте их массивом, сериализовать его не нужно.
 
 Не приводите все значения к строке перед `setValue()`. Сначала прочитайте `TYPE` и `MULTIPLE` из настройки.
 
 #|
 || **Настройка** | **Что передавать** ||
-|| `STRING`, `NUMBER`, `DATE` | Одно значение в формате соответствующего типа ||
+|| `STRING` | Строку ||
+|| `NUMBER` | Число или числовую строку с точкой, например `12.5`. Значение `12,5` проверку не пройдет ||
+|| `DATE` | Строку в формате даты сайта, например `29.12.2026` для формата `DD.MM.YYYY`. Формат хранит константа `FORMAT_DATE`. Значение `2026-12-29` при таком формате проверку не пройдет. Если в `SETTINGS` задано `TIME = Y`, добавьте время через пробел, например `29.12.2026 10:30:00` ||
 || `Y/N` | Строку `Y` или `N` ||
 || `LOCATION` | Внутренний код местоположения, а не его название ||
 || `ENUM` | Значение варианта в формате, который возвращает обработчик типа ||
@@ -108,9 +110,27 @@ description: "Как настроить, прочитать и заполнит�
 
 Группы свойств объединяют поля в интерфейсе. Например, контактные данные можно отделить от адреса доставки. Группа хранится в `OrderPropsGroupTable`, а свойство ссылается на нее через `PROPS_GROUP_ID`.
 
-Если коллекция уже создана, метод `getGroups()` возвращает ее группы, а `getPropertiesByGroupId($groupId)` — значения свойств выбранной группы. Этих методов достаточно, чтобы сгруппировать поля в собственной форме без отдельной ORM-выборки.
+Если коллекция уже создана, сгруппируйте поля формы ее методами. Отдельная ORM-выборка не нужна:
 
-Поле `PROPS_GROUP_ID` связывает настройку свойства с группой. В значении заказа отдельное поле группы не хранится. Коллекция получает группу через настройку свойства.
+-  `getGroups()` возвращает массив групп. Ключ массива — идентификатор группы, значение — массив с ключами `ID`, `PERSON_TYPE_ID`, `NAME`, `CODE` и `SORT`,
+
+-  `getPropertiesByGroupId($groupId)` возвращает массив объектов `PropertyValue` выбранной группы.
+
+**Пример.** Вывести названия групп и свойств. В `$propertyCollection` — коллекция свойств заказа:
+
+```php
+foreach ($propertyCollection->getGroups() as $groupId => $group)
+{
+    echo '<h3>' . htmlspecialcharsbx($group['NAME']) . '</h3>';
+
+    foreach ($propertyCollection->getPropertiesByGroupId($groupId) as $propertyValue)
+    {
+        echo '<p>' . htmlspecialcharsbx($propertyValue->getName()) . '</p>';
+    }
+}
+```
+
+Поле `PROPS_GROUP_ID` связывает настройку свойства с группой.
 
 ### Получить настройки свойств типа плательщика
 
@@ -170,9 +190,30 @@ $properties = OrderPropsTable::getList([
 
 -  `TYPE` — тип значения,
 
--  `ENTITY_TYPE` — тип объекта, для свойства заказа передайте `ORDER`.
+-  `ENTITY_TYPE` — тип объекта, для свойства заказа передайте `ORDER`,
 
-Поля `ACTIVE`, `REQUIRED`, `MULTIPLE` и служебные флаги принимают строки `Y` или `N`, а `SORT` — целое число. Значение `DEFAULT_VALUE` должно соответствовать типу свойства, а `SETTINGS` — контракту обработчика.
+-  `ENTITY_REGISTRY_TYPE` — тип реестра, передайте `Registry::REGISTRY_TYPE_ORDER`. ORM не требует это поле, но без него свойство не появится в заказе.
+
+Поля `ACTIVE`, `REQUIRED`, `MULTIPLE` и служебные флаги принимают строки `Y` или `N`, а `SORT` — целое число. Значение `DEFAULT_VALUE` должно соответствовать типу свойства.
+
+Поле `SETTINGS` принимает массив дополнительных настроек. Набор ключей зависит от типа:
+
+#|
+|| **Тип** | **Ключи `SETTINGS`** ||
+|| `STRING` | `MINLENGTH`, `MAXLENGTH` — длина строки, `PATTERN` — регулярное выражение, `MULTILINE` — `Y` для многострочного поля, `SIZE`, `COLS`, `ROWS` — размеры поля ||
+|| `NUMBER` | `MIN`, `MAX`, `STEP` — границы и шаг значения ||
+|| `FILE` | `MAXSIZE` — размер файла в байтах, `ACCEPT` — расширения через запятую, например `png, doc, zip` ||
+|| `DATE` | `TIME` — `Y`, чтобы выбирать дату вместе со временем ||
+|#
+
+**Пример.** Настройки файлового свойства с ограничением 5 МБ. Передайте массив в поле `SETTINGS` метода `OrderPropsTable::add()`:
+
+```php
+$settings = [
+    'MAXSIZE' => 5 * 1024 * 1024,
+    'ACCEPT' => 'pdf, png, jpg',
+];
+```
 
 Настройка принадлежит одному типу плательщика. Если одинаковое поле нужно физическому и юридическому лицу, создайте отдельную настройку для каждого типа и задайте обеим настройкам одинаковый символьный код.
 
@@ -296,7 +337,7 @@ else
 
 -  значение в `PropertyValueCollection` хранит поле `VALUE` выбранного варианта.
 
-Чтобы изменить или удалить вариант настройки, используйте идентификатор его строки. В значение заказа передавайте не `ID`, а стабильный код из поля `VALUE`. Внутри одного свойства значения должны быть уникальными. Обработчик строит массив в формате `VALUE => NAME`.
+Чтобы изменить или удалить вариант настройки, используйте идентификатор его строки. В значение заказа передавайте не `ID`, а стабильный код из поля `VALUE`. Внутри одного свойства значения должны быть уникальными.
 
 Чтобы создать варианты свойства через API, используйте `OrderPropsVariantTable`. Код предполагает, что свойство `ENUM` уже создано.
 
@@ -373,13 +414,39 @@ foreach ($variantDefinitions as $value => $definition)
 
 -  `T` — торговая платформа.
 
-Поле `ENTITY_ID` содержит идентификатор настройки платежной системы или службы доставки, а не идентификатор объекта `Payment` или `Shipment` конкретного заказа.
+Поле `ENTITY_ID` содержит идентификатор настройки платежной системы или службы доставки, а не идентификатор объекта `Payment` или `Shipment` конкретного заказа. Поле `PROPERTY_ID` содержит идентификатор настройки свойства. Все поля таблицы описаны в статье [Архитектура модуля](./architecture.md).
+
+**Пример.** Код показывает свойство только для службы доставки `$deliveryId`. Перед добавлением он проверяет, что такой связи еще нет:
+
+```php
+use Bitrix\Main\Loader;
+use Bitrix\Sale\Internals\OrderPropsRelationTable;
+
+Loader::requireModule('sale');
+
+$relation = [
+    'PROPERTY_ID' => $propertyId,
+    'ENTITY_ID' => $deliveryId,
+    'ENTITY_TYPE' => OrderPropsRelationTable::ENTITY_TYPE_DELIVERY,
+];
+
+if (!OrderPropsRelationTable::getByPrimary($relation)->fetch())
+{
+    $relationResult = OrderPropsRelationTable::add($relation);
+    if (!$relationResult->isSuccess())
+    {
+        throw new \RuntimeException(
+            implode('; ', $relationResult->getErrorMessages())
+        );
+    }
+}
+```
 
 Связи ограничивают показ свойства в форме. Свойство без связей модуль показывает всегда. Если связей несколько, стандартная настройка показывает свойство, когда выбран хотя бы один из указанных критериев оплаты или доставки.
 
 Флаг `IS_LOCATION` отмечает свойство местоположения. Модуль не применяет к нему связи и использует его при расчете доставки.
 
-Чтобы прочитать настройки с учетом связей, используйте `Bitrix\Sale\Property::getList()`. Доступность самой платежной системы или службы доставки проверяйте через их API. Связь свойства не заменяет ограничения текущего заказа.
+Чтобы прочитать связи свойства, вызовите `getRelations()` у объекта настройки, как в разделе [Получить настройку свойства из объекта значения](#property-settings), или выберите записи `OrderPropsRelationTable` по `PROPERTY_ID`. Доступность самой платежной системы или службы доставки проверяйте через их API. Связь свойства не заменяет ограничения текущего заказа.
 
 {% note info "" %}
 
@@ -389,7 +456,7 @@ foreach ($variantDefinitions as $value => $definition)
 
 ### Удалить настройку свойства
 
-Если поле больше не нужно при оформлении, сначала деактивируйте настройку. Прежде чем удалить ее физически, проверьте:
+Если поле больше не нужно при оформлении, сначала деактивируйте настройку вызовом `OrderPropsTable::update($propertyId, ['ACTIVE' => 'N'])`. Прежде чем удалить ее физически, проверьте:
 
 -  сохраненные заказы,
 
@@ -409,6 +476,8 @@ foreach ($variantDefinitions as $value => $definition)
 
 Создайте заказ, назначьте тип плательщика и только после этого получите `PropertyValueCollection`. Элемент коллекции ищите методом `getItemByOrderPropertyCode()`.
 
+Свойства, привязанные к службе доставки или платежной системе, появляются в коллекции только после того, как вы добавите в заказ отгрузку или оплату с этой службой. До этого метод вернет `null`. Заполняйте такие свойства после выбора доставки и оплаты.
+
 Для нового заказа передайте:
 
 -  `$siteId` — идентификатор сайта,
@@ -417,10 +486,13 @@ foreach ($variantDefinitions as $value => $definition)
 
 -  `$personTypeId` — идентификатор типа плательщика,
 
--  значения `EMAIL`, `PHONE` и `LOCATION` — данные нового заказа.
+-  значения `FIO`, `EMAIL`, `PHONE` и `ADDRESS` — данные нового заказа.
 
 ```php
+use Bitrix\Main\Loader;
 use Bitrix\Sale\Order;
+
+Loader::requireModule('sale');
 
 $siteId = 's1';
 $userId = 25;
@@ -509,11 +581,13 @@ if ($propertyErrors !== [])
 }
 ```
 
-Стандартный компонент оформления заказа вызывает `verify()` и `checkRequiredValue()` для несистемных значений при подтверждении заказа. В собственном серверном сценарии выполняйте нужные проверки явно.
+В собственном серверном сценарии вызывайте `verify()` и `checkRequiredValue()` сами.
 
 ### Сохранить новый заказ
 
 После проверки свойств сохраните новый заказ `$order`, для которого уже задан тип плательщика.
+
+Фрагмент показывает только работу со свойствами. Без корзины заказ сохранится пустым, поэтому сначала добавьте товары, оплату и отгрузку по сценарию [Собрать полный сценарий создания заказа](./order-create.md#full-scenario).
 
 Проверить свойства недостаточно. Обработайте результат, который вернет `Order::save()`.
 
@@ -539,7 +613,27 @@ $orderId = (int)$saveResult->getId();
 
 ### Заполнить свойство местоположения
 
-Свойству `LOCATION` передавайте внутренний код местоположения, а не его название. Найдите значение по служебной роли через `$propertyCollection->getDeliveryLocation()` и передайте код в `setValue()`.
+Свойству `LOCATION` передавайте внутренний код местоположения, а не его название. Найдите значение по служебной роли через `$propertyCollection->getDeliveryLocation()` и передайте код в `setValue()`. Если у типа плательщика нет свойства с этой ролью, метод вернет `null`, поэтому проверьте результат:
+
+```php
+// $locationCode — код местоположения
+$locationProperty = $propertyCollection->getDeliveryLocation();
+
+if ($locationProperty === null)
+{
+    throw new \RuntimeException('Свойство местоположения не настроено');
+}
+
+$setValueResult = $locationProperty->setValue($locationCode);
+if (!$setValueResult->isSuccess())
+{
+    throw new \RuntimeException(
+        implode('; ', $setValueResult->getErrorMessages())
+    );
+}
+```
+
+Как найти код местоположения, описано в статье [Местоположения и налоги](./locations-taxes.md).
 
 ### Заполнить свойство типа ENUM
 
@@ -606,41 +700,73 @@ if (!$setValueResult->isSuccess())
 
 ### Загрузить файл в свойство заказа
 
-Создайте одиночное свойство `ATTACHMENT` типа `FILE`. В имени поля используйте идентификатор настройки свойства. В форме ниже это `321`:
+Создайте одиночное свойство `ATTACHMENT` типа `FILE`. В имени поля используйте идентификатор настройки свойства. В форме ниже это `321`. Форма отправляет данные в отдельный файл-обработчик `/local/ajax/order-file.php`:
 
 ```html
-<form method="post" enctype="multipart/form-data">
+<form method="post" action="/local/ajax/order-file.php" enctype="multipart/form-data">
     <!-- 321 — идентификатор настройки файлового свойства -->
+    <input type="hidden" name="ORDER_ID" value="15">
+    <?= bitrix_sessid_post() ?>
     <input type="file" name="PROPERTIES[321]">
     <button type="submit">Загрузить</button>
 </form>
 ```
 
-После проверки прав доступа и защиты запроса передайте `$_POST` и `$_FILES` в `PropertyValueCollection::setValuesFromPost()`. Коллекция нормализует файловую структуру и назначает значение свойству с соответствующим идентификатором.
+{% note warning "" %}
 
-Передайте в обработчик:
+Идентификатор заказа приходит из браузера, и пользователь может его подменить. До записи файла проверьте сессию и убедитесь, что заказ принадлежит текущему пользователю.
 
--  `$orderId` — идентификатор сохраненного заказа,
+{% endnote %}
+
+После проверки прав передайте файл в метод `PropertyValueCollection::setValuesFromPost()`. Метод записывает значения всех свойств, которые есть в переданных данных. Поэтому не передавайте в него `$_POST` и `$_FILES` целиком, иначе вместе с файлом пользователь сможет изменить другие свойства заказа. Выберите из `$_FILES` данные одного файлового свойства, а первым аргументом передайте пустой массив.
+
+Обычные значения метод принимает первым аргументом в виде `['PROPERTIES' => [$propertyId => $value]]`, где `$propertyId` — идентификатор настройки свойства. Этот формат отличается от имен полей `ORDER_PROP_<ID>` в стандартном компоненте оформления заказа.
+
+Обработчик использует данные:
+
+-  `$orderId` — идентификатор сохраненного заказа из поля `ORDER_ID`,
 
 -  `$filePropertyId` — идентификатор настройки файлового свойства,
 
--  `$_POST` и `$_FILES` — проверенные данные формы.
+-  `$propertyFiles` — данные файла из `$_FILES`, только для свойства `$filePropertyId`.
+
+**Пример.** Файл `/local/ajax/order-file.php`:
 
 ```php
+<?php
+use Bitrix\Main\Engine\CurrentUser;
 use Bitrix\Main\Loader;
 use Bitrix\Sale\Order;
+
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
+
+if ($_SERVER['REQUEST_METHOD'] !== 'POST')
+{
+    throw new \RuntimeException('Ожидается POST-запрос');
+}
 
 if (!Loader::includeModule('sale'))
 {
     throw new \RuntimeException('Модуль sale не установлен');
 }
 
-$orderId = 123;
-$filePropertyId = 321;
-
-$order = Order::load($orderId);
-if (!$order)
+if (!check_bitrix_sessid())
 {
+    throw new \RuntimeException('Сессия истекла');
+}
+
+$orderId = (int)($_POST['ORDER_ID'] ?? 0);
+$filePropertyId = 321;
+$userId = (int)CurrentUser::get()->getId();
+
+$order = $orderId > 0 ? Order::load($orderId) : null;
+if (
+    !$order
+    || $userId <= 0
+    || (int)$order->getUserId() !== $userId
+)
+{
+    // Одинаковый ответ не раскрывает, что чужой заказ существует
     throw new \RuntimeException('Заказ не найден');
 }
 
@@ -665,9 +791,25 @@ if (
     );
 }
 
+// Без этой проверки пустая форма заменит прежний файл пустым значением
+$uploadError = $_FILES['PROPERTIES']['error'][$filePropertyId] ?? null;
+if ($uploadError !== UPLOAD_ERR_OK)
+{
+    throw new \RuntimeException('Файл не передан');
+}
+
+// Взять из запроса данные только одного свойства
+$propertyFiles = ['PROPERTIES' => []];
+foreach ($_FILES['PROPERTIES'] as $key => $values)
+{
+    $propertyFiles['PROPERTIES'][$key] = [
+        $filePropertyId => $values[$filePropertyId],
+    ];
+}
+
 $setValuesResult = $propertyCollection->setValuesFromPost(
-    $_POST,
-    $_FILES
+    [],
+    $propertyFiles
 );
 if (!$setValuesResult->isSuccess())
 {
@@ -709,15 +851,21 @@ if (
 }
 ```
 
-Не вызывайте `CFile::SaveFile()` перед `setValue()`. Во время `Order::save()` обработчик свойства пытается передать файл в файловое хранилище и записать его идентификатор в значение свойства.
+Не вызывайте `CFile::SaveFile()` перед `setValue()`. Файл сохранится при вызове `Order::save()`. Если в одиночном свойстве уже был файл, новый заменит его, а прежний удалится из хранилища.
 
 Если хранилище не примет файл, результат сохранения заказа не обязательно будет содержать отдельную ошибку этого свойства. Поэтому пример повторно загружает заказ и проверяет файловую структуру. Метод `verify()` проверяет ограничения `MAXSIZE` и `ACCEPT` из настройки свойства.
 
-Для множественного файлового свойства добавьте `[]` в имя поля формы, например, `PROPERTIES[321][]`, и настройте `MULTIPLE = Y`. Метод `setValuesFromPost()` обработает массив файлов без прямого обращения к `Bitrix\Sale\Internals\Input\File`.
+Для множественного файлового свойства добавьте `[]` в имя поля формы, например, `PROPERTIES[321][]`, и настройте `MULTIPLE = Y`. В обработчике измените три места:
+
+-  в проверке настройки ждите `MULTIPLE` со значением `Y`,
+
+-  в `$_FILES['PROPERTIES']['error'][$filePropertyId]` будет массив кодов, проверьте каждый элемент,
+
+-  `getValue()` после сохранения вернет массив файлов, проверьте `ID` у каждого.
 
 ### Заполнить структурированный адрес
 
-Для типа `ADDRESS` нужен модуль `location`. Передайте в свойство результат `Address::toArray()`. Объект `Address` заранее сохранять не нужно. Во время `Order::save()` модуль попытается создать или обновить объект адреса и записать его идентификатор в значение свойства.
+Для типа `ADDRESS` нужен модуль `location`. Передайте в свойство результат `Address::toArray()`. Объект `Address` заранее сохранять не нужно. Адрес сохранится при вызове `Order::save()`.
 
 Если объект адреса сохранить не удалось, отдельная ошибка свойства может отсутствовать. Поэтому пример повторно загружает заказ и проверяет структурированное значение.
 
@@ -727,7 +875,7 @@ if (
 
 -  `$propertyCode` — символьный код свойства `ADDRESS`,
 
--  данные для `Address` — страна, почтовый индекс, город, улица и дом.
+-  данные для `Address` — почтовый индекс, город, улица, дом и помещение.
 
 ```php
 use Bitrix\Location\Entity\Address;
@@ -854,7 +1002,10 @@ if ($savedStreet !== 'ул. Примерная')
 Загрузите заказ и получите его коллекцию. `PropertyValue` возвращает сохраненное значение через `getValue()`.
 
 ```php
+use Bitrix\Main\Loader;
 use Bitrix\Sale\Order;
+
+Loader::requireModule('sale');
 
 // Идентификатор сохраненного заказа
 $orderId = 123;
@@ -1021,6 +1172,8 @@ foreach ($files as $file)
 || `getItemByIndex($index)` | Внутренний индекс элемента коллекции | Элемент выбирается в рамках текущего объекта коллекции ||
 |#
 
+Если свойство не найдено, методы возвращают `null`.
+
 Внутренний индекс не является идентификатором строки базы данных. Не сохраняйте его во внешней системе и не используйте после повторной загрузки заказа.
 
 У коллекции есть методы для свойств с системной ролью.
@@ -1037,9 +1190,9 @@ foreach ($files as $file)
 || `getUserEmail()` | Email покупателя ||
 |#
 
-Эти методы ориентируются на служебные флаги настройки. Используйте их, когда важна роль свойства, а код может отличаться между типами плательщика.
+Эти методы ориентируются на служебные флаги настройки. Если свойства с такой ролью нет, метод возвращает `null`. Проверяйте результат перед вызовом `getValue()` или `setValue()`. Используйте их, когда важна роль свойства, а код может отличаться между типами плательщика.
 
-### Получить настройку свойства из объекта значения
+### Получить настройку свойства из объекта значения {#property-settings}
 
 Метод `PropertyValue::getProperty()` возвращает настройку в виде массива, а `getPropertyObject()` — объект настройки. Из них можно получить тип, код, группу, обязательность, множественность, ограничения и служебные флаги.
 
@@ -1076,7 +1229,7 @@ $isUtility = $property->isUtil();
 
 ### Заменить значение свойства
 
-Измените поле `VALUE` через `setValue()`, затем сохраните весь заказ. Метод `setField('VALUE', $value)` выполняет тот же сценарий через базовый API объекта.
+Измените поле `VALUE` через `setValue()`, затем сохраните весь заказ. Метод `setField('VALUE', $value)` дает тот же результат.
 
 Подготовьте заказ, его коллекцию свойств и новое значение:
 
@@ -1128,7 +1281,7 @@ if (!$saveResult->isSuccess())
 || Пользовательский тип | Пустое значение по контракту обработчика ||
 |#
 
-Если очищаете адрес или местоположение, повторно проверьте ограничения, стоимость доставки и налоги. Выполните связанные расчеты перед сохранением заказа.
+Если очищаете адрес или местоположение, повторно проверьте ограничения, стоимость доставки и налоги. Перед сохранением [пересчитайте заказ](./order-update.md#recalculate-order).
 
 Чтобы очистить необязательное простое или множественное свойство, определите пустое значение по его типу.
 
@@ -1345,25 +1498,131 @@ if (!$saveResult->isSuccess())
 
 Меняйте тип плательщика как отдельную миграцию данных.
 
-1. Прежде чем изменить тип плательщика, сохраните нужные контактные и адресные значения из текущей коллекции.
+1. Загрузите заказ, прочитайте из его коллекции нужные контактные и адресные значения и запомните идентификаторы прежних свойств.
 
-2. Вызовите `setPersonTypeId()` и обработайте ошибки.
+2. Загрузите заказ еще раз. Вызовите `setPersonTypeId()` до первого обращения к `getPropertyCollection()` и обработайте ошибки. Если коллекцию получить раньше, она останется с набором свойств прежнего типа.
 
-3. Получите коллекцию свойств нового типа плательщика.
+3. Получите коллекцию свойств. В ней будут свойства нового типа и прежние значения заказа.
 
 4. Сопоставьте свойства по служебной роли или согласованному коду и перенесите только совместимые значения.
 
 5. Проверьте обязательные свойства нового типа.
 
-6. Повторно проверьте ограничения платежных систем и служб доставки.
+6. Удалите прежние значения методом `PropertyValue::delete()`.
 
-7. Если изменились адрес или местоположение, пересчитайте доставку и заказ.
+7. Повторно проверьте ограничения платежных систем и служб доставки.
 
-8. Вызовите `Order::save()` и обработайте ошибки и предупреждения.
+8. Если изменились адрес или местоположение, пересчитайте доставку и заказ.
+
+9. Вызовите `Order::save()` и обработайте ошибки и предупреждения.
 
 Не сопоставляйте свойства разных типов плательщиков по идентификатору. У каждой настройки собственный идентификатор. Сначала заполните и проверьте новую коллекцию. Только потом удаляйте старые значения.
 
-Чтобы пересчитать и сохранить заказ, выполните сценарий [Изменить поля заказа](./order-update.md#change-order-fields).
+**Пример.** Сменить тип плательщика и перенести адрес электронной почты. Проверка обязательных свойств, ограничений и пересчет в пример не входят. В примере используются:
+
+-  `$orderId` — идентификатор сохраненного заказа,
+
+-  `$newPersonTypeId` — идентификатор нового типа плательщика.
+
+```php
+use Bitrix\Main\Loader;
+use Bitrix\Sale\Order;
+
+if (!Loader::includeModule('sale'))
+{
+    throw new \RuntimeException('Модуль sale не установлен');
+}
+
+$sourceOrder = Order::load($orderId);
+if (!$sourceOrder)
+{
+    throw new \RuntimeException('Заказ не найден');
+}
+
+if ((int)$sourceOrder->getPersonTypeId() === $newPersonTypeId)
+{
+    throw new \RuntimeException('У заказа уже выбран этот тип плательщика');
+}
+
+// Прочитать прежние значения
+$email = null;
+$oldPropertyIds = [];
+foreach ($sourceOrder->getPropertyCollection() as $propertyValue)
+{
+    $oldPropertyIds[] = (int)$propertyValue->getField('ORDER_PROPS_ID');
+
+    if ($propertyValue->getField('CODE') === 'EMAIL')
+    {
+        $email = $propertyValue->getValue();
+    }
+}
+
+// Сменить тип до первого обращения к коллекции свойств
+$order = Order::load($orderId);
+$setTypeResult = $order->setPersonTypeId($newPersonTypeId);
+if (!$setTypeResult->isSuccess())
+{
+    throw new \RuntimeException(
+        implode('; ', $setTypeResult->getErrorMessages())
+    );
+}
+
+$emailMoved = $email === null;
+$oldValues = [];
+foreach ($order->getPropertyCollection() as $propertyValue)
+{
+    $propertyId = (int)$propertyValue->getField('ORDER_PROPS_ID');
+    if (in_array($propertyId, $oldPropertyIds, true))
+    {
+        $oldValues[] = $propertyValue;
+
+        continue;
+    }
+
+    if ($email !== null && $propertyValue->getField('CODE') === 'EMAIL')
+    {
+        $setValueResult = $propertyValue->setValue($email);
+        if (!$setValueResult->isSuccess())
+        {
+            throw new \RuntimeException(
+                implode('; ', $setValueResult->getErrorMessages())
+            );
+        }
+
+        $emailMoved = true;
+    }
+}
+
+// Не удалять прежние значения, если адрес некуда перенести
+if (!$emailMoved)
+{
+    throw new \RuntimeException('У нового типа плательщика нет свойства EMAIL');
+}
+
+// Удалить значения прежнего типа
+foreach ($oldValues as $oldValue)
+{
+    $deleteResult = $oldValue->delete();
+    if (!$deleteResult->isSuccess())
+    {
+        throw new \RuntimeException(
+            implode('; ', $deleteResult->getErrorMessages())
+        );
+    }
+}
+
+$saveResult = $order->save();
+if (!$saveResult->isSuccess())
+{
+    throw new \RuntimeException(
+        implode('; ', $saveResult->getErrorMessages())
+    );
+}
+```
+
+Определяйте прежние значения по полю `ORDER_PROPS_ID`. Метод `getPropertyId()` после смены типа не вернет их идентификатор.
+
+Порядок пересчета описан в разделе [Пересчитать заказ после изменений](./order-update.md#recalculate-order), порядок сохранения — в разделе [Сохранить заказ и обработать ошибки](./order-update.md#save-order).
 
 ### Выбрать событие значения свойства
 
@@ -1374,12 +1633,14 @@ if (!$saveResult->isSuccess())
 || `OnBeforeSalePropertyValueSetField` | При попытке изменить поле, до изменения | Нормализовать или отклонить новое значение | `ENTITY`, `NAME`, `VALUE` ||
 || `OnSalePropertyValueSetField` | При изменении поля, перед присваиванием значения | Сравнить новое и прежнее значения | `ENTITY`, `NAME`, `VALUE`, `OLD_VALUE` ||
 || `OnSalePropertyValueEntitySaved` | При попытке записать значение во время `Order::save()` | Отследить попытку сохранения значения | `ENTITY`, `VALUES` ||
-|| `OnSalePropertyValueDeleted` | При попытке удалить значение во время сохранения заказа | Отследить удаление значения | `VALUES` ||
+|| `OnSalePropertyValueDeleted` | При попытке удалить значение во время сохранения заказа | Отследить попытку удаления значения | `VALUES` ||
 |#
 
 Параметр `ENTITY` содержит объект `Bitrix\Sale\PropertyValue`. Если меняется значение свойства, параметр `NAME` равен `VALUE`. Параметр `VALUES` содержит прежние значения измененных полей либо поля удаляемого значения.
 
 Используйте `OnBeforeSalePropertyValueSetField`, если значение нужно нормализовать во всех местах, которые меняют объект. Обработчик возвращает новое значение в [`Bitrix\Main\EventResult`](../../api-reference/main/event-result/index.md).
+
+Чтобы отклонить значение, верните `EventResult` с типом `ERROR` и объектом `Bitrix\Sale\ResultError`. Значение не изменится, а `setValue()` вернет результат с этой ошибкой.
 
 Из объекта события получите:
 
@@ -1394,6 +1655,7 @@ use Bitrix\Main\Event;
 use Bitrix\Main\EventManager;
 use Bitrix\Main\EventResult;
 use Bitrix\Sale\PropertyValue;
+use Bitrix\Sale\ResultError;
 
 EventManager::getInstance()->addEventHandler(
     'sale',
@@ -1414,6 +1676,19 @@ EventManager::getInstance()->addEventHandler(
         }
 
         $normalizedValue = strtoupper(trim((string)$value));
+
+        // Отклонить слишком длинное значение
+        if (strlen($normalizedValue) > 20)
+        {
+            $event->addResult(
+                new EventResult(
+                    EventResult::ERROR,
+                    new ResultError('Номер карты длиннее 20 символов', 'LOYALTY_NUMBER_LENGTH')
+                )
+            );
+
+            return;
+        }
 
         $event->addResult(
             new EventResult(
@@ -1472,7 +1747,10 @@ if (!$saveResult->isSuccess())
 Для отчета без изменения заказа используйте `OrderPropsValueTable`.
 
 ```php
+use Bitrix\Main\Loader;
 use Bitrix\Sale\Internals\OrderPropsValueTable;
+
+Loader::requireModule('sale');
 
 // Идентификатор заказа, доступ к которому уже проверен
 $orderId = 123;
@@ -1496,6 +1774,16 @@ $propertyRows = OrderPropsValueTable::getList([
 
 Таблица `OrderPropsValueTable` хранит снимок названия и кода вместе со значением. Поле `ORDER_PROPS_ID` ссылается на текущую настройку в `OrderPropsTable`.
 
+Поле `VALUE` в отчете не совпадает с результатом `PropertyValue::getValue()` для сложных типов:
+
+-  одиночное значение приходит строкой, для `ENUM` это код варианта, а не название,
+
+-  множественное значение приходит массивом,
+
+-  для `FILE` вместо структуры файла приходит идентификатор файла. Данные файла получите через `CFile::GetFileArray()`,
+
+-  для `ADDRESS` вместо массива с полями адреса приходит идентификатор адреса. Адрес загрузите методом `Bitrix\Location\Entity\Address::load()`.
+
 Методы `PropertyValue::getList()` и `PropertyValueCollection::getList()` принимают те же параметры ORM-выборки. Прямые запросы используйте только для чтения. Чтобы изменить значение, загрузите `Order` и работайте с его коллекцией.
 
 ## Работать безопасно со свойствами заказа
@@ -1504,7 +1792,7 @@ $propertyRows = OrderPropsValueTable::getList([
 
 ### Ограничить доступ к данным
 
-Идентификатор заказа из HTTP-запроса не подтверждает, что пользователь вправе читать или изменять его свойства. Прежде чем вызвать `Order::load()`, проверьте аутентификацию, принадлежность заказа и разрешенность операции по правилам проекта. Если объект успешно загрузился, заказ существует, но доступ к нему все равно нужно проверить по правилам проекта.
+Идентификатор заказа из HTTP-запроса не подтверждает, что пользователь вправе читать или изменять его свойства. До чтения и изменения свойств проверьте аутентификацию, принадлежность заказа и разрешенность операции по правилам проекта. Если объект успешно загрузился, заказ существует, но доступ к нему все равно нужно проверить по правилам проекта.
 
 Не возвращайте клиенту всю `PropertyValueCollection` без фильтрации. Телефон, email, адрес, реквизиты и пользовательские свойства могут содержать персональные или служебные данные. Формируйте ответ из разрешенного списка кодов, маскируйте чувствительные значения и не записывайте всю коллекцию в журнал.
 
@@ -1750,19 +2038,19 @@ EventManager::getInstance()->addEventHandler(
 
 Пример реализует только одиночное значение. Создавайте настройку `LOYALTY_NUMBER` с `MULTIPLE = N`. Для множественного пользовательского свойства отдельно реализуйте и протестируйте контракт обработчика типа и используемого компонента.
 
-Сначала создайте настройку с `TYPE = LOYALTY_NUMBER`. Затем найдите значение в коллекции заказа и заполните его.
+Сначала создайте настройку с `TYPE = LOYALTY_NUMBER` и символьным кодом `LOYALTY_CARD`. Код `LOYALTY_NUMBER` в этой статье занят строковым свойством из раздела [Создать группу и настройку свойства](#create-property-api). Затем найдите значение в коллекции заказа и заполните его.
 
 Чтобы заполнить свойство, передайте:
 
 -  `$propertyCollection` — коллекция свойств созданного или загруженного заказа,
 
--  `LOYALTY_NUMBER` — символьный код свойства,
+-  `LOYALTY_CARD` — символьный код свойства,
 
 -  `AB-123456` — значение в формате пользовательского типа.
 
 ```php
 $loyaltyProperty =
-    $propertyCollection->getItemByOrderPropertyCode('LOYALTY_NUMBER');
+    $propertyCollection->getItemByOrderPropertyCode('LOYALTY_CARD');
 
 if ($loyaltyProperty)
 {
@@ -1814,13 +2102,65 @@ PHP-класс обеспечивает серверный вывод и про�
 
 -  `addEventSingle()` — назначает обработчик события.
 
+Класс регистрируйте методом `BX.Sale.Input.Manager.register(name, InputConstructor)`. Конструктор получает имя поля, настройки, значение и публичный объект редактора. Метод `createEditorSingle(name, value)` возвращает массив DOM-элементов, остальные методы получают этот массив первым аргументом `item`.
+
+**Пример.** Клиентский класс для типа `LOYALTY_NUMBER`. Подключите его после файла `/bitrix/js/sale/input.js`:
+
+```js
+function LoyaltyNumberInput(name, settings, value, publicO)
+{
+    BX.Sale.Input.BaseInput.call(this, name, settings, value, publicO);
+}
+
+BX.Sale.Input.Utils.extend(LoyaltyNumberInput, BX.Sale.Input.BaseInput);
+
+LoyaltyNumberInput.prototype.createEditorSingle = function(name, value)
+{
+    const input = document.createElement('input');
+    input.type = 'text';
+    input.name = name;
+    input.value = value || '';
+    input.placeholder = 'AB-123456';
+    input.disabled = this.disabled;
+
+    return [input];
+};
+
+LoyaltyNumberInput.prototype.afterEditorSingleInsert = function(item)
+{
+    item[0].focus();
+};
+
+LoyaltyNumberInput.prototype.setValueSingle = function(item, value)
+{
+    item[0].value = value;
+};
+
+LoyaltyNumberInput.prototype.getValueSingle = function(item)
+{
+    return item[0].disabled ? null : item[0].value;
+};
+
+LoyaltyNumberInput.prototype.setDisabledSingle = function(item, disabled)
+{
+    item[0].disabled = disabled;
+};
+
+LoyaltyNumberInput.prototype.addEventSingle = function(item, name, action)
+{
+    BX.Sale.Input.Utils.addEventTo(item[0], name, action);
+};
+
+BX.Sale.Input.Manager.register('LOYALTY_NUMBER', LoyaltyNumberInput);
+```
+
 {% note warning "" %}
 
 Стандартный `sale.order.ajax` не гарантирует поддержку произвольного типа. Проверьте полный цикл в используемом шаблоне: вывод поля, отправку значения, повторный показ формы через AJAX и вывод ошибок. Общий сценарий работы компонента описан в статье [Оформление заказа и публичные сценарии](./order-checkout-component.md).
 
 {% endnote %}
 
-Серверная проверка остается обязательной, даже если браузер ограничивает формат через HTML или JavaScript. Разработчик может обойти клиентскую проверку, а `getErrorSingle()` участвует в проверке значения на сервере.
+Серверная проверка остается обязательной, даже если браузер ограничивает формат через HTML или JavaScript. Пользователь может обойти клиентскую проверку, а `getErrorSingle()` участвует в проверке значения на сервере.
 
 {% note info "" %}
 

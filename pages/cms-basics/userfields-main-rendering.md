@@ -90,7 +90,7 @@ if ($userField)
 }
 ```
 
-Имя HTML-контрола менеджер берет из ключа `FIELD_NAME` в описании поля. Параметр `NAME` задает другое имя, а параметр `VALUE` — значение, которого нет в описании.
+Имя HTML-контрола менеджер берет из ключа `FIELD_NAME` в описании поля. Параметр `NAME` задает другое имя, а параметр `VALUE` — значение, которого нет в описании. Штатные шаблоны выводят такое значение правильно. Если у поля свой шаблон режима `main.edit`, передавайте значение в ключе `VALUE` описания поля, а не в параметре, иначе спецсимволы экранируются дважды. Подробнее — в статье [Типы пользовательских полей](./userfields-main-types.md).
 
 ```php
 if ($userField)
@@ -277,10 +277,20 @@ $USER_FIELD_MANAGER->EditFormShowTab($entityId, false, $itemId);
 Значения из отправленной формы соберите методом `EditFormAddFields()` и передайте в метод `Update()`, он описан в разделе [Как обновить значения поля](./userfields.md#update-values).
 
 ```php
+// Идентификатор вашего модуля
+$canEdit = $APPLICATION->GetGroupRight('company.module') >= 'W';
+
+if (!$canEdit || !check_bitrix_sessid())
+{
+    return;
+}
+
 $fields = [];
 $USER_FIELD_MANAGER->EditFormAddFields($entityId, $fields);
 $USER_FIELD_MANAGER->Update($entityId, $itemId, $fields);
 ```
+
+Значения из формы записываются в чужую запись, если запрос пришел без токена сессии или от пользователя без права на запись. Токен выводит `bitrix_sessid_post()` внутри формы, а право проверяйте до `Update()` — например, по уровню доступа к инфоблоку или по `$USER->IsAdmin()`, если запись служебная.
 
 Метод `EditFormAddFields()` собирает значения из `$_POST` и `$_FILES` только для полей, у которых `EDIT_IN_LIST` имеет значение `Y`.
 
@@ -377,6 +387,10 @@ $USER_FIELD_MANAGER->AdminListAddFilterFields($entityId, $filterFields);
 $adminList->InitFilter($filterFields);
 
 $filter = [];
+if ((int)($find_id ?? 0) > 0)
+{
+    $filter['=ID'] = (int)$find_id;
+}
 $USER_FIELD_MANAGER->AdminListAddFilter($entityId, $filter);
 ```
 
@@ -436,12 +450,17 @@ $filterControl->End();
 
 Контролы правки для пользовательских полей добавляет метод `AddUserFields()` из раздела «Добавить колонки», свои контролы для них не нужны. В режиме правки список отправляет значения строк в `$_POST['FIELDS']`. Ключ — идентификатор записи, значение — массив полей строки, включая `UF_*`. Этот массив строки передайте в метод.
 
-**Пример.** Список сохраняет пользовательские поля измененных строк:
+Перед сохранением проверьте право пользователя на запись. Без проверки пользователь с доступом только на чтение изменит записи своим POST-запросом.
+
+**Пример.** Список сохраняет пользовательские поля измененных строк. Метод `GetEditFields()` возвращает только строки, значения которых изменились:
 
 ```php
-if ($adminList->EditAction())
+// Идентификатор вашего модуля
+$canEdit = $APPLICATION->GetGroupRight('company.module') >= 'W';
+
+if ($canEdit && $adminList->EditAction() && check_bitrix_sessid())
 {
-    foreach ($_POST['FIELDS'] as $id => $fields)
+    foreach ($adminList->GetEditFields() as $id => $fields)
     {
         $USER_FIELD_MANAGER->AdminListPrepareFields($entityId, $fields);
         $USER_FIELD_MANAGER->Update($entityId, (int)$id, $fields);
@@ -451,7 +470,7 @@ if ($adminList->EditAction())
 
 ## Подключить скрипт полей
 
-Метод `ShowScript()` добавляет в head-область скрипт `/bitrix/js/main/usertype.js`. Он нужен, потому что контролы части типов работают на JavaScript.
+Метод `ShowScript()` подключает на страницу скрипт пользовательских полей. Он нужен, потому что контролы части типов работают на JavaScript.
 
 ```php
 $USER_FIELD_MANAGER->ShowScript();
@@ -574,6 +593,8 @@ echo $USER_FIELD_MANAGER->GetSettingsHTML($userField);
 
 2. `$bVarsFromForm` — со значением `true` заполняет настройки данными отправленной формы.
 
+У стандартных типов поля настроек называются `SETTINGS[<ключ>]`, например `SETTINGS[SIZE]`. После отправки формы передайте массив `$_POST['SETTINGS']` в ключ `SETTINGS` при создании или изменении поля. HTML состоит из строк таблицы `<tr>`, поэтому выводите его внутри `<table>`.
+
 Метод возвращает `null`, если тип не зарегистрирован или у его класса нет метода `getSettingsHtml()`. У типов на базе `BaseType` метод есть всегда, поэтому вернется строка — при пустых настройках пустая.
 
 {% note tip "" %}
@@ -604,7 +625,7 @@ echo $USER_FIELD_MANAGER->GetSettingsHTML($userField);
 | `AdminListShowFilter($entity_id)` | Выводит через `echo` строки фильтра | Ничего не возвращает |
 | `AddFindFields($entity_id, &$arFindFields)` | Дописывает в `$arFindFields` подписи полей фильтра | Ничего не возвращает, меняет `$arFindFields` |
 | `AdminListPrepareFields($entity_id, &$arFields)` | Удаляет из `$arFields` поля, которые нельзя править в списке | Ничего не возвращает, меняет `$arFields` |
-| `ShowScript()` | Добавляет скрипт `/bitrix/js/main/usertype.js` в head-область | Пустая строка |
+| `ShowScript()` | Подключает на страницу скрипт пользовательских полей | Пустая строка |
 | `GetSettingsHTML($arUserField, $bVarsFromForm = false)` | Формирует HTML дополнительных настроек типа | Строка HTML или `null`, если тип не зарегистрирован или у его класса нет метода `getSettingsHtml()` |
 
 Методы менеджера и класс `Renderer` покрывают вывод готового поля во всех формах продукта. Когда стандартной разметки не хватает, начните с точек расширения из раздела [Заменить стандартную отрисовку](#replace-default-rendering).

@@ -136,7 +136,7 @@ $APPLICATION->IncludeComponent(
 
 ## Файл class.php {#class-php}
 
-Файл содержит логику компонента. Объявите в нем класс-наследник `CBitrixComponent`. Имя класса произвольное. Система подключает `class.php` и использует объявленный в нем наследник `CBitrixComponent`. Основной метод — `executeComponent()`. Базовая реализация метода только подключает `component.php`, поэтому в классе метод переопределяют.
+Файл содержит логику компонента. Объявите в нем класс-наследник `CBitrixComponent`. Имя класса произвольное, но должно быть уникальным в проекте. Если у двух компонентов на одной странице совпадут полные имена классов, PHP выдаст фатальную ошибку. Система подключает `class.php` и использует объявленный в нем наследник `CBitrixComponent`. Основной метод — `executeComponent()`. Базовая реализация метода только подключает `component.php`, поэтому в классе метод переопределяют.
 
 Метод `startResultCache()` берет время жизни кеша из параметра `CACHE_TIME`. Если параметр не передан, время равно нулю и данные из кеша не читаются. Передайте `CACHE_TIME` при вызове компонента, задайте значение по умолчанию в `onPrepareComponentParams()` или передайте время первым аргументом метода, например `startResultCache(3600)`.
 
@@ -414,7 +414,7 @@ $arComponentParameters = [
 
 -  `CUSTOM` — [кастомные элементы управления](#custom-type),
 
--  `FILE` — выбор файла,
+-  `FILE` — выбор файла. В `$arParams` приходит строка с путем к файлу от корня сайта, например `/upload/manual.pdf`. Ключ описания `FD_EXT` задает допустимые расширения через запятую, а `'FD_TARGET' => 'F'` вместе с `'FD_UPLOAD' => true` разрешают загрузить новый файл,
 
 -  `COLORPICKER` — выбор цвета:
 
@@ -431,9 +431,28 @@ $arComponentParameters = [
 
 Параметр `REFRESH` со значением `Y` перезагружает форму параметров после выбора значения. После перезагрузки файл `.parameters.php` выполняется снова, а текущие значения формы доступны в массиве `$arCurrentValues`. Так можно строить список одного параметра по значению другого.
 
-**Пример.** Фрагмент `.parameters.php` добавляет список свойств выбранного инфоблока. Модуль `iblock` подключен выше в файле через `Loader::includeModule('iblock')`:
+**Пример.** Фрагмент `.parameters.php` добавляет параметр `IBLOCK_ID` с перезагрузкой формы и список свойств выбранного инфоблока. Модуль `iblock` подключен выше в файле через `Loader::includeModule('iblock')`:
 
 ```php
+$arIblockList = [];
+$rsIblocks = \Bitrix\Iblock\IblockTable::getList([
+    'select' => ['ID', 'NAME'],
+    'filter' => ['=ACTIVE' => 'Y'],
+    'order' => ['NAME' => 'ASC'],
+]);
+
+while ($arIblock = $rsIblocks->fetch())
+{
+    $arIblockList[$arIblock['ID']] = $arIblock['NAME'];
+}
+
+$arComponentParameters['PARAMETERS']['IBLOCK_ID'] = [
+    'NAME' => 'Инфоблок',
+    'TYPE' => 'LIST',
+    'VALUES' => $arIblockList,
+    'REFRESH' => 'Y',
+];
+
 if (isset($arCurrentValues['IBLOCK_ID']) && (int)$arCurrentValues['IBLOCK_ID'] > 0)
 {
     $arPropList = [];
@@ -465,8 +484,10 @@ if (isset($arCurrentValues['IBLOCK_ID']) && (int)$arCurrentValues['IBLOCK_ID'] >
    ```php
    "внутреннее название переменной" => [
        "NAME" => "название переменной на текущем языке",
-   ];
+   ],
    ```
+
+   Когда режим ЧПУ выключен, компонент получает в `$arParams['VARIABLE_ALIASES']` массив, где ключ — внутреннее название переменной, а значение — имя параметра в адресе, например `['SECTION_ID' => 'sid']`.
 
 -  `SEF_MODE` — описывает шаблоны путей в режиме ЧПУ. Каждый элемент массива имеет вид:
 
@@ -474,9 +495,17 @@ if (isset($arCurrentValues['IBLOCK_ID']) && (int)$arCurrentValues['IBLOCK_ID'] >
    "код шаблона пути" => [
        "NAME" => "название шаблона пути на текущем языке",
        "DEFAULT" => "шаблон пути по умолчанию",
-       "VARIABLES" => "массив внутренних названий переменных, которые могут использоваться в шаблоне"
-   ];
+       "VARIABLES" => ["внутренние названия переменных, которые могут использоваться в шаблоне"],
+   ],
    ```
+
+   По этому описанию форма настроек выводит флажок режима ЧПУ, поле для папки и поля шаблонов. Компонент получает их в трех ключах `$arParams`:
+
+   -  `SEF_MODE` — `Y`, если режим ЧПУ включен, иначе `N`,
+   -  `SEF_FOLDER` — папка, от которой отсчитываются адреса, например `/news/`,
+   -  `SEF_URL_TEMPLATES` — массив, где ключ — код шаблона пути, а значение — шаблон, например `['detail' => '#SECTION_ID#/#ELEMENT_ID#/']`.
+
+   Пример вызова с этими ключами есть в статье [Компоненты инфоблоков](../modules/iblocks/components.md).
 
 #### Тип параметров CUSTOM {#custom-type}
 
@@ -497,16 +526,16 @@ if (isset($arCurrentValues['IBLOCK_ID']) && (int)$arCurrentValues['IBLOCK_ID'] >
     data: JS_DATA,                      // JS_DATA из .parameters.php
     oCont: td,                          // контейнер для отрисовки интерфейса
     oInput: input,                      // input, в котором передается значение параметра на сервер при сохранении
-    propertyID: "MAP_DATA",             // название параметра
+    propertyID: "CHART_SIZE",           // название параметра
     propertyParams: { /*...*/ },        // полное описание параметра из .parameters.php
     fChange: function() { /*...*/ },    // callback для вызова при изменении параметра
     getElements: function() { /*...*/ } // возвращает объект со всеми параметрами компонента
 }
 ```
 
-Пример массива `$arComponentParameters` с `TYPE=CUSTOM` можно посмотреть в системном компоненте `map.google.view`.
+Ниже — пример для компонента `custom:report.chart`. Параметр `CHART_SIZE` хранит размер графика строкой вида `800x400`. Пользователь нажимает кнопку в форме настроек и задает ширину и высоту в отдельном окне. Похожим образом работает параметр `MAP_DATA` системного компонента `map.google.view`.
 
-**Пример.** Сокращенный файл `.parameters.php` компонента `map.google.view` с параметром `MAP_DATA`. Параметр типа `CUSTOM`, как и остальные параметры, находится внутри ключа `PARAMETERS`:
+**Пример.** Файл `.parameters.php` с параметром `CHART_SIZE`. Параметр типа `CUSTOM`, как и остальные параметры, находится внутри ключа `PARAMETERS`:
 
 ```php
 <?php
@@ -516,17 +545,13 @@ $arComponentParameters = [
     'GROUPS' => [],
     'PARAMETERS' => [
         // ...
-        'MAP_DATA' => [
-            'NAME' => Loc::getMessage('MYMS_PARAM_DATA'),
+        'CHART_SIZE' => [
+            'NAME' => Loc::getMessage('CHART_SIZE_PARAM'),
             'TYPE' => 'CUSTOM',
-            'JS_FILE' => '/bitrix/components/bitrix/map.google.view/settings/settings.js',
-            'JS_EVENT' => 'OnGoogleMapSettingsEdit',
-            'JS_DATA' => LANGUAGE_ID . '||' . Loc::getMessage('MYMS_PARAM_DATA_SET'),
-            'DEFAULT' => serialize([
-                'google_lat' => Loc::getMessage('MYMS_PARAM_DATA_DEFAULT_LAT'),
-                'google_lon' => Loc::getMessage('MYMS_PARAM_DATA_DEFAULT_LON'),
-                'google_scale' => 13,
-            ]),
+            'JS_FILE' => '/local/components/custom/report.chart/settings/settings.js',
+            'JS_EVENT' => 'onChartSizeSettingsEdit',
+            'JS_DATA' => Loc::getMessage('CHART_SIZE_PARAM_SET'), // Подпись кнопки
+            'DEFAULT' => '800x400',
             'PARENT' => 'BASE',
         ],
         // ...
@@ -534,68 +559,90 @@ $arComponentParameters = [
 ];
 ```
 
-Файл с кодом интерфейса — `/bitrix/components/bitrix/map.google.view/settings/settings.js`. Система вызывает функцию `OnGoogleMapSettingsEdit()`, указанную в `JS_EVENT`, и передает в нее объект с данными. Функция создает объект `JCEditorOpener`, а он добавляет в контейнер `oCont` кнопку, которая открывает окно с настройками карты.
+Система загружает файл из `JS_FILE` и вызывает функцию из `JS_EVENT`. Функция добавляет в контейнер `oCont` кнопку, которая открывает окно с настройками.
 
-**Пример.** Сокращенный код из `settings.js`:
+**Пример.** Файл `settings/settings.js` в папке компонента. Кнопка «Сохранить» в окне вызывает функцию `saveChartSize()`, она записывает новое значение в `oInput`:
 
 ```javascript
-function OnGoogleMapSettingsEdit(arParams)
+function onChartSizeSettingsEdit(params)
 {
-    window.jsGoogleCEOpener = new JCEditorOpener(arParams);
-}
+    const button = document.createElement('input');
+    button.type = 'button';
+    button.value = params.data; // Значение JS_DATA
+    params.oCont.appendChild(button);
 
-function JCEditorOpener(arParams)
-{
-    this.jsOptions = arParams.data.split('||'); // Значение JS_DATA
-    this.arParams = arParams;
+    button.onclick = () => {
+        const dialog = new BX.CDialog({
+            content_url: `/local/components/custom/report.chart/settings/settings.php?lang=${BX.message('LANGUAGE_ID')}`,
+            content_post: `CHART_SIZE=${encodeURIComponent(params.oInput.value)}`,
+            width: 400,
+            height: 200,
+            resizable: false,
+        });
 
-    var obButton = document.createElement('INPUT');
-    obButton.type = 'button';
-    obButton.value = this.jsOptions[1]; // Текст кнопки из JS_DATA
-    this.arParams.oCont.appendChild(obButton);
+        window.saveChartSize = () => {
+            const width = document.getElementById('chart-width').value;
+            const height = document.getElementById('chart-height').value;
 
-    obButton.onclick = BX.delegate(this.btnClick, this);
-    this.saveData = BX.delegate(this.__saveData, this);
+            params.oInput.value = `${width}x${height}`;
+            params.fChange(null, params.propertyID); // Сообщить форме об изменении
+            dialog.Close();
+
+            return false;
+        };
+
+        dialog.Show();
+    };
 }
 ```
 
-Код файла `/bitrix/components/bitrix/map.google.view/settings/settings.php` определяет внешний вид окна.
+Содержимое окна выводит файл `settings/settings.php`. Браузер запрашивает его напрямую, поэтому файл сам подключает ядро и проверяет права.
+
+**Пример.** Файл `settings/settings.php` с двумя полями и кнопками «Сохранить» и «Отменить»:
 
 ```php
-<!-- Заголовок и описание -->
 <?php
+use Bitrix\Main\Context;
 use Bitrix\Main\Localization\Loc;
 
-$obJSPopup->ShowTitlebar();
-$obJSPopup->StartDescription('bx-edit-menu');
-?>
-    <p><b><?= Loc::getMessage('MYMV_SET_POPUP_WINDOW_TITLE') ?></b></p>
-    <p class="note"><?= Loc::getMessage('MYMV_SET_POPUP_WINDOW_DESCRIPTION') ?></p>
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
+require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/interface/init_admin.php';
 
-<!-- Блок контента  -->
+Loc::loadMessages(__FILE__);
+
+if (!$USER->IsAdmin())
+{
+    CMain::FinalActions(); // Завершает выполнение
+}
+
+$size = (string)Context::getCurrent()->getRequest()->getPost('CHART_SIZE');
+[$width, $height] = array_map('intval', explode('x', $size)) + [0, 0];
+
+$popup = new CJSPopup(Loc::getMessage('CHART_SIZE_TITLE'), ['SUFFIX' => 'chart_size']);
+
+$popup->ShowTitlebar();
+$popup->StartContent();
+?>
+<p>
+    <label for="chart-width"><?= Loc::getMessage('CHART_SIZE_WIDTH') ?></label>
+    <input type="number" id="chart-width" value="<?= $width ?>">
+</p>
+<p>
+    <label for="chart-height"><?= Loc::getMessage('CHART_SIZE_HEIGHT') ?></label>
+    <input type="number" id="chart-height" value="<?= $height ?>">
+</p>
 <?php
-$obJSPopup->StartContent();
+$popup->StartButtons();
 ?>
-...
-
-<!-- Блок кнопок  -->
+<input type="submit" value="<?= Loc::getMessage('CHART_SIZE_SAVE') ?>" onclick="return saveChartSize();" class="adm-btn-save">
 <?php
-$obJSPopup->StartButtons();
-?>
-
-<!-- Кнопка сохранения настроек  -->
-<input type="submit" value="<?= Loc::getMessage('MYMV_SET_SUBMIT'); ?>" onclick="return jsGoogleCE.__saveChanges();" class="adm-btn-save"/>
-
-<!-- Кнопка отмены  -->
-<?php
-$obJSPopup->ShowStandardButtons(['cancel']);
-$obJSPopup->EndButtons();
-?>
+$popup->ShowStandardButtons(['cancel']);
+$popup->EndButtons();
 ```
 
-Функция `__saveChanges()` собирает, сериализует данные в строку и записывает в `oInput`. Код сериализации можно посмотреть в файле `settings_load.js`. Десериализация происходит  из `$arParams['~MAP_DATA']`.
+В компоненте разберите строку из `$arParams['CHART_SIZE']`. Если значение содержит кавычки или HTML, например сериализованный массив, читайте исходную строку из ключа `$arParams['~CHART_SIZE']`.
 
-Все надписи для типа `CUSTOM` выводите через [`Loc::getMessage()`](../api-reference/main/localization/loc/get-message.md) и размещайте в папке компонента в файле `lang/ru/.parameters.php`.
+Все надписи для типа `CUSTOM` выводите через [`Loc::getMessage()`](../api-reference/main/localization/loc/get-message.md). Фразы из `.parameters.php` размещайте в папке компонента в файле `lang/ru/.parameters.php`, а фразы из `settings/settings.php` — в файле `lang/ru/settings/settings.php`. Окно настроек открывается отдельным запросом, поэтому фразы из `.parameters.php` в нем недоступны.
 
 ## Папки локализаций
 
@@ -620,7 +667,7 @@ $obJSPopup->EndButtons();
 Bitrix Framework позволяет добавлять подсказки к параметрам компонента. Для этого в языковой папке `/lang/` создайте массив `$MESS`, где ключи — это параметры компонента с суффиксом `_TIP`, а значения — сами подсказки.
 
 ```php
-$MESS["IBLOCK_TYPE_TIP"] = "Это подсказка для типа инфоблока";
+$MESS["IBLOCK_TYPE_ID_TIP"] = "Это подсказка для типа инфоблока";
 $MESS["IBLOCK_ID_TIP"] = "Это подсказка для ID инфоблока";
 $MESS["SORT_BY1_TIP"] = "Это подсказка для первой сортировки";
 ```
@@ -669,7 +716,7 @@ $MESS["SORT_BY1_TIP"] = "Это подсказка для первой сорт�
 
 -  `$APPLICATION`, `$USER`, `$DB` — глобальные переменные.
 
-В `template.php` переменной `$arLangMessages` нет: система передает массив языковых сообщений только функции стороннего шаблонизатора.
+Фразы в `template.php` получайте через [`Loc::getMessage()`](../api-reference/main/localization/loc/get-message.md). Переменной `$arLangMessages` в файле нет.
 
 ### Структура шаблона
 
@@ -840,17 +887,13 @@ $APPLICATION->IncludeComponent("custom:catalog.element", "", [...], $component);
 
 ### Как работать с component_epilog.php
 
-Файл  `component_epilog.php` подключается после выполнения шаблона. Родительский компонент:
+Файл  `component_epilog.php` подключается после выполнения шаблона.
 
-1. Сохраняет в своем кеше список файлов эпилогов всех дочерних компонентов.
-
-2. Подключает файлы при хите в кеш в том же порядке, как они исполнялись без кеширования.
-
-При вызове дочерних компонентов в шаблоне нужно передавать значение `$component`.
+Если шаблон вызывает дочерние компоненты, передайте в вызов `$component` четвертым параметром. Тогда их файлы `component_epilog.php` выполнятся и при выводе родительского компонента из кеша, в том же порядке, что и без кеширования.
 
 В `component_epilog.php` доступны `$arParams` и `$arResult`, но их значения берутся из кеша. Метод `setResultCacheKeys()` задает набор ключей массива `$arResult`, которые попадают в кеш, и так ограничивает размер кеша. Каждый вызов дополняет набор ключей, а не заменяет его.
 
-**Пример.** Набор ключей в `class.php`:
+**Пример.** Набор ключей в `class.php`. Вызывайте метод до `includeComponentTemplate()`, потому что этот метод записывает результат в кеш:
 
 ```php
 $this->setResultCacheKeys([
@@ -952,7 +995,7 @@ $templateData = [
 ?>
 ```
 
-В файле `component_epilog.php`:
+В файле `component_epilog.php` данные записываются в лог. Функция `AddMessage2Log()` пишет в файл из константы `LOG_FILENAME`. Без этой константы функция ничего не запишет и не сообщит об ошибке. Задайте ее в [файле `init.php`](./request-lifecycle.md#init-php) и укажите путь за пределами корня сайта, например `define('LOG_FILENAME', '/var/log/php/bitrix.log');`.
 
 ```php
 <?php
@@ -989,6 +1032,8 @@ if ($this->arParams['SET_TITLE'] === 'Y')
     $APPLICATION->SetTitle($this->arResult['NAME']);
 }
 ```
+
+Метод `ShowTitle()` в шаблоне сайта по умолчанию удаляет из заголовка HTML-теги. Если выводите заголовок через `GetTitle()`, экранируйте его функцией `htmlspecialcharsbx`.
 
 В этом случае выведутся данные компонента, а не `component_epilog.php`. Если компонент вызывал `setResultCacheKeys()`, ключ `NAME` должен входить в набор, иначе после подключения шаблона его в `$arResult` не будет.
 
@@ -1058,7 +1103,9 @@ if ($this->startResultCache(false, $USER->GetGroups()))
 }
 ```
 
-Кеш сбрасывается по истечении времени кеширования или вручную. Метод `$this->clearResultCache()` удаляет кеш текущего вызова компонента. Если кеш создан с дополнительным идентификатором, передайте в `clearResultCache()` тот же идентификатор первым аргументом. Статический метод `CBitrixComponent::clearComponentCache('my:user.card')` — весь кеш компонента.
+Кеш сбрасывается по истечении времени кеширования, вручную или при изменении данных. Чтобы кеш вашего компонента сбрасывался при изменении данных, добавьте к нему тег, как описано в разделе [Тегированный кеш](../performance/caching.md#tagged-cache).
+
+Метод `$this->clearResultCache()` удаляет кеш текущего вызова компонента. Если кеш создан с дополнительным идентификатором, передайте в `clearResultCache()` тот же идентификатор первым аргументом. Статический метод `CBitrixComponent::clearComponentCache('my:user.card')` — весь кеш компонента.
 
 {% note info "" %}
 
@@ -1243,6 +1290,24 @@ class ExampleComponent extends CBitrixComponent implements Controllerable, Error
 
 #### Передача параметров в JavaScript
 
+JavaScript-класс из примера ниже использует ядро `main.core`. Подключите его в методе `executeComponent()` до вызова `startResultCache()`, потому что при выводе из кеша шаблон не выполняется.
+
+**Пример.** Компонент подключает `main.core` и выводит шаблон:
+
+```php
+class ExampleComponent extends CBitrixComponent implements Controllerable, Errorable
+{
+    // configureActions(), действия и методы Errorable — как в примере выше
+
+    public function executeComponent()
+    {
+        \Bitrix\Main\UI\Extension::load('main.core');
+
+        $this->includeComponentTemplate();
+    }
+}
+```
+
 В шаблоне компонента получите подписанные параметры методом `getSignedParameters()` и передайте их в JavaScript-класс компонента.
 
 **Пример.** Шаблон передает подписанные параметры и имя компонента в JavaScript-класс `BX.ExampleComponent`. Класс объявлен в `script.js` шаблона, который система подключает автоматически:
@@ -1323,7 +1388,7 @@ BX.ajax.runComponentAction(this.componentName, 'greet', {
 -  в параметре-массиве строки первого уровня вложенности экранируются всегда, без проверки символов, а вложенные массивы остаются без изменений,
 -  для компонента с `class.php` экранирование выполняется после `onPrepareComponentParams()`. Внутри этого метода значения еще не экранированы, а ключей с префиксом `~` нет.
 
-В `component.php`, `result_modifier.php` и `template.php` переменная `$arParams` — псевдоним свойства `arParams` компонента. В методах `class.php` локальной переменной `$arParams` нет, обращайтесь к `$this->arParams`.
+В `component.php` переменная `$arParams` — псевдоним свойства `arParams` компонента. В `result_modifier.php` и `template.php` доступна копия параметров. Изменения из `result_modifier.php` видны в `template.php`, но параметры самого компонента не меняют. Чтобы изменить параметры для всего компонента, правьте их в `onPrepareComponentParams()` или в `component.php`. В методах `class.php` локальной переменной `$arParams` нет, обращайтесь к `$this->arParams`.
 
 Проверьте входные параметры, задайте значения по умолчанию и приведите их к нужному типу до основной логики. В `class.php` это делают в методе `onPrepareComponentParams()`, в `component.php` — в начале файла. Эти изменения будут доступны в шаблоне, поэтому дублировать подготовку параметров в шаблоне не нужно.
 

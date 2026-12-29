@@ -88,11 +88,15 @@ Bitrix Framework предоставляет функции для работы �
    **Пример.** Обработчик выполняет действие, только если токен совпал:
 
    ```php
+   require($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php');
+
    if (check_bitrix_sessid())
    {
        // Токен совпал, можно выполнять действие
    }
    ```
+
+   Скрипт-обработчик на отдельной странице подключает пролог сам: без него `check_bitrix_sessid()` и классы ядра не загружены, и проверка не выполнится.
 
 Функция `BX.bitrix_sessid()` доступна на странице, где подключено [JS-ядро main.core](../ui/main-core.md), и возвращает то же значение, что `bitrix_sessid()` в PHP. Если ядро на странице отсутствует, загрузите его вызовом `\Bitrix\Main\UI\Extension::load('main.core')`.
 

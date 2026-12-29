@@ -28,6 +28,10 @@ title: Что нового
 - Обновили статьи [Правила работы с корзиной](./pages/modules/sale/discounts-coupons.md) и [Изменение и чтение заказа](./pages/modules/sale/order-update.md) — исправили проверку купона и [удаление купона из заказа](./pages/modules/sale/discounts-coupons.md#remove-order-coupon), добавили обновление суммы оплаты после скидки и описали [сохраненный результат расчета](./pages/modules/sale/discounts-coupons.md#saved-result).
 - Обновили статью [Доставка и отгрузки](./pages/modules/sale/delivery-shipments.md) — исправили расчет стоимости и пример ограничения, дополнили настройки [обработчика доставки](./pages/modules/sale/delivery-shipments.md#delivery-handler-class), профили и трекинг.
 - Обновили статьи [Оформление заказа и публичные сценарии](./pages/modules/sale/order-checkout-component.md) и [Корзина, личный кабинет и оплата на сайте](./pages/modules/sale/components.md) — описали [поля запроса](./pages/modules/sale/order-checkout-component.md#request-fields), подпись параметров, формат ошибок и [изменение выбора покупателя](./pages/modules/sale/order-checkout-component.md#user-result-keys).
+- Обновили статью [Свойства заказа](./pages/modules/sale/properties.md) — исправили пример загрузки файла, который позволял покупателю изменить другие свойства заказа, и описали форматы значений.
+- Обновили статьи [Таблица main.ui.grid](./pages/ui/main-ui-grid.md) и [Фильтр main.ui.filter](./pages/ui/main-ui-filter.md) — добавили в примеры экранирование данных для защиты от XSS.
+- Обновили статью [Работа с товарами и торговыми предложениями](./pages/modules/catalog/products-and-offers.md) — добавили в примеры создания инфоблоков права групп, без которых посетители не видят товары.
+- Обновили статьи [Как писать код, совместимый с PostgreSQL](./pages/database/postgresql/compatible-code.md) и [Как перейти с MySQL на PostgreSQL](./pages/database/postgresql/migration.md) — добавили замены для конструкций MySQL и уточнили порядок переноса данных.
 
 #### 28 декабря
 

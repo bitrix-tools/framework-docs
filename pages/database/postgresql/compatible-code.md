@@ -19,7 +19,7 @@ description: 'Как писать код, совместимый с PostgreSQL. 
 
 Работоспособность модулей из [Маркетплейс 1С-Битрикс](https://marketplace.1c-bitrix.ru/about/) зависит от способа разработки модуля.
 
-- Если модуль на ядре D7 и использует [Bitrix ORM](../../orm/orm-concepts.md), он работает без доработок.
+- Если модуль на ядре D7 и использует [Bitrix ORM](../../orm/orm-concepts.md), он работает без доработок. Исключение — модуль с SQL-файлами установки только для MySQL: добавьте файлы для PostgreSQL, как описано в разделе [Конвертация install.sql](#install-sql).
 - Если модуль не на ядре D7, он требует отдельной проверки совместимости с PostgreSQL.
 - Если модуль на ядре D7 использует прямые запросы к СУБД или специфичные функции, он может потребовать доработки. За изменениями в коде обратитесь к разработчикам модуля.
 
@@ -133,9 +133,32 @@ CREATE TABLE book (id int, title varchar(50), primary key (id), key ix_search(ti
 
 {% endnote %}
 
-### Конвертация install.sql
+### Конвертация install.sql {#install-sql}
 
-Разместите SQL-файлы PostgreSQL в каталоге `install/db/pgsql`. Проверьте, что установщик модуля выбирает этот каталог для соединения типа `pgsql`.
+Разместите SQL-файлы PostgreSQL в каталоге `install/db/pgsql`. Каталог в установщике модуля выбирайте по типу соединения. Метод [`Connection::getType()`](../../api-reference/main/db/connection/get-type.md) возвращает `mysql` или `pgsql`.
+
+**Пример.** Метод `InstallDB()` запускает SQL-файл для текущей СУБД. Замените `mymodule` на имя модуля:
+
+```php
+global $DB;
+
+$connection = \Bitrix\Main\Application::getConnection();
+$errors = $DB->RunSQLBatch(
+    $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/mymodule/install/db/' . $connection->getType() . '/install.sql'
+);
+
+if ($errors !== false)
+{
+    global $APPLICATION;
+    $APPLICATION->ThrowException(implode('', $errors));
+
+    return false;
+}
+
+return true;
+```
+
+Метод `RunSQLBatch()` возвращает `false`, если все запросы выполнены, или массив с текстами ошибок.
 
 Для модуля с исходными SQL-файлами в `install/db/mysql` выполните команды из каталога `/bitrix/modules/`. Замените `mymodule` на имя модуля. Команды запишут файлы в `install/db/pgsql`, поэтому перед повторным запуском сохраните внесенные в них правки:
 
@@ -261,15 +284,21 @@ SELECT ID, POSITION(',' IN NAME) AS A_POS FROM b_user
 
 #### get_lock() и release_lock()
 
-Перепишите прямые запросы на методы `DatabaseConnection`.
+Перепишите прямые запросы на методы подключения `Bitrix\Main\DB\Connection`. Метод `lock($name, $timeout = 0)` захватывает блокировку и возвращает `true`, если захват удался. Параметр `$timeout` — сколько секунд ждать, если блокировка занята. Со значением `0` метод не ждет. Метод `unlock($name)` снимает ее. Код вызова одинаков для MySQL и PostgreSQL.
 
 ```php
 $lockName = 'mylock';
 $connection = \Bitrix\Main\Application::getConnection();
 if ($connection->lock($lockName))
 {
-    // ...
-    $connection->unlock($lockName);
+    try
+    {
+        // ...
+    }
+    finally
+    {
+        $connection->unlock($lockName);
+    }
 }
 ```
 
@@ -298,11 +327,31 @@ $sql = 'SELECT ID, ' . $helper->addSecondsToDateTime(60, 'TIMESTAMP_X') . ' AS E
 
 #### date_format()
 
-Перепишите с использованием метода `formatDate` из `\Bitrix\Main\Application::getConnection()->getSqlHelper()`.
+Замените на метод [`SqlHelper::formatDate()`](../../api-reference/main/db/sql-helper/format-date.md). Формат задавайте токенами `YYYY`, `MM`, `DD`, `HH`, `MI` и `SS`, а не `%Y-%m-%d`.
+
+Было:
+
+```php
+$sql = "SELECT ID, date_format(TIMESTAMP_X, '%Y-%m-%d') AS DAY FROM b_user";
+```
+
+Стало:
+
+```php
+$helper = \Bitrix\Main\Application::getConnection()->getSqlHelper();
+
+$sql = 'SELECT ID, ' . $helper->formatDate('YYYY-MM-DD', 'TIMESTAMP_X') . ' AS DAY FROM b_user';
+```
 
 #### concat()
 
-Перепишите с использованием метода `getConcatFunction` из `\Bitrix\Main\Application::getConnection()->getSqlHelper()`.
+Замените на метод [`SqlHelper::getConcatFunction()`](../../api-reference/main/db/sql-helper/get-concat-function.md). Он принимает любое количество SQL-выражений. Строковые литералы передавайте вместе с одиночными кавычками:
+
+```php
+$helper = \Bitrix\Main\Application::getConnection()->getSqlHelper();
+
+$sql = 'SELECT ID, ' . $helper->getConcatFunction('NAME', "' '", 'LAST_NAME') . ' AS FULL_NAME FROM b_user';
+```
 
 #### date()
 
@@ -310,15 +359,27 @@ $sql = 'SELECT ID, ' . $helper->addSecondsToDateTime(60, 'TIMESTAMP_X') . ' AS E
 
 #### rand()
 
-Перепишите с использованием метода `getRandomFunction` из `\Bitrix\Main\Application::getConnection()->getSqlHelper()`.
+Замените на метод [`SqlHelper::getRandomFunction()`](../../api-reference/main/db/sql-helper/get-random-function.md). Аргументов у него нет:
+
+```php
+$helper = \Bitrix\Main\Application::getConnection()->getSqlHelper();
+
+$sql = 'SELECT ID FROM b_user ORDER BY ' . $helper->getRandomFunction();
+```
 
 #### sha1()
 
-Перепишите с использованием метода `getSha1Function` из `\Bitrix\Main\Application::getConnection()->getSqlHelper()`.
+Замените на метод [`SqlHelper::getSha1Function()`](../../api-reference/main/db/sql-helper/get-sha1-function.md). Передайте ему имя колонки или SQL-выражение:
+
+```php
+$helper = \Bitrix\Main\Application::getConnection()->getSqlHelper();
+
+$sql = 'SELECT ID, ' . $helper->getSha1Function('NAME') . ' AS NAME_HASH FROM b_user';
+```
 
 #### group_concat()
 
-Не используйте эту функцию, так как она может вернуть обрезанные данные. Подробности описаны в документации MySQL для функции [group_concat](https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_group-concat).
+Не используйте эту функцию, так как она может вернуть обрезанные данные. Выберите строки обычным запросом с `ORDER BY` и объедините значения в PHP через `implode()`. Подробности описаны в документации MySQL для функции [group_concat](https://dev.mysql.com/doc/refman/8.0/en/aggregate-functions.html#function_group-concat).
 
 ### Запросы
 
@@ -349,10 +410,38 @@ $sql = $helper->getInsertIgnore('b_user_access_check', '(USER_ID, PROVIDER_ID)',
 
 Обновление значений первичного или альтернативного ключа лучше заменить двумя запросами. Такая замена не полностью соответствует исходной логике, но обе БД будут вести себя одинаково.
 
-```sql
-INSERT IGNORE INTO ... SELECT ... WHERE
-DELETE FROM ... WHERE
+В примере таблица модуля `b_module_access` хранит коды доступа пользователей. Ее первичный ключ состоит из полей `USER_ID` и `PROVIDER_ID`. Прием отсеивает дубли, только если в уникальный ключ не входят другие поля.
+
+Было. Запрос переносит коды доступа от пользователя `15` к пользователю `20`. Если у пользователя `20` такой код уже есть, строка остается у пользователя `15`:
+
+```php
+$sql = 'UPDATE IGNORE b_module_access SET USER_ID = 20 WHERE USER_ID = 15';
 ```
+
+Стало. Первый запрос копирует недостающие коды, второй удаляет все строки старого пользователя, в том числе совпавшие. Если старый и новый идентификаторы равны, не выполняйте запросы, иначе второй удалит все строки:
+
+```php
+$oldUserId = 15;
+$newUserId = 20;
+
+$connection = \Bitrix\Main\Application::getConnection();
+$helper = $connection->getSqlHelper();
+
+// Вставка без дублей: метод сам строит INSERT IGNORE для MySQL и ON CONFLICT DO NOTHING для PostgreSQL
+if ($oldUserId !== $newUserId)
+{
+    $sql = $helper->getInsertIgnore(
+        'b_module_access',
+        '(USER_ID, PROVIDER_ID)',
+        'SELECT ' . $newUserId . ', PROVIDER_ID FROM b_module_access WHERE USER_ID = ' . $oldUserId
+    );
+    $connection->queryExecute($sql);
+
+    $connection->queryExecute('DELETE FROM b_module_access WHERE USER_ID = ' . $oldUserId);
+}
+```
+
+Метод `getInsertIgnore($tableName, $fields, $sql)` принимает имя таблицы, список полей в скобках и хвост запроса — `VALUES (...)` или `SELECT ...`. Возвращает готовый SQL для текущей СУБД: для PostgreSQL это `INSERT INTO ... ON CONFLICT DO NOTHING`.
 
 `REPLACE INTO`
 
@@ -372,6 +461,7 @@ $update = [
     'KEY_ID' => 1,
     'DATA' => 'a',
 ];
+// prepareMerge($tableName, array $primaryFields, array $insertFields, array $updateFields): array
 $merge = $helper->prepareMerge('b_module_table', ['KEY_ID'], $update, $update);
 if ($merge[0])
 {
@@ -410,7 +500,9 @@ $sql = "DELETE FROM b_test WHERE ACTIVE = 'N' ORDER BY TIMESTAMP_X ASC LIMIT 50"
 $connection = \Bitrix\Main\Application::getConnection();
 $helper = $connection->getSqlHelper();
 
+// Метод возвращает строку с готовым SQL-запросом
 $sql = $helper->prepareDeleteLimit('b_test', ['ID'], "ACTIVE = 'N'", ['TIMESTAMP_X' => 'ASC'], 50);
+$connection->queryExecute($sql);
 ```
 
 - Коррелированный `UPDATE`.
@@ -418,13 +510,38 @@ $sql = $helper->prepareDeleteLimit('b_test', ['ID'], "ACTIVE = 'N'", ['TIMESTAMP
 
 Эти запросы зависят от конкретной логики выборки и обновления данных. Перепишите их перед миграцией.
 
+`UPDATE` со значениями из другой таблицы постройте методом [`SqlHelper::prepareCorrelatedUpdate()`](../../api-reference/main/db/sql-helper/prepare-correlated-update.md). Он принимает таблицу, ее псевдоним, присваивания, вторую таблицу с псевдонимом и условие связи.
+
+**Пример.** Код копирует `DATA` из таблицы `b_module_import` в `b_module_table` по совпадению `KEY_ID`:
+
+```php
+$connection = \Bitrix\Main\Application::getConnection();
+$helper = $connection->getSqlHelper();
+
+$sql = $helper->prepareCorrelatedUpdate(
+    'b_module_table',
+    't',
+    ['DATA' => 'i.DATA'],
+    'b_module_import i',
+    'i.KEY_ID = t.KEY_ID'
+);
+$connection->queryExecute($sql);
+```
+
+В `DELETE` вынесите условие по другой таблице в `EXISTS`. Такой запрос одинаков для MySQL и PostgreSQL:
+
+```sql
+DELETE FROM b_module_table
+WHERE EXISTS (SELECT 1 FROM b_module_import WHERE b_module_import.KEY_ID = b_module_table.KEY_ID)
+```
+
 ### Использование классов
 
 - `MysqlCommonConnection`
 - `MssqlConnection`
 - `OracleConnection`
 
-Проверьте код, который использует эти классы.
+Проверьте код, который использует эти классы. Проверку класса вида `$connection instanceof MysqlCommonConnection` замените на сравнение `$connection->getType() === 'mysql'` и добавьте ветку для `pgsql`. Если от СУБД зависит только текст запроса, стройте его методами `SqlHelper`, тогда проверка не нужна.
 
 ### Вставка в таблицу без автоинкремента
 

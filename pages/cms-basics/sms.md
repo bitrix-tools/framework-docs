@@ -153,7 +153,7 @@ __construct($eventName, array $fields = [])
 ```php
 $event = new \Bitrix\Main\Sms\Event('ORDER_READY', [
     'ORDER_ID' => 42,
-    'USER_PHONE' => '89991234567',
+    'USER_PHONE' => '+442000000000',
 ]);
 ```
 
@@ -274,13 +274,16 @@ if ($result->isSuccess())
 
 Сообщение отправится через систему очередей после завершения текущего запроса.
 
-**Пример.** Отправка кода подтверждения по шаблону события `USER_CONFIRM_PHONE`:
+Номер получателя метод берет из поля шаблона *Телефон получателя*. Если в поле стоит метка, например `#USER_PHONE#`, передайте номер в данных события. Без него СМС не дойдет.
+
+**Пример.** Отправка кода подтверждения по шаблону события `USER_CONFIRM_PHONE`. Это имя для примера, создайте для него свой тип события и шаблон с меткой `#USER_PHONE#` в поле получателя:
 
 ```php
 use Bitrix\Main\Sms\Event;
 
 // Создаем событие с данными для подстановки в шаблон
 $event = new Event('USER_CONFIRM_PHONE', [
+    'USER_PHONE' => $phoneNumber, // Номер получателя, подставится вместо #USER_PHONE#
     'CODE' => '123456',    // Подставится вместо #CODE# в шаблоне
     'USER_ID' => 42,       // Подставится вместо #USER_ID# в шаблоне
 ]);
@@ -347,6 +350,8 @@ $result = (new Event('IGNORED_EVENT', $fields)) // Имя события игн�
 
 Чтобы отменить отправку, верните из обработчика `new EventResult(EventResult::ERROR)`. Система пропустит это сообщение и перейдет к следующему, если шаблонов несколько. Текст ошибки в результат `send()` не попадает, метод вернет успешный результат. Если коду нужно знать об отмене, сохраните причину в обработчике сами.
 
+К моменту события номер получателя уже [приведен к международному формату](#phone-normalization) со знаком `+`. Номер без `+` означает, что система его не распознала.
+
 **Пример.** Обработчик отменяет отправку, если номер получателя не в международном формате:
 
 ```php
@@ -364,7 +369,7 @@ EventManager::getInstance()->addEventHandler(
         $msg = $event->getParameter('message');
 
         // Проверяем формат номера телефона
-        if (!preg_match('/^\+?[1-9]\d{7,14}$/', $msg->getTo()))
+        if (!preg_match('/^\+[1-9]\d{7,14}$/', $msg->getTo()))
         {
             // Номер не в международном формате — отменяем отправку
             return new EventResult(EventResult::ERROR);
@@ -410,8 +415,11 @@ EventManager::getInstance()->addEventHandler(
 **Пример.** Идентификаторы двух встроенных провайдеров:
 
 ```php
+use Bitrix\Main\Loader;
 use Bitrix\MessageService\Sender\Sms\Ednaru;
 use Bitrix\MessageService\Sender\Sms\SmsRu;
+
+Loader::includeModule('messageservice'); // Без этого классы модуля не загрузятся
 
 $smsRuId = SmsRu::ID; // 'smsru', идентификатор SMS.RU
 $ednaruId = Ednaru::ID; // 'ednaru', идентификатор Edna.ru
@@ -501,6 +509,8 @@ $sender = \Bitrix\MessageService\Sender\SmsManager::getSenderById(
 Регистрируйте обработчик до первого вызова методов `SmsManager` в запросе. Обработчик, добавленный позже, в этом запросе не сработает.
 
 **Пример.** Тестовый провайдер, который записывает данные сообщения в журнал и возвращает фиктивный статус `DELIVERED`, не отправляя СМС. Для отправки через внешний сервис замените логику метода `sendMessage()` на вызов API провайдера.
+
+Функция `AddMessage2Log()` пишет в файл из константы `LOG_FILENAME`. Без константы функция ничего не запишет и не сообщит об ошибке. Задайте константу в файле `init.php`, как описано в статье [Логгеры](../advanced/logger.md#logger-factory-classes).
 
 ```php
 if (\Bitrix\Main\Loader::includeModule('messageservice'))
@@ -666,6 +676,14 @@ if ($sender && $sender->canUse())
 
 Метод возвращает объект `\Bitrix\MessageService\Sender\Result\SendMessage`. Метод `getId()` результата возвращает `ID` сохраненного сообщения, метод `getStatus()` — статус от провайдера, константу класса `\Bitrix\MessageService\MessageStatus`. Если превышен дневной лимит отправки, метод вернет ошибку «Превышен дневной лимит отправки сообщений через данный сервис».
 
+Константы `MessageStatus`:
+
+-  `PENDING`, `DEFERRED`, `ACCEPTED`, `QUEUED`, `SENDING`, `UNKNOWN` — сообщение еще обрабатывается,
+
+-  `SENT`, `DELIVERED`, `READ` — сообщение отправлено, доставлено или прочитано,
+
+-  `ERROR`, `EXCEPTION`, `UNDELIVERED`, `FAILED` — сообщение не отправлено или не доставлено.
+
 **Пример.** Немедленная отправка через SMS.RU:
 
 ```php
@@ -677,7 +695,7 @@ Loader::includeModule('messageservice');
 
 $result = SmsManager::sendMessageDirectly([
     'SENDER_ID' => SmsRu::ID,
-    'MESSAGE_TO' => '+79161234567',
+    'MESSAGE_TO' => '+442000000000',
     'MESSAGE_BODY' => 'Срочное сообщение',
 ]);
 
@@ -716,6 +734,7 @@ if ($sender && $sender->canUse())
 {
     // Данные для подстановки в шаблон и служебные ключи
     $templateData = [
+        'USER_PHONE' => $phoneNumber, // Номер получателя для метки #USER_PHONE#
         'CODE' => $confirmationCode, // Данные для подстановки в метку #CODE#
         'USER_ID' => $userId, // Данные для подстановки в метку #USER_ID#
         'SENDER_ID' => $sender->getId(),
@@ -746,10 +765,15 @@ if ($sender && $sender->canUse())
 
 Статусы поддерживают провайдеры — наследники `\Bitrix\MessageService\Sender\BaseConfigurable`. Если сообщения с таким `ID` нет или провайдер наследует только `\Bitrix\MessageService\Sender\Base`, как в разделе [Зарегистрировать провайдера](#register-provider), метод выбрасывает исключение `\Error`. Оберните вызов в `try/catch (\Error)`. Если провайдер поддерживает статусы, но не смог получить статус, метод возвращает результат с ошибками.
 
+Метод возвращает объект `\Bitrix\MessageService\Sender\Result\MessageStatus`. Значение `getStatusCode()` — число или строка, его задает провайдер. Одни провайдеры возвращают константу `\Bitrix\MessageService\MessageStatus`, другие — собственный код. Например, SMS.RU и Twilio возвращают свои коды. Прежде чем сравнивать код с константами, проверьте, что возвращает ваш провайдер.
+
 **Пример.** Запрос статуса и обработка ошибок:
 
 ```php
+use Bitrix\Main\Loader;
 use Bitrix\MessageService\Sender\SmsManager;
+
+Loader::requireModule('messageservice');
 
 try
 {
@@ -782,8 +806,8 @@ elseif ($status)
 **Пример.** Номера до и после нормализации:
 
 ```php
-// 1. Вход: 89161234567 → Выход: +79161234567
-// 2. Вход: +7 (916) 123-45-67 → Выход: +79161234567
+// 1. Вход: 89160000000 → Выход: +79160000000
+// 2. Вход: +7 (916) 000-00-00 → Выход: +79160000000
 ```
 
 ### Обработка ошибок {#errors}
@@ -830,7 +854,7 @@ if (!$result->isSuccess())
 
 -  `ADDITIONAL_FIELDS` — массив из поля `ADDITIONAL_FIELDS`, переданного в `sendMessage()`. Если поле не передано — пустой массив.
 
-**Пример.** Обработчик записывает в журнал `ID` сообщения, добавленного в очередь:
+**Пример.** Обработчик записывает в журнал `ID` сообщения, добавленного в очередь. Для записи нужна константа `LOG_FILENAME`, как в разделе [Зарегистрировать провайдера](#register-provider):
 
 ```php
 use Bitrix\Main\EventManager;

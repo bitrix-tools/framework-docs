@@ -35,8 +35,11 @@ description: 'Системный хайлайтер ui.system.highlighter. UI Bi
 .task-card {
     position: relative;
     border-radius: 12px;
+    --ui-highlighter-radius: 12px;
 }
 ```
+
+Значение `--ui-highlighter-radius` повторяет радиус самого элемента. Без него рамка берет радиус по умолчанию — 29px, и на блоке с `border-radius: 12px` не совпадет с его формой.
 
 ## Добавить свечение
 

@@ -300,7 +300,7 @@ const menu = new Menu({
 
 ## Добавить заголовок меню {#menu-header}
 
-Параметр `richHeader` добавляет верхний блок с крупной иконкой, заголовком, подзаголовком и необязательной иконкой справа.
+Параметр `richHeader` добавляет верхний блок с крупной иконкой, заголовком, подзаголовком и необязательной иконкой справа. Крупную иконку задает `design` (`MenuRichHeaderDesign.Copilot` и другие значения), а `icon` — это иконка справа, рядом с заголовком: в примере ниже там стрелка `Outline.CHEVRON_RIGHT_L`.
 
 ```js
 import { Menu, MenuRichHeaderDesign } from 'ui.system.menu';
@@ -311,7 +311,7 @@ const menu = new Menu({
         design: MenuRichHeaderDesign.Copilot,
         title: 'BitrixGPT',
         subtitle: 'Помощник',
-        icon: Outline.CHEVRON_RIGHT_L,
+        icon: Outline.CHEVRON_RIGHT_L, // Иконка справа; крупную задает design
         onClick: () => {
             console.log('Открыть раздел BitrixGPT');
         },

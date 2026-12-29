@@ -99,7 +99,9 @@ class BookTable extends DataManager
         return [
             // Остальные поля сущности
 
-            new IntegerField('PUBLISHER_ID'), // ID издательства книги
+            // ID издательства книги, издательство можно не указывать
+            (new IntegerField('PUBLISHER_ID'))
+                ->configureNullable(),
         ];
     }
 }
@@ -124,7 +126,8 @@ class BookTable extends DataManager
         return [
             // Остальные поля сущности
 
-            new IntegerField('PUBLISHER_ID'),
+            (new IntegerField('PUBLISHER_ID'))
+                ->configureNullable(),
 
             (new Reference(
                 'PUBLISHER', // Имя поля связи
@@ -361,7 +364,7 @@ $book->save();
 
 Со стороны издательства связи удаляют методы `removeFromBooks()` и `removeAllBooks()`. При сохранении издательства ORM записывает `null` в поле `PUBLISHER_ID` отвязанных книг. Если для поля `BOOKS` задана политика удаления `CascadePolicy::FOLLOW`, ORM удаляет отвязанные книги — подробнее в разделе [Сохранение и удаление связанных объектов](#cascade).
 
-Метод `removeFromBooks()` меняет объект книги, который передан в аргументе. При сохранении издательства ORM сохраняет объект с тем же ID из коллекции `BOOKS`. Поэтому загрузите поле `BOOKS` и передайте в метод объект из коллекции, как в примере ниже. Если коллекция не загружена, ORM сохраняет вместо переданного объекта новый объект книги без изменений и не записывает `null` в поле `PUBLISHER_ID`.
+Метод `removeFromBooks()` меняет объект книги, который передан в аргументе. При сохранении издательства ORM сохраняет объект с тем же ID из коллекции `BOOKS`. Поэтому загрузите поле `BOOKS` и передайте в метод объект из коллекции, как в примере ниже. Если коллекция не загружена, связь в базе данных не изменится.
 
 **Пример.** Код выбирает издательство с книгами и отвязывает от него книгу с ID 2.
 
@@ -424,7 +427,8 @@ class BookTable extends DataManager
         return [
             // Остальные поля сущности
 
-            new IntegerField('COVER_ID'), // ID обложки книги
+            (new IntegerField('COVER_ID')) // ID обложки книги
+                ->configureNullable(),
         ];
     }
 }
@@ -486,7 +490,8 @@ class BookTable extends DataManager
         return [
             // Остальные поля сущности
 
-            new IntegerField('COVER_ID'),
+            (new IntegerField('COVER_ID'))
+                ->configureNullable(),
 
             new Reference('COVER', CoverTable::class, Join::on('this.COVER_ID', 'ref.ID')),
         ];
@@ -565,7 +570,7 @@ if ($cover !== null)
 
 ## Отношение N:M, «многие ко многим»
 
-Отношение «многие ко многим» описывает поле [`ManyToMany`](../api-reference/main/orm/fields/relations/many-to-many/index.md). Поле создает временную сущность для работы с промежуточной таблицей. Эта сущность скрыта от разработчика, через нее ORM добавляет и удаляет связи.
+Отношение «многие ко многим» описывает поле [`ManyToMany`](../api-reference/main/orm/fields/relations/many-to-many/index.md). Связи хранит отдельная промежуточная таблица, записи в ней добавляет и удаляет ORM.
 
 Конструктор `ManyToMany` принимает имя поля и класс связанной сущности. Для простых отношений достаточно вызвать метод `configureTableName` и указать имя таблицы, в которой хранятся связующие данные. Если не задать ни имя таблицы, ни класс сущности-посредника, метод `getMediatorEntity()` поля выбрасывает исключение `Bitrix\Main\ArgumentException` при первом обращении к связи.
 
@@ -769,33 +774,6 @@ class AuthorTable extends DataManager
                 ->configureLocalReference('MY_AUTHOR') // Ссылка посредника на автора
                 ->configureRemotePrimary('ID', 'MY_BOOK_ID') // ID книги в таблице-связке
                 ->configureRemoteReference('MY_BOOK'), // Ссылка посредника на книгу
-        ];
-    }
-}
-```
-
-С такими настройками посредник поля `AUTHORS` выглядит так:
-
-```php
-class MediatorFromBookToAuthorViaAuthorsTable extends DataManager
-{
-    public static function getTableName(): string
-    {
-        return 'my_book_author'; // Имя таблицы-связки
-    }
-
-    public static function getMap(): array
-    {
-        return [
-            (new IntegerField('MY_BOOK_ID'))
-                ->configurePrimary(true),
-
-            new Reference('MY_BOOK', BookTable::class, Join::on('this.MY_BOOK_ID', 'ref.ID')),
-
-            (new IntegerField('MY_AUTHOR_ID'))
-                ->configurePrimary(true),
-
-            new Reference('MY_AUTHOR', AuthorTable::class, Join::on('this.MY_AUTHOR_ID', 'ref.ID')),
         ];
     }
 }

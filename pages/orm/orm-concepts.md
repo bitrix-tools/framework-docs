@@ -1,6 +1,6 @@
 ---
 title: Концепция ORM
-description: 'Концепция ORM. ORM Bitrix Framework: ключевые концепции, примеры и рекомендации.'
+description: 'Концепция ORM в Bitrix Framework: описание сущности в getMap(), типы полей, первичный ключ, значения по умолчанию, выражения, валидаторы, кеширование и создание таблицы.'
 ---
 
 ORM (Object-Relational Mapping) — это технология, которая позволяет работать с базой данных через объекты в коде вместо написания SQL-запросов вручную. Это упрощает взаимодействие с данными и делает код более читаемым и поддерживаемым.
@@ -61,7 +61,9 @@ class BookTable extends DataManager
     public static function getMap(): array
     {
         return [
-            new IntegerField('ID'),
+            (new IntegerField('ID'))
+                ->configurePrimary() // Первичный ключ
+                ->configureAutocomplete(), // Автоинкремент
             new StringField('ISBN'),
             new StringField('TITLE'),
             new DateField('PUBLISH_DATE'),
@@ -80,7 +82,7 @@ class BookTable extends DataManager
 
 -  Скалярное поле — объект класса-наследника `Bitrix\Main\ORM\Fields\ScalarField`, оно соответствует колонке таблицы. Например, `IntegerField` — для целых чисел, `StringField` — для строк, `DateField` — для дат. Вычисляемые поля [`ExpressionField`](../api-reference/main/orm/fields/expression-field/index.md) и поля связей наследуют другие классы.
 
--  Метод `getMap()` описывает структуру сущности и возвращает массив полей.
+-  Метод `getMap()` описывает структуру сущности и возвращает массив полей. Хотя бы одно поле должно быть первичным ключом, иначе при обращении к сущности возникнет исключение `Bitrix\Main\SystemException`.
 
 {% note warning "" %}
 
@@ -312,36 +314,43 @@ use Bitrix\Main\ORM\Fields\IntegerField;
 
    `configureSerializationPhp()` — использует PHP для сериализации.
 
-   `configureSerializeCallback($callback)` — задает пользовательский метод сериализации.
+   `configureSerializeCallback($callback)` — задает свою функцию сериализации. Функция принимает массив и возвращает строку для записи в базу.
 
-   `configureUnserializeCallback($callback)` — задает пользовательский метод десериализации.
+   `configureUnserializeCallback($callback)` — задает свою функцию десериализации. Функция принимает строку из базы и возвращает массив.
+
+   Задавайте обе функции вместе, иначе формат записи и чтения не совпадет. Пример есть в разделе [Форматирование значений](./entity-operations.md#value-modifiers).
+
+   Метод `createDbTable()` создает для `ArrayField` колонку `varchar(255)`. Если строка с массивом может быть длиннее, создайте колонку типа `text` SQL-запросом.
 
 -  `CryptoField` — поле для хранения зашифрованных данных, которые нужно расшифровывать, например токенов.
 
-   У поля нет методов `configure*()` для шифрования: конструктор сразу подключает шифрование по параметрам `crypto_enabled` и `crypto_key`. Поэтому настройки передавайте массивом в конструктор. Если ключ не передан, поле берет его из настроек системы.
+   Настройки шифрования `crypto_enabled` и `crypto_key` передавайте массивом в конструктор, методов `configure*()` для них нет. Если ключ не передан, поле берет его из настроек системы.
 
-   **Пример.** Поле шифрует значение ключом из параметра `crypto_key`.
+   **Пример.** Поле шифрует значение ключом из настроек системы.
 
    ```php
    use Bitrix\Main\ORM\Fields\CryptoField;
 
    new CryptoField('NAME', [
        'crypto_enabled' => true, // Включить шифрование (по умолчанию true)
-       'crypto_key' => 'mysecretkey', // Ключ шифрования
    ]);
    ```
 
-   Методы настройки:
+   Не задавайте `crypto_key` литералом в коде: ключ попадет в репозиторий и разойдется по всем установкам. Ключ храните в файле `/bitrix/.settings.php`, в секции `crypto` под именем `crypto_key`. Формат секции описан в разделе [Шифрование](../framework/settings.md#crypto). Если ключа нет или на сервере не работает OpenSSL, конструктор поля выбросит исключение `Bitrix\Main\NotSupportedException`. Как проверить доступность шифрования и подготовить таблицу, читайте в статье [Шифрование данных в базе](../security/cryptofield.md).
 
-   `encrypt($data)` — шифрует данные перед сохранением.
+   При записи и чтении через ORM значение шифруется и расшифровывается автоматически, вызывать методы поля не нужно. Они пригодятся, если вы работаете с таблицей SQL-запросами в обход ORM:
 
-   `decrypt($data)` — расшифровывает данные при чтении.
+   `encrypt($data)` — возвращает зашифрованное значение для записи в таблицу.
+
+   `decrypt($data)` — возвращает исходное значение, прочитанное из таблицы.
 
    `getDefaultKey()` — получает ключ шифрования из настроек системы.
 
--  `SecretField` — поле для хранения зашифрованных данных, которые не должны быть доступны в открытом виде, например пароля.
+-  `SecretField` — поле для секрета, который нужно прочитать в исходном виде, например ключа доступа к внешнему сервису. Значение шифруется при сохранении и расшифровывается при чтении. Если значение не передать, поле заполнит случайный секрет. Ключ шифрования нужен тот же, что и для `CryptoField`.
 
-   Метод `configureSecretLength()` не возвращает объект поля, поэтому в цепочке и в массиве `getMap()` его использовать нельзя: вместо поля в карту попадет `null`. Длину секрета в карте полей задавайте параметром `secret_length` конструктора.
+   Для паролей поле не подходит, потому что их не нужно расшифровывать. Храните хеш пароля.
+
+   Метод `configureSecretLength()` не возвращает объект поля, поэтому в цепочке и в массиве `getMap()` его использовать нельзя: вместо поля в карту попадет `null`. Длину секрета в карте полей задавайте параметром `secret_length` конструктора. По умолчанию длина — 20 байт.
 
    **Пример.** Код создает поле с секретом длиной 16 байт.
 
@@ -357,7 +366,9 @@ use Bitrix\Main\ORM\Fields\IntegerField;
 
    `configureSecretLength($length)` — задает длину секрета у уже созданного объекта поля.
 
-   `getRandomBytes()` — генерирует случайные байты для секрета.
+   Другие методы:
+
+   `getRandomBytes()` — генерирует случайные байты для секрета. Если значение не передать, секрет создается без вызова этого метода в вашем коде.
 
 Поля рекомендуется называть в верхнем регистре. Они должны быть уникальными в рамках сущности. Конструктор поля принимает имя поля первым параметром.
 
@@ -388,7 +399,7 @@ use Bitrix\Main\ORM\Fields\StringField;
 ;
 ```
 
-Метод `configureRequired()` считает пустым значение, которое при приведении к строке дает пустую строку, например `null` и `''`. Значения `0` и `'0'` проходят проверку. При `update()` ORM проверяет обязательность только у полей, которые переданы в массиве данных: обновление без обязательного поля завершится успешно.
+Метод `configureRequired()` считает пустым значение, которое при приведении к строке дает пустую строку, например `null` и `''`. Значения `0` и `'0'` проходят проверку. Поле `BooleanField` принимает и `false`, а `ArrayField` считает пустым массив без элементов. При `update()` ORM проверяет обязательность только у полей, которые переданы в массиве данных: обновление без обязательного поля завершится успешно.
 
 Если для поля `0` недопустим, добавьте валидатор `RangeValidator` с нижней границей.
 
@@ -489,7 +500,7 @@ use Bitrix\Main\ORM\Fields\StringField;
 
 Не сочетайте `configureColumnName()` с `configureUnique()`, если таблицу создает метод `createDbTable()`. Уникальный индекс ссылается на колонку по имени поля, поэтому на создании индекса `createDbTable()` выбрасывает исключение `Bitrix\Main\DB\SqlQueryException`. Подробнее — на странице [ScalarField::configureColumnName](../api-reference/main/orm/fields/scalar-field/configure-column-name.md).
 
-Иногда в одной колонке таблицы могут храниться разные значения. В этом случае можно создать несколько полей сущности с одинаковым именем колонки.
+Иногда в одной колонке таблицы могут храниться разные значения. В этом случае можно создать несколько полей сущности с одинаковым именем колонки. Таблицу для такой сущности создайте SQL-запросом: метод `createDbTable()` попытается добавить колонку дважды и выбросит исключение `Bitrix\Main\DB\SqlQueryException`.
 
 ## Выражения ExpressionField
 
@@ -553,6 +564,19 @@ class BookTable extends DataManager
 
 Метод `getUfId()` возвращает уникальный идентификатор `'MY_BOOK'`, который используется для прикрепления пользовательских полей к сущности.
 
+Поле создают в административном интерфейсе. В форме нового поля введите в «Объект» идентификатор из `getUfId()`, то есть `MY_BOOK`, задайте код поля и выберите тип данных. Код всегда начинается с префикса `UF_`. Для примера ниже создайте поле `UF_ISBN_NOTE` типа «Строка». Другие способы создать поле описаны в статье [Пользовательские поля](../cms-basics/userfields.md).
+
+В выборке и записи такое поле используют как обычное:
+
+```php
+$row = BookTable::getList([
+    'select' => ['ID', 'TITLE', 'UF_ISBN_NOTE'],
+    'filter' => ['=ID' => 1],
+])->fetch();
+
+BookTable::update(1, ['UF_ISBN_NOTE' => 'Новое издание']);
+```
+
 ![](./_images/orm-concepts-2.png){width=664px height=178px}
 
 {% note info "" %}
@@ -569,7 +593,7 @@ class BookTable extends DataManager
 
 Метод `addValidator()` добавляет валидатор к полю. Валидаторы запускаются только тогда, когда действительно необходимо проверить данные, например, перед их сохранением в базу данных. При выборке данных из базы данных валидация не требуется, так как данные уже считаются корректными.
 
-В качестве валидатора можно использовать наследника класса `Bitrix\Main\ORM\Fields\Validators\Validator` или любой callable. Объект callable должен вернуть `true`, текст ошибки или объект `Bitrix\Main\ORM\Fields\FieldError` для собственного кода ошибки.
+В качестве валидатора можно использовать наследника класса `Bitrix\Main\ORM\Fields\Validators\Validator` или любой callable. Объект callable должен вернуть `true`, текст ошибки или объект `Bitrix\Main\ORM\Fields\FieldError` для собственного кода ошибки. Любое другое значение считается ошибкой: строка становится текстом ошибки, `FieldError` — ошибкой с вашим кодом, а `false`, `null` и пустая строка дают ошибку с кодом `BX_INVALID_VALUE` без текста.
 
 {% note info "" %}
 
@@ -593,7 +617,7 @@ class BookTable extends DataManager
 
 Остальные стандартные валидаторы добавляйте сами:
 
--  [`LengthValidator`](../api-reference/main/orm/fields/validators/length-validator/index.md) — проверяет длину строкового значения. Как валидатор влияет на длину колонки, описано в разделе о `StringField`.
+-  [`LengthValidator`](../api-reference/main/orm/fields/validators/length-validator/index.md) — проверяет длину строкового значения. Параметры: `$min = 1`, `$max = null`. Значение `null` отключает соответствующую границу. Как валидатор влияет на длину колонки, описано в разделе о `StringField`.
 
    **Пример.** Название книги — не длиннее 255 символов.
 
@@ -607,7 +631,7 @@ class BookTable extends DataManager
    ;
    ```
 
--  `RangeValidator` — проверяет, находится ли числовое значение в заданном диапазоне.
+-  `RangeValidator` — проверяет, находится ли числовое значение в заданном диапазоне. Параметры: `$min = 0`, `$max = null`, `$equality = false`. По умолчанию границы входят в диапазон. Если передать в `$equality` значение `true`, значения, равные границам, проверку не пройдут.
 
    **Пример.** Число страниц — от 1 до 5000 включительно.
 
@@ -621,7 +645,7 @@ class BookTable extends DataManager
    ;
    ```
 
--  `RegExpValidator` — проверяет, соответствует ли значение регулярному выражению.
+-  `RegExpValidator` — проверяет, соответствует ли значение регулярному выражению. Параметры: `$pattern` — шаблон с якорями начала и конца, `$errorPhrase = null` — свой текст ошибки.
 
    **Пример.** ISBN — ровно 13 цифр без дефисов, как в модели `BookTable`.
 
@@ -635,7 +659,7 @@ class BookTable extends DataManager
    ;
    ```
 
--  `ForeignValidator` — проверяет, существует ли значение в связанной таблице (внешний ключ).
+-  `ForeignValidator` — проверяет, существует ли значение в связанной таблице (внешний ключ). Параметры: `ORM\Fields\Field $reference` — поле связанной сущности, `array $filter = []` — дополнительные условия выборки.
 
    **Пример.** Поле `GROUP_ID` принимает только идентификатор существующей группы пользователей.
 
@@ -650,7 +674,7 @@ class BookTable extends DataManager
    ;
    ```
 
--  `UniqueValidator` — проверяет, является ли значение уникальным.
+-  `UniqueValidator` — проверяет, является ли значение уникальным. Конструктор параметров не принимает: валидатор сравнивает значение с записями той сущности, к которой относится поле, и пропускает запись с тем же первичным ключом.
 
    **Пример.** Значение поля `UNIQUE_CODE` не повторяется в таблице.
 
@@ -668,7 +692,7 @@ class BookTable extends DataManager
 
 ### Проверить email {#email}
 
-В ORM нет отдельного валидатора email. Проверьте адрес валидатором `EmailValidator` из `Bitrix\Main\Validation`: вызовите его внутри callable-валидатора и верните текст ошибки, если проверка не прошла. Параметр `strict: true` включает строгую проверку формата адреса.
+В ORM нет отдельного валидатора email. Проверьте адрес валидатором `EmailValidator` из `Bitrix\Main\Validation`: вызовите его внутри callable-валидатора и верните текст ошибки, если проверка не прошла. Параметр `strict: true` отключает предварительную обработку адреса: без него проверка отбрасывает пробелы и извлекает адрес из строки вида `Имя <user@example.ru>`, со `strict: true` значение проверяется как есть. Пустую строку и `null` валидатор считает ошибкой. Если адрес необязателен, верните `true` для пустого значения до вызова `validate()`.
 
 **Пример.** Поле `CONTACT_EMAIL` принимает только корректный адрес email.
 
@@ -697,7 +721,7 @@ use Bitrix\Main\Validation\Validator\EmailValidator;
 
 Модель `BookTable` хранит ISBN без дефисов и проверяет его шаблоном `/^\d{13}$/`.
 
-**Пример.** Поле ISBN обязательно и принимает от 13 цифр и дефисов.
+**Пример.** Поле ISBN обязательно и принимает не меньше 13 символов: только цифры и дефисы.
 
 ```php
 use Bitrix\Main\ORM\Fields\StringField;
@@ -706,7 +730,7 @@ use Bitrix\Main\ORM\Fields\Validators\RegExpValidator;
 (new StringField('ISBN'))
     ->configureRequired() // Поле обязательно для заполнения
     ->configureColumnName('ISBNCODE') // Имя столбца в базе данных
-    ->addValidator(new RegExpValidator('/[\d-]{13,}/')) // Проверка формата ISBN
+    ->addValidator(new RegExpValidator('/^[\d-]{13,}$/')) // Проверка формата ISBN
 ;
 ```
 
@@ -782,9 +806,11 @@ use Bitrix\Main\Type\Date;
 
 ### Коды ошибок
 
-Если у поля несколько валидаторов и нужно узнать, какой из них сработал, можно использовать код ошибки. По умолчанию есть два стандартных кода ошибок:
+Если у поля несколько валидаторов и нужно узнать, какой из них сработал, можно использовать код ошибки. Стандартные коды ошибок:
 
--  `BX_INVALID_VALUE` — если сработал валидатор,
+-  `BX_INVALID_VALUE` — если сработал валидатор, который не задает свой код,
+
+-  `BX_FOREIGN_NOT_EXISTS` — если `ForeignValidator` не нашел связанную запись,
 
 -  `BX_EMPTY_REQUIRED` — если не указано обязательное поле.
 
@@ -793,6 +819,18 @@ use Bitrix\Main\Type\Date;
 ```php
 use Bitrix\Main\ORM\Fields\FieldError;
 use Bitrix\Main\ORM\Fields\StringField;
+
+// Контрольная цифра ISBN: сумма цифр с весами кратна 10
+function isChecksumValid(string $digits): bool
+{
+    $sum = 0;
+    foreach (str_split($digits) as $i => $digit)
+    {
+        $sum += (int)$digit * ($i % 2 === 0 ? 1 : 3);
+    }
+
+    return $sum % 10 === 0;
+}
 
 // описываем валидатор в поле сущности
 (new StringField('ISBN'))
@@ -811,11 +849,16 @@ use Bitrix\Main\ORM\Fields\StringField;
     })
     ->addValidator(static function ($value, $primary, $row, $field)
     {
-        // Здесь можно добавить логику проверки контрольной цифры ISBN
-        // Если контрольная цифра неправильная, возвращаем ошибку
-        return new FieldError(
-            $field, 'Контрольная цифра ISBN не сошлась', 'MY_ISBN_CHECKSUM'
-        );
+        $clean = str_replace('-', '', $value);
+
+        if (!isChecksumValid($clean)) // Своя проверка контрольной цифры
+        {
+            return new FieldError(
+                $field, 'Контрольная цифра ISBN не сошлась', 'MY_ISBN_CHECKSUM'
+            );
+        }
+
+        return true;
     })
 ;
 ```
@@ -823,8 +866,13 @@ use Bitrix\Main\ORM\Fields\StringField;
 **Пример.** Код обновляет запись и находит ошибку валидатора контрольной цифры по коду `MY_ISBN_CHECKSUM`.
 
 ```php
-// выполняем операцию
-$result = BookTable::update(...);
+use SomePartner\MyBooksCatalog\BookTable;
+
+// ISBN состоит из цифр и дефисов, но контрольная цифра неверная
+$result = BookTable::update($id, [
+    'ISBN' => '978-0321127420',
+]);
+
 if (!$result->isSuccess())
 {
     // Получаем список ошибок
@@ -842,7 +890,9 @@ if (!$result->isSuccess())
 
 ## Кеширование
 
-Кеширование ускоряет работу с данными, но в некоторых случаях его нужно отключать. Например, если данные часто изменяются.
+По умолчанию результаты выборок не кешируются. Кеш включают в самой выборке, например ключом `cache` в `getList()`, подробнее — в разделе [Кеширование выборки](./querying-data.md#keshirovanie-vyborki).
+
+Если данные таблицы часто изменяются, кеширование можно запретить для всей таблицы. Тогда ключ `cache` в выборках не подействует.
 
 {% note info "" %}
 
@@ -850,7 +900,7 @@ if (!$result->isSuccess())
 
 {% endnote %}
 
-Чтобы отключить кеширование, добавьте в описание таблицы код:
+Чтобы запретить кеширование, добавьте в описание таблицы метод:
 
 ```php
 public static function isCacheable(): bool
@@ -913,7 +963,8 @@ class BookTable extends DataManager
                     return new Date(); // По умолчанию — текущая дата
                 }),
 
-            new IntegerField('PUBLISHER_ID'),
+            (new IntegerField('PUBLISHER_ID'))
+                ->configureNullable(), // Издательство можно не указывать
 
             // Издательство книги, связь «многие к одному»
             (new Reference(
@@ -924,10 +975,12 @@ class BookTable extends DataManager
                 ->configureJoinType('inner'),
 
             (new BooleanField('IS_ARCHIVED'))
-                ->configureValues('N', 'Y'),
+                ->configureValues('N', 'Y')
+                ->configureDefaultValue(false),
 
             (new ArrayField('EDITIONS_ISBN'))
-                ->configureSerializationJson(), // Массив ISBN хранится в JSON
+                ->configureSerializationJson() // Массив ISBN хранится в JSON
+                ->configureDefaultValue([]),
 
             (new IntegerField('READERS_COUNT'))
                 ->configureDefaultValue(0),
@@ -956,7 +1009,24 @@ class BookTable extends DataManager
 
 -  `StoreBookTable` — наличие книги в магазине: ключи `STORE_ID` и `BOOK_ID`, связи `STORE` и `BOOK`, количество `QUANTITY`.
 
-Как описать эти связи, читайте в статье [Отношения между сущностями](./entity-relations.md).
+Скалярные поля классов `PublisherTable`, `AuthorTable` и `StoreTable` опишите так:
+
+#|
+|| **Класс** | **Таблица** | **Поля** ||
+|| `PublisherTable` | `my_publisher` | `ID` — `IntegerField`, первичный ключ с автоинкрементом
+
+`TITLE` — `StringField`, обязательное ||
+|| `AuthorTable` | `my_author` | `ID` — `IntegerField`, первичный ключ с автоинкрементом
+
+`NAME` — `StringField`, обязательное
+
+`LAST_NAME` — `StringField`, обязательное ||
+|| `StoreTable` | `my_store` | `ID` — `IntegerField`, первичный ключ с автоинкрементом
+
+`TITLE` — `StringField`, обязательное ||
+|#
+
+Код связей и полный класс `StoreBookTable` приведены в статье [Отношения между сущностями](./entity-relations.md).
 
 {% note warning "" %}
 
@@ -993,6 +1063,8 @@ if (Loader::includeModule('somepartner.mybookscatalog'))
 ### Создать таблицу {#create-table}
 
 Метод `createDbTable()` объекта сущности создает таблицу по описанию сущности: с первичным ключом, автоинкрементом и колонками по описанию полей.
+
+Колонки полей без `configureNullable()` не принимают `NULL`. Если такое поле не передать в `add()` и не задать ему значение по умолчанию, PostgreSQL и MySQL в строгом режиме отклонят запрос, и метод выбросит исключение `Bitrix\Main\DB\SqlQueryException`. Поэтому в модели `BookTable` у необязательных полей задан `configureNullable()` или `configureDefaultValue()`.
 
 {% note warning "" %}
 

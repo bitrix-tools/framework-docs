@@ -202,6 +202,11 @@ $result = StoreBookTable::delete([
     'BOOK_ID' => $bookId,
     'STORE_ID' => $storeId,
 ]);
+
+if (!$result->isSuccess())
+{
+    var_dump($result->getErrorMessages());
+}
 ```
 
 Метод `delete` возвращает объект `Bitrix\Main\ORM\Data\DeleteResult`. Успешность удаления проверяйте через `isSuccess()` в объекте результата.
@@ -262,6 +267,33 @@ catch (ArgumentException $e)
 }
 ```
 
+{% note warning "" %}
+
+Не передавайте в фильтр ключи из запроса. Иначе пользователь подставит свои поля и операторы и удалит не те записи. Поля и операторы задавайте в коде, а из запроса берите только значения. До вызова метода проверяйте сессию и право на удаление.
+
+{% endnote %}
+
+**Пример.** Администратор удаляет книги издательства, идентификатор которого пришел из формы в поле `publisherId`.
+
+```php
+use Bitrix\Main\Context;
+use Bitrix\Main\Engine\CurrentUser;
+use SomePartner\MyBooksCatalog\BookTable;
+
+$publisherId = (int)Context::getCurrent()->getRequest()->getPost('publisherId');
+
+if (
+    $publisherId > 0
+    && check_bitrix_sessid()
+    && CurrentUser::get()->isAdmin()
+)
+{
+    BookTable::deleteByFilter([
+        '=PUBLISHER_ID' => $publisherId,
+    ]);
+}
+```
+
 Метод `deleteByFilter()` не отправляет события `OnBeforeDelete`, `OnDelete` и `OnAfterDelete` и не вызывает их обработчики в классе сущности. Если при удалении нужно выполнить связанное действие, удаляйте записи методом `delete()` или переопределите в классе метод `onBeforeDeleteByFilter()`. Как это сделать, читайте на странице [DeleteByFilterTrait](../api-reference/main/orm/data/internal/delete-by-filter-trait/index.md). Полный перечень ограничений метода — на странице [DeleteByFilterTrait::deleteByFilter](../api-reference/main/orm/data/internal/delete-by-filter-trait/delete-by-filter.md).
 
 ## События {#events}
@@ -284,6 +316,8 @@ catch (ArgumentException $e)
 || **OnDelete** | При удалении записи перед SQL-запросом | `primary` — первичный ключ, `object` — копия объекта записи ||
 || **OnAfterDelete** | После успешного удаления записи | `primary` — первичный ключ, `object` — копия объекта записи ||
 |#
+
+Объект в параметре `object` может содержать не все поля записи. После вызова `delete($id)` в нем заполнен только первичный ключ, после `update($id, $data)` — первичный ключ и переданные поля. Если обработчику нужны другие поля, выберите запись по ключу из параметра `primary`. При удалении делайте это в `OnBeforeDelete` или `OnDelete`, пока запись есть в таблице.
 
 Возможности обработчика зависят от типа события:
 
@@ -540,26 +574,26 @@ class BookTable extends DataManager
 use Bitrix\Main\ORM\Fields\ArrayField;
 
 (new ArrayField('EDITIONS_ISBN'))
+    ->configureDefaultValue([])
     ->configureSerializationJson()
 ;
 ```
 
-Если нужен собственный формат, добавьте модификаторы поля. В примере ниже поле `EDITIONS_ISBN` описано как `TextField` вместо `ArrayField` из модели `BookTable`: массив хранится строкой через запятую.
+Если массиву нужен собственный формат, задайте функции преобразования методами `configureSerializeCallback()` и `configureUnserializeCallback()`.
 
-Метод `addSaveDataModifier()` добавляет модификатор сохранения. Его callback получает значение перед записью в базу.
-
-Метод `addFetchDataModifier()` добавляет модификатор чтения. Его callback получает значение после выборки.
+**Пример.** Поле `EDITIONS_ISBN` хранит массив строкой через запятую.
 
 ```php
-use Bitrix\Main\ORM\Fields\TextField;
+use Bitrix\Main\ORM\Fields\ArrayField;
 
-(new TextField('EDITIONS_ISBN'))
-    ->addSaveDataModifier(static function (array $value): string
+(new ArrayField('EDITIONS_ISBN'))
+    ->configureDefaultValue([])
+    ->configureSerializeCallback(static function (?array $value): string
     {
         // Перед сохранением массив ISBN превращаем в строку
-        return implode(',', $value);
+        return implode(',', $value ?? []);
     })
-    ->addFetchDataModifier(static function (?string $value): array
+    ->configureUnserializeCallback(static function (?string $value): array
     {
         if ($value === null || $value === '')
         {
@@ -567,6 +601,33 @@ use Bitrix\Main\ORM\Fields\TextField;
         }
 
         return explode(',', $value);
+    })
+;
+```
+
+Для строк, чисел и других скалярных значений добавьте модификаторы поля:
+
+-  `addSaveDataModifier()` — модификатор сохранения. Его callback получает значение перед записью в базу,
+
+-  `addFetchDataModifier()` — модификатор чтения. Его callback получает значение после выборки.
+
+Для массива модификаторы не подходят: поле `TextField` приводит значение к строке, и вместо массива объект записи вернет строку `Array`.
+
+**Пример.** Поле `ANNOTATION` хранит длинный текст в сжатом виде.
+
+```php
+use Bitrix\Main\ORM\Fields\TextField;
+
+(new TextField('ANNOTATION'))
+    ->configureNullable()
+    ->addSaveDataModifier(static function (?string $value): ?string
+    {
+        // Сжатые данные двоичные, поэтому кодируем их в base64
+        return $value === null ? null : base64_encode(gzcompress($value));
+    })
+    ->addFetchDataModifier(static function (?string $value): ?string
+    {
+        return $value === null ? null : gzuncompress(base64_decode($value));
     })
 ;
 ```
@@ -585,9 +646,14 @@ use Bitrix\Main\ORM\Fields\TextField;
 use Bitrix\Main\DB\SqlExpression;
 use SomePartner\MyBooksCatalog\BookTable;
 
-BookTable::update($id, [
+$result = BookTable::update($id, [
     'READERS_COUNT' => new SqlExpression('?# + 1', 'READERS_COUNT'),
 ]);
+
+if (!$result->isSuccess())
+{
+    var_dump($result->getErrorMessages());
+}
 ```
 
 Плейсхолдеры в `SqlExpression` экранируют значения и идентификаторы.
@@ -600,10 +666,15 @@ BookTable::update($id, [
 use Bitrix\Main\DB\SqlExpression;
 use SomePartner\MyBooksCatalog\BookTable;
 
-BookTable::update($id, [
+$result = BookTable::update($id, [
     // ?# экранирует имя колонки, ?i приводит значение к целому числу
     'READERS_COUNT' => new SqlExpression('?# + ?i', 'READERS_COUNT', $readersCount),
 ]);
+
+if (!$result->isSuccess())
+{
+    var_dump($result->getErrorMessages());
+}
 ```
 
 {% note warning "" %}

@@ -17,7 +17,7 @@ description: 'Выборка данных в ORM Bitrix Framework: параме�
 
 ## Метод getList {#getlist}
 
-Метод `getList` есть у каждого ORM-класса, унаследованного от [`Bitrix\Main\ORM\Data\DataManager`](../api-reference/main/orm/data/data-manager/index.md), и принимает одинаковый набор параметров. Внутри метод создает объект [`Query`](../api-reference/main/orm/query/query/index.md), поэтому все возможности `getList` доступны и в [построителе запросов](./query-builder.md).
+Метод `getList` есть у каждого ORM-класса, унаследованного от [`Bitrix\Main\ORM\Data\DataManager`](../api-reference/main/orm/data/data-manager/index.md), и принимает одинаковый набор параметров. Все возможности `getList` доступны и в [построителе запросов](./query-builder.md) — объекте [`Query`](../api-reference/main/orm/query/query/index.md).
 
 Примеры статьи используют сущности модуля `somepartner.mybookscatalog`. Полное описание класса `BookTable` смотрите в статье [Концепция ORM](./orm-concepts.md#book-model). Перед обращением к классу подключите модуль вызовом `Loader::includeModule('somepartner.mybookscatalog')` — подробнее в разделе [Подключить модуль сущности](./orm-concepts.md#include-module). Чтобы не повторять служебные строки, фрагменты ниже опускают подключение модуля и импорт класса:
 
@@ -302,10 +302,11 @@ BookTable::getList([
 
 #### Group
 
-Параметр `group` задает поля для группировки. Это позволяет объединять записи с одинаковыми значениями в указанных полях:
+Параметр `group` задает поля для группировки. Это позволяет объединять записи с одинаковыми значениями в указанных полях. Вместе с `group` передайте `select` с теми же полями. Без `select` в выборку попадут все поля таблицы, и одинаковые значения не объединятся:
 
 ```php
 BookTable::getList([
+    'select' => ['PUBLISH_DATE'],
     'group' => ['PUBLISH_DATE']
 ]);
 ```
@@ -388,7 +389,7 @@ BookTable::getList([
 ]);
 // посчитать общее количество записей в таблице
 // выбрать те дни, когда выпущено более 5 книг
-// SELECT PUBLISH_DATE, COUNT(*) AS CNT FROM my_book GROUP BY PUBLISH_DATE HAVING COUNT(*) > 5
+// SELECT PUBLISH_DATE FROM my_book GROUP BY PUBLISH_DATE HAVING COUNT(*) > 5
 ```
 
 Система автоматически группирует по `PUBLISH_DATE`.
@@ -501,12 +502,14 @@ $res = \Bitrix\Main\GroupTable::getList([
 
 // или
 $query = \Bitrix\Main\GroupTable::query();
+$query->setSelect(['*']);
+$query->setCacheTtl(3600); // без времени жизни кеш не включится
 $query->cacheJoins(true);
 ```
 
 #### Сброс кеша
 
-Кеш автоматически сбрасывают только ORM-методы `add`, `addMulti`, `update`, `updateMulti`, `delete` этой сущности. После изменения таблицы прямым SQL-запросом или через классический API вызовите `cleanCache()`. Если ORM-класс переопределяет метод `isCacheable()` и возвращает `false`, кеширование выборок сущности отключено.
+Кеш автоматически сбрасывают только ORM-методы `add`, `addMulti`, `update`, `updateMulti`, `delete`, `deleteByFilter` этой сущности. После изменения таблицы прямым SQL-запросом или через классический API вызовите `cleanCache()`. Если ORM-класс переопределяет метод `isCacheable()` и возвращает `false`, кеширование выборок сущности отключено.
 
 ```php
 /* Пример для таблицы пользователей */
@@ -741,11 +744,11 @@ $books = $query->fetchCollection();
 /*
 SELECT ... FROM `my_book`
 LEFT JOIN `my_book_author` ... // 15 значений
-LEFT JOIN `my_store_book` ... // 7 значений
+INNER JOIN `my_store_book` ... // 7 значений
 */
 ```
 
--  Каждое добавленное свойство создает LEFT JOIN
+-  Каждое добавленное поле отношения создает отдельный JOIN. Поле `AUTHORS` использует LEFT JOIN, а `STORE_ITEMS` — INNER JOIN, потому что такой тип задан у поля `BOOK` в `StoreBookTable`. Книги без записей о наличии в результат не попадут, подробнее — в разделе [Пример отношений со вспомогательными данными](./entity-relations.md#store-relations).
 
 -  Результат представляет декартово произведение всех связанных записей.
 
@@ -802,9 +805,9 @@ foreach ($books as $book)
 
 Фильтр ORM задает условия выборки вызовами методов `where*` на объекте [`Query`](../api-reference/main/orm/query/query/index.md), а не массивом. Условия хранятся в объекте [`Bitrix\Main\ORM\Query\Filter\ConditionTree`](../api-reference/main/orm/query/filter/condition-tree/index.md). Такой фильтр удобен, когда условия собираются в коде по шагам. Подробнее об объекте `Query` — в статье [Построитель запросов](./query-builder.md).
 
-Примеры раздела используют системный класс пользователей [`\Bitrix\Main\UserTable`](../api-reference/main/user-table/index.md).
+Примеры раздела используют системный класс пользователей [`\Bitrix\Main\UserTable`](../api-reference/main/user-table/index.md) и показывают только условия. В своем коде задайте поля выборки методом `setSelect()`, например `->setSelect(['ID', 'LOGIN'])`. Без него запрос не вернет поля таблицы: в отличие от `getList`, объект `Query` не выбирает их по умолчанию.
 
-Методы `having*` — псевдонимы методов `where*` с теми же аргументами: `Query` заменяет префикс `having` на `where` и вызывает тот же метод фильтра.
+Методы `having*` — псевдонимы методов `where*` с теми же аргументами.
 
 ### Одиночные условия
 
@@ -843,7 +846,7 @@ foreach ($books as $book)
 | `whereBetween($column, $valueMin, $valueMax)` | Значение находится в диапазоне |
 | `whereLike($column, $value)` | Значение соответствует шаблону `LIKE` |
 | `whereExists($query)` | Подзапрос `Query` или `SqlExpression` возвращает строки |
-| `whereMatch($column, $value)` | Полнотекстовый поиск по полю |
+| `whereMatch($column, $value)` | Полнотекстовый поиск по полю. Колонке нужен полнотекстовый индекс. Формат строки поиска описан на странице метода [`whereMatch`](../api-reference/main/orm/query/filter/condition-tree/where-match.md) |
 
 **Пример.** Выбрать записи, где `ID` равно `NULL`:
 
@@ -875,10 +878,10 @@ foreach ($books as $book)
 
 ```php
 \Bitrix\Main\UserTable::query()
-    ->whereExpr('JSON_CONTAINS(%s, 4)', ['SOME_JSON_FIELD'])
+    ->whereExpr("JSON_CONTAINS(%s, '4')", ['SOME_JSON_FIELD'])
     ->exec()
 ;
-// WHERE JSON_CONTAINS(`main_user`.`SOME_JSON_FIELD`, 4)
+// WHERE JSON_CONTAINS(`main_user`.`SOME_JSON_FIELD`, '4')
 ```
 
 Аргументы выражения аналогичны конструктору поля [`ExpressionField`](../api-reference/main/orm/fields/expression-field/index.md) и подставляются через `sprintf`. `SOME_JSON_FIELD` в примере — условное имя поля с JSON.

@@ -29,6 +29,8 @@ description: 'Системная метка ui.system.label. UI Bitrix Framework
 import { Label, LabelSize, LabelStyle, LabelIcon } from 'ui.system.label';
 ```
 
+В скрипте на странице без сборки классы и константы доступны в пространстве имен `BX.UI.System.Label`, например `BX.UI.System.Label.Label` и `BX.UI.System.Label.LabelSize`.
+
 ## Создать метку
 
 Чтобы создать метку, выполните основные действия:
@@ -180,7 +182,7 @@ const label = new Label({
 
 ## Показать иконку
 
-Передайте `icon`, чтобы вывести метку как квадратную иконку. В этом режиме метка показывает только иконку.
+Передайте `icon`, чтобы вывести метку как квадратную иконку. В этом режиме метка показывает только иконку, поэтому параметр `value` можно не передавать. Если передать `value` вместе с `icon`, текст на экране не появится. Чтобы показать текст рядом с иконкой, выведите две метки — с иконкой и с текстом.
 
 ```js
 import { Label, LabelIcon, LabelStyle } from 'ui.system.label';
@@ -239,8 +241,10 @@ const label = new Label({
 document.getElementById('label-container').append(label.render());
 
 label.setStyle(LabelStyle.TINTED_WARNING);
-label.setIcon(LabelIcon.PROCESS_STROKE);
 label.setValue('Проверяется');
+
+// Показать иконку вместо текста
+label.setIcon(LabelIcon.PROCESS_STROKE);
 ```
 
 Методы `setSize()` и `setStyle()` применяют только значения из `LabelSize` и `LabelStyle`. Если передать другое значение, текущее оформление не изменится.
@@ -256,9 +260,12 @@ label.setValue('Проверяется');
 **Пример.** Статический метод `create()` собирает метку и отдает готовую разметку.
 
 ```php
+use Bitrix\Main\Loader;
 use Bitrix\UI\Public\System\Label\Label;
 use Bitrix\UI\Public\System\Label\Size;
 use Bitrix\UI\Public\System\Label\Style;
+
+Loader::requireModule('ui');
 
 echo Label::create([
     'value' => 'Проведен',
@@ -275,7 +282,7 @@ echo Label::create([
 
 -  `size` — размер метки, значение перечисления `Size`. По умолчанию используется `Size::MD`.
 
--  `icon` — иконка, значение перечисления `Icon`. Значение `Icon::NONE` оставляет метку текстовой.
+-  `icon` — иконка, значение перечисления `\Bitrix\UI\Public\System\Label\Icon`. Значение `Icon::NONE` оставляет метку текстовой.
 
 -  `bordered` — логическое значение для внутренней рамки.
 
@@ -285,9 +292,11 @@ echo Label::create([
 
 -  `classList` — массив CSS-классов.
 
--  `dataset` — массив data-атрибутов.
+-  `dataset` — массив data-атрибутов в формате `[имя => значение]`. Имя передавайте без префикса `data-`, например `['status' => 'new']`.
 
--  `attributes` — массив произвольных атрибутов тега.
+-  `attributes` — массив произвольных атрибутов тега в формате `[имя => значение]`, например `['id' => 'order-status']`.
+
+Текст метки и значения атрибутов класс экранирует сам, вызывать `htmlspecialcharsbx()` перед передачей не нужно.
 
 {% note warning "" %}
 
@@ -322,16 +331,17 @@ echo Label::create([
 **Пример.** Метка собирается по шагам и получает свой CSS-класс и data-атрибут.
 
 ```php
-use Bitrix\UI\Public\System\Label\Icon;
+use Bitrix\Main\Loader;
 use Bitrix\UI\Public\System\Label\Label;
 use Bitrix\UI\Public\System\Label\Style;
+
+Loader::requireModule('ui');
 
 $label = new Label();
 
 echo $label
     ->setValue('Проверяется')
     ->setStyle(Style::TINTED_WARNING)
-    ->setIcon(Icon::PROCESS_STROKE)
     ->setBordered()
     ->addClass('document-status')
     ->addDataAttribute('document-id', 12)
@@ -344,7 +354,7 @@ echo $label
 Vue-компонент доступен через пространство `Vue` расширения `ui.system.label`. Отдельное расширение `ui.system.label.vue` подключает тот же Vue-компонент и зависит от `ui.system.label`.
 
 ```javascript
-import { LabelSize, LabelStyle, LabelIcon } from 'ui.system.label';
+import { LabelSize, LabelStyle } from 'ui.system.label';
 import { Label as UiLabel } from 'ui.system.label.vue';
 
 export const ExampleComponent = {
@@ -355,7 +365,6 @@ export const ExampleComponent = {
         return {
             LabelSize,
             LabelStyle,
-            LabelIcon,
         };
     },
     template: `
@@ -363,7 +372,6 @@ export const ExampleComponent = {
             value="Готово"
             :size="LabelSize.MD"
             :style="LabelStyle.TINTED_SUCCESS"
-            :icon="LabelIcon.CHECK"
             bordered
         />
     `,

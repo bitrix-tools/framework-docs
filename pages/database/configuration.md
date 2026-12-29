@@ -1,13 +1,13 @@
 ---
 title: Конфигурация
-description: 'Конфигурация. Работа с базой данных в Bitrix: лучшие практики, инструкция и примеры запросов.'
+description: 'Конфигурация подключения к базе данных в Bitrix Framework: секция connections в .settings.php, классы соединений, режимы подключения, дополнительное соединение для ORM, Memcache, Memcached и Redis.'
 ---
 
 Конфигурация подключения к базе данных в Bitrix Framework хранится в файле `/bitrix/.settings.php` в секции `connections`.
 
 Файл `/bitrix/php_interface/dbconn.php` относится к классическому ядру. Ядро продолжает подключать его при загрузке для совместимости, например для констант и параметров отладки `$DBDebug` и `$DBDebugToFile`. Параметры подключения для [`Application::getConnection()`](../api-reference/main/application/get-connection.md) и ORM задавайте в секции `connections` файла `.settings.php`.
 
-Настройки подключения в `dbconn.php` не заменяют секцию `connections`. При загрузке ядро сбрасывает переменные `$DBHost`, `$DBName`, `$DBLogin` и `$DBPassword` из `dbconn.php`. Сохраняйте сам файл для совместимости. Подробнее о назначении обоих файлов и размещении конфигурации в `/local/` читайте в статье [Конфигурация ядра](../framework/settings.md).
+Настройки подключения в `dbconn.php` не заменяют секцию `connections`. Сохраняйте сам файл для совместимости. Подробнее о назначении обоих файлов и размещении конфигурации в `/local/` читайте в статье [Конфигурация ядра](../framework/settings.md).
 
 Задайте параметры основного соединения `default` в секции `connections`:
 
@@ -21,12 +21,15 @@ description: 'Конфигурация. Работа с базой данных 
             'database' => 'bx', // Имя базы данных
             'login' => 'db_user', // Имя пользователя БД
             'password' => '***', // Пароль пользователя
+            'charset' => 'utf8mb4', // Кодировка соединения
             'options' => 2, // Дополнительные опции соединения (2 — отложенное соединение)
         ],
     ],
     'readonly' => true, // Запрещает изменение настроек во время выполнения скрипта
 ],
 ```
+
+Ключ `charset` задает кодировку соединения. Его значение должно совпадать с кодировкой базы, подробнее — в статье [Кодировка](../advanced/encoding.md). Пример соединения с PostgreSQL приведен в статье [Миграция на PostgreSQL](./postgresql/migration.md#wizard-migration).
 
 {% note warning "" %}
 
@@ -64,7 +67,7 @@ Key-value хранилища:
 
 Параметр `options` управляет режимом подключения к базе данных. Принимает числовые флаги:
 
--  `1` (`Connection::PERSISTENT`) — постоянное соединение, не закрывается после выполнения запроса,
+-  `1` (`Connection::PERSISTENT`) — постоянное соединение, не закрывается после завершения скрипта,
 
 -  `2` (`Connection::DEFERRED`) — отложенное соединение, устанавливается только при первом запросе.
 
@@ -95,7 +98,8 @@ Key-value хранилища:
         'redis' => [
             'className' => \Bitrix\Main\Data\RedisConnection::class, // Используем расширение Redis
             'host' => 'redis', // Хост Redis сервера
-            'port' => 12345, // Порт для подключения к Redis
+            'port' => 6379, // Порт для подключения к Redis
+            'persistent' => true, // Постоянное соединение
         ],
     ],
     'readonly' => true,
@@ -161,9 +165,9 @@ public static function getConnectionName()
 
 -  `port` — порт сервера. По умолчанию имеет значение `11211`.
 
--  `connectionTimeout` — таймаут подключения в секундах.
+-  `connectionTimeout` — таймаут подключения в секундах. По умолчанию `1`.
 
--  `persistent` — использовать постоянное соединение `pconnect`. По умолчанию `true`.
+-  `persistent` — использовать постоянное соединение. По умолчанию `true`.
 
 Чтобы подключить кластер, вместо `host` и `port` укажите параметр `servers` — массив серверов. Каждый элемент может содержать параметры `host`, `port`  и `weight`. По умолчанию  `weight` имеет значение `1`.
 
@@ -187,7 +191,7 @@ public static function getConnectionName()
 
 -  `port` — порт сервера. По умолчанию имеет значение `11211`.
 
--  `persistent` — использовать постоянный идентификатор `bx_cache`. По умолчанию `true`.
+-  `persistent` — использовать постоянное соединение. По умолчанию `true`.
 
 -  `connectionTimeout` — таймаут подключения в миллисекундах. По умолчанию `1000`.
 
@@ -223,19 +227,19 @@ public static function getConnectionName()
 
 Класс подключения — `\Bitrix\Main\Data\RedisConnection`.
 
-Задайте параметры именованного соединения в секции `connections`. Для хранения сессий используйте секцию `session`, как в статье [Сессии](../framework/sessions.md). В текущем ядре обе секции используют параметр `readTimeout` для таймаута чтения. Обработчик сессий не использует ключ `read_timeout`.
+Задайте параметры именованного соединения в секции `connections`. Для хранения сессий используйте секцию `session`, как в статье [Сессии](../framework/sessions.md). Таймаут чтения в обеих секциях задавайте ключом `readTimeout`, а не `read_timeout`.
 
--  `host` — хост сервера. По умолчанию имеет значение `localhost`.
+-  `host` — хост сервера. Для одного сервера задайте `host` и `port` вместе: если нет хотя бы одного из них, подключение завершится исключением. В элементах массива `servers` значение по умолчанию — `localhost`.
 
--  `port` — порт сервера. По умолчанию имеет значение `6379`.
+-  `port` — порт сервера. В элементах массива `servers` значение по умолчанию — `6379`.
 
--  `password` — пароль для аутентификации. Доступен с версии main 25.800.0.
+-  `password` — пароль для аутентификации. Доступен с версии main 25.800.0. Работает только для одного сервера, при подключении к кластеру пароль не передается.
 
--  `persistent` — использовать постоянное соединение `pconnect` для одиночного сервера или  подключение `persistent` в кластере.
+-  `persistent` — использовать постоянное соединение. Для одного сервера задавайте ключ всегда: без него PHP выводит предупреждение `Undefined array key "persistent"`. Для кластера по умолчанию `true`.
 
--  `timeout` — таймаут подключения в секундах.
+-  `timeout` — таймаут подключения в секундах. По умолчанию для одного сервера `0` — действует настройка PHP `default_socket_timeout`.
 
--  `readTimeout` — таймаут чтения в секундах.
+-  `readTimeout` — таймаут чтения в секундах. По умолчанию для одного сервера `0` — действует настройка PHP `default_socket_timeout`.
 
 -  `serializer` — сериализатор, опция `Redis::OPT_SERIALIZER`. Значение задается константой класса `Redis`. По умолчанию `SERIALIZER_PHP` или `SERIALIZER_IGBINARY`, если доступен.
 
@@ -243,7 +247,7 @@ public static function getConnectionName()
 
 -  `compression_level` — уровень компрессии, опция `Redis::OPT_COMPRESSION_LEVEL`. Целое число, по умолчанию `0` — алгоритм работает в стандартном режиме.
 
--  `failover` — политика failover для кластера, опция `RedisCluster::OPT_SLAVE_FAILOVER`. Применяется, если указано несколько серверов. Значение задается константой класса `RedisCluster`.
+-  `failover` — политика failover для кластера, опция `RedisCluster::OPT_SLAVE_FAILOVER`. Применяется, если указано несколько серверов. Значение задается константой класса `RedisCluster`: `FAILOVER_NONE`, `FAILOVER_ERROR`, `FAILOVER_DISTRIBUTE` или `FAILOVER_DISTRIBUTE_SLAVES`. По умолчанию `FAILOVER_NONE`.
 
 ```php
 'redis' => [
@@ -254,9 +258,16 @@ public static function getConnectionName()
     'persistent' => true,
     'timeout' => 1.5,
     'readTimeout' => 1.0,
-    'serializer' => \Redis::SERIALIZER_IGBINARY,
-    'compression' => \Redis::COMPRESSION_LZ4,
+    'serializer' => \Redis::SERIALIZER_PHP,
+    'compression' => \Redis::COMPRESSION_NONE,
 ],
+```
+
+Константы `SERIALIZER_IGBINARY` и `COMPRESSION_LZ4` определены не на каждой установке: они появляются, только если расширение `redis` собрано с поддержкой igbinary и LZ4. Если задать их на сервере без такой сборки, PHP остановится с ошибкой при чтении `.settings.php`, и сайт перестанет открываться. Проще не задавать `serializer` и `compression`, тогда ядро выберет доступный вариант. Если ключи нужны, указывайте их после проверки:
+
+```php
+'serializer' => defined('Redis::SERIALIZER_IGBINARY') ? \Redis::SERIALIZER_IGBINARY : \Redis::SERIALIZER_PHP,
+'compression' => defined('Redis::COMPRESSION_LZ4') ? \Redis::COMPRESSION_LZ4 : \Redis::COMPRESSION_NONE,
 ```
 
 {% note info "" %}

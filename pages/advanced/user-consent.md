@@ -148,6 +148,7 @@ $arComponentParameters = [
 
 ```php
 <form method="POST">
+    <?= bitrix_sessid_post() ?>
     <input type="text" name="EMAIL" placeholder="Email">
     <input type="text" name="PHONE" placeholder="Телефон">
     <input type="text" name="NAME" placeholder="Имя">
@@ -188,6 +189,16 @@ $arComponentParameters = [
 
 Запросы согласия внутри тега `<form>` компонент подключает при загрузке страницы. Если запрос выводится вне формы, подключите его методом `BX.UserConsent.load(container)`. Метод возвращает объект запроса согласия или `null`, если в контейнере нет флажка согласия.
 
+Для запроса внутри `<form>` метод `load()` не вызывайте, иначе обработчики подключатся дважды. Подпишитесь на событие `save` у объекта `BX.UserConsent`. Обработчик получит объект запроса `item` и данные согласия `data`, а форма запроса хранится в свойстве `item.formNode`:
+
+```js
+BX.addCustomEvent(BX.UserConsent, BX.UserConsent.events.save, (item, data) => {
+    if (item.formNode === document.getElementById('my_form')) {
+        // Согласие получено — отправляем данные
+    }
+});
+```
+
 Когда пользователь принимает соглашение или событие возникает при отмеченном флажке, компонент вызывает событие `BX.UserConsent.events.save` у объекта запроса. Обработчик получает объект с ключами:
 
 -  `id` — идентификатор соглашения,
@@ -200,9 +211,13 @@ $arComponentParameters = [
 
 В обработчике отправьте данные формы. С `AUTO_SAVE = 'N'` сохраните согласие на сервере методом [`addByContext`](#add-consent-api).
 
-**Пример.** Кнопка вызывает событие `my-event-name`, а обработчик события `save` получает данные согласия:
+Если согласие не запрашивается, события `save` не будет. Тогда отправляйте форму сразу по клику. Если согласие запрашивается, но компонент ничего не вывел, например соглашение неактивно, форму не отправляйте.
+
+**Пример.** Кнопка вызывает событие `my-event-name`, а обработчик события `save` получает данные согласия и отправляет форму. При `USER_CONSENT`, равном `N`, форма отправляется сразу. Скрипт использует `BX`, поэтому шаблон подключает расширение `main.core`:
 
 ```php
+<?php \Bitrix\Main\UI\Extension::load('main.core'); ?>
+
 <div id="my_container">
     <input type="text" placeholder="Электронный адрес" name="EMAIL">
     <input type="submit" id="fire_event" value="Отправить">
@@ -228,27 +243,36 @@ $arComponentParameters = [
 
 <script>
 BX.ready(() => {
+    const isConsentRequested = <?= $arParams['USER_CONSENT'] === 'Y' ? 'true' : 'false' ?>;
     const submitBtn = BX('fire_event');
+
+    const sendForm = () => {
+        // Отправьте данные формы, например через BX.ajax.runAction(...)
+    };
+
+    if (!isConsentRequested) {
+        BX.bind(submitBtn, 'click', sendForm);
+        return;
+    }
+
+    const control = BX.UserConsent ? BX.UserConsent.load(BX('my_container')) : null;
+    if (!control) {
+        // Согласие нужно, но компонент ничего не вывел — форму не отправляем
+        submitBtn.disabled = true;
+        return;
+    }
+
     BX.bind(submitBtn, 'click', () => {
         BX.onCustomEvent('my-event-name');
     });
-
-    if (!BX.UserConsent) {
-        return;
-    }
-
-    const control = BX.UserConsent.load(BX('my_container'));
-    if (!control) {
-        return;
-    }
 
     BX.addCustomEvent(
         control,
         BX.UserConsent.events.save,
         (data) => {
             // data.id — идентификатор соглашения, data.url — адрес страницы
-            // Согласие получено — можно отправлять данные
-            // Например: BX.ajax.runAction(...)
+            // Согласие получено — отправляем данные
+            sendForm();
         }
     );
 });
@@ -294,20 +318,23 @@ BX.ready(() => {
 **Пример.** Шаблон компонента выводит флажок согласия с именем `AGREEMENT`:
 
 ```php
-$APPLICATION->IncludeComponent(
-    'bitrix:main.userconsent.request',
-    '',
-    [
-        'ID' => $arParams['USER_CONSENT_ID'],
-        'IS_CHECKED' => $arParams['USER_CONSENT_IS_CHECKED'],
-        'AUTO_SAVE' => 'N',
-        'INPUT_NAME' => 'AGREEMENT',
-        'REPLACE' => [
-            'button_caption' => 'Подписаться',
-            'fields' => ['Email'],
-        ],
-    ]
-);
+if ($arParams['USER_CONSENT'] === 'Y')
+{
+    $APPLICATION->IncludeComponent(
+        'bitrix:main.userconsent.request',
+        '',
+        [
+            'ID' => $arParams['USER_CONSENT_ID'],
+            'IS_CHECKED' => $arParams['USER_CONSENT_IS_CHECKED'],
+            'AUTO_SAVE' => 'N',
+            'INPUT_NAME' => 'AGREEMENT',
+            'REPLACE' => [
+                'button_caption' => 'Подписаться',
+                'fields' => ['Email'],
+            ],
+        ]
+    );
+}
 ```
 
 **Пример.** Код компонента, который обрабатывает отправку формы, проверяет поле `AGREEMENT` и сохраняет согласие:
@@ -318,9 +345,19 @@ use Bitrix\Main\UserConsent\Consent;
 
 $request = Context::getCurrent()->getRequest();
 
-if ($arParams['USER_CONSENT'] === 'Y' && $request->getPost('AGREEMENT') === 'Y')
+// Токен сессии обязателен: без него чужой сайт может отправить POST от имени пользователя
+if (
+    $request->isPost()
+    && check_bitrix_sessid()
+    && $arParams['USER_CONSENT'] === 'Y'
+    && $request->getPost('AGREEMENT') === 'Y'
+)
 {
     $consentId = Consent::addByContext((int)$arParams['USER_CONSENT_ID']);
+    if ($consentId === null)
+    {
+        // Согласие не сохранено: проверьте идентификатор соглашения и текст пунктов
+    }
 }
 ```
 
@@ -501,7 +538,7 @@ if ($consentId === null)
 }
 ```
 
-Метод не вызывает функции `DATA` и `ITEMS`, их вызывает список полученных согласий. Для примера выше в колонке *Источник* появится ссылка из функции `DATA`, а в колонке *Пункты* — тексты «Cookie, Analytics».
+Для примера выше в колонке *Источник* появится ссылка из функции `DATA`, а в колонке *Пункты* — тексты «Cookie, Analytics».
 
 Чтобы не запрашивать согласие повторно, проверьте, есть ли оно уже, методом [`Consent::getByContext`](../api-reference/main/user-consent/consent/get-by-context.md). Метод принимает те же аргументы, что и `addByContext`, и возвращает массив с полями записи согласия или `null`, если согласие не найдено или соглашение не существует или неактивно. Пользователя метод берет из ключа `USER_ID` массива `$params` или из текущей авторизации. Если пользователь неизвестен, метод находит согласие любого пользователя с этим соглашением.
 

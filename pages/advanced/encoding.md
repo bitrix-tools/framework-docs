@@ -1,6 +1,6 @@
 ---
 title: Кодировка
-description: 'Кодировка. Продвинутые возможности Bitrix Framework: инструменты, сценарии и практические рекомендации.'
+description: 'Кодировка в Bitrix Framework: настройка UTF-8 в PHP, ядре и базе данных, кодировка текущего контекста, работа с файлами и перевод сайта с однобайтовой кодировки на UTF-8.'
 ---
 
 Кодировка определяет, как система хранит и передает текстовые данные: содержимое страниц, языковые файлы, значения из базы данных, письма, файлы обмена и ответы API.
@@ -29,13 +29,13 @@ description: 'Кодировка. Продвинутые возможности 
 
 1. Ядро подключает `/bitrix/php_interface/dbconn.php`. В этом файле могут быть ранние настройки PHP и константы совместимости.
 
-2. Затем ядро подключает `modules/main/include/constants.php`. Если `BX_UTF` еще не определена, ядро определяет ее со значением `true`.
+2. Если `BX_UTF` еще не определена, ядро определяет ее со значением `true`.
 
 3. Контекст запроса определяет текущий сайт, язык и объект `Culture`. Для публичной части объект `Culture` берется из настроек сайта, для административного раздела — из языка интерфейса.
 
 4. После инициализации объекта `Culture` ядро определяет константы совместимости `SITE_CHARSET` и `LANG_CHARSET`, которые получают значение `$culture->getCharset()`.
 
-5. Если опция Главного модуля `include_charset` равна `Y`, ядро отправляет HTML-заголовок `Content-Type` с `LANG_CHARSET`.
+5. Если опция Главного модуля `include_charset` равна `Y`, ядро отправляет HTTP-заголовок `Content-Type` с `LANG_CHARSET`.
 
 ### Как получить кодировку текущего контекста
 
@@ -46,8 +46,10 @@ description: 'Кодировка. Продвинутые возможности 
 use Bitrix\Main\Application;
 
 $culture = Application::getInstance()->getContext()->getCulture();
-$charset = $culture->getCharset();
+$charset = $culture !== null ? $culture->getCharset() : 'UTF-8';
 ```
+
+`getCulture()` может вернуть `null`, если культура запроса не определена, поэтому проверяйте результат. Пример выполняется внутри пролога: `Application` доступен только после подключения ядра (`require .../prolog_before.php`) или внутри штатного файла продукта.
 
 `Culture` хранит параметры языка и сайта текущего запроса. Подробнее в статье [Локализация](./localization.md).
 
@@ -110,7 +112,7 @@ Content-Type: text/html; charset=UTF-8
 
 -  Кодировка базы, таблиц и текстовых полей совпадает с кодировкой соединения.
 
--  В `/bitrix/php_interface/after_connect.php` и `/bitrix/php_interface/after_connect_d7.php` нет команд, которые переключают соединение в однобайтовую кодировку.
+-  В файле `after_connect_d7.php` из папки `/local/php_interface/` или `/bitrix/php_interface/` нет команд, которые переключают соединение в однобайтовую кодировку.
 
 ### Файлы проекта
 
@@ -154,7 +156,7 @@ $content = Encoding::convertEncoding($source, 'windows-1251', 'UTF-8');
 
 ### Параметры подключения
 
-В `/bitrix/.settings.php` секция `connections.default` описывает подключение к базе данных. Для [`\Bitrix\Main\DB\MysqliConnection`](../api-reference/main/db/mysqli-connection/index.md) можно указать ключ `charset`. При подключении ядро передаст значение этого ключа в `mysqli::set_charset()`.
+В `/bitrix/.settings.php` секция `connections.default` описывает подключение к базе данных. Для [`\Bitrix\Main\DB\MysqliConnection`](../api-reference/main/db/mysqli-connection/index.md) можно указать ключ `charset`. Он задает кодировку соединения.
 
 Для UTF-8-соединения MySQL используйте `utf8`, `utf8mb3` или `utf8mb4`. В новых установках обычно используется `utf8mb4`.
 
@@ -186,7 +188,7 @@ $content = Encoding::convertEncoding($source, 'windows-1251', 'UTF-8');
 $this->queryExecute("SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci'");
 ```
 
-Если в проекте есть `/bitrix/php_interface/after_connect.php` или `/bitrix/php_interface/after_connect_d7.php`, проверьте, что команды в них не переключают соединение в однобайтовую кодировку.
+Если в проекте есть файл `/local/php_interface/after_connect_d7.php`, ядро подключает его вместо файла из `/bitrix/php_interface/`. Проверьте, что команды в нем не переключают соединение в однобайтовую кодировку. Файл `after_connect.php` без `_d7` ядро не подключает.
 
 Встроенная проверка системы сравнивает кодировку соединения, кодировку результатов, правило сравнения строк соединения (collation), кодировку базы, таблиц и текстовых полей. Для MySQL значения `character_set_connection` и `character_set_results` должны быть `utf8`, `utf8mb3` или `utf8mb4`. Значение collation должно соответствовать выбранной UTF-8-кодировке.
 

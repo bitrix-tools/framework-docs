@@ -523,6 +523,8 @@ class company_module extends CModule
 
 Если перед удалением модуля нужно спросить администратора, сохранять ли таблицы базы данных или другие данные модуля, разбейте удаление на шаги.
 
+Если таблицы сохранены, при повторной установке модуля файл `install.sql` выполнится для существующих таблиц. Создавайте таблицы запросом `CREATE TABLE IF NOT EXISTS`, иначе установка завершится ошибкой.
+
 Для пошагового удаления создайте три файла:
 
 -  `/install/uninstall_step1.php` — форма с вопросом о сохранении данных,
@@ -947,11 +949,20 @@ $excelMode = $lAdmin->isExportMode(); // То же, что сравнение с
 
 Пользователь меняет значения прямо в таблице, а страница получает измененные поля без перезагрузки.
 
+{% note warning "" %}
+
+Право `R` открывает страницу списка, но не разрешает менять данные. До сохранения inline-правок и до групповых действий проверяйте право `W` на инфоблок или модуль — иначе пользователь с доступом только на чтение изменит и удалит записи, хотя интерфейс ему этого не показывал.
+
+{% endnote %}
+
 **Пример.** Сохранение результатов inline-редактирования.
 
 ```php
+// Проверить право на изменение записей модуля
+$canEdit = $APPLICATION->GetGroupRight('company.module') >= 'W';
+
 // Проверить, было ли отправлено inline-редактирование
-if ($lAdmin->EditAction())
+if ($canEdit && $lAdmin->EditAction())
 {
     // Добавить загруженные файлы в список изменяемых полей
     $lAdmin->ConvertFilesToEditFields();
@@ -982,8 +993,11 @@ if ($lAdmin->EditAction())
 **Пример.** Обработка группового действия. Класс `\Company\Module\ItemTable` — ORM-класс таблицы записей модуля, `$filter` — массив фильтра, по которому построен список:
 
 ```php
+// Проверить право на изменение записей модуля
+$canEdit = $APPLICATION->GetGroupRight('company.module') >= 'W';
+
 // Получить идентификаторы выбранных элементов
-$itemIds = $lAdmin->GroupAction();
+$itemIds = $canEdit ? $lAdmin->GroupAction() : false;
 
 if ($itemIds)
 {
@@ -1025,6 +1039,59 @@ if ($itemIds)
 -  `public function GetAction()` — возвращает идентификатор группового действия или `null`, если действие не передано,
 
 -  `public function IsGroupActionToAll()` — возвращает `true`, если пользователь отметил в гриде пункт *Для всех*.
+
+#### Вывод списка
+
+После обработки действий заполните список и выведите его:
+
+1. Задайте колонки методом `AddHeaders()`. Он принимает массив колонок с ключами `id` — код колонки, `content` — заголовок, `sort` — поле сортировки и `default` — показывать ли колонку сразу.
+
+2. Добавьте строки методом `AddRow()`. Первый аргумент — идентификатор записи, второй — массив ее полей.
+
+3. Задайте групповые действия методом `AddGroupActionTable()`. В ключе передайте код действия, в значении — его название. Для удаления передайте `'delete' => true`.
+
+4. Вызовите `CheckListMode()` до подключения `prolog_admin_after.php`. При обновлении списка, быстром редактировании и выгрузке в Excel метод выводит ответ и завершает скрипт.
+
+5. Подключите `prolog_admin_after.php` и выведите список методом `DisplayList()`.
+
+**Пример.** Список записей модуля с колонками `ID` и `NAME` и групповым удалением. Массив `$filter` — тот же, что в примере групповых операций, без условий он пустой:
+
+```php
+$lAdmin->AddHeaders([
+    ['id' => 'ID', 'content' => 'ID', 'default' => true],
+    ['id' => 'NAME', 'content' => 'Название', 'default' => true],
+]);
+
+$items = \Company\Module\ItemTable::getList([
+    'select' => ['ID', 'NAME'],
+    'filter' => $filter,
+    'order' => ['ID' => 'DESC'],
+]);
+
+while ($item = $items->fetch())
+{
+    $row = $lAdmin->AddRow($item['ID'], $item);
+    $row->AddViewField('NAME', htmlspecialcharsbx($item['NAME']));
+}
+
+$lAdmin->AddGroupActionTable(['delete' => true]);
+
+$lAdmin->CheckListMode();
+
+require_once($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_admin_after.php');
+
+$lAdmin->DisplayList();
+
+require_once($_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/epilog_admin.php');
+```
+
+Чтобы добавить в список фильтр, сортировку и редактирование:
+
+-  **фильтр** — опишите поля массивом `$filterFields` и до выборки вызовите `$lAdmin->AddFilter($filterFields, $filter)`. Метод заполнит `$filter` значениями из формы. Форму выведите методом `DisplayFilter($filterFields)` перед `DisplayList()`,
+
+-  **сортировка** — создайте объект `$sort = new CAdminUiSorting($sTableID, 'ID', 'desc')` и передайте его вторым аргументом в конструктор `CAdminUiList`. Выбранное поле и направление возвращают методы `$sort->getField()` и `$sort->getOrder()`. Перед запросом сверьте их со списком разрешенных значений,
+
+-  **редактирование** — вызовите у строки `$row->AddInputField('NAME')` и добавьте `'edit' => true` в массив групповых действий.
 
 ## Языковые файлы
 

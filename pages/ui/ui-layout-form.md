@@ -468,6 +468,12 @@ layoutForm.subscribe('onToggle', (event) => {
     // Пока блок свернут, поля из него не отправляем
     setDocumentSettingsEnabled(checkbox.checked);
 });
+
+// Блок может быть свернут уже при загрузке страницы: примените состояние сразу,
+// иначе поля свернутого блока останутся включенными и уйдут в форму
+setDocumentSettingsEnabled(
+    document.querySelector('#document-settings [data-form-row-hidden] input[type="checkbox"]').checked
+);
 ```
 
 Событие общее для всех управляющих элементов контейнера. Если блоков несколько, различайте их по узлу флажка из данных события.

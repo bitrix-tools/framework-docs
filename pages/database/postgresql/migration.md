@@ -30,6 +30,7 @@ BitrixVM версии 9.0.8 и выше включает PostgreSQL 13.x по у
   - купон для перехода на лицензию «Энтерпрайз для Постгрес». Активируйте купон после тестирования миграции,
   - ключ для тестирования миграции работающего сайта на отдельной установке продукта. Максимальный срок тестирования — 6 месяцев с момента приобретения лицензии. В течение этих 6 месяцев основной рабочий сайт продолжает работать на MySQL с вашей текущей действующей лицензией. Тестовый ключ используется только на тестовом контуре.
 - Перед миграцией установите и обновите модуль *Монитор производительности* до версии 24.0.0.
+- Команды в статье выполняйте из корня сайта, каталога `DOCUMENT_ROOT`. Значения `portaldb`, `bitrix`, `passwd`, `root` и пользователь `www-data` — образцы: подставьте свои имя базы, пользователя PostgreSQL, пароль и пользователя веб-сервера.
 - Проект должен использовать кодировку UTF-8. Подробнее в статье [Кодировка](../../advanced/encoding.md#conversion-wizard).
 - На время миграции закройте доступ к сайту для посетителей, чтобы избежать изменений в данных в процессе копирования.
 
@@ -91,9 +92,13 @@ done
 
    ![](./_images/psg_4.png)
 
-4. После создания базы данных и проверки подключения добавьте подключение в файл [`/bitrix/.settings.php`](../../framework/settings.md). Откройте ссылку в окне мастера, чтобы отредактировать файл в новой вкладке. В файле должен появиться блок подключения:
+4. После создания базы данных и проверки подключения добавьте подключение в файл [`/bitrix/.settings.php`](../../framework/settings.md). Откройте ссылку в окне мастера, чтобы отредактировать файл в новой вкладке. В файле должен появиться блок подключения.
+
+   Перед правкой проверьте, нет ли на проекте `/local/.settings.php`: ядро читает только один файл конфигурации, и файл в `/local/` имеет приоритет. Если он есть, правьте его, иначе блок подключения из `/bitrix/.settings.php` останется незамеченным. Как устроены два файла, читайте в разделе [Конфигурация в папке /local/](../../framework/settings.md#local-folder).
 
    ![](./_images/psg_5.png)
+
+   Параметры подключения: `className` — класс соединения, `host`, `database`, `login`, `password` — адрес, имя базы и учетные данные, `options` — флаги клиента, `charset` — кодировка подключения, `include_after_connected` — файл, который подключается после соединения. Для PostgreSQL укажите `'charset' => 'utf8'`. Ключ `readonly` оставьте в секции `connections`, если он был в конфигурации. Полное описание секции — в статье [Настройки](../../framework/settings.md).
 
    ```php
    'connections' => [
@@ -115,7 +120,7 @@ done
                'login' => 'bitrix',
                'password' => 'passwd',
                'options' => 2,
-               'charset' => 'utf-8',
+               'charset' => 'utf8',
                'include_after_connected' => '',
            ],
        ],
@@ -126,7 +131,7 @@ done
 
    ![](./_images/psg_6.png)
 
-   На время копирования таблиц из MySQL сайт будет закрыт от посетителей. Данные не должны изменяться во время копирования, иначе целостность базы данных может быть нарушена.
+   На время копирования таблиц из MySQL сайт будет закрыт от посетителей. Данные не должны изменяться во время копирования, иначе целостность базы данных может быть нарушена. При миграции через мастер закрывать сайт вручную не нужно: мастер делает это сам. Вручную доступ закрывают только при миграции через командную строку.
 
    ![](./_images/psg_7.png)
 
@@ -138,7 +143,7 @@ done
 
    ![](./_images/psg_9.png)
 
-7. Отредактируйте `.settings.php`: переименуйте подключения в разделе `connections`.
+7. Отредактируйте `.settings.php`, который читает ядро — `/local/.settings.php`, если он есть, иначе `/bitrix/.settings.php`: переименуйте подключения в разделе `connections`.
    - `default` в `default_mysql`.
    - `default_pgsql` в `default`.
 
@@ -174,36 +179,49 @@ done
    $ systemctl stop php-fpm
    $ systemctl stop nginx
    ```
-3. Сделайте дамп базы данных MySQL.
+3. Создайте каталог для дампов с доступом только для своего пользователя и сделайте дамп базы данных MySQL.
+
+   В дампе лежат данные пользователей, хеши паролей и содержимое всех таблиц. Не оставляйте его в общем каталоге вроде `/tmp`: файл должен быть доступен только тому пользователю, от которого выполняется миграция. Каталог и права подберите по политике хостинга, ниже — образец.
 
    ```bash prompt="$"
-   $ mysqldump --opt --skip-extended-insert --hex-blob -u root portaldb > /tmp/mysql_dump.sql
+   $ install -d -m 700 ~/pgsql-migration
+   $ mysqldump --opt --skip-extended-insert --hex-blob -u root portaldb > ~/pgsql-migration/mysql_dump.sql
+   $ chmod 600 ~/pgsql-migration/mysql_dump.sql
    ```
 4. Сконвертируйте его в PostgreSQL.
 
    ```bash prompt="$"
-   $ php -f bitrix/modules/perfmon/tools/mysql_to_pgsql.php -- --mysqldump=/tmp/mysql_dump.sql > /tmp/pgsql_dump.sql
+   $ php -f bitrix/modules/perfmon/tools/mysql_to_pgsql.php -- --mysqldump="$HOME/pgsql-migration/mysql_dump.sql" > ~/pgsql-migration/pgsql_dump.sql
+   $ chmod 600 ~/pgsql-migration/pgsql_dump.sql
    ```
 5. Убедитесь, что все получилось.
 
    ```bash prompt="$"
-   $ less /tmp/pgsql_dump.sql
+   $ less ~/pgsql-migration/pgsql_dump.sql
    ```
 6. Добавьте дамп в PostgreSQL.
 
    ```bash prompt="$"
-   $ sudo -u www-data psql -b -q --user bitrix -d portaldb -f /tmp/pgsql_dump.sql
+   $ sudo -u www-data psql -b -q --user bitrix -d portaldb < ~/pgsql-migration/pgsql_dump.sql
    ```
+
+   Дамп передается через стандартный ввод, потому что у пользователя `www-data` нет доступа к каталогу с дампами.
+
+   Если импорт завершился с ошибками, устраните причину и повторите команду. Дамп удаляет таблицы, которые уже созданы в базе PostgreSQL, и создает их заново.
 7. Добавьте дополнительные функции в PostgreSQL.
 
    ```bash prompt="$"
    $ grep -v 'ALTER TABLE b_group' bitrix/modules/main/install/pgsql/install_add.sql | sudo -u www-data psql -b -q --user bitrix -d portaldb
    ```
-8. Отредактируйте файл [.settings.php](../../framework/settings.md).
+
+   Строку `ALTER TABLE b_group ALTER COLUMN id RESTART WITH 10` из файла `install_add.sql` команда исключает: она сбрасывает счетчик групп на значение по умолчанию, а в перенесенной базе счетчик уже соответствует данным из дампа. Фильтр можно убрать только на чистой установке, где групп еще нет.
+8. Отредактируйте файл [.settings.php](../../framework/settings.md), который читает ядро.
 
    ```bash prompt="$"
    $ vi bitrix/.settings.php
    ```
+
+   Если на проекте есть `/local/.settings.php`, ядро читает только его: правьте этот файл, иначе подключение к PostgreSQL останется незамеченным и сайт продолжит работать со старой базой. Порядок чтения описан в разделе [Конфигурация в папке /local/](../../framework/settings.md#local-folder).
 
    В секции `connections` укажите подключение к PostgreSQL:
 
@@ -217,13 +235,13 @@ done
                'login' => 'bitrix',
                'password' => 'passwd',
                'options' => 2,
-               'charset' => 'utf-8',
+               'charset' => 'utf8',
                'include_after_connected' => '',
            ],
        ],
    ],
    ```
-9. Удалите модули без поддержки PostgreSQL.
+9. Удалите из базы записи о модулях без поддержки PostgreSQL. Команда ниже проходит по модулям, у которых нет каталога `install/pgsql`, и удаляет их строки из `b_module`. Таблицы самих модулей при этом остаются в базе: деинсталляция в продукте до миграции удаляет и данные, а этот шаг — только отметку об установке, поэтому в интерфейсе модуль исчезает, но его таблицы сохраняются.
 
    ```bash prompt="$"
    $ for mysql in `ls bitrix/modules/*/install/mysql/install.sql bitrix/modules/*/install/db/mysql/install.sql`;
@@ -249,4 +267,12 @@ done
     $ systemctl start apache2
     $ systemctl start php-fpm
     $ systemctl start nginx
+    ```
+
+11. Проверьте миграцию: откройте публичную страницу и административный раздел, проверьте список элементов инфоблока и список пользователей.
+
+12. После проверки удалите дампы — они содержат данные пользователей.
+
+    ```bash prompt="$"
+    $ rm -f ~/pgsql-migration/mysql_dump.sql ~/pgsql-migration/pgsql_dump.sql
     ```

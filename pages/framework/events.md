@@ -1,6 +1,6 @@
 ---
 title: События
-description: 'События. Документация по Bitrix Framework: принципы работы, архитектура и примеры использования.'
+description: 'События в Bitrix Framework: отправка, классы событий и обработчиков, команды make:event и make:eventhandler, EventResult, регистрация через EventManager и init.php, старые события.'
 ---
 
 Событие — это действие или изменение состояния системы, например, нажатие кнопки пользователем или завершение загрузки данных. События уведомляют части приложения об изменениях, что позволяет системе реагировать на них.
@@ -58,7 +58,7 @@ class TicketClosedEventHandler
 
 ## Консольные команды
 
-Bitrix Framework предоставляет CLI-команды для удобной работы с событиями.
+Bitrix Framework предоставляет CLI-команды для удобной работы с событиями. Команды доступны с версии 25.900.0 главного модуля. Запускайте их из папки `/bitrix/` в корне сайта, где лежит файл `bitrix.php`. Для работы нужны зависимости Composer, их установка описана в статье [Консольные команды](./console-commands.md).
 
 ### Создание события
 
@@ -67,10 +67,13 @@ Bitrix Framework предоставляет CLI-команды для удобн
 Пример создания события:
 
 ```bash prompt="$"
+$ cd /path/to/document_root/bitrix
 $ php bitrix.php make:event TicketClosed -m my.helpdesk --no-interaction
 ```
 
-Эта команда создаст файл `/local/modules/my.helpdesk/lib/Public/Event/TicketClosedEvent.php`:
+Эта команда создаст файл `/local/modules/my.helpdesk/lib/Public/Event/TicketClosedEvent.php` с заготовкой класса. В конструкторе заготовки одно свойство `$param1`. Замените его свойствами своего события.
+
+**Пример.** Класс события после замены свойств:
 
 ```php
 namespace My\Helpdesk\Public\Event;
@@ -95,6 +98,8 @@ final class TicketClosedEvent extends Event
 Теперь для отправки события можно использовать созданный класс, а не базовый:
 
 ```php
+use My\Helpdesk\Public\Event\TicketClosedEvent;
+
 $event = new TicketClosedEvent(
     ticketId: 123,
     closeReason: '...',
@@ -115,10 +120,11 @@ $event->send();
 Пример создания обработчика:
 
 ```bash prompt="$"
+$ cd /path/to/document_root/bitrix
 $ php bitrix.php make:eventhandler TicketClosed --event-module my.helpdesk --handler-module my.helpdesk --no-interaction
 ```
 
-Эта команда создаст файл `local/modules/my.helpdesk/lib/Internals/Integration/My/Helpdesk/EventHandler/TicketClosedEventHandler.php`:
+Эта команда создаст файл `/local/modules/my.helpdesk/lib/Internals/Integration/My/Helpdesk/EventHandler/TicketClosedEventHandler.php`:
 
 ```php
 namespace My\Helpdesk\Internals\Integration\My\Helpdesk\EventHandler;
@@ -211,11 +217,15 @@ final class TicketClosedEventHandler implements EventHandlerInterface
 
 Обработчики без интерфейса ядро по-прежнему вызывает статически.
 
-Метод `addEventHandler` не создает объект обработчика. Строка `'Класс::handle'` с нестатическим методом вызовет ошибку `TypeError`. Передайте в `callback` массив с объектом:
+Метод `addEventHandler` не создает объект обработчика. Строка `'Класс::handle'` с нестатическим методом вызовет ошибку `TypeError`. Передайте в `callback` массив с объектом. Объект создается сразу при регистрации, поэтому сначала подключите модуль, в котором лежит класс обработчика:
 
 ```php
 use Bitrix\Main\DI\ServiceLocator;
 use Bitrix\Main\EventManager;
+use Bitrix\Main\Loader;
+use My\Helpdesk\Internals\Integration\My\Helpdesk\EventHandler\TicketClosedEventHandler;
+
+Loader::requireModule('my.helpdesk');
 
 EventManager::getInstance()->addEventHandler(
     fromModuleId: 'my.helpdesk',
@@ -234,6 +244,10 @@ EventManager::getInstance()->addEventHandler(
 В качестве примера рассмотрим событие `BeforeTicketCloseEvent`. Оно вызывается перед закрытием тикета и позволяет обработчикам проверить, можно ли выполнить операцию. Если любой из обработчиков вернет ошибку, процесс закрытия прервется.
 
 ```php
+namespace My\Helpdesk\Public\Event;
+
+use Bitrix\Main\Event;
+
 final class BeforeTicketCloseEvent extends Event
 {
     public function __construct(
@@ -255,6 +269,7 @@ final class BeforeTicketCloseEvent extends Event
 use Bitrix\Main\Error;
 use Bitrix\Main\EventResult;
 use Bitrix\Main\Result;
+use My\Helpdesk\Public\Event\BeforeTicketCloseEvent;
 
 final class TicketService
 {
@@ -304,6 +319,11 @@ final class TicketService
 Пример обработчика, который возвращает ошибку:
 
 ```php
+namespace My\Helpdesk\Internals\Integration\My\Helpdesk\EventHandler;
+
+use Bitrix\Main\EventResult;
+use My\Helpdesk\Public\Event\BeforeTicketCloseEvent;
+
 final class BeforeTicketCloseEventHandler
 {
     public static function handle(BeforeTicketCloseEvent $event): EventResult
@@ -315,11 +335,17 @@ final class BeforeTicketCloseEventHandler
                 parameters: [
                     'message' => \Bitrix\Main\Localization\Loc::getMessage('TICKET_HAS_OPEN_TASKS'),
                 ],
-                moduleId: 'my.tasktracker',
+                moduleId: 'my.helpdesk',
             );
         }
 
         return new EventResult(EventResult::SUCCESS);
+    }
+
+    private static function hasOpenTasks(int $ticketId): bool
+    {
+        // Код проекта: проверьте, есть ли у тикета открытые задачи
+        return false;
     }
 }
 ```
@@ -440,6 +466,8 @@ EventManager::getInstance()->addEventHandler(
 Пример обработчика для старого события:
 
 ```php
+namespace My\Testing\Internals\Integration\Main\EventHandler;
+
 class OnBeforeUserAddEventHandler
 {
     public static function handle(array &$fields): mixed

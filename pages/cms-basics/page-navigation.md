@@ -1,6 +1,6 @@
 ---
 title: Постраничная навигация
-description: 'Постраничная навигация. Основы Bitrix CMS: ключевые объекты, настройки сайта и базовые приемы для разработчиков.'
+description: 'Постраничная навигация в Bitrix Framework: класс PageNavigation, номер страницы из адреса, лимит и смещение запроса, компонент main.pagenavigation, ЧПУ и навигация без COUNT.'
 ---
 
 Постраничная навигация позволяет не загружать все записи сразу, а показывать их частями — по 10, 20 или 50 на странице.
@@ -115,12 +115,19 @@ $pagination->initFromUri();
 
 -  `getOffset()` — позицию записи, с которой начинать выборку.
 
+Перед запросом проверьте, что список не пуст. Если записей нет, а в адресе остался номер страницы, метод `getOffset()` вернет отрицательное число, и запрос завершится ошибкой.
+
 ```php
-$records = UserTable::query()
-    ->setLimit($pagination->getLimit())
-    ->setOffset($pagination->getOffset())
-    ->fetchCollection()
-;
+$records = [];
+
+if ($pagination->getPageCount() > 0)
+{
+    $records = UserTable::query()
+        ->setLimit($pagination->getLimit())
+        ->setOffset($pagination->getOffset())
+        ->fetchCollection()
+    ;
+}
 ```
 
 Если нужны фильтры, добавьте их в запрос и в подсчет записей. Иначе число страниц не совпадет с выборкой.
@@ -130,12 +137,17 @@ $totalCount = UserTable::getCount(['>ID' => 10]);
 
 // ... настройка объекта навигации и вызов initFromUri()
 
-$records = UserTable::query()
-    ->setFilter(['>ID' => 10])
-    ->setLimit($pagination->getLimit())
-    ->setOffset($pagination->getOffset())
-    ->fetchCollection()
-;
+$records = [];
+
+if ($pagination->getPageCount() > 0)
+{
+    $records = UserTable::query()
+        ->setFilter(['>ID' => 10])
+        ->setLimit($pagination->getLimit())
+        ->setOffset($pagination->getOffset())
+        ->fetchCollection()
+    ;
+}
 ```
 
 Подсчет записей — это отдельный запрос, на больших таблицах он нагружает базу. Если общее число не нужно, используйте [навигацию без COUNT](#without-count).
@@ -156,6 +168,24 @@ $APPLICATION->IncludeComponent('bitrix:main.pagenavigation', '.default', [
     'SHOW_ALWAYS' => 'N', // если страница одна: Y — показать навигацию, N — скрыть
 ]);
 ```
+
+С параметром `'SEF_MODE' => 'Y'` компонент выводит ссылки вида `/items/nav-name/page-2/`. Чтобы они открывались, добавьте в `urlrewrite.php` правило для папки списка. Номер страницы в правиле не указывайте, его прочитает метод `initFromUri()`.
+
+**Пример.** Все адреса внутри папки `/items/` открывает скрипт `/items/index.php`.
+
+```php
+// urlrewrite.php
+$arUrlRewrite = [
+    [
+        'CONDITION' => '#^/items/#',
+        'RULE' => '',
+        'ID' => '',
+        'PATH' => '/items/index.php',
+    ],
+];
+```
+
+Если в файле уже есть правила, добавьте новый элемент в существующий массив.
 
 Компонент читает шесть параметров.
 
