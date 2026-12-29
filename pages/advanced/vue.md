@@ -1,6 +1,6 @@
 ---
 title: Vue.js
-description: 'Vue.js. Продвинутые возможности Bitrix Framework: инструменты, сценарии и практические рекомендации.'
+description: 'Vue.js в Bitrix Framework: расширение BitrixVue 3, структура приложения, мутация и клонирование компонентов, объект $Bitrix, события, Vue Router, Pinia, Vuex и Dexie.'
 ---
 
 Vue.js — это JavaScript-фреймворк для создания пользовательских интерфейсов. Он предназначен для разработки динамических веб-приложений. В основе фреймворка — реактивность и компонентный подход.
@@ -9,7 +9,7 @@ Bitrix Framework предоставляет специальное расшир�
 
 ## Расширение BitrixVue
 
-BitrixVue 3 —  расширение библиотеки Vue.js 3. Оно полностью совместимо с оригинальным Vue 3 и добавляет инструменты для работы с Bitrix Framework. Возможности BitrixVue 3 доступны с версии модуля ui 22.100.0.
+BitrixVue 3 — расширение библиотеки Vue.js 3. Оно содержит оригинальный Vue 3 и добавляет инструменты для работы с Bitrix Framework.
 
 {% note warning "" %}
 
@@ -20,6 +20,8 @@ Vue 2 устарел и больше не поддерживается. Испо
 -  [BitrixVue 2](https://dev.1c-bitrix.ru/learning/course/index.php?COURSE_ID=176&CHAPTER_ID=024504)
 
 {% endnote %}
+
+Преимущества BitrixVue 3:
 
 -  **Интеграция с Bitrix Framework**. Позволяет легко работать с локализациями, событиями, Rest API и другими системными сервисами.
 
@@ -70,8 +72,9 @@ BitrixVue 3 можно подключить двумя способами, в з
 ```javascript
 import {BitrixVue} from 'ui.vue3';
 
-// Ваше приложение
-BitrixVue.createApp({...}).mount('#application');
+BitrixVue.createApp({
+    template: '<div>Hello World</div>'
+}).mount('#application');
 ```
 
 **На обычной PHP-странице.** Если вы не используете расширения и добавляете код прямо в шаблон или PHP-файл, BitrixVue доступен через глобальный объект `BX`.
@@ -82,10 +85,10 @@ BitrixVue.createApp({...}).mount('#application');
 
 ```php
 <?php
-\Bitrix\Main\UI\Extension::load("ui.vue3");
+\Bitrix\Main\UI\Extension::load('ui.vue3');
 ?>
 <div id="application"></div>
-<script type="text/javascript">
+<script>
     BX.Vue3.BitrixVue.createApp({
         // опции компонента
         template: '<div>Hello World</div>'
@@ -99,9 +102,9 @@ BitrixVue.createApp({...}).mount('#application');
 
 -  `rootComponent` — объект, обязательный. Конфигурация корневого компонента: `data`, `methods`, `template` и так далее.
 
--  `rootProps` — объект. Входные данные `props` для корневого компонента. Доступен с версии модуля UI 22.300.0.
+-  `rootProps` — объект, необязательный. Входные данные `props` для корневого компонента.
 
-Метод возвращает экземпляр приложения. Смонтируйте его в DOM-элемент с помощью `.mount()`.
+Метод возвращает экземпляр приложения Vue, к которому уже подключен объект [`$Bitrix`](#bitrix-integration). Смонтируйте приложение в DOM-элемент с помощью `.mount()`. Контейнер должен существовать на странице до вызова, его прежнее содержимое Vue удалит.
 
 1. Добавьте в HTML контейнер для приложения.
 
@@ -140,10 +143,10 @@ const app = BitrixVue.createApp({
     userName: 'Alex' // Передаем значение параметра
 });
 
-app.mount('#app');
+app.mount('#my-app');
 ```
 
-## Структура приложения
+## Структура приложения {#app-structure}
 
 В реальном проекте используйте контроллер — специальный класс для управления Vue-приложением. Он связывает страницу с компонентами. Контроллер хранит бизнес-логику и управляет жизненным циклом приложения. Компоненты отвечают только за отображение данных и обработку пользовательских действий.
 
@@ -151,7 +154,35 @@ app.mount('#app');
 
 2. Компонент вызывает методы контроллера через `$Bitrix.Application`.
 
-Пример контроллера:
+**Пример.** Расширение `local.taskmanager` выводит кнопку, по клику запускает Vue-приложение, а по кнопке закрытия удаляет его. Файлы расширения лежат в папке `/local/js/local/taskmanager/`:
+
+-  `bundle.config.js` — настройки сборки,
+
+-  `src/task-manager.js` — контроллер,
+
+-  `src/component/task-manager.js` — компонент,
+
+-  `lang/ru/config.php` — языковые фразы.
+
+Укажите в `bundle.config.js` точку входа, путь к бандлу и пространство имен. Класс `TaskManager` из точки входа станет доступен на странице как `BX.Local.TaskManager`.
+
+```javascript
+module.exports = {
+    input: './src/task-manager.js',
+    output: './dist/task-manager.bundle.js',
+    namespace: 'BX.Local',
+};
+```
+
+Добавьте фразы в файл `lang/ru/config.php`. Они загрузятся вместе с расширением.
+
+```php
+<?php
+$MESS['TASK_MANAGER_OPEN'] = 'Открыть задачи';
+$MESS['TASK_MANAGER_CLOSE'] = 'Закрыть';
+```
+
+Создайте контроллер в файле `src/task-manager.js`:
 
 ```javascript
 import {BitrixVue} from 'ui.vue3';
@@ -159,13 +190,16 @@ import {Dom, Loc} from 'main.core';
 import {TaskManagerComponent} from './component/task-manager';
 
 export class TaskManager {
-    #application; // Приватное поле для экземпляра Vue
+    #application = null; // Приватное поле для экземпляра Vue
 
-    constructor(rootNode) {
-        this.rootNode = document.querySelector(rootNode);
+    constructor(selector) {
+        this.rootNode = document.querySelector(selector);
+        if (!this.rootNode) {
+            throw new Error(`TaskManager: элемент ${selector} не найден`);
+        }
     }
 
-    // Запускает кнопку для активации Vue-приложения
+    // Выводит кнопку, которая запускает Vue-приложение
     start() {
         const button = Dom.create('button', {
             text: Loc.getMessage('TASK_MANAGER_OPEN'),
@@ -192,14 +226,18 @@ export class TaskManager {
             template: '<TaskManagerComponent/>'
         });
 
+        // Кнопка исчезнет: mount() очищает контейнер
         this.#application.mount(this.rootNode);
     }
 
-    // Демонтирует приложение
+    // Демонтирует приложение и возвращает кнопку
     detachTemplate() {
-        if (this.#application) {
-            this.#application.unmount();
+        if (!this.#application) {
+            return;
         }
+
+        this.#application.unmount();
+        this.#application = null;
         this.start();
     }
 }
@@ -207,11 +245,11 @@ export class TaskManager {
 
 {% note info "" %}
 
-В хуке `beforeCreate` для доступа к интеграционным методам используется `this.$bitrix`, а не `this.$Bitrix`. Это особенность внутренней реализации.
+В хуке `beforeCreate` обращайтесь к интеграционным методам через `this.$bitrix`, а не через `this.$Bitrix`. Причина описана в разделе [Интеграция с Bitrix Framework](#bitrix-integration).
 
 {% endnote %}
 
-Вызов методов контроллера в компоненте:
+В файле `src/component/task-manager.js` создайте компонент, который вызывает метод контроллера:
 
 ```javascript
 export const TaskManagerComponent = {
@@ -224,22 +262,24 @@ export const TaskManagerComponent = {
     template: `
         <div>
             <!-- ... интерфейс компонента ... -->
-            <button @click="close">Close</button>
+            <button @click="close">{{ $Bitrix.Loc.getMessage('TASK_MANAGER_CLOSE') }}</button>
         </div>
     `
 };
 ```
 
-Подключение на PHP-странице:
+[Соберите расширение](../framework/extensions.md#build-extension) командой `bitrix build`. Сборщик создаст `dist/task-manager.bundle.js` и `config.php` с зависимостями `main.core` и `ui.vue3`. Затем подключите расширение на PHP-странице:
 
 ```php
 <?php
-\Bitrix\Main\UI\Extension::load("local.taskmanager");
+\Bitrix\Main\UI\Extension::load('local.taskmanager');
 ?>
 <div id="app-container"></div>
 <script>
-    const manager = new BX.TaskManager('#app-container');
-    manager.start();
+    BX.ready(() => {
+        const manager = new BX.Local.TaskManager('#app-container');
+        manager.start();
+    });
 </script>
 ```
 
@@ -260,7 +300,7 @@ BitrixVue поддерживает два типа компонентов.
    ```javascript
    import {BitrixVue} from 'ui.vue3';
 
-   // Имя компонента должно быть в формате 'модуль-компонент'
+   // Имя задавайте в формате 'модуль-компонент': оно должно быть уникальным на странице
    export const MyWidget = BitrixVue.mutableComponent('mymodule-widget', {
        name: 'MyWidget',
        data() {
@@ -270,34 +310,36 @@ BitrixVue поддерживает два типа компонентов.
    });
    ```
 
+   Метод `BitrixVue.mutableComponent(name, definition)` регистрирует компонент под именем `name` и возвращает объект компонента. Подключайте его в `components`, как классический.
+
 Выбор типа зависит от того, будете ли вы предоставлять доступ к мутации компонентов другим разработчикам. Если нет — выберите классические компоненты, если да — мутабельные.
 
 ### Порядок свойств в компоненте
 
 В сообществе Vue используют [единый порядок свойств](https://vuejs.org/style-guide/rules-recommended.html#component-instance-options-order) в компонентах. Этот порядок помогает быстро понимать код.
 
-Следуйте ему и в компонентах для BitrixVue 3: сначала объявляйте `props`, затем `data`, `computed`, методы и хуки. Так любой разработчик с первого взгляда поймет, какие данные принимает компонент и как работает.
+Следуйте ему и в компонентах для BitrixVue 3: сначала объявляйте `props` и `emits`, затем `data` и `computed`, после них `watch` и хуки, в конце — `methods` и `template`. Так любой разработчик с первого взгляда поймет, какие данные принимает компонент и как работает.
 
 ### Пример классического компонента
 
 Пример показывает классический Vue-компонент. Он использует:
 
--  локальные события  `emits`,
+-  локальные события `emits`,
 
--  глобальные события `$Bitrix.eventEmitter`,
+-  события приложения `$Bitrix.eventEmitter`,
 
 -  локализацию `$Bitrix.Loc.getMessage`.
 
+Фразу `MYMODULE_HELLO` добавьте в файл `lang/<язык>/config.php` расширения.
+
 ```javascript
-import {BitrixVue} from 'ui.vue3';
-
 export const MyComponent = {
-
-    emits: ['buttonClicked'], // Локальные события Vue
 
     props: {
         title: String
     },
+
+    emits: ['buttonClicked'], // Локальные события Vue
 
     data() {
         return {
@@ -306,19 +348,19 @@ export const MyComponent = {
     },
 
     created() {
-        // Подписка на глобальное событие Bitrix
-        this.$Bitrix.eventEmitter.subscribe('mymodule:mycomponent:action', this.handleGlobalAction);
+        // Подписка на событие приложения
+        this.$Bitrix.eventEmitter.subscribe('mymodule:mycomponent:action', this.handleAction);
     },
 
     beforeUnmount() {
         // Важно отписаться при удалении компонента
-        this.$Bitrix.eventEmitter.unsubscribe('mymodule:mycomponent:action', this.handleGlobalAction);
+        this.$Bitrix.eventEmitter.unsubscribe('mymodule:mycomponent:action', this.handleAction);
     },
 
     methods: {
-        handleGlobalAction(event) {
+        handleAction(event) {
             const data = event.getData();
-            console.log('Global action:', data);
+            console.log('Данные события:', data);
         },
         onClick() {
             this.count++;
@@ -340,27 +382,27 @@ export const MyComponent = {
 
 ### Мутация компонента
 
-Поведение существующего мутабельного компонента можно изменить методом  `BitrixVue.mutateComponent`.
+Поведение существующего мутабельного компонента можно изменить методом `BitrixVue.mutateComponent`.
 
 ```javascript
 BitrixVue.mutateComponent(source, mutations): boolean
 ```
 
--  `source` — имя компонента или ссылка на объект компонента. Для названий используйте формат `модуль-компонент` в `kebab-case`, например, `ui-hint`, `timeman-schedule`.
+-  `source` — имя компонента или ссылка на объект компонента. Имя компонента — первый аргумент `mutableComponent` в его исходном коде, например, `ui-audioplayer`.
 
 -  `mutations` — объект с изменениями: новые методы, вычисляемые свойства, шаблон.
 
-Метод возвращает `true` если мутация зарегистрирована или `false` если пытаетесь мутировать обычный Vue-компонент.
+Метод возвращает `true`, если мутация зарегистрирована. Если передать объект обычного Vue-компонента, метод выведет ошибку в консоль и вернет `false`. Для имени результат всегда `true`, даже если такого компонента нет: мутация применится, когда компонент зарегистрируют.
 
-Мутацию можно зарегистрировать до или после создания компонента, но она применится только перед первым рендерингом.
+Регистрируйте мутацию до первого рендеринга компонента. Порядок относительно `mutableComponent` не важен. После первого рендеринга Vue использует уже скомпилированный шаблон, поэтому новый `template` не применится.
 
 ```javascript
 import {BitrixVue} from 'ui.vue3';
 
-// Мутируем компонент 'ui-alert' - меняем цвет текста на красный
-BitrixVue.mutateComponent('ui-alert', {
+// Заменяем шаблон компонента 'mymodule-widget' из примера выше
+BitrixVue.mutateComponent('mymodule-widget', {
     template: `
-        <div style="color: red; padding: 10px;">
+        <div v-if="visible" style="color: red; padding: 10px;">
             Внимание: важное сообщение!
         </div>
     `
@@ -369,11 +411,13 @@ BitrixVue.mutateComponent('ui-alert', {
 
 #### Плейсхолдеры для шаблонов
 
-Чтобы расширить, а не заменить исходный шаблон, используйте плейсхолдер `#PARENT_TEMPLATE#`.
+Чтобы расширить, а не заменить исходный шаблон, используйте плейсхолдер `#PARENT_TEMPLATE#`. BitrixVue подставит исходный шаблон только вместо первого плейсхолдера.
 
 ```javascript
-// Добавим красную рамку вокруг оригинального содержимого компонента 'ui-digits'
-BitrixVue.mutateComponent('ui-digits', {
+import {BitrixVue} from 'ui.vue3';
+
+// Добавим красную рамку вокруг исходного содержимого компонента
+BitrixVue.mutateComponent('mymodule-widget', {
     template: `
         <div style="border: 1px solid red;">
             #PARENT_TEMPLATE#
@@ -386,13 +430,53 @@ BitrixVue.mutateComponent('ui-digits', {
 
 При мутации можно обратиться к оригинальной логике компонента через префикс `parent`. Первую букву из названия свойства или метода после префикса нужно перевести в верхний регистр.
 
+Исходные методы и вычисляемые свойства доступны под именами `parentИмя`. Функции верхнего уровня, например `data` и хук `created`, мутация заменяет целиком. Чтобы сохранить исходную логику, вызовите `this.parentData()` или `this.parentCreated()`. Для хука `beforeCreate` такой вызов недоступен: Vue создает методы компонента позже.
+
+{% note warning "" %}
+
+К одному компоненту можно применить несколько мутаций, они выполняются в порядке регистрации, а шаблоны с `#PARENT_TEMPLATE#` вкладываются друг в друга. Но если две мутации заменяют один и тот же метод, `data` или хук и обе вызывают исходный через `parent`, вызов уйдет в бесконечную рекурсию с ошибкой `Maximum call stack size exceeded`. Меняйте такой метод в одной мутации.
+
+{% endnote %}
+
+Допустим, в продукте есть компонент `mymodule-chat`:
+
 ```javascript
-BitrixVue.mutateComponent('ui-example', {
+import {BitrixVue} from 'ui.vue3';
+
+export const Chat = BitrixVue.mutableComponent('mymodule-chat', {
+    data() {
+        return { counter: 0, lastText: '' };
+    },
+    watch: {
+        counter(current, previous) {
+            console.log(`Счетчик: ${previous} → ${current}`);
+        }
+    },
     methods: {
-        // Расширяем оригинальный метод sendText
+        sendText(text) {
+            this.lastText = text;
+            this.counter++;
+        }
+    },
+    template: `
+        <div>
+            <button @click="sendText('Привет')">Отправить</button>
+            <span>{{ lastText }}</span>
+        </div>
+    `
+});
+```
+
+Расширьте его метод `sendText`:
+
+```javascript
+import {BitrixVue} from 'ui.vue3';
+
+BitrixVue.mutateComponent('mymodule-chat', {
+    methods: {
         sendText(text) {
             const modifiedText = `[${text}]`;
-            // Вызываем оригинальный метод с новым текстом
+            // Вызываем исходный метод с новым текстом
             this.parentSendText(modifiedText);
         }
     }
@@ -401,35 +485,64 @@ BitrixVue.mutateComponent('ui-example', {
 
 #### Мутация свойств props и watch
 
-Свойство `props` может быть массивом или объектом. Если типы не совпали, BitrixVue сконвертирует `props` в объект.
+Свойство `props` может быть массивом или объектом. Если типы не совпали, BitrixVue сконвертирует `props` в объект. Если у исходного компонента нет `props`, передавайте объект: массив вызовет ошибку JavaScript.
 
 В `watch` используйте префикс `parentWatch`, а не `parent`. Это правило помогает BitrixVue избежать путаницы между наблюдением за изменением свойства `watch` и другими мутациями.
 
 ```javascript
-watch: {
-    counter(current, previous)
-    {
-        this.parentWatchCounter(current, previous);
+import {BitrixVue} from 'ui.vue3';
 
-        if (current === 10)
-        {
-            this.watcherText = `Watcher detects change counter ${current}`;
+BitrixVue.mutateComponent('mymodule-chat', {
+    data() {
+        return {
+            ...this.parentData(), // Сохраняем исходные counter и lastText
+            watcherText: ''
+        };
+    },
+    watch: {
+        counter(current, previous) {
+            // Вызываем исходный наблюдатель
+            this.parentWatchCounter(current, previous);
+
+            if (current === 10) {
+                this.watcherText = `Отправлено сообщений: ${current}`;
+            }
         }
-    }
-}
+    },
+    template: `
+        <div>
+            #PARENT_TEMPLATE#
+            <p>{{ watcherText }}</p>
+        </div>
+    `
+});
 ```
+
+Префикс `parentWatch` работает для ключей без точки. Для ключа вида `user.name` исходный наблюдатель недоступен.
 
 #### Полная замена свойств
 
 Если нужно не расширить, а полностью заменить свойство, используйте префикс `replace`. Свойство после префикса нужно указать с заглавной буквы, например, `replaceMixins`.
 
 ```javascript
-BitrixVue.mutateComponent('ui-example', {
-    replaceMixins: [ newMixin ] // Полностью заменит свойство mixins родителя
+import {BitrixVue} from 'ui.vue3';
+
+const loggerMixin = {
+    methods: {
+        log(text) {
+            console.log(text);
+        }
+    }
+};
+
+BitrixVue.mutateComponent('mymodule-chat', {
+    replaceMixins: [loggerMixin] // Полностью заменит свойство mixins исходного компонента
 });
 ```
 
-Префикс поддерживают свойства `mixins`, `inject`, `emits`.
+Префикс поддерживают свойства `mixins`, `inject`, `emits` и `expose`. Значение передавайте массивом, для `replaceEmits` подходит и объект.
+
+Без префикса BitrixVue добавляет элементы массива к исходным. Если исходного свойства нет, мутация завершится ошибкой JavaScript, поэтому в таком случае тоже используйте `replace`.
 
 ### Клонирование компонентов
 
@@ -443,7 +556,9 @@ BitrixVue.cloneComponent(source, mutations): BitrixVueComponentProxy
 
 -  `source` — имя, объект BitrixVue или обычный Vue-компонент.
 
--  `mutations` — объект с изменениями для клона.
+-  `mutations` — объект с изменениями для клона. Плейсхолдеры и префиксы `parent`, `parentWatch` и `replace` работают так же, как в мутации.
+
+Метод возвращает объект нового компонента. Если `source` — не строка и не объект компонента, метод вернет `null`. Если компонента с переданным именем еще нет, клон обратится к нему при рендеринге. Когда компонент не появится и к этому моменту, клон выведет ошибку в консоль, а вместо содержимого — пустой HTML-комментарий.
 
 {% note warning "" %}
 
@@ -453,12 +568,14 @@ BitrixVue старается соблюдать обратную совмест�
 
 {% endnote %}
 
+В примере расширение `mymodule.widget` экспортирует мутабельный компонент `MyWidget`, код которого приведен выше.
+
 ```javascript
 import {BitrixVue} from 'ui.vue3';
-import {BaseComponent} from 'ui.original.component';
+import {MyWidget} from 'mymodule.widget';
 
 // Создаем клон с другим шаблоном
-const MyClone = BitrixVue.cloneComponent(BaseComponent, {
+const MyClone = BitrixVue.cloneComponent(MyWidget, {
     template: `<div>Клон! #PARENT_TEMPLATE#</div>`
 });
 
@@ -481,34 +598,42 @@ BitrixVue.defineAsyncComponent(extension, componentExportName, options?)
 
 -  `componentExportName` — имя переменной, которую экспортирует это расширение. Строка, обязательный параметр.
 
--  `options` — объект, который описывает дополнительные опции.
+-  `options` — объект с дополнительными опциями, необязательный параметр.
 
-   -  `loadingComponent` — компонент-заглушка на время загрузки.
+   -  `loadingComponent` — объект компонента-заглушки на время загрузки. Обязателен, если передан `options`: без него вместо компонента появится блок с текстом об ошибке настройки.
 
-   -  `errorComponent` — компонент для показа ошибки.
+   -  `errorComponent` — объект компонента для показа ошибки. Появляется, когда истекает `timeout`.
 
-   -  `delay` — задержка перед показом заглушки в миллисекундах. По умолчанию — `200`.
+   -  `delay` — задержка перед показом заглушки в миллисекундах, целое число. По умолчанию — `200`.
 
-   -  `timeout` — таймаут загрузки.
+   -  `timeout` — максимальное время загрузки в миллисекундах, целое число. По умолчанию не ограничено.
 
-   -  `delayLoadExtension` — искусственная задержка загрузки для отладки.
+   -  `delayLoadExtension` — искусственная задержка загрузки для отладки в миллисекундах, целое число. По умолчанию задержки нет.
+
+Метод возвращает компонент-обертку, который загружает расширение при первом рендеринге. Если в расширении нет экспорта с именем `componentExportName`, на его месте появится блок с текстом `Extension ... or export variable ... is not found!`.
+
+{% note warning "" %}
+
+Если расширение не загрузилось, например из-за сетевой ошибки, BitrixVue не передает ошибку в Vue. Без `timeout` пользователь продолжит видеть заглушку, а `errorComponent` не появится. Задавайте `timeout` вместе с `errorComponent`.
+
+{% endnote %}
 
 ```javascript
 import {BitrixVue} from 'ui.vue3';
 
 // Компоненты-заглушки
-const Loader = { template: `<div>Загрузка...</div>` };
-const Error = { template: `<div>Ошибка!</div>` };
+const LoadingBlock = { template: `<div>Загрузка...</div>` };
+const ErrorBlock = { template: `<div>Не удалось загрузить компонент</div>` };
 
-const App = BitrixVue.createApp({
+const app = BitrixVue.createApp({
     components: {
         // Компонент загрузится только когда потребуется
         HeavyComponent: BitrixVue.defineAsyncComponent(
             'some.module.heavycomponent', // Расширение
             'HeavyComponent',             // Имя экспорта
             {
-                loadingComponent: Loader,
-                errorComponent: Error,
+                loadingComponent: LoadingBlock,
+                errorComponent: ErrorBlock,
                 delay: 200,
                 timeout: 10000
             }
@@ -522,6 +647,8 @@ const App = BitrixVue.createApp({
         <HeavyComponent v-if="showHeavy" />
     `
 });
+
+app.mount('#application');
 ```
 
 ## Директивы
@@ -572,9 +699,11 @@ export const focus = {
 
 Все интеграционные методы Bitrix Framework доступны в компонентах через глобальную переменную `$Bitrix`. Это единая точка доступа к локализациям, событиям, данным и системным клиентам.
 
--  В шаблоне, computed, методах и хуках — используйте `this.$Bitrix`.
+-  В шаблоне используйте `$Bitrix`.
 
--  В хуке `beforeCreate` — используйте название переменной с маленькой буквы `this.$bitrix`. Это особенность внутренней реализации.
+-  В вычисляемых свойствах, методах и хуках используйте `this.$Bitrix`.
+
+-  В хуке `beforeCreate` и функции `data()` используйте `this.$bitrix` с маленькой буквы. Имя `$Bitrix` — вычисляемое свойство, а Vue создает такие свойства позже.
 
 ### Основные классы
 
@@ -592,62 +721,84 @@ export const focus = {
 
 ### Локализация \$Bitrix.Loc
 
-Используйте `$Bitrix.Loc.getMessage` для вывода языковых фраз.
+Используйте `$Bitrix.Loc.getMessage(messageId, replacements)` для вывода языковых фраз. Метод возвращает строку, а если фразы нет — пустую строку. В параметре `replacements` передайте объект с заменами. Когда значение замены меняется, Vue обновляет текст.
 
 ```javascript
-// В шаблоне
-template: `<div>{{ $Bitrix.Loc.getMessage('GREETING') }}</div>`
-
-// С заменой плейсхолдеров (реактивно)
-template: `<div>{{ $Bitrix.Loc.getMessage('USER_COUNT', {'#COUNT#': userCount}) }}</div>`
-
-// В компоненте
-methods: {
-    showMessage() {
-        const text = this.$Bitrix.Loc.getMessage('SUCCESS');
-        alert(text);
-    }
-}
+export const UserCounter = {
+    data() {
+        return { userCount: 5 };
+    },
+    methods: {
+        showMessage() {
+            const text = this.$Bitrix.Loc.getMessage('MYMODULE_SUCCESS');
+            alert(text);
+        }
+    },
+    template: `
+        <div>{{ $Bitrix.Loc.getMessage('MYMODULE_HELLO') }}</div>
+        <div>{{ $Bitrix.Loc.getMessage('MYMODULE_USER_COUNT', {'#COUNT#': userCount}) }}</div>
+        <button @click="showMessage">OK</button>
+    `
+};
 ```
 
-Используйте `BitrixVue.getFilteredPhrases`, если компонент работает с большим количеством фраз.
+Метод не экранирует значения замен. Выводите фразы через `{{ }}`: Vue экранирует такой текст. Не передавайте в `v-html` фразы с данными пользователя.
+
+Используйте `BitrixVue.getFilteredPhrases(vueInstance, phrasePrefix, phrases = null)`, если компонент работает с большим количеством фраз. Первым аргументом передайте экземпляр компонента `this`, вторым — префикс или массив префиксов. Метод возвращает замороженный объект, где ключи — коды фраз.
 
 ```javascript
-computed: {
-    phrases() {
-        return BitrixVue.getFilteredPhrases('MYMODULE_');
-    }
-},
-template: `<div>{{ phrases.MYMODULE_HELLO }}</div>`
+import {BitrixVue} from 'ui.vue3';
+
+export const Greeting = {
+    computed: {
+        phrases() {
+            return BitrixVue.getFilteredPhrases(this, 'MYMODULE_');
+        }
+    },
+    template: `<div>{{ phrases.MYMODULE_HELLO }}</div>`
+};
 ```
 
 {% note tip "" %}
 
-Подробнее в статье [Локализация](./localization.md#vue-js)
+Подробнее в статье Локализация: [методы `$Bitrix.Loc`](./localization.md#vue-js) и [параметры `getFilteredPhrases`](./localization.md#filtered-phrases).
 
 {% endnote %}
 
 ### События приложения \$Bitrix.eventEmitter
 
-Обменивайтесь событиями между любыми компонентами одного приложения.
+Обменивайтесь событиями между любыми компонентами одного приложения. Обработчик получает объект события, данные из него возвращает метод `getData()`.
 
 ```javascript
-// Отправка события
-this.$Bitrix.eventEmitter.emit('module:component:action', { foo: 'bar' });
+// Компонент отправляет событие
+export const Sender = {
+    methods: {
+        send() {
+            this.$Bitrix.eventEmitter.emit('mymodule:sender:send', { foo: 'bar' });
+        }
+    },
+    template: `<button @click="send">Отправить</button>`
+};
 
-// Подписка на событие
-created() {
-    this.$Bitrix.eventEmitter.subscribe('module:component:action', this.handleAction);
-},
-beforeUnmount() {
-    this.$Bitrix.eventEmitter.unsubscribe('module:component:action', this.handleAction);
-},
-methods: {
-    handleAction(event) {
-        const { foo } = event.getData();
-        console.log('Получены данные:', foo);
-    }
-}
+// Компонент получает событие
+export const Receiver = {
+    data() {
+        return { foo: '' };
+    },
+    created() {
+        this.$Bitrix.eventEmitter.subscribe('mymodule:sender:send', this.handleSend);
+    },
+    beforeUnmount() {
+        this.$Bitrix.eventEmitter.unsubscribe('mymodule:sender:send', this.handleSend);
+    },
+    methods: {
+        handleSend(event) {
+            const { foo } = event.getData();
+            this.foo = foo;
+        }
+    },
+    template: `<div>Получены данные: {{ foo }}</div>`
+};
 ```
 
 Формат имени события — `модуль:компонент:действие`. Например, `ui:button:click`.
@@ -656,22 +807,31 @@ methods: {
 
 Связывайте компоненты с контроллером приложения.
 
--  `$Bitrix.Application.set` — метод сохраняет ссылку на контекст выполнения в контроллере.
+-  `$Bitrix.Application.set(instance)` — сохраняет ссылку на контроллер. Вызывайте метод в хуке `beforeCreate` корневого компонента.
+
+-  `$Bitrix.Application.get()` — возвращает сохраненный контроллер. Если его не передали, метод возвращает `null`.
+
+Набор методов задает сам контроллер. В примере из раздела [Структура приложения](#app-structure) контроллер передает себя в приложение, а компонент вызывает его метод `detachTemplate`:
 
 ```javascript
-beforeCreate() {
-    this.$bitrix.Application.set(myController);
-}
-```
+// Корневой компонент, controller — экземпляр TaskManager
+const createRootComponent = (controller) => ({
+    components: { CloseButton },
+    beforeCreate() {
+        this.$bitrix.Application.set(controller);
+    },
+    template: `<CloseButton/>`
+});
 
--  `$Bitrix.Application.get` — метод получает ссылку на контекст выполнения в компоненте.
-
-```javascript
-methods: {
-    close() {
-        this.$Bitrix.Application.get().closeApp();
-    }
-}
+// Дочерний компонент
+const CloseButton = {
+    methods: {
+        close() {
+            this.$Bitrix.Application.get().detachTemplate();
+        }
+    },
+    template: `<button @click="close">Закрыть</button>`
+};
 ```
 
 ### Общие данные \$Bitrix.Data
@@ -680,9 +840,13 @@ methods: {
 
 {% note info "" %}
 
-Класс \$Bitrix.Data не является заменой реактивным переменным из объектов `props` и `data`.
+Класс `$Bitrix.Data` не заменяет реактивные переменные из `props` и `data`: когда значение меняется, Vue не перерисовывает компоненты.
 
 {% endnote %}
+
+-  `$Bitrix.Data.set(name, value)` — сохраняет значение любого типа под строковым ключом `name`. Ничего не возвращает.
+
+-  `$Bitrix.Data.get(name, defaultValue)` — возвращает сохраненное значение. Если ключа нет или в нем лежит `null` или `undefined`, метод возвращает `defaultValue`. Без второго аргумента результат в этом случае — `undefined`.
 
 ```javascript
 // Сохранить данные
@@ -712,48 +876,107 @@ import {PULL as Pull} from 'pull.client';
 
 -  `.isCustom()` — возвращает `true`, если был установлен кастомный клиент.
 
-Чтобы настроить клиенты, передайте их в хуке `beforeCreate`.
+Чтобы настроить клиенты, создайте их экземпляры и передайте в хуке `beforeCreate` корневого компонента. Параметры `RestClient` в примере:
+
+-  `endpoint` — адрес REST на сайте с Bitrix Framework,
+
+-  `queryParams` — данные авторизации, которые клиент добавит к каждому запросу,
+
+-  `cors` — разрешает запросы с другого домена.
+
+Токен `accessToken` и идентификатор пользователя `userId` виджет получает при авторизации. Pull-клиенту передайте тот же REST-клиент в `restClient`: через него он получает настройки подключения. Значение `serverEnabled: true` включает работу с сервером, без него внешняя страница оставит клиент выключенным. Собственный Pull-клиент подключается к серверу только после вызова `start()`.
 
 ```javascript
-beforeCreate() {
-    this.$bitrix.RestClient.set(myRestClient);
-    this.$bitrix.PullClient.set(myPullClient);
-}
+import {BitrixVue} from 'ui.vue3';
+import {RestClient} from 'rest.client';
+import {PullClient} from 'pull.client';
+
+export const startWidget = (accessToken, userId) => {
+    const restClient = new RestClient({
+        endpoint: 'https://portal.example.com/rest',
+        queryParams: { auth: accessToken },
+        cors: true
+    });
+    const pullClient = new PullClient({
+        restClient,
+        userId,
+        serverEnabled: true
+    });
+
+    pullClient.start().catch((error) => {
+        console.error('Не удалось подключиться к Pull-серверу', error);
+    });
+
+    BitrixVue.createApp({
+        beforeCreate() {
+            this.$bitrix.RestClient.set(restClient);
+            this.$bitrix.PullClient.set(pullClient);
+        },
+        template: '<div>Виджет</div>'
+    }).mount('#application');
+};
 ```
 
-После настройки используйте клиенты в компонентах. Получите клиент методом `.get()` и работайте с ним.
+После настройки используйте клиенты в компонентах. Получите клиент методом `.get()` и работайте с ним. Метод `subscribe` Pull-клиента возвращает функцию, которая отменяет подписку. Вызовите ее при удалении компонента. Компонент из примера зарегистрируйте в `components` корневого компонента.
 
 ```javascript
-created() {
-    const rest = this.$Bitrix.RestClient.get();
-    rest.callMethod('user.get', { ID: 1 }).then(response => {
-        console.log(response.data());
-    });
+export const UserCard = {
+    data() {
+        return { userName: '', error: '' };
+    },
+    created() {
+        const rest = this.$Bitrix.RestClient.get();
+        rest.callMethod('user.get', { ID: 1 }).then(
+            (result) => {
+                this.userName = result.data()[0]?.NAME ?? '';
+            },
+            (result) => {
+                this.error = String(result.error());
+            }
+        );
 
-    const pull = this.$Bitrix.PullClient.get();
-    pull.subscribe({
-        moduleId: 'im',
-        command: 'message',
-        callback: (params) => {
-            console.log('Новое сообщение:', params.text);
-        }
-    });
-}
+        const pull = this.$Bitrix.PullClient.get();
+        this.unsubscribePull = pull.subscribe({
+            moduleId: 'mymodule',
+            command: 'userUpdated',
+            callback: (params) => {
+                this.userName = params.name;
+            }
+        });
+    },
+    beforeUnmount() {
+        this.unsubscribePull();
+    },
+    template: `<div>{{ error || userName }}</div>`
+};
 ```
+
+Команду `userUpdated` с параметром `name` отправляет ваш модуль `mymodule` на сервере. Как это сделать, описано в статье [Отправка команд из PHP](../modules/pull/sending-events.md).
 
 Если нужно реагировать на смену клиента, подпишитесь на события.
 
 ```javascript
 import {BitrixVue} from 'ui.vue3';
 
-created() {
-    this.$Bitrix.eventEmitter.subscribe(BitrixVue.events.restClientChange, () => {
-        console.log('REST-клиент изменен');
-    });
-    this.$Bitrix.eventEmitter.subscribe(BitrixVue.events.pullClientChange, () => {
-        console.log('Push-клиент изменен');
-    });
-}
+export const ClientObserver = {
+    created() {
+        this.$Bitrix.eventEmitter.subscribe(BitrixVue.events.restClientChange, this.onRestChange);
+        this.$Bitrix.eventEmitter.subscribe(BitrixVue.events.pullClientChange, this.onPullChange);
+    },
+    beforeUnmount() {
+        this.$Bitrix.eventEmitter.unsubscribe(BitrixVue.events.restClientChange, this.onRestChange);
+        this.$Bitrix.eventEmitter.unsubscribe(BitrixVue.events.pullClientChange, this.onPullChange);
+    },
+    methods: {
+        onRestChange() {
+            console.log('REST-клиент изменен');
+        },
+        onPullChange() {
+            console.log('Pull-клиент изменен');
+        }
+    },
+    template: `<div></div>`
+};
 ```
 
 ## Работа с событиями в BitrixVue
@@ -762,11 +985,15 @@ created() {
 
 1. Уровень компонентов — стандартные события Vue. Используйте для связи между родителем и прямым потомком.
 
-   ```javascript
-   // Дочерний компонент
-   this.$emit('update', data);
+   В методе дочернего компонента отправьте событие:
 
-   // Родительский компонент
+   ```javascript
+   this.$emit('update', data);
+   ```
+
+   В шаблоне родительского компонента назначьте обработчик:
+
+   ```html
    <ChildComponent @update="handleUpdate" />
    ```
 
@@ -792,6 +1019,8 @@ created() {
    EventEmitter.subscribe('global:event', handler);
    ```
 
+В примерах `data` — данные события, а `handler` — функция-обработчик. Для второго и третьего уровней отменяйте подписку методом `unsubscribe` с тем же именем события и той же функцией, например, в хуке `beforeUnmount`.
+
 ## Роутинг для внешних сайтов VueRouter
 
 Для создания одностраничных приложений (SPA) с маршрутизацией используйте [официальную библиотеку Vue Router](https://router.vuejs.org/introduction.html). Подключите расширение `ui.vue3.router`.
@@ -811,17 +1040,17 @@ const routes = [
   { path: '/bar', component: Bar }
 ];
 
-// 3. Создаём экземпляр маршрутизатора.
+// 3. Создаем экземпляр маршрутизатора.
 const router = createRouter({
     history: createWebHashHistory(), // Используем хеш-режим для простоты
     routes,
 });
 
-// 4. Создаём корневой компонент приложения и подключаем роутер.
+// 4. Создаем корневой компонент приложения и подключаем роутер.
 const application = BitrixVue.createApp({
     template: `
         <div>
-            <h3>Моё SPA на Vue Router</h3>
+            <h3>Мое SPA на Vue Router</h3>
             <div>
                 <router-link to="/foo">Страница 1</router-link> |
                 <router-link to="/bar">Страница 2</router-link>
@@ -847,61 +1076,76 @@ application.mount('#application');
 
 ### Pinia
 
-Для работы с Pinia подключите расширение `ui.vue3.pinia`. Сначала создайте экземпляр хранилища с помощью `createPinia`. Затем определите само хранилище через `defineStore`, задав уникальное имя и описав состояние, геттеры и действия.
+Для работы с Pinia подключите расширение `ui.vue3.pinia`. В примере код разделен на три файла в папке `src` расширения.
 
-```javascript
-import {BitrixVue} from 'ui.vue3';
-import {createPinia, defineStore} from 'ui.vue3.pinia';
+1. Определите хранилище через `defineStore` в файле `stores/counter.js`. Задайте уникальное имя, опишите состояние, геттеры и действия.
 
-const pinia = createPinia();
-const useCounterStore = defineStore('counter', {
-    state: () => ({ count: 0 }),
-    getters: { double: (state) => state.count * 2 },
-    actions: { increment() { this.count++; } }
-});
-```
+   ```javascript
+   import {defineStore} from 'ui.vue3.pinia';
 
-Подключите хранилище к приложению через `app.use(pinia)`. После этого компоненты могут использовать данные и методы хранилища. Для удобства применяйте вспомогательные функции `mapState` и `mapActions`.
+   export const useCounterStore = defineStore('counter', {
+       state: () => ({ count: 0 }),
+       getters: { double: (state) => state.count * 2 },
+       actions: { increment() { this.count++; } }
+   });
+   ```
 
-```javascript
-import {useCounterStore} from './stores/counter';
-import {mapState, mapActions} from 'ui.vue3.pinia';
+2. Создайте в файле `component/counter.js` компонент, который использует хранилище. Функции `mapState` и `mapActions` добавляют в компонент данные и методы хранилища.
 
-export default {
-    computed: {
-        ...mapState(useCounterStore, ['count', 'double'])
-    },
-    methods: {
-        ...mapActions(useCounterStore, ['increment'])
-    },
-    template: `
-        <div>{{ count }} x 2 = {{ double }}</div>
-        <button @click="increment">+1</button>
-    `
-};
-```
+   ```javascript
+   import {mapState, mapActions} from 'ui.vue3.pinia';
+   import {useCounterStore} from '../stores/counter';
 
-Имя хранилища в `defineStore` должно быть уникальным. Если несколько приложений используют одно и то же хранилище, они будут работать с общими данными.
+   export const Counter = {
+       computed: {
+           ...mapState(useCounterStore, ['count', 'double'])
+       },
+       methods: {
+           ...mapActions(useCounterStore, ['increment'])
+       },
+       template: `
+           <div>{{ count }} x 2 = {{ double }}</div>
+           <button @click="increment">+1</button>
+       `
+   };
+   ```
+
+3. В точке входа расширения создайте экземпляр Pinia методом `createPinia` и подключите его к приложению через `app.use(pinia)` до монтирования.
+
+   ```javascript
+   import {BitrixVue} from 'ui.vue3';
+   import {createPinia} from 'ui.vue3.pinia';
+   import {Counter} from './component/counter';
+
+   const pinia = createPinia();
+   const app = BitrixVue.createApp({
+       components: { Counter },
+       template: '<Counter/>'
+   });
+
+   app.use(pinia);
+   app.mount('#application');
+   ```
+
+Имя хранилища в `defineStore` должно быть уникальным в пределах экземпляра Pinia. Чтобы несколько приложений на странице работали с общими данными, подключите к ним один и тот же экземпляр `pinia`. У каждого экземпляра свои данные, даже если имена хранилищ совпадают.
+
+Для кода без транспиляции используйте глобальный объект `BX.Vue3.Pinia`.
 
 ### Vuex
 
-Для работы с Vuex подключите расширение `ui.vue3.vuex`. Создайте хранилище с помощью `createStore`, определив состояние, мутации и действия.
+Для работы с Vuex подключите расширение `ui.vue3.vuex`. Создайте хранилище с помощью `createStore`, определите состояние, мутации и действия. Подключите хранилище к приложению через `app.use(store)` до монтирования. В компонентах обращайтесь к хранилищу через `this.$store`.
 
 ```javascript
 import {BitrixVue} from 'ui.vue3';
 import {createStore} from 'ui.vue3.vuex';
 
 const store = createStore({
-    state: { count: 0 },
+    state: () => ({ count: 0 }),
     mutations: { increment(state) { state.count++; } },
     actions: { increment(context) { context.commit('increment'); } }
 });
-```
 
-Подключите хранилище к приложению через `app.use(store)`. В компонентах обращайтесь к хранилищу через `this.$store`.
-
-```javascript
-export default {
+const Counter = {
     computed: {
         count() { return this.$store.state.count; }
     },
@@ -913,35 +1157,61 @@ export default {
         <button @click="increment">+1</button>
     `
 };
+
+const app = BitrixVue.createApp({
+    components: { Counter },
+    template: '<Counter/>'
+});
+
+app.use(store);
+app.mount('#application');
 ```
 
-Для разбиения логики на модули используйте опцию `modules`. Каждый модуль должен иметь свойство `namespaced: true`.
+Чтобы разделить логику на модули, используйте опцию `modules`. Укажите в модуле `namespaced: true`, тогда его действия, мутации и геттеры получат префикс с именем модуля. В компонентах вызывайте действия с этим префиксом, а состояние читайте из `this.$store.state.<имя модуля>`.
 
 ```javascript
-const moduleA = {
+import {BitrixVue} from 'ui.vue3';
+import {createStore} from 'ui.vue3.vuex';
+
+const tasks = {
     namespaced: true,
-    state: { ... },
-    mutations: { ... }
+    state: () => ({ items: [] }),
+    mutations: {
+        add(state, title) { state.items.push(title); }
+    },
+    actions: {
+        addTask(context, title) { context.commit('add', title); }
+    }
 };
 
 const store = createStore({
-    modules: { moduleA }
+    modules: { tasks }
 });
+
+const app = BitrixVue.createApp({
+    computed: {
+        items() { return this.$store.state.tasks.items; }
+    },
+    methods: {
+        addTask() {
+            this.$store.dispatch('tasks/addTask', 'Новая задача');
+        }
+    },
+    template: `
+        <button @click="addTask">Добавить</button>
+        <div v-for="(title, index) in items" :key="index">{{ title }}</div>
+    `
+});
+
+app.use(store);
+app.mount('#application');
 ```
 
-В компонентах вызывайте действия модуля с указанием его имени.
-
-```javascript
-methods: {
-    update() {
-        this.$store.dispatch('moduleA/someAction');
-    }
-}
-```
+Для кода без транспиляции используйте глобальный объект `BX.Vue3.Vuex`.
 
 ## Интеграция с Dexie (IndexedDB)
 
-Для работы с локальной базой данных IndexedDB в BitrixVue используйте расширение `ui.dexie`. Оно предоставляет интеграцию с библиотекой Dexie, начиная с версии модуля ui 22.500.0.
+Для работы с локальной базой данных IndexedDB в BitrixVue используйте расширение `ui.dexie`. Оно содержит библиотеку Dexie.
 
 Подключите расширения `ui.dexie` и `ui.vue3`. Для реактивной работы с данными импортируйте `liveQuery` из `ui.dexie` и `useObservable` из `ui.vue3`.
 
@@ -960,7 +1230,7 @@ db.version(1).stores({
 const DBItems = {
     data() {
         return {
-            db,
+            error: '',
             // Реактивный запрос: выбираем элементы, имена которых начинаются на 'A'
             items: useObservable(
                 liveQuery(() =>
@@ -973,18 +1243,31 @@ const DBItems = {
         };
     },
     methods: {
-        addItem() {
-            const name = prompt('Укажите элемент, название которого начинается на букву "A":');
-            if (name) {
-                this.db.items.add({ name });
+        async addItem() {
+            const name = prompt('Укажите элемент, название которого начинается на латинскую букву "A":');
+            if (!name) {
+                return;
+            }
+
+            try {
+                await db.items.add({ name });
+                this.error = '';
+            } catch (error) {
+                this.error = error.message;
             }
         },
-        clearItems() {
-            this.db.items.clear();
+        async clearItems() {
+            try {
+                await db.items.clear();
+                this.error = '';
+            } catch (error) {
+                this.error = error.message;
+            }
         }
     },
     template: `
         <h2>Интеграция с Dexie (IndexedDB)</h2>
+        <p v-if="error">{{ error }}</p>
         <button @click="addItem">Добавить элемент</button>
         <button @click="clearItems">Очистить список</button>
         <ul>
@@ -1006,15 +1289,17 @@ application.mount('#application');
 
 Для работы в скриптах без транспиляции используйте глобальные пространства имен:
 
--  `BX.Dexie3` — для доступа к Dexie,
+-  `BX.DexieExport` — для доступа к `Dexie` и `liveQuery`,
 
--  `BX.Vue3` — для доступа к функциям Vue.
+-  `BX.Vue3` — для доступа к функциям Vue, `BitrixVue` и `useObservable`.
+
+Пространство имен `BX.Dexie3` содержит те же функции и сохранено для обратной совместимости.
 
 ## Teleport: Перемещение части шаблона
 
 Компонент `<teleport>` позволяет отрисовать часть шаблона компонента в другом месте DOM-дерева, вне текущего Vue-приложения. Это полезно для создания модальных окон, всплывающих подсказок или уведомлений, которые должны быть отрисованы в `body` или другом корневом элементе.
 
-Укажите целевой DOM-элемент через атрибут `to`. Используйте селектор, например, `#modal-container`. Для условного рендеринга применяйте атрибут `:disabled`.
+Укажите целевой DOM-элемент через атрибут `to`. Передайте селектор, например, `#modal-container`, или сам элемент. Целевой элемент должен существовать на странице до монтирования `<teleport>`. Чтобы показывать и скрывать содержимое, используйте `v-if`.
 
 ```javascript
 import {BitrixVue} from 'ui.vue3';
@@ -1028,7 +1313,7 @@ BitrixVue.createApp({
             <div>Контент внутри Vue-приложения</div>
             <button @click="showModal = true">Открыть модальное окно</button>
 
-            <teleport to="#modal-container" :disabled="!showModal">
+            <teleport to="#modal-container">
                 <div v-if="showModal" class="modal" style="border: 2px solid blue; padding: 20px;">
                     <p>Содержимое модального окна, отрендеренное через teleport</p>
                     <button @click="showModal = false">Закрыть</button>
@@ -1047,9 +1332,9 @@ BitrixVue.createApp({
 <div id="modal-container"></div>
 ```
 
-Когда `showModal` становится `true`, Vue перемещает содержимое элемента `<teleport>` в контейнер `#modal-container`. При этом логическая связь компонента с его содержимым сохраняется: события и данные продолжают работать.
+Когда `showModal` становится `true`, Vue отрисовывает содержимое элемента `<teleport>` в контейнере `#modal-container`. При этом логическая связь компонента с его содержимым сохраняется: события и данные продолжают работать.
 
-Атрибут `:disabled` отключает телепортацию. Если установить `:disabled="true"`, содержимое будет отрисовано на том же месте, где и объявлено.
+Атрибут `:disabled` отключает перенос, но не скрывает содержимое. Если передать `:disabled="true"`, Vue отрисует содержимое там, где оно объявлено в шаблоне.
 
 ## Внешние библиотеки
 
@@ -1067,7 +1352,7 @@ BitrixVue.createApp({
 
 ## Отладка
 
-По умолчанию BitrixVue запускается в режиме production. Для отладки включите режим разработчика.
+По умолчанию BitrixVue запускается в режиме production. На сайте для разработки включите режим разработчика: BitrixVue подключит отладочную сборку Vue и начнет выводить предупреждения в консоль.
 
 Добавьте в файл `/local/php_interface/init.php`:
 
@@ -1075,7 +1360,7 @@ BitrixVue.createApp({
 define('VUEJS_DEBUG', true);
 ```
 
-Для отображения кодов фраз вместо текста добавьте:
+Чтобы вместо текста фраз выводились их коды, добавьте вторую константу. Она работает только вместе с `VUEJS_DEBUG`:
 
 ```php
 define('VUEJS_LOCALIZATION_DEBUG', true);

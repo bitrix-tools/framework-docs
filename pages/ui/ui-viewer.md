@@ -21,7 +21,7 @@ description: 'Просмотр файлов ui.viewer. UI Bitrix Framework: кл
 
 Просмотрщик всегда открывается в верхнем окне. Если страница выводится в iframe — например, в [боковой панели](./main-sidepanel.md), — расширение догружает себя в верхнее окно и передает управление его экземпляру. Поэтому просмотр не обрезается границами фрейма.
 
-## Разметить ссылку на файл
+## Разметить ссылку на файл {#markup-link}
 
 Объект `ItemAttributes` собирает набор атрибутов для одного файла. Создают его статическими методами, а не через `new`: конструктор закрыт.
 
@@ -30,7 +30,7 @@ description: 'Просмотр файлов ui.viewer. UI Bitrix Framework: кл
 || `buildByFileId($fileId, $sourceUri)` | Читает данные файла из файлового хранилища по идентификатору. Если файла нет, выбрасывает `ArgumentException` ||
 || `tryBuildByFileId($fileId, $sourceUri)` | То же, но вместо исключения для несуществующего файла возвращает объект с типом `unknown` ||
 || `buildByFileData(array $fileData, $sourceUri)` | Берет готовый массив данных файла. Если в массиве нет ключа `ID`, выбрасывает `ArgumentException` ||
-|| `tryBuildByFileData(array $fileData, $sourceUri)` | То же, но вместо исключения для пустого массива возвращает объект с типом `unknown` ||
+|| `tryBuildByFileData(array $fileData, $sourceUri)` | То же, но вместо исключения для массива без `ID` возвращает объект с типом `unknown` ||
 || `buildAsUnknownType($sourceUri)` | Создает объект без данных файла. Просмотрщик покажет заглушку с кнопкой скачивания ||
 |#
 
@@ -40,7 +40,7 @@ description: 'Просмотр файлов ui.viewer. UI Bitrix Framework: кл
 
 Объект приводится к строке, поэтому его подставляют прямо в тег. Для одного файла тег может быть любым: ссылка, блок, изображение.
 
-**Пример.** Ссылка открывает в просмотрщике файл с идентификатором `2208`, который отдает страница `/local/show-file.php`.
+**Пример.** Ссылка открывает в просмотрщике файл с идентификатором `2208`, прикрепленный к элементу инфоблока `42`. Файл отдает страница `/local/show-file.php` из раздела [Подготовить точку отдачи файла](#file-endpoint).
 
 ```php
 <?php
@@ -50,14 +50,14 @@ use Bitrix\Main\UI\Viewer\ItemAttributes;
 
 Extension::load('ui.viewer');
 
-$attributes = ItemAttributes::tryBuildByFileId(2208, '/local/show-file.php?fileId=2208');
+$attributes = ItemAttributes::tryBuildByFileId(2208, '/local/show-file.php?elementId=42&fileId=2208');
 $attributes->setTitle('Спецификация оборудования.pdf');
 ?>
 
-<a href="#" <?= $attributes ?>>Спецификация оборудования.pdf</a>
+<a href="#" id="documentLink" <?= $attributes ?>>Спецификация оборудования.pdf</a>
 ```
 
-Метод `setTitle()` задает заголовок в шапке просмотрщика. Метод экранирует значение, поэтому передавать его через `htmlspecialcharsbx()` заранее не нужно.
+Метод `setTitle()` задает заголовок в шапке просмотрщика. Он экранирует значение, а при выводе объекта в тег оно экранируется еще раз. Поэтому вместо символов `&`, `"`, `<` и `>` пользователь увидит их коды, например `&amp;`. Если такие символы возможны, например в имени загруженного файла, задайте заголовок вызовом `setAttribute('data-title', $title)`. Его значение экранируется один раз — при выводе. Вызывать `htmlspecialcharsbx()` заранее не нужно ни в одном из вариантов.
 
 При создании объект получает три атрибута:
 
@@ -67,7 +67,7 @@ $attributes->setTitle('Спецификация оборудования.pdf');
 
 Тип определяется по `CONTENT_TYPE` файла, а если он не распознан, дополнительно по расширению имени файла.
 
-У изображения, которое меньше окна просмотра, появляется и четвертый атрибут `data-viewer-resized`. По нему просмотрщик показывает исходный файл и не запрашивает у сервера уменьшенную копию.
+У изображения, которое помещается в квадрат `1920` на `1920` пикселей, появляется и четвертый атрибут `data-viewer-resized`. По нему просмотрщик показывает исходный файл и не запрашивает у сервера уменьшенную копию.
 
 {% note warning "" %}
 
@@ -77,12 +77,12 @@ $attributes->setTitle('Спецификация оборудования.pdf');
 
 ## Подготовить точку отдачи файла {#file-endpoint}
 
-Просмотрщик обращается к адресу из `data-src` не только за содержимым файла. Сначала он запрашивает по этому адресу служебные данные: готовую разметку, уменьшенную копию изображения или состояние конвертации. Служебный запрос отличается заголовками, и разбирает его класс `\Bitrix\Main\UI\Viewer\PreviewManager`.
+Просмотрщик обращается к адресу из `data-src` не только за содержимым файла. По этому же адресу он запрашивает служебные данные: готовую разметку и источник для PDF, видео и аудио, уменьшенную копию изображения, состояние конвертации. Служебный запрос отличается заголовками, и разбирает его класс `\Bitrix\Main\UI\Viewer\PreviewManager`.
 
 #|
 || **Заголовок или параметр запроса** | **Что просит просмотрщик** ||
 || `BX-Viewer` | Готовый HTML для показа файла и данные для плеера ||
-|| `BX-Viewer-image` | Изображение, уменьшенное до размеров окна просмотра ||
+|| `BX-Viewer-image` | Изображение, уменьшенное до `1920` пикселей по большей стороне ||
 || `BX-Viewer-src` | Адрес исходной страницы, от которого строятся ссылки внутри ответа. Сам по себе служебный ответ не запускает и работает вместе с другими заголовками ||
 || `BX-Viewer-force-transformation` | Запуск конвертации файла заново, если предыдущая не дала результата ||
 || `BX-Viewer-check-transformation` | Проверку, готова ли конвертированная копия ||
@@ -98,9 +98,17 @@ $attributes->setTitle('Спецификация оборудования.pdf');
 
 {% endnote %}
 
+Права доступа просмотрщик не проверяет: он только запрашивает файл по адресу из разметки. Проверку выполняет точка отдачи. Идентификатор файла приходит из запроса, и пользователь может подставить любой другой. У самого файла прав нет, поэтому проверяйте две вещи:
+
+-  пользователь может читать объект, которому принадлежит файл: элемент инфоблока, заказ, запись своего модуля,
+
+-  файл с идентификатором из запроса действительно прикреплен к этому объекту.
+
+### Отдать файл отдельной страницей {#file-page}
+
 Метод `\CFile::viewByUser()` принимает массив данных файла и массив настроек отдачи.
 
-**Пример.** Отдельная страница подключает ядро Bitrix Framework, проверяет права текущего пользователя и отдает файл вместе со служебными ответами просмотрщика.
+**Пример.** Страница `/local/show-file.php` отдает файлы из свойства `DOCUMENTS` типа Файл инфоблока `5`. Метод `\CIBlockElement::GetList()` с фильтром `CHECK_PERMISSIONS` находит элемент, только если текущий пользователь может его читать, а условие `PROPERTY_DOCUMENTS` — только если файл прикреплен к этому элементу. Замените идентификатор инфоблока и код свойства своими.
 
 ```php
 <?php
@@ -108,12 +116,38 @@ $attributes->setTitle('Спецификация оборудования.pdf');
 require_once $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/prolog_before.php';
 
 use Bitrix\Main\Context;
+use Bitrix\Main\Loader;
 
-$fileId = (int)Context::getCurrent()->getRequest()->get('fileId');
+const DOCUMENTS_IBLOCK_ID = 5;
 
-// здесь проверяем, можно ли текущему пользователю смотреть этот файл
+$request = Context::getCurrent()->getRequest();
+$elementId = (int)$request->get('elementId');
+$fileId = (int)$request->get('fileId');
 
-$file = \CFile::getFileArray($fileId);
+$file = false;
+if ($elementId > 0 && $fileId > 0 && Loader::includeModule('iblock'))
+{
+    $element = \CIBlockElement::GetList(
+        [],
+        [
+            'IBLOCK_ID' => DOCUMENTS_IBLOCK_ID,
+            'ID' => $elementId,
+            'ACTIVE' => 'Y',
+            'PROPERTY_DOCUMENTS' => $fileId,
+            'CHECK_PERMISSIONS' => 'Y',
+            'MIN_PERMISSION' => 'R',
+        ],
+        false,
+        false,
+        ['ID']
+    )->Fetch();
+
+    if ($element)
+    {
+        $file = \CFile::getFileArray($fileId);
+    }
+}
+
 if (!$file)
 {
     \CHTTP::setStatus('404 Not Found');
@@ -124,37 +158,62 @@ if (!$file)
 \CFile::viewByUser($file, ['cache_time' => 0]);
 ```
 
+Если элемент недоступен, файл прикреплен к другому элементу или не существует, страница отвечает кодом `404`. Одинаковый ответ не раскрывает, какие файлы есть на сайте. Файл другого объекта проверяйте методами его модуля по тому же принципу.
+
+Пролог дополнительно проверяет права на саму страницу. Если раздел сайта закрыт для пользователя, вместо файла он получит форму авторизации. Как изменить эту проверку, описано в разделе [Изменить проверку для отдельной страницы](../security/access-control.md#page-check).
+
 Передавайте в метод `\CFile::viewByUser()` массив данных файла, а не идентификатор. Служебный запрос просмотрщика распознается по ключу `ID` в этом массиве, и с одним идентификатором проверка не пройдет.
 
 Основные ключи массива настроек.
 
 -  `cache_time` — время кеширования ответа в секундах. По умолчанию `10800`.
 
--  `force_download` — отдает файл на скачивание вместо показа в браузере.
+-  `force_download` — отдает изображение с заголовком на скачивание вместо показа в браузере. Остальные файлы метод всегда отдает с заголовком на скачивание. Просмотрщику этот заголовок не мешает.
 
 -  `attachment_name` — имя файла в ответе, если оно должно отличаться от исходного.
 
 -  `content_type` — тип содержимого, если он должен отличаться от записанного в файловом хранилище.
 
-Второй способ — вернуть объект `\Bitrix\Main\Engine\Response\BFile` из действия контроллера. Объект сам читает данные файла и сам вызывает отдачу.
+### Отдать файл действием контроллера {#file-controller}
 
-**Пример.** Действие контроллера отдает файл для просмотра в браузере.
+Второй способ — вернуть объект `\Bitrix\Main\Engine\Response\BFile` из действия [контроллера](../framework/controllers.md). Объект сам читает данные файла и сам вызывает отдачу.
+
+**Пример.** Действие `view` контроллера модуля `vendor.catalog` проверяет права так же, как страница из предыдущего раздела, и отдает файл. Класс лежит в файле `/local/modules/vendor.catalog/lib/Controller/Document.php`.
 
 ```php
 <?php
 
 namespace Vendor\Catalog\Controller;
 
+use Bitrix\Main\Engine\ActionFilter\Csrf;
+use Bitrix\Main\Engine\ActionFilter\HttpMethod;
 use Bitrix\Main\Engine\Controller;
 use Bitrix\Main\Engine\Response\BFile;
 use Bitrix\Main\Error;
+use Bitrix\Main\Loader;
 
 class Document extends Controller
 {
-    public function viewAction(int $fileId): ?BFile
+    private const DOCUMENTS_IBLOCK_ID = 5;
+
+    public function configureActions(): array
     {
-        // проверяем права текущего пользователя кодом своего модуля
-        if (!$this->isViewAllowed($fileId))
+        return [
+            'view' => [
+                '-prefilters' => [
+                    Csrf::class,
+                    HttpMethod::class,
+                ],
+                '+prefilters' => [
+                    new HttpMethod([HttpMethod::METHOD_GET]),
+                ],
+            ],
+        ];
+    }
+
+    public function viewAction(int $elementId, int $fileId): ?BFile
+    {
+        if (!$this->isViewAllowed($elementId, $fileId))
         {
             $this->addError(new Error('Access denied'));
 
@@ -163,12 +222,64 @@ class Document extends Controller
 
         return BFile::createByFileId($fileId)->showInline(true);
     }
+
+    private function isViewAllowed(int $elementId, int $fileId): bool
+    {
+        if ($elementId <= 0 || $fileId <= 0 || !Loader::includeModule('iblock'))
+        {
+            return false;
+        }
+
+        $element = \CIBlockElement::GetList(
+            [],
+            [
+                'IBLOCK_ID' => self::DOCUMENTS_IBLOCK_ID,
+                'ID' => $elementId,
+                'ACTIVE' => 'Y',
+                'PROPERTY_DOCUMENTS' => $fileId,
+                'CHECK_PERMISSIONS' => 'Y',
+                'MIN_PERMISSION' => 'R',
+            ],
+            false,
+            false,
+            ['ID']
+        )->Fetch();
+
+        return (bool)$element;
+    }
 }
 ```
 
-Метод `showInline(true)` отдает файл для показа в браузере. Без него ответ уходит с заголовком на скачивание.
+Просмотрщик запрашивает файл методом `GET` и не передает CSRF-токен. С фильтром `Csrf` из [набора по умолчанию](../framework/pre-post-filters.md#default-filters) действие вернет ошибку `invalid_csrf`, поэтому в примере он убран. Это допустимо, потому что действие только читает данные. Фильтр `Authentication` остается: гость получит ошибку, а не файл.
 
-Права доступа просмотрщик не проверяет: он только запрашивает файл по тому же адресу, который уже стоит в разметке. Проверку выполняет точка отдачи файла, и она же решает, показывать файл или ответить ошибкой.
+Метод `showInline(true)` отдает изображение для показа в браузере. Без него изображение уходит с заголовком на скачивание, как и все остальные файлы.
+
+Чтобы получить адрес действия, вызовите метод `create()` класса `\Bitrix\Main\Engine\UrlManager`. Первый аргумент — идентификатор действия вида `vendor:module.Controller.action`, второй — параметры действия. Адрес сработает, если в файле `.settings.php` модуля ключ `defaultNamespace` секции `controllers` равен `\\Vendor\\Catalog\\Controller`. Как добавить секцию, описано в разделе [Настроить AJAX-вызовы](../framework/controllers.md#ajax-calls).
+
+**Пример.** Ссылка открывает файл, который отдает действие `view`.
+
+```php
+<?php
+
+use Bitrix\Main\Engine\UrlManager;
+use Bitrix\Main\UI\Extension;
+use Bitrix\Main\UI\Viewer\ItemAttributes;
+
+Extension::load('ui.viewer');
+
+$sourceUri = UrlManager::getInstance()->create(
+    'vendor:catalog.Document.view',
+    ['elementId' => 42, 'fileId' => 2208]
+);
+
+$attributes = ItemAttributes::tryBuildByFileId(2208, $sourceUri);
+$attributes->setTitle('Спецификация оборудования.pdf');
+?>
+
+<a href="#" <?= $attributes ?>>Спецификация оборудования.pdf</a>
+```
+
+Метод вернет адрес вида `/bitrix/services/main/ajax.php?action=vendor%3Acatalog.Document.view&SITE_ID=s1&elementId=42&fileId=2208`.
 
 ## Листать несколько файлов
 
@@ -183,12 +294,15 @@ class Document extends Controller
 
 Идентификатор группы должен быть уникальным на странице. Когда пользователь кликает по файлу, расширение ищет в том же документе все элементы с атрибутом `data-viewer` и таким же значением `data-viewer-group-by`, собирает из них список и открывает просмотр с того файла, по которому был клик.
 
-**Пример.** Три вложения одной записи открываются как один список: пользователь листает их стрелками, не закрывая просмотрщик.
+**Пример.** Три вложения одной записи открываются как один список: пользователь листает их стрелками, не закрывая просмотрщик. Массив `$documents` собирает ваш код: `FILE_ID` — идентификатор файла, `NAME` — его имя, `URL` — адрес точки отдачи для этого файла.
 
 ```php
 <?php
 
+use Bitrix\Main\UI\Extension;
 use Bitrix\Main\UI\Viewer\ItemAttributes;
+
+Extension::load('ui.viewer');
 
 $groupId = 'catalog-document-42';
 
@@ -196,7 +310,7 @@ foreach ($documents as $document)
 {
     $attributes =
         ItemAttributes::tryBuildByFileId($document['FILE_ID'], $document['URL'])
-            ->setTitle($document['NAME'])
+            ->setAttribute('data-title', $document['NAME'])
             ->setGroupBy($groupId)
     ;
 
@@ -221,10 +335,10 @@ BX.UI.Viewer.Instance.setOptionsByGroup('catalog-document-42', { cycleMode: fals
 #|
 || **Метод** | **Описание** ||
 || `setViewerType($type)` | Переопределяет тип просмотрщика, выбранный по `CONTENT_TYPE` ||
-|| `setTypeClass($class)` | Задает имя JavaScript-класса, который покажет файл. Нужно для своего типа файла ||
+|| `setTypeClass($class)` | Задает имя JavaScript-класса, который покажет файл. Действует только вместе со своим кодом типа из `setViewerType()` ||
 || `setExtension($extension)` | Задает расширение, которое просмотрщик загрузит перед показом файла ||
 || `setSources($sources)` | Передает готовый список источников видео. Каждый элемент — массив с ключами `src` и `type`. Без него плеер запрашивает источники у сервера ||
-|| `setWidth($width)` и `setHeight($height)` | Задают размеры окна видео. Работают вместе со списком источников ||
+|| `setWidth($width)` и `setHeight($height)` | Задают предельные размеры окна видео в пикселях. Работают вместе со списком источников ||
 || `setAttribute($name, $value)` | Добавляет произвольный атрибут ||
 || `unsetAttribute($name)` | Удаляет атрибут ||
 || `getAttribute($name)` | Возвращает значение атрибута или `null` ||
@@ -237,14 +351,19 @@ BX.UI.Viewer.Instance.setOptionsByGroup('catalog-document-42', { cycleMode: fals
 
 -  `data-unified-link` — постоянная ссылка на файл. Когда атрибут задан, в шапке появляется кнопка копирования ссылки.
 
+-  `data-viewer-download-disabled` — запрет скачивания. Со значением `true` просмотрщик скрывает кнопку скачивания в шапке. Адрес файла остается в разметке, поэтому права атрибут не заменяет.
+
 -  `data-viewer-separate-item` — метка файла, который показывают без окна просмотра. Значение должно быть непустым: пустая строка в JavaScript ложна, и режим не включится. Как этим пользоваться, описано в разделе [Добавить свой тип файла](#custom-file-type).
 
-**Пример.** Видео открывается с готовым источником и заданным размером окна, а в шапке появляется кнопка копирования ссылки.
+**Пример.** Видео открывается с готовым источником и заданным размером окна, а в шапке появляется кнопка копирования ссылки. Переменные задает ваш код: `$fileId` — идентификатор файла, `$videoUrl` — адрес точки отдачи, `$permanentUrl` — полный адрес страницы с видео, который пользователь отправит коллеге. Просмотрщик копирует его без изменений.
 
 ```php
 <?php
 
+use Bitrix\Main\UI\Extension;
 use Bitrix\Main\UI\Viewer\ItemAttributes;
+
+Extension::load('ui.viewer');
 
 $attributes =
     ItemAttributes::tryBuildByFileId($fileId, $videoUrl)
@@ -256,6 +375,9 @@ $attributes =
         ->setHeight(720)
         ->setAttribute('data-unified-link', $permanentUrl)
 ;
+?>
+
+<a href="#" <?= $attributes ?>>Инструкция по сборке.mp4</a>
 ```
 
 Для разметки, которую собирает не PHP-шаблон, объект отдает атрибуты массивом.
@@ -266,7 +388,7 @@ $attributes =
 
 -  `toString()` — строка с атрибутами, тот же результат, что и при подстановке объекта в шаблон.
 
-## Добавить действия в меню
+## Добавить действия в меню {#viewer-actions}
 
 Кнопка дополнительных действий в шапке просмотрщика открывает список того, что можно сделать с файлом. Наполняет его метод `addAction()`: объект накапливает вызовы и отдает их в разметку одним атрибутом `data-actions`. Пока у файла нет ни одного действия, эта кнопка скрыта.
 
@@ -276,13 +398,19 @@ $attributes =
 || `id` | Идентификатор действия, по которому его запускают из кода. Если не задан, берется значение ключа `type` ||
 || `text` | Текст пункта меню. Заменяет текст встроенного типа ||
 || `action` | Обработчик: имя JavaScript-функции строкой. Функция получает объект файла, массив `params` и дополнительные параметры вызова ||
-|| `href` | Адрес перехода. Используется, если обработчик не задан ||
+|| `href` | Адрес перехода. Не задавайте его вместе с `action`: пункт меню откроет адрес и не вызовет обработчик ||
 || `params` | Массив, который придет в обработчик вторым аргументом ||
 || `extension` | Расширение с обработчиком. Просмотрщик загрузит его перед показом файла. Можно передать массив расширений ||
 || `className` | CSS-класс пункта меню ||
-|| `items` | Пункты выпадающего меню вместо одного действия ||
-|| `disableBeforeLoaded` | Блокирует пункт меню, пока файл не загрузился ||
+|| `items` | Массив пунктов вложенного меню. Ключи пункта отличаются от ключей действия, они описаны после таблицы ||
+|| `disableBeforeLoaded` | Значение `true` блокирует пункт меню, пока файл не загрузился ||
 |#
+
+{% note warning "" %}
+
+Просмотрщик выполняет строки из ключей `action` и `onclick` как код JavaScript. Не подставляйте в них данные пользователя, передавайте такие данные обработчику в ключе `params`.
+
+{% endnote %}
 
 У шести типов действий текст уже задан:
 
@@ -299,42 +427,90 @@ $attributes =
 
 Для PDF действие `print` просмотрщик добавляет сам: класс `BX.UI.Viewer.Document` ставит печать перед действием `info`, а если действия `info` нет — в конец списка.
 
-**Пример.** В меню просмотрщика появляется действие, которое удаляет вложение.
+**Пример.** В меню просмотрщика появляются действия, которые изменяют и удаляют вложение. Переменные задает ваш код: `$fileId` — идентификатор файла, `$fileUrl` — адрес точки отдачи, `$documentId` — идентификатор записи, которой принадлежит файл.
 
 ```php
 <?php
 
+use Bitrix\Main\UI\Extension;
 use Bitrix\Main\UI\Viewer\ItemAttributes;
+
+Extension::load('ui.viewer');
 
 $attributes =
     ItemAttributes::tryBuildByFileId($fileId, $fileUrl)
         ->setTitle('Спецификация оборудования.pdf')
         ->addAction([
-            'type' => 'delete',
-            'action' => 'BX.Catalog.Viewer.Actions.remove',
+            'type' => 'edit',
+            'action' => 'BX.Vendor.Catalog.Viewer.Actions.edit',
             'params' => [
                 'documentId' => $documentId,
             ],
-            'extension' => 'catalog.viewer.actions',
+            'extension' => 'vendor.catalog.viewer.actions',
+        ])
+        ->addAction([
+            'type' => 'delete',
+            'action' => 'BX.Vendor.Catalog.Viewer.Actions.remove',
+            'params' => [
+                'documentId' => $documentId,
+            ],
+            'extension' => 'vendor.catalog.viewer.actions',
         ])
 ;
+?>
+
+<a href="#" <?= $attributes ?>>Спецификация оборудования.pdf</a>
 ```
 
-Обработчик объявляют в расширении, которое указано в ключе `extension`. К моменту клика по кнопке функция уже объявлена.
+Обработчик объявляют в [расширении](../framework/extensions.md), которое указано в ключе `extension`. Расширение `vendor.catalog.viewer.actions` лежит в папке `/local/js/vendor/catalog/viewer/actions/`. К моменту клика по кнопке функция уже объявлена.
 
-**Пример.** Обработчик получает объект файла и параметры из ключа `params`.
+**Пример.** Обработчик удаления получает объект файла и параметры из ключа `params`. Он вызывает действие `delete` контроллера `Document` модуля `vendor.catalog`. Это действие пишет разработчик: оно принимает только `POST` и проверяет права пользователя на запись. CSRF-токен метод `BX.ajax.runAction()` передает сам.
 
 ```js
-BX.namespace('BX.Catalog.Viewer.Actions');
+BX.namespace('BX.Vendor.Catalog.Viewer.Actions');
 
-BX.Catalog.Viewer.Actions.remove = function(item, params) {
-    BX.ajax.runAction('catalog.document.delete', {
+BX.Vendor.Catalog.Viewer.Actions.remove = function(item, params) {
+    BX.ajax.runAction('vendor:catalog.Document.delete', {
         data: { documentId: params.documentId },
     }).then(function() {
         BX.UI.Viewer.Instance.close();
+    }).catch(function(response) {
+        console.error(response.errors);
     });
 };
 ```
+
+Во вложенном меню просмотрщик не обрабатывает ключи `type`, `action`, `params` и `extension`. Пункт массива `items` описывают ключами:
+
+- `text` — текст пункта,
+- `href` — адрес перехода,
+- `onclick` — строка с кодом JavaScript, если нужен обработчик вместо перехода,
+- `id` — идентификатор пункта,
+- `className` — CSS-класс пункта.
+
+Расширение с функциями для `onclick` указывают в ключе `extension` самого действия.
+
+**Пример.** Пункт Экспорт открывает вложенное меню: первый пункт ведет на страницу, второй вызывает функцию.
+
+```php
+$attributes->addAction([
+    'id' => 'export',
+    'text' => 'Экспорт',
+    'extension' => 'vendor.catalog.viewer.actions',
+    'items' => [
+        [
+            'text' => 'Параметры экспорта',
+            'href' => '/documents/export/?documentId=' . (int)$documentId,
+        ],
+        [
+            'text' => 'Отправить в архив',
+            'onclick' => 'BX.Vendor.Catalog.Viewer.Actions.archive(' . (int)$documentId . ')',
+        ],
+    ],
+]);
+```
+
+Функцию `archive()` объявите в том же расширении, что и `remove()`.
 
 Метод `clearActions()` убирает все накопленные действия, метод `getActions()` возвращает текущий список.
 
@@ -348,7 +524,7 @@ BX.Catalog.Viewer.Actions.remove = function(item, params) {
 || `video` | Видео `video/mp4`, `video/webm`, `video/ogg`, `video/quicktime`, `video/x-flv` ||
 || `audio` | Аудио `audio/mp3`, `audio/mpeg`, `audio/ogg`, `audio/mp4`, `audio/x-m4a`, `audio/wav`, `audio/x-wav` ||
 || `document` | Файлы `application/pdf` ||
-|| `markdown` | Файлы `text/markdown`. Просмотрщик показывает отформатированный текст. Тип доступен с версии 26.1300.0 модуля `main` и 26.1000.0 модуля `ui`. Если версия одного из модулей ниже, такие файлы открываются типом `code`. Файл больше `2` Мб открывается как неизвестный ||
+|| `markdown` | Файлы `text/markdown`. Просмотрщик показывает отформатированный текст. Если модуль `ui` не установлен или не поддерживает этот тип, такие файлы открываются типом `code`. Файл больше `2` Мб открывается как неизвестный ||
 || `code` | Текстовые файлы и файлы с кодом, например `text/plain`, `text/html`, `text/css`, `text/csv`, `application/json`, `application/xml`, `application/x-php`, `text/javascript` и другие текстовые типы, а также `text/markdown`, если тип `markdown` недоступен. Файл больше `2` Мб открывается как неизвестный ||
 || `unknown` | Остальные файлы. Просмотрщик показывает заглушку с кнопкой скачивания ||
 |#
@@ -365,7 +541,7 @@ BX.Catalog.Viewer.Actions.remove = function(item, params) {
 
 Конвертацию можно запустить заранее, не дожидаясь, пока пользователь откроет файл. Метод `generatePreview()` класса `PreviewManager` ставит файл в очередь и возвращает объект `Result` с ошибками постановки. Без модуля `transformer` метод возвращает `null`.
 
-**Пример.** Модуль отправляет документ на конвертацию сразу после загрузки, чтобы первый просмотр не ждал преобразования.
+**Пример.** Модуль отправляет документ на конвертацию сразу после загрузки, чтобы первый просмотр не ждал преобразования. Переменная `$fileId` — идентификатор сохраненного файла. Ошибки постановки в очередь записывает функция `AddMessage2Log()`, если задана константа `LOG_FILENAME`.
 
 ```php
 <?php
@@ -375,7 +551,7 @@ use Bitrix\Main\UI\Viewer\PreviewManager;
 $result = (new PreviewManager())->generatePreview($fileId);
 if ($result !== null && !$result->isSuccess())
 {
-    // здесь записываем ошибки постановки в очередь в журнал
+    AddMessage2Log(implode('; ', $result->getErrorMessages()), 'vendor.catalog');
 }
 ```
 
@@ -396,13 +572,22 @@ if ($result !== null && !$result->isSuccess())
 || `showNext()` и `showPrev()` | Переходят к следующему и предыдущему файлу ||
 || `close()` | Закрывает окно просмотра ||
 || `isOpen()` | Возвращает `true`, если окно открыто. До первого открытия возвращает `undefined` ||
-|| `getCurrentItem()` | Возвращает объект файла, который показан сейчас ||
+|| `getCurrentItem()` | Возвращает объект файла, который показан сейчас. Если список файлов пуст, возвращает `null` или `undefined` ||
 || `reloadCurrentItem(options)` | Пересобирает показанный файл по его элементу разметки и выводит заново. Для видео ключ `forceTransformation` в настройках запускает конвертацию заново ||
 |#
 
 Отдельный объект файла строит функция `BX.UI.Viewer.buildItemByNode(node)`: она читает `data`-атрибуты элемента и возвращает объект нужного класса.
 
-**Пример.** Кнопка открывает просмотр файла, размеченного ссылкой с идентификатором `documentLink`.
+Все объекты файлов наследуют класс `BX.UI.Viewer.Item`. Такой объект возвращает `getCurrentItem()`, его же получают обработчики действий и событий. Основные методы и свойство объекта:
+
+- `getTitle()` — заголовок файла,
+- `getSrc()` — адрес из `data-src`,
+- `getDownloadUrl()` — адрес для скачивания,
+- `getGroupBy()` — идентификатор группы,
+- `getActions()` — массив действий,
+- `sourceNode` — элемент разметки, по которому построен объект, или `null`.
+
+**Пример.** Кнопка `<button type="button" id="openDocument">Открыть</button>` открывает просмотр файла, размеченного ссылкой с идентификатором `documentLink`.
 
 ```js
 document.getElementById('openDocument').addEventListener('click', function() {
@@ -410,28 +595,42 @@ document.getElementById('openDocument').addEventListener('click', function() {
 });
 ```
 
-Встроенное действие `edit` содержимое окна не обновляет: после того как файл сохранен, перерисуйте его сами. 
+Встроенное действие `edit` содержимое окна не обновляет: после того как файл сохранен, перерисуйте его сами.
 
 Метод `reloadCurrentItem()` читает атрибуты исходного элемента заново и запрашивает файл у сервера. Проверка `isOpen()` нужна потому, что пользователь мог закрыть окно, пока шло редактирование.
 
-**Пример.** Обработчик действия `edit` обновляет файл в окне просмотра после сохранения.
+**Пример.** Обработчик действия `edit` обновляет файл в окне просмотра после сохранения. Действие добавлено в разметку в разделе [Добавить действия в меню](#viewer-actions), а обработчик лежит в том же расширении `vendor.catalog.viewer.actions`. Серверное действие `update` пишет разработчик.
 
 ```js
-BX.Catalog.Viewer.Actions.edit = function(item, params) {
-    BX.ajax.runAction('catalog.document.update', {
+BX.namespace('BX.Vendor.Catalog.Viewer.Actions');
+
+BX.Vendor.Catalog.Viewer.Actions.edit = function(item, params) {
+    BX.ajax.runAction('vendor:catalog.Document.update', {
         data: { documentId: params.documentId },
     }).then(function() {
         if (BX.UI.Viewer.Instance.isOpen())
         {
             BX.UI.Viewer.Instance.reloadCurrentItem();
         }
+    }).catch(function(response) {
+        console.error(response.errors);
     });
 };
 ```
 
-Если размеченные элементы появляются на странице после загрузки — например, их дорисовывает список, — привяжите к контейнеру делегированный обработчик функцией `BX.UI.Viewer.bind(container, filter)`. Первый аргумент — контейнер, второй — необязательный фильтр элементов. Без фильтра обработчик реагирует на элементы с атрибутом `data-viewer`.
+Элементы с атрибутом `data-viewer`, которые появились на странице после загрузки, отдельно подключать не нужно: их клики ловит тот же обработчик документа.
 
-Просмотрщик вызывает события на объекте `BX` во время работы.
+Для элементов без `data-viewer` назначьте обработчик функцией `BX.UI.Viewer.bind(container, filter)`. Первый аргумент — контейнер, второй — функция, которая отбирает элементы. Все отобранные элементы контейнера открываются одним списком. У каждого элемента должны быть атрибуты `data-viewer-type` и `data-src`, а для тега `img` достаточно обычного `src`. Не применяйте функцию к элементам с `data-viewer`: клик обработают оба обработчика.
+
+**Пример.** Изображения с классом `gallery-image` внутри блока `gallery` открываются в просмотрщике.
+
+```js
+BX.UI.Viewer.bind(document.getElementById('gallery'), function(node) {
+    return BX.Type.isElementNode(node) && node.matches('img.gallery-image');
+});
+```
+
+Во время работы просмотрщик вызывает глобальные события.
 
 #|
 || **Событие** | **Когда вызывается** ||
@@ -443,9 +642,11 @@ BX.Catalog.Viewer.Actions.edit = function(item, params) {
 || `BX.UI.Viewer.Controller:onFindType` | Перед поиском класса по коду типа. Параметры: просмотрщик и код типа ||
 |#
 
-Расширение шлет эти события механизмом `BX.onCustomEvent`, поэтому подписываются на них функцией `BX.addCustomEvent`. Обработчик получает параметры по отдельности, а не одним объектом события: подписка через `EventEmitter`, принятая в других расширениях `ui`, здесь не сработает.
+Подписывайтесь на события функцией `BX.addCustomEvent`: обработчик получает параметры отдельными аргументами. Подписка через `BX.Event.EventEmitter.subscribe()` тоже работает, но обработчик получает один объект события, а параметры лежат в массиве `event.getData()`.
 
-**Пример.** Обработчик читает заголовок файла, который просмотрщик только что показал.
+События возникают в том окне, где открыт просмотрщик. Из iframe подписывайтесь через верхнее окно: `top.BX.addCustomEvent`.
+
+**Пример.** Обработчик выводит в консоль заголовок файла, который просмотрщик только что показал.
 
 ```js
 BX.addCustomEvent('BX.UI.Viewer.Controller:onAfterShow', function(controller, item) {
@@ -457,81 +658,239 @@ BX.addCustomEvent('BX.UI.Viewer.Controller:onAfterShow', function(controller, it
 
 Класс `BX.UI.Viewer.SingleDocumentController` показывает один PDF прямо в блоке страницы, без окна поверх нее. Под документом выводятся счетчик страниц и кнопки масштаба.
 
+Конструктор принимает объект настроек:
+
+- `baseContainer` — элемент, внутрь которого просмотрщик выводит документ,
+- `stretch` — управляет высотой области просмотра. По умолчанию высота — `640` пикселей. При значении `true` область занимает высоту контейнера за вычетом `70` пикселей под кнопки. Для этого задайте в CSS высоту контейнеру и `height: 100%` блоку, который просмотрщик создает внутри него. На масштаб документа настройка не влияет.
+
+Методы вызывают в том порядке, в котором они идут в таблице.
+
 #|
-|| **Параметр или метод** | **Описание** ||
-|| `baseContainer` | Элемент, внутрь которого просмотрщик выводит документ ||
-|| `stretch` | Растягивает документ по ширине контейнера ||
-|| `setPdfSource(source)` | Задает источник документа: адрес или содержимое файла ||
-|| `setScale(scale)` | Задает масштаб. Значение `1` — исходный размер страницы ||
-|| `print()` | Отправляет документ на печать ||
+|| **Метод** | **Описание** ||
+|| `setItems(items)` | Задает документ: массив из одного объекта `BX.UI.Viewer.Document`. Возвращает промис. Без этого вызова остальные методы документ не найдут ||
+|| `setPdfSource(source)` | Заменяет источник документа из `setItems()`: принимает адрес PDF или его содержимое в `ArrayBuffer`. Необязательный вызов ||
+|| `setScale(scale)` | Задает масштаб от `0.5` до `3`. По умолчанию `1.4`, значение `1` — исходный размер страницы. Вызывайте до `open()`: уже показанный документ метод не перерисует ||
+|| `open(index)` | Выводит документ в контейнер. Без этого вызова документ не появится. Передавайте `0` — номер единственного документа ||
+|| `print()` | Отправляет документ на печать. Пока документ не загрузился, ничего не делает ||
+|| `close()` | Убирает документ из контейнера ||
 |#
 
-**Пример.** Документ выводится в блоке страницы с масштабом больше исходного, а кнопка отправляет его на печать.
+Источник документа выбирают по тому, где лежит PDF:
+
+- Файл из файлового хранилища уже размечен на странице. Постройте объект функцией `buildItemByNode()` из ссылки с атрибутами `ItemAttributes`. Тип файла в разметке должен быть `document`. Источник просмотрщик запросит у точки отдачи, вызывать `setPdfSource()` не нужно.
+- PDF доступен по прямому адресу или уже загружен в память. Создайте объект `BX.UI.Viewer.Document` без разметки и передайте источник в `setPdfSource()`. Служебных запросов к точке отдачи не будет.
+
+Разметка для примеров ниже — блок, в который выводится документ, и кнопка печати:
+
+```html
+<div id="documentContainer"></div>
+<button type="button" id="printDocument">Печать</button>
+```
+
+**Пример.** Документ из ссылки `documentLink` выводится с масштабом больше исходного, а кнопка отправляет его на печать. Ссылка размечена в разделе [Разметить ссылку на файл](#markup-link).
 
 ```js
-const container = document.getElementById('documentContainer');
 const link = document.getElementById('documentLink');
 
 const viewer = new BX.UI.Viewer.SingleDocumentController({
-    baseContainer: container,
-    stretch: true,
+    baseContainer: document.getElementById('documentContainer'),
 });
 
-viewer.setItems([BX.UI.Viewer.buildItemByNode(link)]);
-viewer.setScale(1.2);
-viewer.open();
+viewer.setItems([BX.UI.Viewer.buildItemByNode(link)]).then(function() {
+    viewer.setScale(1.2);
+    viewer.open(0);
+});
 
 document.getElementById('printDocument').addEventListener('click', function() {
     viewer.print();
 });
 ```
 
-Для остальных типов файлов встроенный показ дает базовый класс `BX.UI.Viewer.InlineController`. Он выводит файл в переданный контейнер и не меняет страницу вокруг: не добавляет отступ телу страницы, не меняет масштаб окна на мобильном устройстве и не перехватывает клавиши.
+**Пример.** Документ выводится по прямому адресу `/upload/docs/price.pdf`, без размеченной ссылки.
+
+```js
+const viewer = new BX.UI.Viewer.SingleDocumentController({
+    baseContainer: document.getElementById('documentContainer'),
+});
+
+viewer.setItems([new BX.UI.Viewer.Document({ title: 'Прайс-лист.pdf' })]).then(function() {
+    viewer.setPdfSource('/upload/docs/price.pdf');
+    viewer.open(0);
+});
+```
+
+Чтобы заменить источник уже показанного документа, вызовите `setPdfSource()`, а затем еще раз `open(0)`.
+
+Пока документ открыт, класс блокирует прокрутку самой страницы. Метод `close()` ее возвращает.
+
+Для остальных типов файлов встроенный показ дает базовый класс `BX.UI.Viewer.InlineController`. Вызовите его метод `renderItemByNode(node)` с размеченным элементом: метод сам соберет объект файла и откроет его в контейнере `baseContainer`. Класс не меняет страницу вокруг: не блокирует прокрутку, не добавляет отступ телу страницы, не меняет масштаб окна на мобильном устройстве и не перехватывает клавиши.
 
 ## Добавить свой тип файла {#custom-file-type}
 
 Свой тип нужен, когда встроенные классы формат не открывают или когда файл показывают по-особому: в редакторе, на доске, во внешнем сервисе.
 
-Серверную часть добавляют классом-наследником [`\Bitrix\Main\UI\Viewer\Renderer\Renderer`](../api-reference/main/ui/viewer/renderer/renderer/index.md). Класс объявляет типы содержимого, которые он берет на себя, код типа для JavaScript и разметку.
+Серверную часть добавляют классом-наследником [`\Bitrix\Main\UI\Viewer\Renderer\Renderer`](../api-reference/main/ui/viewer/renderer/renderer/index.md). Класс объявляет типы содержимого, которые он берет на себя, код типа для JavaScript и разметку. Методы `getAllowedContentTypes()`, `getJsType()` и `getSizeRestriction()` статические.
 
 #|
 || **Метод** | **Описание** ||
 || `getAllowedContentTypes()` | Возвращает массив значений `CONTENT_TYPE`, за которые отвечает класс ||
 || `getJsType()` | Возвращает код типа. Он попадает в атрибут `data-viewer-type` ||
 || `getSizeRestriction()` | Возвращает предельный размер файла в байтах. Файл крупнее откроется как неизвестный. По умолчанию `null` — без ограничения ||
-|| `render()` | Возвращает разметку для окна просмотра. Если разметка не нужна, возвращает `null`, и файл показывает JavaScript-класс по данным из метода `getData()` ||
-|| `getData()` | Возвращает дополнительные данные для JavaScript-класса ||
+|| `render()` | Возвращает разметку файла или `null`, если разметка не нужна. Метод абстрактный, поэтому его нужно объявить в любом случае ||
+|| `getData()` | Возвращает дополнительные данные для JavaScript-класса. По умолчанию `null` ||
 |#
+
+Результаты `render()` и `getData()` точка отдачи возвращает только на запрос с заголовком `BX-Viewer`: в ключах `data.html` и `data.data` ответа. Если JavaScript-класс загружает сам файл, эти методы не вызываются.
+
+**Пример.** Класс берет на себя файлы Graphviz и называет их тип `diagram`. Файл лежит по пути `/local/modules/vendor.catalog/lib/Viewer/Diagram.php`.
+
+```php
+<?php
+
+namespace Vendor\Catalog\Viewer;
+
+use Bitrix\Main\UI\Viewer\Renderer\Renderer;
+
+class Diagram extends Renderer
+{
+    public static function getAllowedContentTypes(): array
+    {
+        return ['text/vnd.graphviz'];
+    }
+
+    public static function getJsType(): string
+    {
+        return 'diagram';
+    }
+
+    public static function getSizeRestriction(): ?int
+    {
+        return 1024 * 1024;
+    }
+
+    public function render(): ?string
+    {
+        return null;
+    }
+}
+```
+
+Менеджер сравнивает типы со значением `CONTENT_TYPE` в таблице файлов. Проверьте, что записано у ваших файлов: если это `text/plain`, файл откроет встроенный тип `code`.
 
 Готовый класс регистрируют на событии `onPreviewRendererBuildList` модуля `main`. Обработчик события возвращает объект [`EventResult`](../api-reference/main/event-result/index.md) с типом `SUCCESS` и массивом классов, и просмотрщик проверяет эти классы раньше встроенных. Результат с другим типом менеджер пропускает, поэтому вернуть просто массив недостаточно.
 
-**Пример.** Модуль добавляет свой класс для файлов диаграмм.
+**Пример.** Файл `/local/php_interface/init.php` регистрирует класс `Diagram` на каждом запросе.
 
 ```php
 <?php
 
 use Bitrix\Main\EventManager;
 use Bitrix\Main\EventResult;
+use Bitrix\Main\Loader;
 use Vendor\Catalog\Viewer\Diagram;
 
 EventManager::getInstance()->addEventHandler(
     'main',
     'onPreviewRendererBuildList',
-    static fn() => new EventResult(EventResult::SUCCESS, [Diagram::class])
+    static function (): ?EventResult
+    {
+        if (!Loader::includeModule('vendor.catalog'))
+        {
+            return null;
+        }
+
+        return new EventResult(EventResult::SUCCESS, [Diagram::class]);
+    }
 );
 ```
 
-Клиентскую часть добавляют классом-наследником `BX.UI.Viewer.Item` и связывают с кодом типа функцией `BX.UI.Viewer.addType(type, className)`.
+В тиражируемом модуле зарегистрируйте обработчик один раз при установке методом `registerEventHandler()`. Как это сделать, описано в разделе [Регистрация обработчиков](../framework/events.md#register-handlers).
 
-**Пример.** Расширение связывает код типа `diagram` со своим классом.
+Клиентскую часть добавляют классом-наследником `BX.UI.Viewer.Item`. Чтобы файл появился в окне, переопределите два метода:
+
+- `loadData()` — загружает данные файла и возвращает промис с самим объектом `this`,
+- `render()` — возвращает DOM-элемент с содержимым файла. В базовом классе метод ничего не выводит.
+
+Если промис из `loadData()` вернет другое значение, просмотрщик файл не покажет. Когда загружать данные не нужно, метод можно не переопределять.
+
+Код типа связывают с классом функцией `BX.UI.Viewer.addType(type, className)`. Имя класса передают строкой, поэтому класс должен быть доступен по этому имени в глобальном объекте `BX`.
+
+**Пример.** Расширение `vendor.catalog.viewer.diagram` показывает исходный текст диаграммы и связывает класс с кодом типа `diagram`. В `config.php` расширения укажите зависимость `ui.viewer` в ключе `rel`. Проверка `response.ok` подходит для страницы, которая отвечает кодом `404`. Действие контроллера возвращает ошибку в JSON с кодом `200`, поэтому для него проверяйте и содержимое ответа.
 
 ```js
-BX.UI.Viewer.addType('diagram', 'BX.Catalog.Viewer.DiagramItem');
+BX.namespace('BX.Vendor.Catalog.Viewer');
+
+BX.Vendor.Catalog.Viewer.DiagramItem = class extends BX.UI.Viewer.Item
+{
+    loadData()
+    {
+        return fetch(this.getSrc())
+            .then((response) => {
+                if (!response.ok)
+                {
+                    throw new Error('Не удалось загрузить диаграмму');
+                }
+
+                return response.text();
+            })
+            .then((text) => {
+                this.content = text;
+
+                return this;
+            });
+    }
+
+    render()
+    {
+        return BX.Dom.create('pre', {
+            style: { color: '#fff', textAlign: 'left' },
+            text: this.content,
+        });
+    }
+};
+
+BX.UI.Viewer.addType('diagram', 'BX.Vendor.Catalog.Viewer.DiagramItem');
 ```
 
-Второй способ связать разметку с классом — атрибут `data-viewer-type-class` с полным именем класса. Его задают методом `setTypeClass()`, а расширение с классом — методом `setExtension()`. Способ подходит, когда класс нужен не для всего типа содержимого, а для отдельных файлов.
+Если `loadData()` завершится ошибкой, просмотрщик покажет ее текст в окне как HTML. Не включайте в него данные пользователя.
 
-Если в классе переопределить метод `load()` и пометить файл атрибутом `data-viewer-separate-item` с непустым значением, просмотрщик окно не откроет, а только вызовет этот метод. Так открывают файлы во внешнем редакторе или на отдельной странице. Просмотрщик обрабатывает такой файл в одиночку, даже если у него задана группа.
+Расширение с классом укажите в разметке методом `setExtension()`: просмотрщик загрузит его до того, как построит объект файла.
+
+**Пример.** Ссылка открывает диаграмму. Переменные задает ваш код: `$fileId` — идентификатор файла, `$fileUrl` — адрес точки отдачи. Тип `diagram` объект выберет сам по `CONTENT_TYPE`.
+
+```php
+<?php
+
+use Bitrix\Main\UI\Extension;
+use Bitrix\Main\UI\Viewer\ItemAttributes;
+
+Extension::load('ui.viewer');
+
+$attributes =
+    ItemAttributes::tryBuildByFileId($fileId, $fileUrl)
+        ->setTitle('Схема процесса.gv')
+        ->setExtension('vendor.catalog.viewer.diagram')
+;
+?>
+
+<a href="#" <?= $attributes ?>>Схема процесса.gv</a>
+```
+
+Второй способ связать разметку с классом — атрибут `data-viewer-type-class` с полным именем класса. Способ подходит, когда класс нужен не для всего типа содержимого, а для отдельных файлов. Серверный класс и `addType()` тогда не нужны.
+
+Имя класса задают методом `setTypeClass()`, а расширение с ним — методом `setExtension()`. Вместе с ними задайте методом `setViewerType()` код типа, которого нет среди встроенных и добавленных через `addType()`. Для известного кода просмотрщик возьмет связанный с ним класс и атрибут не прочитает.
+
+**Пример.** Один текстовый файл открывается классом из расширения `vendor.catalog.viewer.scheme`, остальные — встроенным типом `code`.
+
+```php
+$attributes
+    ->setViewerType('vendorScheme')
+    ->setTypeClass('BX.Vendor.Catalog.Viewer.SchemeItem')
+    ->setExtension('vendor.catalog.viewer.scheme')
+;
+```
+
+Если в классе переопределить метод `load()` и пометить файл атрибутом `data-viewer-separate-item` с непустым значением, просмотрщик окно не откроет, а только вызовет этот метод. Метод должен вернуть промис. Так открывают файлы во внешнем редакторе или на отдельной странице. Просмотрщик обрабатывает такой файл в одиночку, даже если у него задана группа.
 
 ## Связанные материалы
 

@@ -34,6 +34,10 @@ title: Что нового
 - Обновили статьи [Таблица main.ui.grid](./pages/ui/main-ui-grid.md) и [Фильтр main.ui.filter](./pages/ui/main-ui-filter.md) — добавили в примеры экранирование данных для защиты от XSS.
 - Обновили статью [Работа с товарами и торговыми предложениями](./pages/modules/catalog/products-and-offers.md) — добавили в примеры создания инфоблоков права групп, без которых посетители не видят товары.
 - Обновили статьи [Как писать код, совместимый с PostgreSQL](./pages/database/postgresql/compatible-code.md) и [Как перейти с MySQL на PostgreSQL](./pages/database/postgresql/migration.md) — добавили замены для конструкций MySQL и уточнили порядок переноса данных.
+- Обновили статью [Криптографические поля в ORM](./pages/security/cryptofield.md) — заменили пример [миграции данных](./pages/security/cryptofield.md#migrate-data): прежний при повторном запуске шифровал записи второй раз. Если вы использовали его, проверьте свои данные. Уточнили длину колонки и описали ограничения поиска.
+- Обновили статью [Просмотр файлов](./pages/ui/ui-viewer.md) — добавили проверку прав в примеры [отдачи файла](./pages/ui/ui-viewer.md#file-endpoint). Если вы использовали прежний пример, добавьте проверку в свой код. Описали вложенное меню и [свой тип файла](./pages/ui/ui-viewer.md#custom-file-type).
+- Обновили статьи [Коллекции](./pages/orm/collections.md) и [Аннотации классов](./pages/orm/annotations.md) — описали [сохранение новых объектов](./pages/orm/collections.md#save-new), удаление записей, [классы EO_*](./pages/orm/annotations.md#eo-classes) и опции команды `orm:annotate`. Описание команды уточнили и в статье [Консольные команды](./pages/framework/console-commands.md).
+- Обновили статью [Vue.js](./pages/advanced/vue.md) — исправили примеры Pinia, Vuex и локализации, показали [структуру приложения](./pages/advanced/vue.md#app-structure) целиком, дополнили описание мутаций и отложенной загрузки компонентов.
 
 #### 28 декабря
 
