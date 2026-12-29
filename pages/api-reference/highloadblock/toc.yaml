@@ -1,0 +1,45 @@
+title: Модуль highloadblock
+href: index.md
+items:
+  - name: Обзор модуля
+    href: index.md
+  - name: Классы D7
+    items:
+      - name: '{Имя блока}Table'
+        href: data-manager/index.md
+        include:
+          path: data-manager/toc.yaml
+          mode: link
+      - name: HighloadBlock
+        href: highload-block/index.md
+        include:
+          path: highload-block/toc.yaml
+          mode: link
+      - name: HighloadBlockLangTable
+        href: highload-block-lang-table/index.md
+        include:
+          path: highload-block-lang-table/toc.yaml
+          mode: link
+      - name: HighloadBlockRightsTable
+        href: highload-block-rights-table/index.md
+        include:
+          path: highload-block-rights-table/toc.yaml
+          mode: link
+      - name: HighloadBlockTable
+        href: highload-block-table/index.md
+        include:
+          path: highload-block-table/toc.yaml
+          mode: link
+  - name: Классический API
+    items:
+      - name: CIBlockPropertyDirectory
+        href: ciblock-property-directory/index.md
+        include:
+          path: ciblock-property-directory/toc.yaml
+          mode: link
+  - name: События
+    items:
+      - name: Обзор событий
+        href: events/index.md
+      - name: Проверить запись при импорте
+        href: events/on-before-item-import-add.md

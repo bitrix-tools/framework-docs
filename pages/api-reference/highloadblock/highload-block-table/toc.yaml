@@ -1,0 +1,17 @@
+title: HighloadBlockTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать блок
+    href: add.md
+  - name: Изменить блок
+    href: update.md
+  - name: Удалить блок
+    href: delete.md
+  - name: Получить описание блока
+    href: resolve-highloadblock.md
+  - name: Получить ORM-класс записей
+    href: compile-entity.md
+  - name: Получить идентификатор для пользовательских полей
+    href: compile-entity-id.md

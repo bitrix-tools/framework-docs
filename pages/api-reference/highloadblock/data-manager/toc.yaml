@@ -1,0 +1,13 @@
+title: '{Имя блока}Table'
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Добавить запись
+    href: add.md
+  - name: Изменить запись
+    href: update.md
+  - name: Удалить запись
+    href: delete.md
+  - name: Получить описание блока
+    href: get-highload-block.md

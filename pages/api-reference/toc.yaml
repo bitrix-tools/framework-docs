@@ -8,3 +8,8 @@ items:
     include:
       path: main/toc.yaml
       mode: link
+  - name: Модуль highloadblock
+    href: highloadblock/index.md
+    include:
+      path: highloadblock/toc.yaml
+      mode: link

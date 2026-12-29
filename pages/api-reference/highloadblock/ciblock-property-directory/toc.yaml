@@ -1,0 +1,7 @@
+title: CIBlockPropertyDirectory
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Составить имя таблицы справочника
+    href: create-highload-table-name.md

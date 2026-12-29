@@ -5,11 +5,11 @@ description: Классы и методы Bitrix Framework, сгруппиров
 
 Справочник описывает классы и методы Bitrix Framework. На странице метода есть сигнатура, параметры, возвращаемое значение, исключения и пример кода.
 
-Сейчас справочник охватывает более 450 классов и интерфейсов [главного модуля main](main/index.md). Классы других модулей добавим позже.
+Сейчас справочник охватывает более 450 классов и интерфейсов [главного модуля main](main/index.md) и классы [модуля highloadblock](highloadblock/index.md). Классы других модулей добавим позже.
 
 ## Основные классы {#main-classes}
 
-В таблице — основные классы для частых задач. Полный список с назначением каждого класса — на странице [Главный модуль main](main/index.md).
+В таблице — основные классы для частых задач. Полный список с назначением каждого класса — на страницах [Главный модуль main](main/index.md) и [Модуль Highload-блоки highloadblock](highloadblock/index.md).
 
 | Задача | Классы |
 | --- | --- |
@@ -18,6 +18,7 @@ description: Классы и методы Bitrix Framework, сгруппиров
 | События и модули | [EventManager](main/event-manager/index.md), [Event](main/event/index.md), [ModuleManager](main/module-manager/index.md), [Loader](main/loader/index.md) |
 | База данных | [Connection](main/db/connection/index.md), [SqlHelper](main/db/sql-helper/index.md) |
 | ORM | [DataManager](main/orm/data/data-manager/index.md), [Query](main/orm/query/query/index.md), [Entity](main/orm/entity/index.md) |
+| Highload-блоки | [HighloadBlockTable](highloadblock/highload-block-table/index.md), [{Имя блока}Table](highloadblock/data-manager/index.md) |
 | Контроллеры и маршрутизация | [Controller](main/engine/controller/index.md), [CurrentUser](main/engine/current-user/index.md), [RoutingConfigurator](main/routing/routing-configurator/index.md) |
 | HTTP-клиент, адреса и JSON | [HttpClient](main/web/http-client/index.md), [Uri](main/web/uri/index.md), [Json](main/web/json/index.md) |
 | Кеш и хранение данных | [Cache](main/data/cache/index.md), [TaggedCache](main/data/tagged-cache/index.md), [SessionInterface](main/session/session-interface/index.md) |

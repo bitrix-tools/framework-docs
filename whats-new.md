@@ -20,6 +20,10 @@ title: Что нового
 
 ### 2026
 
+#### 29 декабря
+
+- Добавили в [справочник API](./pages/api-reference/index.md) классы и событие [модуля highloadblock](./pages/api-reference/highloadblock/index.md). Классы D7 — [HighloadBlockTable](./pages/api-reference/highloadblock/highload-block-table/index.md), [HighloadBlock](./pages/api-reference/highloadblock/highload-block/index.md), [DataManager](./pages/api-reference/highloadblock/data-manager/index.md), [HighloadBlockLangTable](./pages/api-reference/highloadblock/highload-block-lang-table/index.md), [HighloadBlockRightsTable](./pages/api-reference/highloadblock/highload-block-rights-table/index.md). Классический API — [CIBlockPropertyDirectory](./pages/api-reference/highloadblock/ciblock-property-directory/index.md). События — [onBeforeItemImportAdd](./pages/api-reference/highloadblock/events/on-before-item-import-add.md).
+
 #### 28 декабря
 
 - Обновили статьи раздела [Генератор документов](./pages/modules/documentgenerator/overview.md). Исправили проверки прав в примерах работы с [документами](./pages/modules/documentgenerator/document-generation.md) и [шаблонами](./pages/modules/documentgenerator/permissions.md). Если вы использовали прежние примеры, проверьте свой код. Вместо удаленного метода `actualize()` описали [обновление данных](./pages/modules/documentgenerator/document-generation.md#actualize-provider-data) через `update()`. Добавили примеры [своего типа значения](./pages/modules/documentgenerator/data-providers.md#create-value-class) и [своего формата шаблона](./pages/modules/documentgenerator/events-and-extension.md#assign-body-type).
