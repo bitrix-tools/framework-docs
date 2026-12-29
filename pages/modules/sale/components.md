@@ -40,12 +40,12 @@ description: "Публичные компоненты интернет-мага�
 |---|---|---|---|
 | `PATH_TO_BASKET` | `sale.basket.basket.line`, `sale.personal.section`, `sale.order.ajax` | Страница корзины | `/personal/cart/`, у `sale.basket.basket.line` — `personal/cart/` в папке сайта |
 | `PATH_TO_ORDER` | `sale.basket.basket`, `sale.basket.basket.line` | Страница оформления заказа | `/personal/order/make/`, у `sale.basket.basket.line` — `personal/order/make/` в папке сайта |
-| `PATH_TO_PERSONAL` | `sale.basket.basket.line` | Личный кабинет | `personal/` в папке сайта |
+| `PATH_TO_PERSONAL` | `sale.basket.basket.line`, `sale.order.ajax` | Личный кабинет | `personal/` в папке сайта, у `sale.order.ajax` — относительный `index.php` |
 | `PATH_TO_CATALOG` | `sale.personal.section` | Каталог — ссылка из списка заказов | `/catalog/` |
 | `PATH_TO_CONTACT` | `sale.personal.section` | Страница контактов — плитка на главной кабинета | `/about/contacts/` |
 | `PATH_TO_PAYMENT` | `sale.personal.section`, `sale.order.ajax` | Страница с компонентом `sale.order.payment` | `/personal/order/payment/` у `sale.personal.section`, относительный `payment.php` у `sale.order.ajax` |
 
-У компонента `sale.basket.basket.line` адреса по умолчанию начинаются с папки текущего сайта. У `sale.basket.basket` и `sale.personal.section` адреса по умолчанию указаны от корня домена, а у `sale.order.ajax` адрес оплаты относительный. Для сайта в подпапке передайте полные адреса с папкой сайта.
+У компонента `sale.basket.basket.line` адреса по умолчанию начинаются с папки текущего сайта. У `sale.basket.basket` и `sale.personal.section` адреса по умолчанию указаны от корня домена, а у `sale.order.ajax` адреса оплаты и личного кабинета относительные. Для сайта в подпапке передайте полные адреса с папкой сайта.
 
 Если `PATH_TO_PAYMENT` у формы оформления и у личного кабинета различаются, покупатель попадет на разные страницы оплаты из подтверждения заказа и из списка заказов. Передайте обоим компонентам один адрес.
 
@@ -410,7 +410,7 @@ require $_SERVER['DOCUMENT_ROOT'] . '/bitrix/modules/main/include/epilog_after.p
 
 -  заказ принадлежит текущему пользователю,
 
--  номер заказа сохранен в сессии покупателя после оформления без авторизации,
+-  покупатель не авторизован, а идентификатор заказа сохранен в его сессии после оформления,
 
 -  `HASH` совпадает с ключом заказа, а гостевой просмотр разрешен для статуса заказа.
 

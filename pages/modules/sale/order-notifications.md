@@ -167,6 +167,7 @@ description: "Уведомления по заказам. Штатные пис�
 || При отмене или восстановлении заказа | `OnSaleOrderCanceled` ||
 || При изменении статуса заказа | `OnSaleStatusOrderChange` ||
 || При изменении статуса отгрузки | `OnSaleStatusShipmentChange` ||
+|| При подтверждении конкретной оплаты | `OnPaymentPaid` ||
 || При сохранении конкретной оплаты | `OnSalePaymentEntitySaved` ||
 || При сохранении конкретной отгрузки | `OnSaleShipmentEntitySaved` ||
 |#
@@ -177,7 +178,7 @@ description: "Уведомления по заказам. Штатные пис�
 
 {% endnote %}
 
-Для оплаты проверяйте текущее состояние заказа через `Order::isPaid()`. Модуль вызывает событие `OnSaleOrderPaid` и при установке, и при снятии признака оплаты. Для отмены используйте `Order::isCanceled()`. В событиях смены статуса сравнивайте параметры `VALUE` и `OLD_VALUE`.
+Для оплаты проверяйте текущее состояние заказа через `Order::isPaid()`. Модуль вызывает событие `OnSaleOrderPaid` и при установке, и при снятии признака оплаты. Для отмены используйте `Order::isCanceled()`. В событиях смены статуса сравнивайте поле `STATUS_ID` объекта `ENTITY` с параметром `OLD_VALUE`. Если за одно сохранение статус меняли несколько раз, событие приходит один раз, а в `VALUE` лежит код первой смены.
 
 ### Зарегистрировать обработчик
 
@@ -264,7 +265,7 @@ function sendPaidOrderNotification(Event $event): void
 
 ### Отправить письмо при смене статуса
 
-Событие `OnSaleStatusOrderChange` передает новый и предыдущий коды статуса. Отправляйте письмо только для нужного перехода.
+Событие `OnSaleStatusOrderChange` передает заказ в параметре `ENTITY` и прежний код статуса в `OLD_VALUE`. Новый код читайте из поля `STATUS_ID` заказа. Отправляйте письмо только для нужного перехода.
 
 До регистрации обработчика подключите модуль `sale` и создайте тип события `SALE_CUSTOM_ORDER_FINISHED` с полями из раздела [Подготовить почтовое событие и шаблон](#prepare-mail-event-template).
 
@@ -293,7 +294,11 @@ use Bitrix\Sale\Order;
 
 function sendOrderStatusNotification(Event $event): void
 {
-    $newStatusId = (string) $event->getParameter('VALUE');
+    /** @var Order $order */
+    $order = $event->getParameter('ENTITY');
+
+    // Сохраненный статус. В параметре VALUE может быть код промежуточной смены
+    $newStatusId = (string) $order->getField('STATUS_ID');
     $oldStatusId = (string) $event->getParameter('OLD_VALUE');
 
     $finalStatusId = \Bitrix\Sale\OrderStatus::getFinalStatus();
@@ -301,9 +306,6 @@ function sendOrderStatusNotification(Event $event): void
     {
         return;
     }
-
-    /** @var Order $order */
-    $order = $event->getParameter('ENTITY');
 
     $emailProperty =
         $order

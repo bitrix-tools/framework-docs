@@ -33,7 +33,7 @@ description: "Статусы и события. Статусы заказа и �
 
 Для операций со статусом заказа используйте класс `OrderStatus`, для статуса отгрузки — `DeliveryStatus`. Поля статуса, его локализованные название и описание можно получить через ORM-классы `StatusTable` и `StatusLangTable`.
 
-Чтобы создать или изменить статус, используйте сценарии из статьи [Базовые настройки интернет-магазина](./sale-settings.md).
+Создание статуса описано в разделе «Добавить собственный статус заказа или доставки» статьи [Базовые настройки интернет-магазина](./sale-settings.md), изменение — в разделе [Изменить настройки статуса](#update-status).
 
 #|
 || **API** | **Роль** ||
@@ -64,7 +64,7 @@ description: "Статусы и события. Статусы заказа и �
 || `ID` | Код статуса из одной или двух латинских букв ||
 || `TYPE` | Тип статуса — `O` для заказа или `D` для отгрузки. По умолчанию — статус заказа ||
 || `SORT` | Порядок статуса в списке. Значение по умолчанию — `100` ||
-|| `NOTIFY` | Признак штатного уведомления о смене статуса, `Y` или `N`. Значение по умолчанию — `Y` ||
+|| `NOTIFY` | Признак штатного письма о смене статуса, `Y` или `N`. Значение по умолчанию — `Y` ||
 || `COLOR` | Цвет статуса в интерфейсе ||
 || `XML_ID` | Внешний идентификатор статуса ||
 |#
@@ -78,6 +78,12 @@ description: "Статусы и события. Статусы заказа и �
 **Пример.** Код получает статусы заказа с названием и описанием на выбранном языке, сортирует их по `SORT` и собирает массив по коду статуса.
 
 ```php
+if (!\Bitrix\Main\Loader::includeModule('sale'))
+{
+    throw new \RuntimeException('Модуль sale не установлен');
+}
+
+// Двухбуквенный код языка, на котором нужны названия
 $languageId = 'ru';
 
 $statusResult = \Bitrix\Sale\Internals\StatusTable::getList([
@@ -113,29 +119,11 @@ while ($status = $statusResult->fetch())
 
 Запрос с фильтром по `STATUS_LANG.LID` возвращает только записи выбранного языка. Статусы без перевода на этот язык в выборку не попадут.
 
-## Базовый сценарий
+### Изменить настройки статуса {#update-status}
 
-Чтобы сменить статус и обработать смену в событии, выполните действия по порядку:
+Метод `StatusTable::update()` меняет поля статуса, метод `StatusLangTable::update()` — его название и описание. Оба метода не проверяют права, поэтому вызывайте их только в сценарии, доступном администратору.
 
-1. Загрузите заказ.
-
-2. Получите текущий `STATUS_ID` заказа или отгрузки.
-
-3. Запросите разрешенные целевые статусы для пользователя.
-
-4. Проверьте, что нужный статус входит в результат.
-
-5. Измените `STATUS_ID` через объект заказа или отгрузки.
-
-6. Сохраните заказ методом `Order::save()` и проверьте ошибки.
-
-7. Выполните дополнительное действие в подходящем событии и убедитесь, что повторный вызов обработчика не дублирует результат.
-
-После сохранения статуса модуль записывает историю, вызывает события и при `NOTIFY = Y` передает изменение штатным уведомлениям, как описано в разделе [Изменить статус с учетом прав](#change-status).
-
-### Получить статус заказа
-
-Загрузите заказ методом `Bitrix\Sale\Order::load()`. Текущий статус заказа находится в поле заказа `STATUS_ID`. Название статуса можно получить из списка `OrderStatus::getAllStatusesNames()`.
+**Пример.** Код меняет сортировку статуса `VP`, отключает для него письмо и задает новое название на русском языке. Статус и его языковая запись уже созданы.
 
 ```php
 if (!\Bitrix\Main\Loader::includeModule('sale'))
@@ -143,6 +131,70 @@ if (!\Bitrix\Main\Loader::includeModule('sale'))
     throw new \RuntimeException('Модуль sale не установлен');
 }
 
+$statusId = 'VP';
+
+$updateResult = \Bitrix\Sale\Internals\StatusTable::update($statusId, [
+    'SORT' => 150,
+    'NOTIFY' => 'N',
+]);
+
+if (!$updateResult->isSuccess())
+{
+    throw new \RuntimeException(implode('; ', $updateResult->getErrorMessages()));
+}
+
+$langResult = \Bitrix\Sale\Internals\StatusLangTable::update(
+    ['STATUS_ID' => $statusId, 'LID' => 'ru'],
+    ['NAME' => 'Проверка менеджером']
+);
+
+if (!$langResult->isSuccess())
+{
+    throw new \RuntimeException(implode('; ', $langResult->getErrorMessages()));
+}
+```
+
+Не меняйте `TYPE` у статуса, который уже назначен заказам или отгрузкам. Метод `StatusTable::update()` это не проверяет.
+
+Удаляйте статусы в административном разделе. Он не удаляет начальные и финальные статусы `N`, `F`, `DN`, `DF` и статусы, которые используются в заказах и отгрузках. Метод `StatusTable::delete()` таких проверок не выполняет.
+
+## Базовый сценарий
+
+Чтобы сменить статус и обработать смену в событии, выполните действия по порядку:
+
+1. Проверьте право пользователя на заказ. Для статуса заказа используйте `CSaleOrder::CanUserChangeOrderStatus()`, для статуса отгрузки — `CSaleOrder::CanUserUpdateOrder()`.
+
+2. Загрузите заказ.
+
+3. Получите текущий `STATUS_ID` заказа или отгрузки.
+
+4. Запросите разрешенные целевые статусы для пользователя.
+
+5. Проверьте, что нужный статус входит в результат.
+
+6. Измените `STATUS_ID` через объект заказа или отгрузки и проверьте результат `setField()`.
+
+7. Сохраните заказ методом `Order::save()` и проверьте ошибки и предупреждения.
+
+8. Выполните дополнительное действие в подходящем событии и убедитесь, что повторный вызов обработчика не дублирует результат.
+
+После сохранения статуса модуль записывает историю, вызывает события и при `NOTIFY = Y` передает изменение штатным уведомлениям, как описано в разделе [Изменить статус с учетом прав](#change-status).
+
+### Получить статус заказа
+
+Загрузите заказ методом `Bitrix\Sale\Order::load()`. Текущий статус заказа находится в поле заказа `STATUS_ID`. Название статуса можно получить из списка `OrderStatus::getAllStatusesNames()`.
+
+Метод `load()` не проверяет права. Если идентификатор заказа пришел из запроса, до загрузки проверьте доступ пользователя, как описано в разделе «Проверить просмотр заказа» статьи [Права доступа и ограничения](./permissions.md).
+
+**Пример.** Код загружает заказ и получает код и название его статуса.
+
+```php
+if (!\Bitrix\Main\Loader::includeModule('sale'))
+{
+    throw new \RuntimeException('Модуль sale не установлен');
+}
+
+// $orderId — целочисленный идентификатор заказа, доступ к которому уже проверен
 $order = \Bitrix\Sale\Order::load($orderId);
 if (!$order)
 {
@@ -168,7 +220,10 @@ $orderStatusName = $orderStatusNames[$orderStatusId] ?? $orderStatusId;
 
 Переберите коллекцию отгрузок заказа и прочитайте поле `STATUS_ID` у каждой отгрузки. Пропустите системную отгрузку. Она служит для внутреннего учета товаров, которые еще не распределены по пользовательским отгрузкам.
 
+**Пример.** Код собирает статусы всех отгрузок заказа, кроме системной.
+
 ```php
+// $order — заказ, загруженный в предыдущем примере
 $deliveryStatusNames = \Bitrix\Sale\DeliveryStatus::getAllStatusesNames(LANGUAGE_ID);
 $shipmentStatuses = [];
 
@@ -198,23 +253,57 @@ foreach ($order->getShipmentCollection() as $shipment)
 
 Язык метод берет из константы `LANGUAGE_ID` и не принимает код языка аргументом. В скрипте без этой константы задайте ее до вызова.
 
-Проверяйте переход до вызова `setField()`. Переменная `$userId` содержит идентификатор пользователя, от имени которого выполняется операция.
+Проверяйте права до вызова `setField()`. Методы `setField()` и `save()` не проверяют ни права пользователя, ни существование статуса с переданным кодом.
 
-{% note info "" %}
+{% note warning "" %}
 
-Метод `getAllowedUserStatuses()` проверяет только разрешенный переход между статусами. До загрузки и изменения заказа проверьте, что пользователь может просматривать или изменять этот заказ в текущем сценарии проекта.
+Метод `getAllowedUserStatuses()` проверяет только разрешенный переход между статусами. Доступ к конкретному заказу и его сайту проверяет `CSaleOrder::CanUserChangeOrderStatus()`. Вызывайте его до загрузки заказа. Подробнее в статье [Права доступа и ограничения](./permissions.md).
 
 {% endnote %}
 
-**Пример.** Код проверяет, что пользователь `$userId` может перевести заказ в статус `F`, меняет статус и сохраняет заказ.
+Метод `CanUserChangeOrderStatus($ID, $statusID, $arUserGroups)` принимает идентификатор заказа, код целевого статуса и массив групп пользователя. Метод возвращает `true`, если переход разрешен. Для уровня доступа `W` он всегда возвращает `true` и не проверяет заказ и код статуса, поэтому проверка через `getAllowedUserStatuses()` тоже нужна.
+
+**Пример.** Код обрабатывает отправку формы. Он проверяет метод запроса, сессию и права текущего пользователя, переводит заказ в статус `F` и сохраняет его. Ядро уже подключено, форма содержит поле `ORDER_ID` и токен сессии из `bitrix_sessid_post()`.
 
 ```php
-// $order — ранее загруженный заказ
-// $userId — идентификатор пользователя, который выполняет переход
-$currentStatusId = (string) $order->getField('STATUS_ID');
+if (!\Bitrix\Main\Loader::includeModule('sale'))
+{
+    throw new \RuntimeException('Модуль sale не установлен');
+}
+
+global $USER;
+
+$request = \Bitrix\Main\Context::getCurrent()->getRequest();
+if (!$request->isPost() || !check_bitrix_sessid())
+{
+    throw new \RuntimeException('Недопустимый запрос');
+}
+
+// Идентификатор заказа из формы
+$orderId = (int) $request->getPost('ORDER_ID');
 
 // Код статуса, в который нужно перевести заказ
 $targetStatusId = 'F';
+
+// Текущий пользователь, который выполняет переход, и его группы
+$userId = (int) $USER->GetID();
+$userGroups = $USER->GetUserGroupArray();
+
+if (
+    $orderId <= 0
+    || !\CSaleOrder::CanUserChangeOrderStatus($orderId, $targetStatusId, $userGroups)
+)
+{
+    throw new \RuntimeException('Недостаточно прав для смены статуса заказа');
+}
+
+$order = \Bitrix\Sale\Order::load($orderId);
+if (!$order)
+{
+    throw new \RuntimeException('Заказ не найден');
+}
+
+$currentStatusId = (string) $order->getField('STATUS_ID');
 
 $allowedStatuses = \Bitrix\Sale\OrderStatus::getAllowedUserStatuses(
     $userId,
@@ -237,21 +326,44 @@ if (!$saveResult->isSuccess())
 {
     throw new \RuntimeException(implode('; ', $saveResult->getErrorMessages()));
 }
+
+// Ошибки сохранения корзины, отгрузок и оплат приходят в предупреждениях
+foreach ($saveResult->getWarningMessages() as $warningMessage)
+{
+    error_log($warningMessage);
+}
 ```
 
-Вызов `setField('STATUS_ID', ...)` сразу заполняет поле `DATE_STATUS`. Если текущий пользователь `$USER` авторизован, в `EMP_STATUS_ID` попадает его идентификатор, а не `$userId` из примера. После сохранения модуль записывает изменение в историю и вызывает событие `OnSaleStatusOrderChange`. При `NOTIFY = Y` модуль передает изменение подсистеме штатных уведомлений.
+Вызов `setField('STATUS_ID', ...)` сразу заполняет поле `DATE_STATUS`. Если текущий пользователь `$USER` авторизован, в `EMP_STATUS_ID` попадает его идентификатор. Если операция выполняется от имени другого пользователя, модуль все равно запишет идентификатор из `$USER`. При сохранении модуль вызывает событие `OnSaleStatusOrderChange`, а затем записывает изменение в историю. При `NOTIFY = Y` модуль отправляет штатное письмо.
+
+Ошибки сохранения корзины, отгрузок и оплат метод `save()` возвращает как предупреждения, метод `isSuccess()` их не учитывает. Прочитайте их через `getWarningMessages()`, как описано в разделе [Сохранить заказ и обработать ошибки](./order-update.md#save-order).
 
 Для отгрузки используйте тот же порядок:
 
-1. Получите разрешенные переходы через `DeliveryStatus`.
+1. Проверьте право изменять заказ методом `CSaleOrder::CanUserUpdateOrder()`.
 
-2. Измените поле отгрузки.
+2. Получите разрешенные переходы через `DeliveryStatus`.
 
-3. Сохраните заказ.
+3. Измените поле отгрузки.
 
-**Пример.** Код переводит отгрузку `$shipmentId` в статус `DF`, если пользователю `$userId` разрешен этот переход, и сохраняет заказ.
+4. Сохраните заказ.
+
+**Пример.** Код переводит отгрузку в статус `DF`, если пользователь может изменять заказ и ему разрешен этот переход, и сохраняет заказ. Модуль `sale` уже подключен. В обработчике формы сначала проверьте метод запроса и сессию, как в предыдущем примере.
 
 ```php
+// $orderId и $shipmentId — целочисленные идентификаторы заказа и отгрузки
+// $userId и $userGroups — идентификатор и группы пользователя из предыдущего примера
+if (!\CSaleOrder::CanUserUpdateOrder($orderId, $userGroups))
+{
+    throw new \RuntimeException('Недостаточно прав для изменения заказа');
+}
+
+$order = \Bitrix\Sale\Order::load($orderId);
+if (!$order)
+{
+    throw new \RuntimeException('Заказ не найден');
+}
+
 $shipment = $order->getShipmentCollection()->getItemById($shipmentId);
 if (!$shipment || $shipment->isSystem())
 {
@@ -282,6 +394,12 @@ if (!$saveResult->isSuccess())
 {
     throw new \RuntimeException(implode('; ', $saveResult->getErrorMessages()));
 }
+
+// Ошибки сохранения самой отгрузки приходят в предупреждениях
+foreach ($saveResult->getWarningMessages() as $warningMessage)
+{
+    error_log($warningMessage);
+}
 ```
 
 Право перехода проверяйте методом `getAllowedUserStatuses()`. Запись в `StatusTable` подтверждает только, что статус существует, но не право перейти в него.
@@ -310,11 +428,19 @@ if (!$saveResult->isSuccess())
 
    -  `$data` — сохраненные для него сериализованные данные.
 
+Методы не проверяют права. Перед выводом журнала проверьте доступ к заказу методом `CSaleOrder::CanUserViewOrder()`, как описано в статье [Права доступа и ограничения](./permissions.md).
+
 **Пример.** Код получает журнал изменений заказа `$orderId` от новых записей к старым и добавляет к каждой записи название и описание из `GetRecordDescription()`.
 
 ```php
+if (!\Bitrix\Main\Loader::includeModule('sale'))
+{
+    throw new \RuntimeException('Модуль sale не установлен');
+}
+
+// $orderId — целочисленный идентификатор заказа, доступ к которому уже проверен
 $historyResult = \CSaleOrderChange::GetList(
-    ['DATE_CREATE' => 'DESC'],
+    ['DATE_CREATE' => 'DESC', 'ID' => 'DESC'],
     ['ORDER_ID' => $orderId],
     false,
     false,
@@ -341,11 +467,15 @@ while ($record = $historyResult->Fetch())
 }
 ```
 
+Описание `INFO` может содержать данные из полей заказа, например текст комментария. При выводе в HTML экранируйте его через `htmlspecialcharsbx()`.
+
 Чтобы получить только смены статусов заказа и отгрузок, добавьте фильтр по типу записи.
+
+**Пример.** Код выбирает из журнала заказа записи о смене статусов заказа и отгрузок.
 
 ```php
 $statusHistoryResult = \CSaleOrderChange::GetList(
-    ['DATE_CREATE' => 'DESC'],
+    ['DATE_CREATE' => 'DESC', 'ID' => 'DESC'],
     [
         'ORDER_ID' => $orderId,
         '@TYPE' => [
@@ -361,9 +491,11 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 
 Обработайте `$statusHistoryResult` тем же циклом, что и общий журнал. Поля записи о связанном объекте:
 
--  `ENTITY` — тип связанного объекта,
+-  `ENTITY` — тип связанного объекта, например `ORDER` для заказа, `BASKET` для корзины, `PAYMENT` для оплаты или `SHIPMENT` для отгрузки,
 
 -  `ENTITY_ID` — идентификатор этого объекта.
+
+Все типы записей, для которых `GetRecordDescription()` формирует описание, — это ключи массива `\CSaleOrderChangeFormat::$operationTypes`.
 
 История предназначена для аудита изменений, а не для восстановления текущего состояния объекта. Текущее состояние всегда получайте из загруженного заказа, оплаты или отгрузки.
 
@@ -377,15 +509,17 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 
 -  события изменения поля срабатывают до сохранения,
 
--  события финального расчета вызывает `Order::doFinalAction(true)`, с аргументом `false` они не срабатывают,
+-  события финального расчета вызывает `Order::doFinalAction(true)`, с аргументом `false` они не срабатывают. Модуль запускает этот расчет и сам, например при изменении поля заказа `PRICE`,
 
 -  события `*EntitySaved` вызываются при сохранении отдельного объекта,
 
 -  `OnSaleOrderSaved` вызывается при завершении сохранения заказа и связанных коллекций.
 
+Параметр `VALUES` — ассоциативный массив «код поля — прежнее значение». В нем есть только поля, которые изменились после загрузки объекта. Если ключа нет, поле не менялось.
+
 #|
 || **Событие** | **Когда вызывается** | **Основные параметры** ||
-|| `OnBeforeSaleOrderSetField` | При вызове `setField()`, до записи нового значения. Обработчик может заменить значение или вернуть ошибку и отменить изменение |
+|| `OnBeforeSaleOrderSetField` | При вызове `setField()`, до записи нового значения. Вызывается, даже если новое значение совпадает с текущим. Обработчик может заменить значение или вернуть ошибку и отменить изменение |
 -  `ENTITY` — изменяемый заказ `Bitrix\Sale\Order`
 -  `NAME` — имя поля
 -  `VALUE` — новое значение
@@ -396,8 +530,9 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 -  `VALUE` — новое значение
 -  `OLD_VALUE` — прежнее значение
 ||
-|| `OnBeforeSaleOrderFinalAction` | При вызове `Order::doFinalAction(true)` для заказа с корзиной, до расчета скидок и налогов |
+|| `OnBeforeSaleOrderFinalAction` | При вызове `Order::doFinalAction(true)` для заказа с корзиной, до расчета скидок и налогов. Обработчик может вернуть ошибку и остановить расчет |
 -  `ENTITY` — рассчитываемый заказ `Bitrix\Sale\Order`
+-  `HAS_MEANINGFUL_FIELD` — аргумент `doFinalAction()`, всегда `true`
 -  `BASKET` — корзина заказа
 ||
 || `OnAfterSaleOrderFinalAction` | При завершении финального расчета заказа |
@@ -407,53 +542,70 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 -  `ENTITY` — заказ `Bitrix\Sale\Order`, который готовится к сохранению
 -  `VALUES` — исходные значения полей заказа до текущего сохранения
 ||
-|| `OnSaleOrderEntitySaved` | При сохранении записи заказа, до сохранения связанных коллекций. Вызывается, только если у заказа есть измененные поля |
+|| `OnSaleOrderEntitySaved` | При сохранении записи заказа, до сохранения связанных коллекций. Вызывается, только если изменены поля заказа или его коллекции. При изменении коллекций модуль увеличивает поле заказа `VERSION` |
 -  `ENTITY` — сохраненный объект заказа `Bitrix\Sale\Order`
 -  `VALUES` — исходные значения полей заказа
 ||
 || `OnSaleOrderSaved` | При завершении сохранения заказа |
 -  `ENTITY` — сохраненный заказ `Bitrix\Sale\Order`
 -  `IS_NEW` — признак создания нового заказа
--  `IS_CHANGED` — признак изменения полей заказа
+-  `IS_CHANGED` — признак изменения заказа или его коллекций
 -  `VALUES` — исходные значения полей заказа до сохранения
+||
+|| `OnSaleBeforeStatusOrderChange` | При изменении поля `STATUS_ID` заказа через `setField()`, до сохранения заказа. Обработчик может вернуть ошибку и отменить смену статуса |
+-  `ENTITY` — заказ `Bitrix\Sale\Order`, поле `STATUS_ID` уже содержит новый код
+-  `VALUE` — код нового статуса
+-  `OLD_VALUE` — код предыдущего статуса
 ||
 || `OnSaleStatusOrderChange` | При успешном сохранении нового статуса заказа |
 -  `ENTITY` — заказ `Bitrix\Sale\Order` с новым статусом
--  `VALUE` — код нового статуса
--  `OLD_VALUE` — код предыдущего статуса
+-  `VALUE` — код статуса после первой смены в этом сохранении
+-  `OLD_VALUE` — код статуса до первой смены, `null` для нового заказа
 ||
 || `OnSaleOrderPaid` | При сохранении заказа с измененным признаком полной оплаты |
 -  `ENTITY` — заказ `Bitrix\Sale\Order` с новым состоянием оплаты
 ||
+|| `OnSaleBeforeOrderCanceled` | При изменении поля `CANCELED` заказа через `setField()`, до сохранения заказа. Обработчик может вернуть ошибку и запретить отмену |
+-  `ENTITY` — заказ `Bitrix\Sale\Order`
+||
 || `OnSaleOrderCanceled` | При сохранении заказа с измененным признаком отмены |
 -  `ENTITY` — заказ `Bitrix\Sale\Order` с новым состоянием отмены
 ||
-|| `OnSaleStatusShipmentChange` | При успешном сохранении нового статуса отгрузки |
--  `ENTITY` — отгрузка `Bitrix\Sale\Shipment` с новым статусом
+|| `OnSaleBeforeStatusShipmentChange` | При изменении поля `STATUS_ID` отгрузки через `setField()`, до сохранения заказа. Результат обработчика не учитывается |
+-  `ENTITY` — отгрузка `Bitrix\Sale\Shipment`, поле `STATUS_ID` уже содержит новый код
 -  `VALUE` — код нового статуса
 -  `OLD_VALUE` — код предыдущего статуса
 ||
-|| `OnSaleShipmentDelivery` | При изменении флага разрешения доставки отгрузки через `setField()` или `allowDelivery()`, до сохранения заказа |
+|| `OnSaleStatusShipmentChange` | При успешном сохранении нового статуса отгрузки |
+-  `ENTITY` — отгрузка `Bitrix\Sale\Shipment` с новым статусом
+-  `VALUE` — код статуса после первой смены в этом сохранении
+-  `OLD_VALUE` — код статуса до первой смены
+||
+|| `OnSaleShipmentDelivery` | При изменении флага разрешения доставки отгрузки через `setField()`, `allowDelivery()` или `disallowDelivery()`, до сохранения заказа |
 -  `ENTITY` — отгрузка `Bitrix\Sale\Shipment`, для которой обработано разрешение доставки
 ||
 || `OnShipmentDeducted` | При сохранении отгрузки с измененным признаком списания |
 -  `ENTITY` — отгрузка `Bitrix\Sale\Shipment` с новым состоянием списания
 -  `VALUES` — исходные значения полей отгрузки до изменения
 ||
-|| `OnSalePaymentEntitySaved` | При завершении сохранения оплаты |
+|| `OnSalePaymentEntitySaved` | При сохранении записи оплаты. Вызывается, только если в оплате есть изменения |
 -  `ENTITY` — сохраненная оплата `Bitrix\Sale\Payment`
 -  `VALUES` — исходные значения полей оплаты до сохранения
 ||
-|| `OnSaleShipmentEntitySaved` | При сохранении записи отгрузки, до сохранения ее позиций. Вызывается, только если в отгрузке есть изменения |
+|| `OnPaymentPaid` | При сохранении оплаты, которую отметили оплаченной. При снятии признака оплаты не вызывается |
+-  `ENTITY` — оплата `Bitrix\Sale\Payment`
+-  `VALUES` — исходные значения полей оплаты до изменения
+||
+|| `OnSaleShipmentEntitySaved` | При сохранении записи отгрузки, до сохранения ее позиций. Вызывается, только если в отгрузке есть изменения, в том числе для системной отгрузки |
 -  `ENTITY` — сохраненная отгрузка `Bitrix\Sale\Shipment`
 -  `VALUES` — исходные значения полей отгрузки до сохранения
 -  `IS_NEW` — признак создания новой отгрузки
 ||
-|| `OnShipmentTrackingNumberChange` | При сохранении отгрузки с новым непустым идентификатором отправления |
+|| `OnShipmentTrackingNumberChange` | При сохранении отгрузки с новым непустым трек-номером в поле `TRACKING_NUMBER` |
 -  `ENTITY` — измененная отгрузка `Bitrix\Sale\Shipment`
 -  `VALUES` — исходные значения полей отгрузки
 ||
-|| `OnShipmentAllowDelivery` | При сохранении отгрузки с измененным флагом разрешения доставки |
+|| `OnShipmentAllowDelivery` | При сохранении отгрузки с измененным полем `ALLOW_DELIVERY` |
 -  `ENTITY` — измененная отгрузка `Bitrix\Sale\Shipment`
 -  `VALUES` — исходные значения полей отгрузки
 ||
@@ -461,13 +613,15 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 
 Для вложенных объектов заказа существуют аналогичные пары событий `OnBeforeSale...SetField` и `OnSale...SetField`. Правила для таких пар:
 
--  обработчик события с префиксом `OnBefore` может вернуть [`EventResult::SUCCESS`](../../api-reference/main/event-result/index.md) с параметром `VALUE`, чтобы заменить значение,
+-  обработчик события с префиксом `OnBefore` может вернуть [`EventResult::SUCCESS`](../../api-reference/main/event-result/index.md) с параметром `VALUE`, чтобы заменить значение. Передайте массив `['VALUE' => $newValue]` вторым аргументом конструктора `EventResult`,
 
--  тот же обработчик может вернуть [`EventResult::ERROR`](../../api-reference/main/event-result/index.md), чтобы отменить изменение,
+-  тот же обработчик может вернуть [`EventResult::ERROR`](../../api-reference/main/event-result/index.md), чтобы отменить изменение. Вторым аргументом передайте объект `Bitrix\Sale\ResultError` с текстом ошибки, иначе `setField()` вернет стандартное сообщение. Пример приведен в разделе [Запретить смену статуса](#forbid-status-change),
 
 -  событие без префикса `OnBefore` дополнительно получает `OLD_VALUE` и также может заменить `VALUE`, но его результат с ошибкой не отменяет изменение.
 
 Проверяйте результат `setField()`, `setValue()` и `setQuantity()`. Обработчик события до изменения может отклонить новое значение.
+
+Поля, которые модуль пересчитывает сам в обход `setField()`, эти события не вызывают. Например, так меняются `PAYED` и `SUM_PAID` заказа. Для оплаты заказа используйте `OnSaleOrderPaid`.
 
 Имена пар для вложенных объектов:
 
@@ -481,7 +635,9 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 
 -  значение свойства — `OnBeforeSalePropertyValueSetField` и `OnSalePropertyValueSetField`.
 
-После записи отдельных объектов вызываются `OnSaleBasketItemEntitySaved`, `OnSaleShipmentEntitySaved`, `OnSaleShipmentItemEntitySaved`, `OnSalePaymentEntitySaved` и `OnSalePropertyValueEntitySaved`. Используйте их, когда обработчику нужен результат сохранения конкретной позиции корзины, отгрузки, позиции отгрузки, оплаты или значения свойства.
+После записи отдельных объектов вызываются `OnSaleBasketItemEntitySaved`, `OnSaleShipmentEntitySaved`, `OnSaleShipmentItemEntitySaved`, `OnSalePaymentEntitySaved` и `OnSalePropertyValueEntitySaved`. Используйте их, чтобы обработать отдельную позицию корзины, отгрузку, позицию отгрузки, оплату или значение свойства.
+
+События отгрузки, позиции отгрузки и оплаты приходят только после успешной записи объекта. `OnSaleBasketItemEntitySaved` приходит после записи позиции, даже если ее свойства сохранились с ошибкой. `OnSalePropertyValueEntitySaved` приходит и тогда, когда записать значение не удалось. Чтобы передать данные во внешнюю систему, используйте `OnSaleOrderSaved` и прочитайте сохраненные данные из базы.
 
 При сохранении заказа события срабатывают в таком порядке.
 
@@ -489,17 +645,89 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 
 2. Во время сохранения каждой отгрузки срабатывают `OnSaleShipmentEntitySaved` и события смены состояния отгрузки, например `OnSaleStatusShipmentChange`, `OnShipmentAllowDelivery` и `OnShipmentTrackingNumberChange`.
 
-3. Модуль вызывает `OnSaleOrderSaved`.
+3. Затем модуль сохраняет оплаты. Для каждой измененной оплаты срабатывает `OnSalePaymentEntitySaved`, а если ее отметили оплаченной — еще и `OnPaymentPaid`.
 
-4. После него модуль отправляет события смены состояния заказа — `OnSaleStatusOrderChange`, `OnSaleOrderPaid` и `OnSaleOrderCanceled`.
+4. Модуль вызывает `OnSaleOrderSaved`.
+
+5. После него модуль отправляет события смены состояния заказа — `OnSaleStatusOrderChange`, `OnSaleOrderPaid` и `OnSaleOrderCanceled`.
 
 Результаты обработчиков `OnSaleOrderSaved` не изменяют результат завершенного сохранения. События смены состояния также не подходят для отмены `Order::save()`. Чтобы запретить сохранение, используйте `OnSaleOrderBeforeSaved` или подходящее событие `OnBefore...SetField`.
 
-Чтобы запретить смену статуса заказа, верните `EventResult::ERROR` из обработчика `OnSaleBeforeStatusOrderChange`. Ошибка из этого обработчика приходит в результат `setField()`. Для отгрузки результат `OnSaleBeforeStatusShipmentChange` не учитывается. Чтобы запретить смену статуса отгрузки, верните `EventResult::ERROR` из обработчика `OnBeforeSaleShipmentSetField`, если параметр `NAME` равен `STATUS_ID`.
+### Запретить смену статуса {#forbid-status-change}
+
+Чтобы запретить смену статуса заказа, верните `EventResult::ERROR` из обработчика `OnSaleBeforeStatusOrderChange`. Ошибка из этого обработчика приходит в результат `setField()`, а поле `STATUS_ID` получает прежнее значение.
+
+Событие срабатывает и внутри `Order::create()`, когда новый заказ получает начальный статус `N`. Метод `create()` не возвращает ошибку обработчика, поэтому не запрещайте начальный статус.
+
+**Пример.** Обработчик запрещает переводить в статус `F` неоплаченный заказ.
+
+```php
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'sale',
+    'OnSaleBeforeStatusOrderChange',
+    static function (\Bitrix\Main\Event $event): \Bitrix\Main\EventResult
+    {
+        /** @var \Bitrix\Sale\Order $order */
+        $order = $event->getParameter('ENTITY');
+
+        if ($event->getParameter('VALUE') === 'F' && !$order->isPaid())
+        {
+            return new \Bitrix\Main\EventResult(
+                \Bitrix\Main\EventResult::ERROR,
+                new \Bitrix\Sale\ResultError(
+                    'Нельзя завершить неоплаченный заказ',
+                    'ORDER_NOT_PAID'
+                )
+            );
+        }
+
+        return new \Bitrix\Main\EventResult(
+            \Bitrix\Main\EventResult::SUCCESS
+        );
+    }
+);
+```
+
+Для отгрузки результат `OnSaleBeforeStatusShipmentChange` не учитывается. Чтобы запретить смену статуса отгрузки, верните `EventResult::ERROR` из обработчика `OnBeforeSaleShipmentSetField`, если параметр `NAME` равен `STATUS_ID`.
+
+**Пример.** Обработчик запрещает переводить в статус `DF` отгрузку, товары которой не списаны.
+
+```php
+\Bitrix\Main\EventManager::getInstance()->addEventHandler(
+    'sale',
+    'OnBeforeSaleShipmentSetField',
+    static function (\Bitrix\Main\Event $event): \Bitrix\Main\EventResult
+    {
+        /** @var \Bitrix\Sale\Shipment $shipment */
+        $shipment = $event->getParameter('ENTITY');
+
+        if (
+            $event->getParameter('NAME') === 'STATUS_ID'
+            && $event->getParameter('VALUE') === 'DF'
+            && !$shipment->isShipped()
+        )
+        {
+            return new \Bitrix\Main\EventResult(
+                \Bitrix\Main\EventResult::ERROR,
+                new \Bitrix\Sale\ResultError(
+                    'Сначала спишите товары отгрузки',
+                    'SHIPMENT_NOT_DEDUCTED'
+                )
+            );
+        }
+
+        return new \Bitrix\Main\EventResult(
+            \Bitrix\Main\EventResult::SUCCESS
+        );
+    }
+);
+```
 
 ### Обработать создание заказа
 
-Для действия после первого полного сохранения заказа используйте `OnSaleOrderSaved` и проверяйте параметр `IS_NEW`. Сохраняйте идентификатор обработанного заказа во внешней системе или хранилище проекта и проверяйте его перед действием, чтобы повторный запуск обработчика не создавал дубли.
+Для действия после первого полного сохранения заказа используйте `OnSaleOrderSaved` и проверяйте параметр `IS_NEW`. Долгое действие, например передачу во внешнюю систему, вынесите в [агент](../../framework/background-jobs.md).
+
+**Пример.** Обработчик ставит в очередь агент, который передаст новый заказ во внешнюю систему.
 
 ```php
 \Bitrix\Main\EventManager::getInstance()->addEventHandler(
@@ -515,19 +743,33 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
         /** @var \Bitrix\Sale\Order $order */
         $order = $event->getParameter('ENTITY');
 
-        $orderId = $order->getId();
-        $orderPrice = $order->getPrice();
+        // exportNewOrder() — функция проекта, подключенная в init.php
+        $agentId = \CAgent::AddAgent(
+            'exportNewOrder(' . $order->getId() . ');',
+            'sale',
+            'N',
+            60
+        );
 
-        // Выполните идемпотентное действие для нового заказа
+        if (!$agentId)
+        {
+            error_log('Не добавлен агент для заказа ' . $order->getId());
+        }
     }
 );
 ```
 
+Имя агента содержит идентификатор заказа. Пока такой агент есть в очереди, `AddAgent()` не добавит второй и вернет `false`.
+
+В функции `exportNewOrder()` проверьте по хранилищу проекта, что заказ еще не передан, выполните действие и сохраните идентификатор обработанного заказа. Тогда повторный запуск не создаст дубль. После успешной передачи верните пустую строку, чтобы агент удалился. Чтобы повторить неудачную передачу, верните строку вызова агента, как описано в разделе [Функция-агент](../../framework/background-jobs.md#agent-functions).
+
 ### Обработать смену статуса заказа
 
-В событиях смены статуса сравнивайте `VALUE` и `OLD_VALUE`. Оба кода приходят в параметрах события, поэтому повторно загружать заказ не нужно.
+За одно сохранение событие смены статуса вызывается один раз, даже если статус меняли несколько раз. В `VALUE` и `OLD_VALUE` приходят коды первой смены. Поэтому сохраненный статус читайте из поля `STATUS_ID` объекта `ENTITY` и сравнивайте его с `OLD_VALUE`. Повторно загружать заказ не нужно.
 
-**Пример.** Обработчик записывает идентификатор заказа в журнал, только когда заказ переходит в статус `F`. Обработчик не меняет заказ и не запускает повторное сохранение. Каталог для журнала должен существовать, путь задается от корня сайта.
+Событие срабатывает и при первом сохранении нового заказа. Метод `Order::create()` задает начальный статус, поэтому `VALUE` равен `N`, а `OLD_VALUE` — `null`.
+
+**Пример.** Обработчик записывает идентификатор заказа в журнал, только когда заказ переходит в статус `F`. Обработчик не меняет заказ и не запускает повторное сохранение. Каталог для журнала должен существовать, путь задается от корня сайта. Закройте доступ к каталогу средствами веб-сервера.
 
 ```php
 \Bitrix\Main\EventManager::getInstance()->addEventHandler(
@@ -535,16 +777,16 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
     'OnSaleStatusOrderChange',
     static function (\Bitrix\Main\Event $event): void
     {
-        $newStatusId = (string) $event->getParameter('VALUE');
+        /** @var \Bitrix\Sale\Order $order */
+        $order = $event->getParameter('ENTITY');
+
+        $newStatusId = (string) $order->getField('STATUS_ID');
         $oldStatusId = (string) $event->getParameter('OLD_VALUE');
 
         if ($newStatusId !== 'F' || $oldStatusId === $newStatusId)
         {
             return;
         }
-
-        /** @var \Bitrix\Sale\Order $order */
-        $order = $event->getParameter('ENTITY');
 
         \Bitrix\Main\Diag\Debug::writeToFile(
             ['ORDER_ID' => $order->getId()],
@@ -558,6 +800,8 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 ### Обработать полную оплату заказа
 
 Событие `OnSaleOrderPaid` вызывается при установке и при снятии признака полной оплаты. Проверяйте текущее состояние заказа, если действие нужно выполнить только после оплаты.
+
+**Пример.** Обработчик записывает в журнал идентификатор полностью оплаченного заказа.
 
 ```php
 \Bitrix\Main\EventManager::getInstance()->addEventHandler(
@@ -582,11 +826,11 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 );
 ```
 
-Обработчик получает заказ после изменения его признака полной оплаты. Для реакции на одну конкретную оплату используйте `OnSalePaymentEntitySaved` и получите объект `Bitrix\Sale\Payment` из параметра `ENTITY`.
+Обработчик получает заказ после изменения его признака полной оплаты. Чтобы выполнить действие после подтверждения одной конкретной оплаты, используйте `OnPaymentPaid`, для любого изменения оплаты — `OnSalePaymentEntitySaved`. Оба события передают объект `Bitrix\Sale\Payment` в параметре `ENTITY`.
 
 ### Обработать смену статуса отгрузки
 
-Событие `OnSaleStatusShipmentChange` передает новый и прежний коды статуса.
+Событие `OnSaleStatusShipmentChange` вызывается один раз за сохранение и передает коды первой смены статуса. Сохраненный статус читайте из поля `STATUS_ID` отгрузки. При создании отгрузки с начальным статусом `DN` событие не вызывается.
 
 **Пример.** Обработчик пропускает событие, если код статуса не изменился, и записывает в журнал идентификатор отгрузки, прежний и новый статусы.
 
@@ -596,16 +840,16 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
     'OnSaleStatusShipmentChange',
     static function (\Bitrix\Main\Event $event): void
     {
-        $newStatusId = (string) $event->getParameter('VALUE');
+        /** @var \Bitrix\Sale\Shipment $shipment */
+        $shipment = $event->getParameter('ENTITY');
+
+        $newStatusId = (string) $shipment->getField('STATUS_ID');
         $oldStatusId = (string) $event->getParameter('OLD_VALUE');
 
         if ($newStatusId === $oldStatusId)
         {
             return;
         }
-
-        /** @var \Bitrix\Sale\Shipment $shipment */
-        $shipment = $event->getParameter('ENTITY');
 
         \Bitrix\Main\Diag\Debug::writeToFile(
             [
@@ -624,13 +868,13 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 
 {% note warning "" %}
 
-Не вызывайте `$order->save()` из `OnSaleOrderSaved`. В этот момент исходный `save()` еще выполняется, поэтому повторный вызов создает рекурсивное сохранение. Признак рекурсии — предупреждение `E_USER_WARNING` с текстом «Order saving in recursion».
+Не вызывайте `$order->save()` из `OnSaleOrderBeforeSaved`, `OnSaleOrderSaved`, событий `*EntitySaved` и событий смены состояния, например `OnSaleStatusOrderChange`. В этот момент исходный `save()` еще выполняется, поэтому повторный вызов создает рекурсивное сохранение. Признак рекурсии — предупреждение `E_USER_WARNING` с текстом «Order saving in recursion».
 
 {% endnote %}
 
 Если значение должно попасть в заказ при текущем сохранении, измените объект в `OnSaleOrderBeforeSaved` и не вызывайте `save()` повторно.
 
-**Пример.** Обработчик записывает в поле `ADDITIONAL_INFO` значение `export_required`, если его там еще нет, и возвращает ошибку, если `setField()` не принял значение. Проверка текущего значения предотвращает повторное изменение поля.
+**Пример.** Обработчик заполняет поле `ADDITIONAL_INFO` у нового заказа, если оно пустое, и возвращает ошибку, если `setField()` не принял значение. Проверки не дают затереть текст, который записал другой код, и повторно изменить поле.
 
 ```php
 \Bitrix\Main\EventManager::getInstance()->addEventHandler(
@@ -641,14 +885,18 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
         /** @var \Bitrix\Sale\Order $order */
         $order = $event->getParameter('ENTITY');
 
-        if ((string) $order->getField('ADDITIONAL_INFO') === 'export_required')
+        // У нового заказа до сохранения нет идентификатора
+        $isNewOrder = (int) $order->getId() === 0;
+        $currentInfo = (string) $order->getField('ADDITIONAL_INFO');
+
+        if (!$isNewOrder || $currentInfo !== '')
         {
             return new \Bitrix\Main\EventResult(
                 \Bitrix\Main\EventResult::SUCCESS
             );
         }
 
-        $setResult = $order->setField('ADDITIONAL_INFO', 'export_required');
+        $setResult = $order->setField('ADDITIONAL_INFO', 'Заказ оформлен на сайте');
         if (!$setResult->isSuccess())
         {
             return new \Bitrix\Main\EventResult(
@@ -670,13 +918,13 @@ $statusHistoryResult = \CSaleOrderChange::GetList(
 
 ## Как статусы связаны с уведомлениями {#statuses-notifications}
 
-Поле `NOTIFY` в `StatusTable` указывает, участвует ли статус в отправке штатного уведомления о смене статуса:
+Поле `NOTIFY` в `StatusTable` указывает, отправляет ли модуль штатное письмо о переходе заказа или отгрузки в этот статус:
 
--  `Y` — включает уведомление,
+-  `Y` — включает письмо,
 
--  `N` — отключает уведомление.
+-  `N` — отключает письмо. Push-уведомления о смене статуса заказа для мобильного приложения это поле не отключает.
 
-Для отдельного канала или дополнительного действия используйте обработчик `OnSaleStatusOrderChange`, например для сообщения во внутреннюю систему, постановки задачи или интеграции с внешним сервисом. Штатное письмо из этого обработчика повторно не отправляйте. Шаблоны, получатели и правила отправки настраивают в уведомлениях. Подробнее — в статье [Уведомления по заказам](./order-notifications.md).
+Для отдельного канала или дополнительного действия используйте обработчик `OnSaleStatusOrderChange` для заказа или `OnSaleStatusShipmentChange` для отгрузки, например для сообщения во внутреннюю систему, постановки задачи или интеграции с внешним сервисом. Штатное письмо из этого обработчика повторно не отправляйте. Шаблоны, получатели и правила отправки настраивают в уведомлениях. Подробнее — в статье [Уведомления по заказам](./order-notifications.md).
 
 ## Продолжить изучение
 

@@ -1220,15 +1220,7 @@ if (!$finalActionResult->isSuccess())
 
 Переменная `$couponCode` — строковый код купона. Получите его из проверенного значения пользовательского запроса, интеграции или настроек процесса.
 
-Метод `DiscountCouponsManager::add()` возвращает `true`, если менеджер принял купон и не определил его как отсутствующий. Это не подтверждает применение скидки. После пересчета вызовите `DiscountCouponsManager::get(true, ['COUPON' => $couponCode], true, true)` и проверьте поле `STATUS` найденного купона.
-
--  Первый параметр `true` включает расширенные данные купона.
-
--  Массив во втором параметре выбирает `$couponCode`.
-
--  Третий параметр `true` возвращает и заблокированные купоны со статусом `STATUS_FREEZE`, и добавляет к купонам подсказки для показа пользователю.
-
--  Четвертый параметр `true` завершает проверку. Купоны, которые остались только введенными, получают статус непримененных.
+Метод `DiscountCouponsManager::add()` возвращает `true`, если менеджер принял купон и не определил его как отсутствующий. Это не подтверждает применение скидки. После пересчета вызовите `DiscountCouponsManager::getEnteredCoupon($couponCode)` и проверьте поле `STATUS`. Метод возвращает массив с данными купона или `false`, если купона нет в менеджере. Он находит купон, даже если код ввели в другом регистре.
 
 Значение `DiscountCouponsManager::STATUS_APPLYED` означает, что купон применился к товару или доставке.
 
@@ -1261,26 +1253,12 @@ if (!$finalActionResult->isSuccess())
     );
 }
 
-$coupons = DiscountCouponsManager::get(
-    true,
-    ['COUPON' => $couponCode],
-    true,
-    true
-);
+$coupon = DiscountCouponsManager::getEnteredCoupon($couponCode);
 
-if ($coupons === false)
-{
-    throw new \RuntimeException(
-        'Не удалось получить результат проверки купона'
-    );
-}
-
-if (!$coupons)
+if (!$coupon)
 {
     throw new \RuntimeException('Купон не найден после пересчета');
 }
-
-$coupon = reset($coupons);
 
 if (
     ($coupon['STATUS'] ?? null)
@@ -1575,6 +1553,6 @@ $warningMessages = $saveResult->getWarningMessages();
 
 -  складской резерв и списание товаров — [Резервирование и списание](./reservation-deduct.md),
 
--  скидки после изменения корзины — [Скидки и купоны](./discounts-coupons.md),
+-  скидки после изменения корзины — [Правила работы с корзиной](./discounts-coupons.md),
 
 -  обработчики сохранения и изменения состояния — [Статусы и события](./statuses-events.md).
