@@ -64,3 +64,4 @@ Try again in 60 seconds
 
 - [ShortCode::saveDateSent](save-date-sent.md)
 - [ShortCode::generate](generate.md)
+- [ShortCode::getIntervals](get-intervals.md)

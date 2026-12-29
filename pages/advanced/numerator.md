@@ -799,3 +799,75 @@ if ($configResult->isSuccess())
 В форме настроек нумератора появляется кнопка `time`, она вставляет слово `{TIME}` в шаблон.
 
 ![Кнопка time в форме настроек нумератора](./_images/numerator-2.png){width=451px height=473px}
+
+## Настроить доступ к форме нумератора {#access}
+
+С версии 26.1300.100 главного модуля открыть форму настроек нумератора и сохранить ее может только администратор. Остальные пользователи вместо формы видят сообщение о запрете доступа, а запрос на сохранение возвращает ошибку с кодом `ACCESS_DENIED`. Если нумераторы вашего модуля настраивают не только администраторы, задайте для типа нумератора свое правило доступа.
+
+Правило действует в форме настроек нумератора и в форме изменения счетчиков. Методы класса `Numerator`, например `save`, `update` и `getNext`, права не проверяют. Если вызываете их по запросу пользователя, проверьте права в своем коде.
+
+### Создать класс правила {#access-class}
+
+Унаследуйте класс от `\Bitrix\Main\Numerator\Access\NumeratorAccess` и переопределите методы:
+
+-  `canAdd` — может ли текущий пользователь создать нумератор,
+
+-  `canUpdate` — может ли текущий пользователь открыть и изменить существующий нумератор и его счетчики.
+
+Методы возвращают `true` или `false`. Метод, который не переопределен, разрешает действие только администратору.
+
+**Пример.** Файл `/local/modules/vendor.module/lib/Numerator/DocNumeratorAccess.php`. Правило разрешает создавать и менять нумераторы пользователям с правом `W` на модуль `vendor.module`:
+
+```php
+<?php
+
+namespace Vendor\Module\Numerator;
+
+use Bitrix\Main\Numerator\Access\NumeratorAccess;
+
+class DocNumeratorAccess extends NumeratorAccess
+{
+    public function canAdd(): bool
+    {
+        return $this->canManage();
+    }
+
+    public function canUpdate(): bool
+    {
+        return $this->canManage();
+    }
+
+    private function canManage(): bool
+    {
+        return \CMain::GetGroupRight('vendor.module') >= 'W';
+    }
+}
+```
+
+### Подключить правило {#access-settings}
+
+Укажите класс в [файле конфигурации модуля](../framework/settings.md#module-settings) `.settings.php`, в секции `numerator`. В массиве `access` ключ — тип нумератора, значение — полное имя класса с пространством имен.
+
+**Пример.** Файл `/local/modules/vendor.module/.settings.php` с правилом для типа `VENDOR_MODULE_DOC`:
+
+```php
+<?php
+return [
+    'numerator' => [
+        'value' => [
+            'access' => [
+                'VENDOR_MODULE_DOC' => '\\Vendor\\Module\\Numerator\\DocNumeratorAccess',
+            ],
+        ],
+        'readonly' => true,
+    ],
+];
+```
+
+Подключать модуль перед проверкой не нужно, ядро подключит его само.
+
+Ядро применит правило по умолчанию и оставит доступ только администратору, если:
+
+-  класс не найден или не унаследован от `NumeratorAccess`,
+
+-  правило для одного типа задали несколько модулей.
