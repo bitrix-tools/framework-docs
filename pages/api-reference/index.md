@@ -5,7 +5,7 @@ description: Классы и методы Bitrix Framework, сгруппиров
 
 Справочник описывает классы и методы Bitrix Framework. На странице метода есть сигнатура, параметры, возвращаемое значение, исключения и пример кода.
 
-Сейчас справочник охватывает более 450 классов и интерфейсов [главного модуля main](main/index.md), классы [модуля highloadblock](highloadblock/index.md) и шесть классов [модуля Информационные блоки iblock](iblock/index.md) для работы с элементами, разделами, инфоблоками, свойствами и типами инфоблоков. Другие классы iblock и классы остальных модулей добавим позже.
+Сейчас справочник охватывает более 450 классов и интерфейсов [главного модуля main](main/index.md), классы [модуля highloadblock](highloadblock/index.md) и десять классов [модуля Информационные блоки iblock](iblock/index.md) для работы с элементами, разделами, инфоблоками, свойствами и типами инфоблоков. Другие классы iblock и классы остальных модулей добавим позже.
 
 ## Основные классы {#main-classes}
 
@@ -30,7 +30,7 @@ description: Классы и методы Bitrix Framework, сгруппиров
 | Письма, SMS и очереди сообщений | [Mail\Event](main/mail/event/index.md), [Sms\Message](main/sms/message/index.md), [AbstractMessage](main/messenger/entity/abstract-message/index.md) |
 | Конфигурация, сервисы и локализация | [Option](main/config/option/index.md), [Configuration](main/config/configuration/index.md), [ServiceLocator](main/di/service-locator/index.md), [Loc](main/localization/loc/index.md) |
 | Проверка данных | [ValidationService](main/validation/validation-service/index.md) |
-| Инфоблоки | [CIBlockElement](iblock/ciblock-element/index.md), [CIBlockSection](iblock/ciblock-section/index.md), [CIBlock](iblock/ciblock/index.md), [CIBlockProperty](iblock/ciblock-property/index.md) |
+| Инфоблоки | [IblockTable](iblock/iblock-table/index.md), [SectionTable](iblock/section-table/index.md), [ElementTable](iblock/element-table/index.md), [PropertyTable](iblock/property-table/index.md), [CIBlockElement](iblock/ciblock-element/index.md), [CIBlockSection](iblock/ciblock-section/index.md), [CIBlock](iblock/ciblock/index.md), [CIBlockProperty](iblock/ciblock-property/index.md) |
 | Журналы и диагностика | [Logger](main/diag/logger/index.md), [Debug](main/diag/debug/index.md), [FileLogger](main/diag/file-logger/index.md) |
 
 Как применять классы вместе, описано в статьях документации. Ссылки на статьи ищите на страницах классов.

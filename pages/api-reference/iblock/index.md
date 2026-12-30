@@ -1,6 +1,6 @@
 ---
 title: Модуль Информационные блоки iblock
-description: 'Справочник API модуля Информационные блоки: классы и методы классического API для работы с элементами, разделами, свойствами, инфоблоками и их типами.'
+description: 'Справочник API модуля Информационные блоки: ORM-классы и методы классического API для работы с элементами, разделами, свойствами, инфоблоками и их типами.'
 ---
 
 {% note info "" %}
@@ -41,8 +41,9 @@ description: 'Справочник API модуля Информационные
 
 | Задача | D7 | Классический API |
 | --- | --- | --- |
-| Получить список инфоблоков | `IblockTable::getList()` | [CIBlock::GetList](ciblock/get-list.md), если нужна проверка прав |
-| Получить инфоблок по идентификатору | `IblockTable::getByPrimary()` | [CIBlock::GetByID](ciblock/get-by-id.md), если нужна проверка прав |
+| Получить список инфоблоков | [`IblockTable::getList()`](iblock-table/index.md) | [CIBlock::GetList](ciblock/get-list.md), если нужна проверка прав |
+| Получить инфоблок по идентификатору | [`IblockTable::getByPrimary()`](iblock-table/index.md) | [CIBlock::GetByID](ciblock/get-by-id.md), если нужна проверка прав |
+| Найти инфоблок по символьному коду | [IblockTable::resolveIdByCode](iblock-table/resolve-id-by-code.md) | [CIBlock::GetList](ciblock/get-list.md), если нужна проверка прав |
 | Прочитать настройки инфоблока и его полей | — | [CIBlock::GetArrayByID](ciblock/get-array-by-id.md), [CIBlock::GetFields](ciblock/get-fields.md) |
 | Создать, изменить или удалить инфоблок | — | [CIBlock::Add](ciblock/add.md), [CIBlock::Update](ciblock/update.md), [CIBlock::Delete](ciblock/delete.md) |
 | Настроить и проверить простые права | — | [CIBlock::SetPermission](ciblock/set-permission.md), [CIBlock::GetPermission](ciblock/get-permission.md) |
@@ -53,7 +54,7 @@ description: 'Справочник API модуля Информационные
 
 | Задача | D7 | Классический API |
 | --- | --- | --- |
-| Получить свойства инфоблока | [`PropertyTable::getList()`](../../modules/iblocks/setup.md#get-properties) | [CIBlockProperty::GetList](ciblock-property/get-list.md) в коде на классическом API |
+| Получить свойства инфоблока | [`PropertyTable::getList()`](property-table/index.md) | [CIBlockProperty::GetList](ciblock-property/get-list.md) в коде на классическом API |
 | Создать, изменить или удалить свойство | — | [CIBlockProperty::Add](ciblock-property/add.md), [CIBlockProperty::Update](ciblock-property/update.md), [CIBlockProperty::Delete](ciblock-property/delete.md) |
 | Получить варианты свойства-списка | [`PropertyEnumerationTable::getList()`](../../modules/iblocks/property-values.md#find-enum-by-xml-id) | [CIBlockPropertyEnum::GetList](ciblock-property-enum/get-list.md) в коде на классическом API |
 | Добавить, изменить или удалить один вариант списка | — | [CIBlockPropertyEnum::Add](ciblock-property-enum/add.md), [CIBlockPropertyEnum::Update](ciblock-property-enum/update.md), [CIBlockPropertyEnum::Delete](ciblock-property-enum/delete.md) |
@@ -66,6 +67,17 @@ description: 'Справочник API модуля Информационные
 | Получить список типов | `TypeTable::getList()` | [CIBlockType::GetList](ciblock-type/get-list.md) в коде на классическом API |
 | Создать тип | [`TypeTable::add()` и `TypeLanguageTable::add()`](../../modules/iblocks/setup.md#create-type) | [CIBlockType::Add](ciblock-type/add.md) в коде на классическом API |
 | Удалить тип вместе с инфоблоками | — | [CIBlockType::Delete](ciblock-type/delete.md) |
+
+## Классы D7 {#d7}
+
+ORM-классы читают данные всех инфоблоков без проверки прав пользователя. Для записи используйте классический API.
+
+| Класс | Пространство имен | Назначение |
+| --- | --- | --- |
+| [IblockTable](iblock-table/index.md) | `Bitrix\Iblock` | Читает инфоблоки и их настройки, создает ORM-класс элементов по символьному коду API, находит инфоблок по символьному коду |
+| [SectionTable](section-table/index.md) | `Bitrix\Iblock` | Читает разделы: название, активность, положение в дереве, связи с инфоблоком и родителем |
+| [ElementTable](element-table/index.md) | `Bitrix\Iblock` | Читает базовые поля элементов без свойств, связи с инфоблоком и основным разделом |
+| [PropertyTable](property-table/index.md) | `Bitrix\Iblock` | Читает описания свойств: тип, множественность, настройки пользовательского типа |
 
 ## Классический API {#classic}
 

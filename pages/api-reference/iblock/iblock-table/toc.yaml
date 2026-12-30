@@ -1,0 +1,11 @@
+title: IblockTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Создать ORM-класс элементов
+    href: compile-entity.md
+  - name: Создать ORM-классы всех инфоблоков
+    href: compile-all-entities.md
+  - name: Найти инфоблок по символьному коду
+    href: resolve-id-by-code.md

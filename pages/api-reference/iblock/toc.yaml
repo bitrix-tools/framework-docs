@@ -3,6 +3,28 @@ href: index.md
 items:
   - name: Обзор модуля
     href: index.md
+  - name: Классы D7
+    items:
+      - name: IblockTable
+        href: iblock-table/index.md
+        include:
+          path: iblock-table/toc.yaml
+          mode: link
+      - name: SectionTable
+        href: section-table/index.md
+        include:
+          path: section-table/toc.yaml
+          mode: link
+      - name: ElementTable
+        href: element-table/index.md
+        include:
+          path: element-table/toc.yaml
+          mode: link
+      - name: PropertyTable
+        href: property-table/index.md
+        include:
+          path: property-table/toc.yaml
+          mode: link
   - name: Классический API
     items:
       - name: CIBlockElement

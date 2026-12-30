@@ -22,6 +22,7 @@ title: Что нового
 
 #### 30 декабря
 
+- Добавили в [справочник API](./pages/api-reference/index.md) четыре ORM-класса [модуля Информационные блоки iblock](./pages/api-reference/iblock/index.md#d7): [IblockTable](./pages/api-reference/iblock/iblock-table/index.md), [SectionTable](./pages/api-reference/iblock/section-table/index.md), [ElementTable](./pages/api-reference/iblock/element-table/index.md) и [PropertyTable](./pages/api-reference/iblock/property-table/index.md).
 - Обновили статью [Участники и роли](./pages/modules/humanresources/node-members.md) — описали, как [получить идентификаторы участников узлов](./pages/modules/humanresources/node-members.md#get-employee-ids), [отобрать участников по ORM-запросу](./pages/modules/humanresources/node-members.md#member-entity-query) и [учесть неактивные связи](./pages/modules/humanresources/node-members.md#member-active). Новые методы доступны с версий 26.800.0 и 26.900.0 модуля `humanresources`.
 - Обновили статью [Пользователи и управленческая иерархия](./pages/modules/humanresources/users-and-hierarchy.md) — добавили раздел [Проверить доступ ко всем подразделениям](./pages/modules/humanresources/users-and-hierarchy.md#check-all-departments-access).
 - Обновили статью [Постраничная навигация](./pages/cms-basics/page-navigation.md) — добавили пример [своего шаблона с выбором размера страницы](./pages/cms-basics/page-navigation.md#custom-template), описали ограничение ЧПУ и добавили сортировку в запросы.
