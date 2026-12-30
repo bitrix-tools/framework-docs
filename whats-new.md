@@ -27,6 +27,8 @@ title: Что нового
 - Обновили статью [Постраничная навигация](./pages/cms-basics/page-navigation.md) — добавили пример [своего шаблона с выбором размера страницы](./pages/cms-basics/page-navigation.md#custom-template), описали ограничение ЧПУ и добавили сортировку в запросы.
 - Обновили статьи [Класс PageNavigation](./pages/cms-basics/page-navigation-class.md) и [Класс ReversePageNavigation](./pages/cms-basics/reverse-page-navigation.md) — исправили [проверку пустого списка](./pages/cms-basics/page-navigation-class.md#zadat-chislo-zapisej).
 - Обновили статьи [Свойства страницы и раздела](./pages/cms-basics/properties.md) и [Заголовки страницы: на сайте и в браузере](./pages/cms-basics/titles.md).
+- Добавили новую статью [Аватар ui.avatar](./pages/ui/ui-avatar.md).
+- Добавили информацию про преобразование BBCode в HTML и обычный текст на сервере в статью [Текстовый редактор ui.text-editor](./pages/ui/ui-text-editor.md#convert-php).
 
 #### 29 декабря
 

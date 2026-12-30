@@ -419,6 +419,8 @@ items:
         href: /pages/ui/ui-notification.md
       - name: Менеджер уведомлений
         href: /pages/ui/notification-manager.md
+      - name: Аватар ui.avatar
+        href: /pages/ui/ui-avatar.md
       - name: Системная метка
         href: /pages/ui/system-label.md
       - name: Метка ui.label
