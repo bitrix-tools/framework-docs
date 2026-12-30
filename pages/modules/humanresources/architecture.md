@@ -69,6 +69,7 @@ description: "Связи структуры, узлов, участников и
 || [Проверить роль пользователя, получить руководителей, подчиненных, управляемые узлы или цепочки команд](./users-and-hierarchy.md#get-user-team-chains) | `getUserTeamService()` | `Team\UserService` ||
 || [Прочитать настройки полномочий узлов](./settings.md#read-node-permission-settings) | `getNodeSettingsService()` | `NodeSettingsService` ||
 || [Получить настройки или исключения пользователя](./settings.md#handle-user-in-multiple-departments) | `getUserSettingsService()` | `UserSettingsService` ||
+|| [Проверить доступ ко всем подразделениям или найти пользователей с правом увольнения](./users-and-hierarchy.md#check-all-departments-access) | `getAccessService()` | `AccessService` ||
 |#
 
 Для фильтрации через `NodeService` передайте параметр `structureAction` в метод, который принимает этот параметр. Значение `null` отключает фильтр по действию. Подходящий метод выберите в разделе [Настроить выборку под задачу](./nodes.md#configure-query).

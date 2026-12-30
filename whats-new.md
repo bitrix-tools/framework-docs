@@ -20,6 +20,14 @@ title: Что нового
 
 ### 2026
 
+#### 30 декабря
+
+- Обновили статью [Участники и роли](./pages/modules/humanresources/node-members.md) — описали, как [получить идентификаторы участников узлов](./pages/modules/humanresources/node-members.md#get-employee-ids), [отобрать участников по ORM-запросу](./pages/modules/humanresources/node-members.md#member-entity-query) и [учесть неактивные связи](./pages/modules/humanresources/node-members.md#member-active). Новые методы доступны с версий 26.800.0 и 26.900.0 модуля `humanresources`.
+- Обновили статью [Пользователи и управленческая иерархия](./pages/modules/humanresources/users-and-hierarchy.md) — добавили раздел [Проверить доступ ко всем подразделениям](./pages/modules/humanresources/users-and-hierarchy.md#check-all-departments-access).
+- Обновили статью [Постраничная навигация](./pages/cms-basics/page-navigation.md) — добавили пример [своего шаблона с выбором размера страницы](./pages/cms-basics/page-navigation.md#custom-template), описали ограничение ЧПУ и добавили сортировку в запросы.
+- Обновили статьи [Класс PageNavigation](./pages/cms-basics/page-navigation-class.md) и [Класс ReversePageNavigation](./pages/cms-basics/reverse-page-navigation.md) — исправили [проверку пустого списка](./pages/cms-basics/page-navigation-class.md#zadat-chislo-zapisej).
+- Обновили статьи [Свойства страницы и раздела](./pages/cms-basics/properties.md) и [Заголовки страницы: на сайте и в браузере](./pages/cms-basics/titles.md).
+
 #### 29 декабря
 
 - Добавили в [справочник API](./pages/api-reference/index.md) раздел [Модуль Информационные блоки iblock](./pages/api-reference/iblock/index.md). Описали шесть классов классического API: [CIBlockElement](./pages/api-reference/iblock/ciblock-element/index.md), [CIBlockSection](./pages/api-reference/iblock/ciblock-section/index.md), [CIBlock](./pages/api-reference/iblock/ciblock/index.md), [CIBlockProperty](./pages/api-reference/iblock/ciblock-property/index.md), [CIBlockPropertyEnum](./pages/api-reference/iblock/ciblock-property-enum/index.md) и [CIBlockType](./pages/api-reference/iblock/ciblock-type/index.md). На странице раздела можно [выбрать метод по задаче](./pages/api-reference/iblock/index.md#tasks).

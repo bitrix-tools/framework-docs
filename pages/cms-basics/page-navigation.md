@@ -37,11 +37,11 @@ description: 'Постраничная навигация в Bitrix Framework: �
 
 ### Создать и сконфигурировать объект
 
-Создайте объект постраничной навигации и настройте его четырьмя методами.
+Создайте объект постраничной навигации и настройте его методами.
 
 -  `allowAllRecords($mode)` — разрешает показ всех записей на одной странице по адресу с `page-all`.
 
--  `setPageSizes($sizes)` — задает массив целых чисел, из которого посетитель выбирает размер страницы через адрес. Метод принимает только массив.
+-  `setPageSizes($sizes)` — задает массив целых чисел, из которого посетитель выбирает размер страницы через адрес. Метод принимает только массив. Вызывайте его, только если посетитель может менять размер. Пример со списком размеров приведен в разделе [Как кастомизировать шаблон](#custom-template).
 
 -  `setPageSize($n)` — задает размер страницы по умолчанию. Без вызова метода размер равен `20`.
 
@@ -61,15 +61,6 @@ $pagination = new PageNavigation('nav-name');
 $pagination
     // разрешить показ всех записей
     ->allowAllRecords(true)
-
-    // задать варианты выбора страниц
-    ->setPageSizes([
-        5,
-        10,
-        20,
-        50,
-        100,
-    ])
 
     // задать размер страницы по умолчанию
     ->setPageSize(20)
@@ -105,6 +96,8 @@ $pagination->initFromUri();
 
 -  ЧПУ, человекопонятный адрес — `/items/nav-name/page-3/size-20/`.
 
+Размер страницы в адресе необязателен. Метод применит его, только если значение есть в списке `setPageSizes()`. Без списка действует размер из `setPageSize()`.
+
 Адрес в формате ЧПУ откроет скрипт списка, только если для папки списка есть правило в файле `urlrewrite.php`. Без правила сервер вернет страницу 404. Как сервер выбирает обработчик адреса, описано в статье [Жизненный цикл запроса](../framework/request-lifecycle.md).
 
 ### Выполнить запрос к базе данных
@@ -123,12 +116,15 @@ $records = [];
 if ($pagination->getPageCount() > 0)
 {
     $records = UserTable::query()
+        ->setOrder(['ID' => 'ASC'])
         ->setLimit($pagination->getLimit())
         ->setOffset($pagination->getOffset())
         ->fetchCollection()
     ;
 }
 ```
+
+Сортируйте выборку по уникальному полю, например `ID`. Без сортировки СУБД не гарантирует один и тот же порядок между запросами, и записи могут повториться на соседних страницах или пропасть.
 
 Если нужны фильтры, добавьте их в запрос и в подсчет записей. Иначе число страниц не совпадет с выборкой.
 
@@ -143,6 +139,7 @@ if ($pagination->getPageCount() > 0)
 {
     $records = UserTable::query()
         ->setFilter(['>ID' => 10])
+        ->setOrder(['ID' => 'ASC'])
         ->setLimit($pagination->getLimit())
         ->setOffset($pagination->getOffset())
         ->fetchCollection()
@@ -187,6 +184,20 @@ $arUrlRewrite = [
 
 Если в файле уже есть правила, добавьте новый элемент в существующий массив.
 
+{% note warning "" %}
+
+Не включайте ЧПУ для шаблонов `.default`, `modern` и `grid`, если в `setPageSizes()` передано два и более размеров. Эти шаблоны не подставляют размер в ссылку, и в адресе остается пустой фрагмент `size-`, например `/items/nav-name/page-2/size-/`. Страница откроется с размером по умолчанию, но ссылки на ней сохранят старый фрагмент и добавят новый, например `/items/size-/nav-name/page-3/size-/`. С каждым переходом адрес становится длиннее.
+
+Выберите один из вариантов:
+
+-  если посетитель не меняет размер страницы, не вызывайте `setPageSizes()` или передайте одно значение, например `[20]`,
+
+-  если посетитель выбирает размер, подключите [собственный шаблон](#custom-template), который подставляет размер в ссылку.
+
+С GET-параметром адрес не растет. В ссылке остается пустой размер, например `?nav-name=page-2-size-`, и страница открывается с размером по умолчанию.
+
+{% endnote %}
+
 Компонент читает шесть параметров.
 
 *Обязательные параметры обозначены \*.*
@@ -224,9 +235,72 @@ $arUrlRewrite = [
 
 Вызов компонента, описание колонок и остальные параметры пагинации разобраны в статье [Таблица main.ui.grid](../ui/main-ui-grid.md#pagination).
 
-### Как кастомизировать шаблон
+### Как кастомизировать шаблон {#custom-template}
 
 Чтобы создать собственный шаблон компонента `main.pagenavigation`, берите данные из `$arResult`. Компонент заполняет его значениями методов объекта [`PageNavigation`](../api-reference/main/ui/page-navigation/index.md): `RECORD_COUNT` — `getRecordCount()`, `PAGE_COUNT` — `getPageCount()`, `CURRENT_PAGE` — `getCurrentPage()`, `PAGE_SIZE` — `getPageSize()`, `PAGE_SIZES` — `getPageSizes()`, `ALL_RECORDS` — `allRecordsShown()`, `SHOW_ALL` — `allRecordsAllowed()`, `ID` — `getId()`. Ссылку на страницу шаблон получает вызовом `$component->replaceUrlTemplate($page, $size)`, объект компонента — через `$this->getComponent()`.
+
+Если в `setPageSizes()` передано два и более размеров, указывайте второй аргумент `$size` в каждом вызове `replaceUrlTemplate()`. Без него размер в ссылке останется пустым. Ссылку на все записи возвращает вызов `replaceUrlTemplate('all', $arResult['PAGE_SIZE'])`. Для ссылки на первую страницу тоже вызывайте `replaceUrlTemplate()`, потому что адрес из `$arResult['URL']` не содержит размера страницы.
+
+**Пример.** Шаблон выводит номера страниц с текущим размером и ссылки для выбора другого размера.
+
+```php
+<?php
+// /local/templates/.default/components/bitrix/main.pagenavigation/with-size/template.php
+
+if (!defined('B_PROLOG_INCLUDED') || B_PROLOG_INCLUDED !== true)
+{
+    die();
+}
+
+/** @var array $arResult */
+/** @var CBitrixComponentTemplate $this */
+/** @var PageNavigationComponent $component */
+$component = $this->getComponent();
+
+// номера страниц, размер страницы сохраняется
+for ($page = $arResult['START_PAGE']; $page <= $arResult['END_PAGE']; $page++)
+{
+    $url = $component->replaceUrlTemplate($page, $arResult['PAGE_SIZE']);
+    echo '<a href="' . htmlspecialcharsbx($url) . '">' . $page . '</a> ';
+}
+
+// выбор размера, список открывается с первой страницы
+foreach ($arResult['PAGE_SIZES'] as $size)
+{
+    $url = $component->replaceUrlTemplate(1, $size);
+    echo '<a href="' . htmlspecialcharsbx($url) . '">По ' . (int)$size . '</a> ';
+}
+```
+
+Чтобы подключить шаблон, задайте список размеров до вызова `initFromUri()` и передайте имя `with-size` вторым аргументом `IncludeComponent()`. С этим шаблоном компонент формирует ссылки вида `/items/nav-name/page-2/size-10/`.
+
+Передайте также параметр `'SHOW_ALWAYS' => 'Y'`. Без него компонент ничего не выводит, если страница одна. Например, в списке 26 записей посетитель выбирает размер `100`, все записи помещаются на одну страницу, и ссылки для выбора размера исчезают. Вернуться к меньшему размеру посетитель не сможет.
+
+**Пример.** Код задает список размеров и подключает шаблон `with-size`.
+
+```php
+use Bitrix\Main\UI\PageNavigation;
+use Bitrix\Main\UserTable;
+
+$pagination = new PageNavigation('nav-name');
+$pagination
+    ->setPageSizes([
+        10,
+        20,
+        50,
+        100,
+    ])
+    ->setPageSize(20)
+    ->setRecordCount(UserTable::getCount())
+    ->initFromUri()
+;
+
+$APPLICATION->IncludeComponent('bitrix:main.pagenavigation', 'with-size', [
+    'NAV_OBJECT' => $pagination,
+    'SEF_MODE' => 'Y',
+    'SHOW_ALWAYS' => 'Y', // оставить выбор размера, если страница одна
+]);
+```
 
 Методы объекта возвращают:
 
@@ -276,18 +350,18 @@ use Bitrix\Main\Web\Uri;
  * Ссылка на третью страницу списка в двух форматах
  * Оба формата поддерживает метод PageNavigation::initFromUri()
  */
-$uri = new Uri('https://example.com/items/');
+$uri = new Uri('https://example.ru/items/');
 $pagination = new PageNavigation('my-items');
 
 // ЧПУ-формат
 $isHumanUrl = true;
 echo (string)$pagination->addParams(clone $uri, $isHumanUrl, 3) . PHP_EOL;
-// https://example.com/items/my-items/page-3/
+// https://example.ru/items/my-items/page-3/
 
 // GET-формат
 $isHumanUrl = false;
 echo (string)$pagination->addParams(clone $uri, $isHumanUrl, 3) . PHP_EOL;
-// https://example.com/items/?my-items=page-3
+// https://example.ru/items/?my-items=page-3
 ```
 
 Метод `addParams()` изменяет переданный объект адреса, а не его копию. Поэтому для каждой ссылки передавайте копию через `clone`.
@@ -319,6 +393,7 @@ echo (string)$pagination->addParams(clone $uri, $isHumanUrl, 3) . PHP_EOL;
 
     $queryResult = UserTable::query()
         ->setSelect(['ID', 'LOGIN'])
+        ->setOrder(['ID' => 'ASC'])
         ->setOffset($pagination->getOffset())
         ->setLimit(
             $pagination->getLimit() + 1
