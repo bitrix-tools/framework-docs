@@ -1,0 +1,7 @@
+title: TypeLanguageTable
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Удалить названия типа инфоблоков
+    href: delete-by-iblock-type-id.md

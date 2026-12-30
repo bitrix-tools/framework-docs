@@ -1,0 +1,9 @@
+title: Iblock
+href: index.md
+items:
+  - name: Обзор класса
+    href: index.md
+  - name: Получить ORM-класс элементов
+    href: get-entity-data-class.md
+  - name: Узнать имя ORM-класса элементов
+    href: get-entity-data-class-name.md

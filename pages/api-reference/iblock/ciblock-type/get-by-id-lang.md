@@ -11,7 +11,7 @@ description: 'Метод CIBlockType::GetByIDLang возвращает тип и
 
 {% note warning "" %}
 
-В новом коде названия типов на языках читайте через `TypeLanguageTable` с условием по `IBLOCK_TYPE_ID` и `LANGUAGE_ID`. Поля названий разделов и элементов в этой таблице называются `SECTIONS_NAME` и `ELEMENTS_NAME`. Запасной язык, если перевода нет, выбирайте сами: `TypeLanguageTable` его не подставляет.
+В новом коде названия типов на языках читайте через [TypeLanguageTable](../type-language-table/index.md) с условием по `IBLOCK_TYPE_ID` и `LANGUAGE_ID`. Поля названий разделов и элементов в этой таблице называются `SECTIONS_NAME` и `ELEMENTS_NAME`. Запасной язык, если перевода нет, выбирайте сами: `TypeLanguageTable` его не подставляет.
 
 {% endnote %}
 

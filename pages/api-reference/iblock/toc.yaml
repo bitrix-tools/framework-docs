@@ -10,6 +10,16 @@ items:
         include:
           path: iblock-table/toc.yaml
           mode: link
+      - name: Iblock
+        href: iblock/index.md
+        include:
+          path: iblock/toc.yaml
+          mode: link
+      - name: IblockFieldTable
+        href: iblock-field-table/index.md
+        include:
+          path: iblock-field-table/toc.yaml
+          mode: link
       - name: SectionTable
         href: section-table/index.md
         include:
@@ -24,6 +34,31 @@ items:
         href: property-table/index.md
         include:
           path: property-table/toc.yaml
+          mode: link
+      - name: PropertyEnumerationTable
+        href: property-enumeration-table/index.md
+        include:
+          path: property-enumeration-table/toc.yaml
+          mode: link
+      - name: SectionElementTable
+        href: section-element-table/index.md
+        include:
+          path: section-element-table/toc.yaml
+          mode: link
+      - name: IblockSiteTable
+        href: iblock-site-table/index.md
+        include:
+          path: iblock-site-table/toc.yaml
+          mode: link
+      - name: TypeTable
+        href: type-table/index.md
+        include:
+          path: type-table/toc.yaml
+          mode: link
+      - name: TypeLanguageTable
+        href: type-language-table/index.md
+        include:
+          path: type-language-table/toc.yaml
           mode: link
   - name: Классический API
     items:

@@ -11,7 +11,7 @@ description: 'Метод CIBlockElement::GetElementGroups возвращает �
 
 {% note warning "" %}
 
-В новом коде привязки элемента к разделам читают через `SectionElementTable` со связью `IBLOCK_SECTION`. Добавьте в условие `ADDITIONAL_PROPERTY_ID = null`, чтобы исключить привязки через свойства. Адрес раздела ORM не формирует.
+В новом коде привязки элемента к разделам читают через [SectionElementTable](../section-element-table/index.md) со связью `IBLOCK_SECTION`. Добавьте в условие `ADDITIONAL_PROPERTY_ID = null`, чтобы исключить привязки через свойства. Адрес раздела ORM не формирует.
 
 Классический метод нужен, если вместе с разделами требуется адрес раздела.
 

@@ -23,7 +23,7 @@ public static function compileEntity($iblockApiCode)
 
 | Параметр | Тип | Описание |
 | --- | --- | --- |
-| iblockApiCode\* | `string`, `Bitrix\Iblock\Iblock` | Задает символьный код API инфоблока или объект ORM инфоблока. Строка сравнивается с полем `API_CODE`. Числовой `ID` не подходит. Если передан объект `Iblock`, метод получает его `API_CODE` методом `fillApiCode()` |
+| iblockApiCode\* | `string`, [Iblock](../iblock/index.md) | Задает символьный код API инфоблока или объект ORM инфоблока. Строка сравнивается с полем `API_CODE`. Числовой `ID` не подходит. Если передан объект `Iblock`, метод получает его `API_CODE` методом `fillApiCode()` |
 
 ## Возвращаемое значение
 
