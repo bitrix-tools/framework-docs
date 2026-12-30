@@ -361,6 +361,8 @@ items:
             href: /pages/ui/data-grid/cells.md
           - name: Управление из JavaScript
             href: /pages/ui/data-grid/js.md
+      - name: Сетка плиток ui.tilegrid
+        href: /pages/ui/ui-tilegrid.md
       - name: Фильтр main.ui.filter
         href: /pages/ui/main-ui-filter.md
       - name: Лента событий ui.timeline

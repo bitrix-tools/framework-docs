@@ -29,6 +29,7 @@ title: Что нового
 - Обновили статьи [Свойства страницы и раздела](./pages/cms-basics/properties.md) и [Заголовки страницы: на сайте и в браузере](./pages/cms-basics/titles.md).
 - Добавили новую статью [Аватар ui.avatar](./pages/ui/ui-avatar.md).
 - Добавили информацию про преобразование BBCode в HTML и обычный текст на сервере в статью [Текстовый редактор ui.text-editor](./pages/ui/ui-text-editor.md#convert-php).
+- Добавили новую статью [Сетка плиток ui.tilegrid](./pages/ui/ui-tilegrid.md).
 
 #### 29 декабря
 
